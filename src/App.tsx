@@ -8,14 +8,17 @@ import type {
   TranscriptMessage,
 } from "./types";
 
-const statusCopy: Record<RealtimeStatus, string> = {
-  idle: "Voice off",
-  connecting: "Opening the channel…",
-  listening: "Victor is listening",
-  hearing: "Victor can hear you",
-  speaking: "Victor is speaking",
-  error: "Voice unavailable",
-};
+function statusCopy(status: RealtimeStatus, name: string) {
+  const copy: Record<RealtimeStatus, string> = {
+    idle: "Voice off",
+    connecting: "Opening the channel…",
+    listening: `${name} is listening`,
+    hearing: `${name} can hear you`,
+    speaking: `${name} is speaking`,
+    error: "Voice unavailable",
+  };
+  return copy[status];
+}
 
 function App() {
   const [figures, setFigures] = useState<FigureManifest[]>(figureFallbacks);
@@ -122,7 +125,7 @@ function App() {
     setMode(nextMode);
     setNotice(null);
     if (nextMode === "voice") {
-      await realtime.connect(selectedFigure.id, messages).catch(() => undefined);
+      await realtime.connect(selectedFigure.id, selectedFigure.shortName, messages).catch(() => undefined);
     } else if (!messages.length) {
       await requestTextReply([]);
     }
@@ -137,7 +140,7 @@ function App() {
       return;
     }
     setMode("voice");
-    await realtime.connect(selectedFigure.id, messages).catch(() => undefined);
+    await realtime.connect(selectedFigure.id, selectedFigure.shortName, messages).catch(() => undefined);
   };
 
   const sendMessage = async (event: FormEvent) => {
@@ -197,6 +200,7 @@ function App() {
     return (
       <Encounter
         figure={selectedFigure}
+        figureNumber={String(figures.findIndex((figure) => figure.id === selectedFigure.id) + 1).padStart(2, "0")}
         sessionStarted={sessionStarted}
         mode={mode}
         messages={messages}
@@ -299,6 +303,7 @@ function Library({
 
 interface EncounterProps {
   figure: FigureManifest;
+  figureNumber: string;
   sessionStarted: boolean;
   mode: ConversationMode | null;
   messages: TranscriptMessage[];
@@ -322,6 +327,7 @@ interface EncounterProps {
 function Encounter(props: EncounterProps) {
   const {
     figure,
+    figureNumber,
     sessionStarted,
     mode,
     messages,
@@ -354,10 +360,10 @@ function Encounter(props: EncounterProps) {
         </div>
       </header>
 
-      <aside className="figure-panel accent-ice">
-        <div className="panel-number">01</div>
+      <aside className={`figure-panel accent-${figure.accent}`}>
+        <div className="panel-number">{figureNumber}</div>
         <div className="figure-sigil" aria-hidden="true">
-          <span>V</span>
+          <span>{figure.symbol || figure.displayName.charAt(0)}</span>
           <i />
         </div>
         <p className="panel-kind">{figure.kind} figure</p>
@@ -384,7 +390,7 @@ function Encounter(props: EncounterProps) {
                 <button className={mode === "text" ? "active" : ""} onClick={() => onSwitchMode("text")}>Write</button>
               </div>
               <div className={`live-status status-${realtimeStatus}`}>
-                <span /> {mode === "voice" ? statusCopy[realtimeStatus] : loading ? "Victor is considering…" : "Written dialogue"}
+                <span /> {mode === "voice" ? statusCopy(realtimeStatus, figure.shortName) : loading ? `${figure.shortName} is considering…` : "Written dialogue"}
               </div>
             </div>
 
@@ -392,7 +398,7 @@ function Encounter(props: EncounterProps) {
               {!messages.length && realtimeStatus === "connecting" && (
                 <div className="opening-wait">
                   <span className="voice-ripple" />
-                  <p>The cabin settles around you.</p>
+                  <p>The encounter is opening.</p>
                 </div>
               )}
               {messages.map((message) => (
@@ -433,7 +439,7 @@ function Encounter(props: EncounterProps) {
                   }}
                   rows={1}
                   maxLength={4000}
-                  placeholder={mode === "voice" ? "Or type into the conversation…" : "Ask Victor…"}
+                  placeholder={mode === "voice" ? "Or type into the conversation…" : `Ask ${figure.shortName}…`}
                   aria-label="Your message"
                 />
                 <button type="submit" disabled={!draft.trim() || loading} aria-label="Send message">↑</button>
@@ -456,7 +462,7 @@ function Prelude({ figure, onStart }: { figure: FigureManifest; onStart: (mode: 
         {figure.description} There is no winning path and no correct sequence of questions. The shape of the account depends on how you listen.
       </p>
       <div className="prelude-details">
-        <div><span>01</span><p>Victor speaks first.</p></div>
+        <div><span>01</span><p>{figure.shortName} speaks first.</p></div>
         <div><span>02</span><p>You may interrupt, press, sympathize, or remain silent.</p></div>
         <div><span>03</span><p>Later disclosures must be earned.</p></div>
       </div>

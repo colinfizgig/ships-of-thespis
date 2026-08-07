@@ -12,12 +12,13 @@
   "invitation": "I will tell you everything, if you will hear everything.",
   "duration": "15–30 minutes",
   "availability": "available",
-  "voice": "marin",
+  "voice": "cedar",
+  "voiceSpeed": 1.08,
   "turnMode": "semantic-vad",
   "openingMode": "character-speaks-first",
   "accent": "ice",
+  "symbol": "V",
   "prompt": "prompt.md",
   "anchor": "anchor.json",
   "evaluation": "evaluation.json"
 }
-

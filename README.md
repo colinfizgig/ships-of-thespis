@@ -2,7 +2,7 @@
 
 **Figures** is a platform for sustained, multimodal conversations with fictional and historical figures. It turns a literary or theoretical prompt into a constrained performance that can be conducted by voice or text.
 
-The first encounter is Victor Frankenstein, adapted from Mary Shelley's public-domain novel. Additional figures are represented in the interface and will be added as independent character packages.
+The current prototype includes four encounters: Victor Frankenstein, the Creature, Cass from *The Debrief*, and John Dowell from Ford Madox Ford's *The Good Soldier*. Each is implemented as an independent character package. Freud's design data is retained for later development but is intentionally hidden from the interface.
 
 ## Architecture
 
@@ -15,7 +15,7 @@ The first encounter is Victor Frankenstein, adapted from Mary Shelley's public-d
 Character packages separate the literary performance from its machine-readable contract:
 
 ```text
-characters/victor/
+characters/<id>/
 ├── manifest.json      Public identity and interface settings
 ├── prompt.md          Voice, conduct, disclosure schedule, and endings
 ├── anchor.json        Chronology, knowledge limits, and invariants

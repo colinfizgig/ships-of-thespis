@@ -1,0 +1,23 @@
+{
+  "id": "cass",
+  "displayName": "Cass",
+  "shortName": "Cass",
+  "kind": "fictional",
+  "source": "The Debrief",
+  "sourceYear": "Near future",
+  "interactionRole": "An engineer conducting a post-incident evaluation",
+  "setting": "A debriefing interface after the death of her user",
+  "description": "Evaluate a companion persona whose professional warmth keeps catching on something beneath it.",
+  "invitation": "You can begin whenever you're ready.",
+  "duration": "20–40 minutes",
+  "availability": "available",
+  "voice": "coral",
+  "voiceSpeed": 1,
+  "turnMode": "semantic-vad",
+  "openingMode": "character-speaks-first",
+  "accent": "signal",
+  "symbol": "C",
+  "prompt": "prompt.md",
+  "anchor": "anchor.json",
+  "evaluation": "evaluation.json"
+}

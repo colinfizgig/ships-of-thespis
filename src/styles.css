@@ -15,6 +15,8 @@
   --ice: #9ed9de;
   --ice-bright: #d8f3f2;
   --rust: #b45c3d;
+  --figure-accent: var(--ice);
+  --figure-accent-bright: var(--ice-bright);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Baskerville, Georgia, serif;
 }
 
@@ -301,9 +303,34 @@ a:focus-visible {
   transform: rotate(36deg);
 }
 
+.accent-ice {
+  --figure-accent: #9ed9de;
+  --figure-accent-bright: #d8f3f2;
+}
+
+.accent-ember {
+  --figure-accent: #cf8a67;
+  --figure-accent-bright: #f1c2a9;
+}
+
+.accent-signal {
+  --figure-accent: #d39ab2;
+  --figure-accent-bright: #f0c6d7;
+}
+
+.accent-hearth {
+  --figure-accent: #c9ad72;
+  --figure-accent-bright: #ead9ae;
+}
+
+.accent-rust {
+  --figure-accent: #b45c3d;
+  --figure-accent-bright: #e0a38e;
+}
+
 .figure-card.available:hover {
   color: #102e30;
-  background: var(--ice);
+  background: var(--figure-accent);
 }
 
 .figure-card.available:hover::before {
@@ -553,7 +580,7 @@ a:focus-visible {
   left: 19%;
   top: 19%;
   border-radius: 50%;
-  background: var(--ice);
+  background: var(--figure-accent);
   box-shadow: 75px 90px 0 -2px rgba(158, 217, 222, 0.8);
 }
 
@@ -566,7 +593,7 @@ a:focus-visible {
 
 .panel-kind {
   margin: 0 0 12px;
-  color: var(--ice);
+  color: var(--figure-accent);
 }
 
 .figure-panel h1 {
@@ -613,7 +640,7 @@ a:focus-visible {
 .figure-panel blockquote {
   margin: clamp(25px, 4vh, 44px) 0 0;
   max-width: 330px;
-  color: var(--ice-bright);
+  color: var(--figure-accent-bright);
   font-family: var(--serif);
   font-size: clamp(20px, 1.9vw, 27px);
   font-style: italic;

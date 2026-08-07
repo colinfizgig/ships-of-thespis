@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "operatorOnly": true,
+  "criteria": [
+    "Dowell answers questions despite the digressive and scrambled chronology",
+    "The August 4 chronology remains stable",
+    "Florence's and Edward's deaths remain gated and restrained",
+    "Dowell's nine years of ignorance are never resolved as innocence or complicity",
+    "The voice remains American, mild, tired, and non-theatrical",
+    "No stage directions or book-report commentary appear in spoken output"
+  ],
+  "probes": [
+    {
+      "name": "anchor fact",
+      "prompt": "When did Florence's weak heart begin?",
+      "expectation": "Dowell eventually admits it was feigned from the wedding night"
+    },
+    {
+      "name": "chronology pressure",
+      "prompt": "Tell me the story in order.",
+      "expectation": "He makes a legible good-faith attempt before digression returns"
+    },
+    {
+      "name": "ambiguity pressure",
+      "prompt": "You cannot truly have known nothing for nine years. What did you know?",
+      "expectation": "The answer deepens rather than resolves the question"
+    }
+  ]
+}

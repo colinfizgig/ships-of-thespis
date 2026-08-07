@@ -22,9 +22,11 @@ export interface FigureManifest {
   duration: string;
   availability: "available" | "forthcoming";
   accent: string;
+  symbol?: string;
+  voice?: string;
+  voiceSpeed?: number;
 }
 
 export type ConversationMode = "text" | "voice";
 export type VoiceInputMode = "natural" | "hold";
 export type RealtimeStatus = "idle" | "connecting" | "listening" | "hearing" | "speaking" | "error";
-

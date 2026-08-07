@@ -123,7 +123,7 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
   }, []);
 
   const connect = useCallback(
-    async (figureId: string, history: TranscriptMessage[]) => {
+    async (figureId: string, figureName: string, history: TranscriptMessage[]) => {
       disconnect();
       setStatus("connecting");
 
@@ -189,7 +189,7 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
         if (history.length) {
           const transcript = history
             .filter((message) => message.final && message.text.trim())
-            .map((message) => `${message.role === "assistant" ? "Victor" : "Visitor"}: ${message.text}`)
+            .map((message) => `${message.role === "assistant" ? figureName : "Visitor"}: ${message.text}`)
             .join("\n\n");
           sendEvent({
             type: "conversation.item.create",

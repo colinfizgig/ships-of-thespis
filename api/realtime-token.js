@@ -41,7 +41,7 @@ export default async function handler(req, res) {
             },
             output: {
               voice: figure.manifest.voice || "marin",
-              speed: 0.96
+              speed: figure.manifest.voiceSpeed ?? 1
             }
           }
         }
