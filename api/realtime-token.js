@@ -27,7 +27,7 @@ export default async function handler(req, res) {
           model: process.env.OPENAI_REALTIME_MODEL || "gpt-realtime-2.1",
           output_modalities: ["audio"],
           instructions: compileInstructions(figure),
-          max_output_tokens: 900,
+          max_output_tokens: 2400,
           audio: {
             input: {
               transcription: { model: "gpt-realtime-whisper" },
@@ -36,7 +36,7 @@ export default async function handler(req, res) {
                 type: "semantic_vad",
                 eagerness: "low",
                 create_response: true,
-                interrupt_response: true
+                interrupt_response: false
               }
             },
             output: {

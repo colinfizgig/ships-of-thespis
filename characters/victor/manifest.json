@@ -13,7 +13,7 @@
   "duration": "15–30 minutes",
   "availability": "available",
   "voice": "cedar",
-  "voiceSpeed": 1.08,
+  "voiceSpeed": 1.02,
   "turnMode": "semantic-vad",
   "openingMode": "character-speaks-first",
   "accent": "ice",

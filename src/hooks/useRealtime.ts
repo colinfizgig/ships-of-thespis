@@ -20,21 +20,40 @@ interface UseRealtimeOptions {
 
 interface ServerEvent {
   type?: string;
+  event_id?: string;
   item_id?: string;
   response_id?: string;
   delta?: string;
   transcript?: string;
   text?: string;
   error?: { message?: string };
+  response?: {
+    id?: string;
+    status?: "completed" | "cancelled" | "incomplete" | "failed" | "in_progress";
+    status_details?: {
+      reason?: "turn_detected" | "client_cancelled" | "max_output_tokens" | "content_filter" | string;
+      error?: { message?: string };
+    } | null;
+  };
 }
 
 export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
   const [status, setStatus] = useState<RealtimeStatus>("idle");
   const [inputMode, setInputModeState] = useState<VoiceInputMode>("natural");
+  const [inputModeReady, setInputModeReady] = useState(true);
   const peerRef = useRef<RTCPeerConnection | null>(null);
   const channelRef = useRef<RTCDataChannel | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const inputModeRef = useRef<VoiceInputMode>("natural");
+  const inputModeReadyRef = useRef(true);
+  const pendingInputModeRef = useRef<VoiceInputMode | null>(null);
+  const modeUpdateTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const holdingRef = useRef(false);
+  const responsePendingRef = useRef(false);
+  const responseInProgressRef = useRef(false);
+  const audioPlayingRef = useRef(false);
+  const intentionalCancelRef = useRef(false);
   const callbacksRef = useRef({ onMessage, onError });
 
   useEffect(() => {
@@ -48,7 +67,36 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
     return true;
   }, []);
 
+  const setMicrophoneEnabled = useCallback((enabled: boolean) => {
+    const track = streamRef.current?.getAudioTracks()[0];
+    if (track) track.enabled = enabled;
+  }, []);
+
+  const clearModeUpdateTimer = useCallback(() => {
+    if (modeUpdateTimerRef.current) clearTimeout(modeUpdateTimerRef.current);
+    modeUpdateTimerRef.current = null;
+  }, []);
+
+  const finishTurn = useCallback(() => {
+    if (
+      responsePendingRef.current ||
+      responseInProgressRef.current ||
+      audioPlayingRef.current
+    ) {
+      setMicrophoneEnabled(false);
+      setStatus("speaking");
+      return;
+    }
+    const canListen =
+      inputModeRef.current === "natural" &&
+      inputModeReadyRef.current &&
+      !holdingRef.current;
+    setMicrophoneEnabled(canListen);
+    if (!holdingRef.current) setStatus("listening");
+  }, [setMicrophoneEnabled]);
+
   const disconnect = useCallback(() => {
+    clearModeUpdateTimer();
     channelRef.current?.close();
     peerRef.current?.close();
     streamRef.current?.getTracks().forEach((track) => track.stop());
@@ -60,8 +108,18 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
     peerRef.current = null;
     streamRef.current = null;
     audioRef.current = null;
+    inputModeRef.current = "natural";
+    inputModeReadyRef.current = true;
+    pendingInputModeRef.current = null;
+    holdingRef.current = false;
+    responsePendingRef.current = false;
+    responseInProgressRef.current = false;
+    audioPlayingRef.current = false;
+    intentionalCancelRef.current = false;
+    setInputModeState("natural");
+    setInputModeReady(true);
     setStatus("idle");
-  }, []);
+  }, [clearModeUpdateTimer]);
 
   useEffect(() => disconnect, [disconnect]);
 
@@ -103,24 +161,83 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
           });
         }
         break;
+      case "session.updated": {
+        const nextMode = pendingInputModeRef.current;
+        if (!nextMode) break;
+        clearModeUpdateTimer();
+        pendingInputModeRef.current = null;
+        inputModeRef.current = nextMode;
+        inputModeReadyRef.current = true;
+        setInputModeState(nextMode);
+        setInputModeReady(true);
+        if (!responseInProgressRef.current && !audioPlayingRef.current) finishTurn();
+        break;
+      }
       case "input_audio_buffer.speech_started":
-        setStatus("hearing");
+        if (!responseInProgressRef.current && !audioPlayingRef.current) setStatus("hearing");
         break;
       case "input_audio_buffer.speech_stopped":
-        setStatus("listening");
+        if (!responseInProgressRef.current && !audioPlayingRef.current) setStatus("listening");
         break;
       case "response.created":
+        responsePendingRef.current = false;
+        responseInProgressRef.current = true;
+        setMicrophoneEnabled(false);
         setStatus("speaking");
         break;
-      case "response.done":
-        setStatus("listening");
+      case "output_audio_buffer.started":
+        audioPlayingRef.current = true;
+        setMicrophoneEnabled(false);
+        setStatus("speaking");
         break;
+      case "output_audio_buffer.stopped":
+        audioPlayingRef.current = false;
+        if (!responseInProgressRef.current) finishTurn();
+        break;
+      case "output_audio_buffer.cleared":
+        audioPlayingRef.current = false;
+        if (!responseInProgressRef.current && !holdingRef.current) finishTurn();
+        break;
+      case "response.done": {
+        responsePendingRef.current = false;
+        responseInProgressRef.current = false;
+        const responseStatus = event.response?.status;
+        const reason = event.response?.status_details?.reason;
+
+        if (responseStatus === "incomplete") {
+          if (reason === "max_output_tokens") {
+            callbacksRef.current.onError(
+              "The spoken reply reached its length limit and ended early. Please ask the figure to continue.",
+            );
+          } else if (reason === "content_filter") {
+            callbacksRef.current.onError("The spoken reply was stopped by a safety check.");
+          } else {
+            callbacksRef.current.onError("The spoken reply ended before it was complete.");
+          }
+        } else if (responseStatus === "cancelled") {
+          if (!intentionalCancelRef.current && reason === "turn_detected") {
+            callbacksRef.current.onError("The spoken reply was interrupted by detected speech.");
+          }
+          intentionalCancelRef.current = false;
+        } else if (responseStatus === "failed") {
+          setStatus("error");
+          callbacksRef.current.onError(
+            event.response?.status_details?.error?.message || "The spoken reply could not be completed.",
+          );
+          break;
+        }
+
+        if (!audioPlayingRef.current && !holdingRef.current) finishTurn();
+        break;
+      }
       case "error":
+        responsePendingRef.current = false;
+        responseInProgressRef.current = false;
         setStatus("error");
         callbacksRef.current.onError(event.error?.message || "The voice session encountered an error.");
         break;
     }
-  }, []);
+  }, [clearModeUpdateTimer, finishTurn, setMicrophoneEnabled]);
 
   const connect = useCallback(
     async (figureId: string, figureName: string, history: TranscriptMessage[]) => {
@@ -204,11 +321,16 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
               ],
             },
           });
+          finishTurn();
         } else {
-          sendEvent({ type: "response.create" });
+          responsePendingRef.current = true;
+          setMicrophoneEnabled(false);
+          setStatus("speaking");
+          if (!sendEvent({ type: "response.create" })) {
+            responsePendingRef.current = false;
+            throw new Error("The opening reply could not be requested.");
+          }
         }
-
-        setStatus("listening");
       } catch (error) {
         disconnect();
         setStatus("error");
@@ -217,11 +339,15 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
         throw error;
       }
     },
-    [disconnect, handleServerEvent, sendEvent],
+    [disconnect, finishTurn, handleServerEvent, sendEvent, setMicrophoneEnabled],
   );
 
   const sendText = useCallback(
     (text: string) => {
+      if (responsePendingRef.current || responseInProgressRef.current || audioPlayingRef.current) {
+        callbacksRef.current.onError("Wait for the current spoken reply to finish before sending another message.");
+        return false;
+      }
       const id = crypto.randomUUID();
       callbacksRef.current.onMessage({ id, role: "user", text, final: true });
       sendEvent({
@@ -232,17 +358,31 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
           content: [{ type: "input_text", text }],
         },
       });
-      sendEvent({ type: "response.create" });
+      responsePendingRef.current = true;
+      setMicrophoneEnabled(false);
+      setStatus("speaking");
+      if (!sendEvent({ type: "response.create" })) {
+        responsePendingRef.current = false;
+        finishTurn();
+        callbacksRef.current.onError("The spoken reply could not be requested.");
+        return false;
+      }
+      return true;
     },
-    [sendEvent],
+    [finishTurn, sendEvent, setMicrophoneEnabled],
   );
 
   const setInputMode = useCallback(
     (mode: VoiceInputMode) => {
-      setInputModeState(mode);
-      const track = streamRef.current?.getAudioTracks()[0];
-      if (track) track.enabled = mode === "natural";
-      sendEvent({
+      if (mode === inputModeRef.current || pendingInputModeRef.current) return;
+
+      holdingRef.current = false;
+      setMicrophoneEnabled(false);
+      pendingInputModeRef.current = mode;
+      inputModeReadyRef.current = false;
+      setInputModeReady(false);
+
+      const sent = sendEvent({
         type: "session.update",
         session: {
           type: "realtime",
@@ -254,37 +394,88 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
                       type: "semantic_vad",
                       eagerness: "low",
                       create_response: true,
-                      interrupt_response: true,
+                      interrupt_response: false,
                     }
                   : null,
             },
           },
         },
       });
-      setStatus("listening");
+
+      if (!sent) {
+        pendingInputModeRef.current = null;
+        inputModeReadyRef.current = true;
+        setInputModeReady(true);
+        finishTurn();
+        callbacksRef.current.onError("The voice input mode could not be changed.");
+        return;
+      }
+
+      clearModeUpdateTimer();
+      modeUpdateTimerRef.current = setTimeout(() => {
+        if (!pendingInputModeRef.current) return;
+        pendingInputModeRef.current = null;
+        inputModeReadyRef.current = true;
+        setInputModeReady(true);
+        finishTurn();
+        callbacksRef.current.onError("The voice input mode change timed out. Please try again.");
+      }, 3000);
     },
-    [sendEvent],
+    [clearModeUpdateTimer, finishTurn, sendEvent, setMicrophoneEnabled],
   );
 
   const beginHold = useCallback(() => {
-    if (inputMode !== "hold") return;
-    const track = streamRef.current?.getAudioTracks()[0];
-    if (track) track.enabled = true;
+    if (
+      inputModeRef.current !== "hold" ||
+      !inputModeReadyRef.current ||
+      holdingRef.current ||
+      responsePendingRef.current
+    ) return;
+
+    holdingRef.current = true;
+    sendEvent({ type: "input_audio_buffer.clear" });
+
+    if (responseInProgressRef.current) {
+      intentionalCancelRef.current = true;
+      sendEvent({ type: "response.cancel" });
+    }
+    if (audioPlayingRef.current) {
+      sendEvent({ type: "output_audio_buffer.clear" });
+    }
+
+    setMicrophoneEnabled(true);
     setStatus("hearing");
-  }, [inputMode]);
+  }, [sendEvent, setMicrophoneEnabled]);
 
   const endHold = useCallback(() => {
-    if (inputMode !== "hold") return;
-    const track = streamRef.current?.getAudioTracks()[0];
-    if (track) track.enabled = false;
-    sendEvent({ type: "input_audio_buffer.commit" });
-    sendEvent({ type: "response.create" });
-    setStatus("listening");
-  }, [inputMode, sendEvent]);
+    if (
+      inputModeRef.current !== "hold" ||
+      !inputModeReadyRef.current ||
+      !holdingRef.current
+    ) return;
+
+    holdingRef.current = false;
+    setMicrophoneEnabled(false);
+    const committed = sendEvent({ type: "input_audio_buffer.commit" });
+    if (!committed) {
+      callbacksRef.current.onError("The recorded message could not be sent.");
+      setStatus("listening");
+      return;
+    }
+
+    responsePendingRef.current = true;
+    setStatus("speaking");
+    if (!sendEvent({ type: "response.create" })) {
+      responsePendingRef.current = false;
+      callbacksRef.current.onError("The spoken reply could not be requested.");
+      setStatus("listening");
+    }
+  }, [sendEvent, setMicrophoneEnabled]);
 
   return {
     status,
     inputMode,
+    inputModeReady,
     connect,
     disconnect,
     sendText,

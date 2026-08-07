@@ -1051,6 +1051,12 @@ a:focus-visible {
   background: #467a7a;
 }
 
+.voice-mode-tabs button:disabled,
+.hold-button:disabled {
+  opacity: 0.42;
+  cursor: wait;
+}
+
 .natural-indicator {
   display: flex;
   align-items: center;

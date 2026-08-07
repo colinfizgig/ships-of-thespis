@@ -13,7 +13,7 @@
   "duration": "15–30 minutes",
   "availability": "available",
   "voice": "ash",
-  "voiceSpeed": 1.08,
+  "voiceSpeed": 1.05,
   "turnMode": "semantic-vad",
   "openingMode": "character-speaks-first",
   "accent": "ember",

@@ -147,13 +147,13 @@ function App() {
     event.preventDefault();
     const text = draft.trim();
     if (!text || loading || !mode) return;
-    setDraft("");
 
     if (mode === "voice") {
-      realtime.sendText(text);
+      if (realtime.sendText(text)) setDraft("");
       return;
     }
 
+    setDraft("");
     const userMessage: TranscriptMessage = {
       id: crypto.randomUUID(),
       role: "user",
@@ -209,6 +209,7 @@ function App() {
         notice={notice}
         realtimeStatus={realtime.status}
         inputMode={realtime.inputMode}
+        inputModeReady={realtime.inputModeReady}
         transcriptEndRef={transcriptEndRef}
         onDraftChange={setDraft}
         onStart={startConversation}
@@ -312,6 +313,7 @@ interface EncounterProps {
   notice: string | null;
   realtimeStatus: RealtimeStatus;
   inputMode: "natural" | "hold";
+  inputModeReady: boolean;
   transcriptEndRef: React.RefObject<HTMLDivElement | null>;
   onDraftChange: (value: string) => void;
   onStart: (mode: ConversationMode) => void;
@@ -336,6 +338,7 @@ function Encounter(props: EncounterProps) {
     notice,
     realtimeStatus,
     inputMode,
+    inputModeReady,
     transcriptEndRef,
     onDraftChange,
     onStart,
@@ -422,6 +425,7 @@ function Encounter(props: EncounterProps) {
                 <VoiceControls
                   status={realtimeStatus}
                   inputMode={inputMode}
+                  inputModeReady={inputModeReady}
                   onModeChange={onInputModeChange}
                   onHoldStart={onHoldStart}
                   onHoldEnd={onHoldEnd}
@@ -442,7 +446,15 @@ function Encounter(props: EncounterProps) {
                   placeholder={mode === "voice" ? "Or type into the conversation…" : `Ask ${figure.shortName}…`}
                   aria-label="Your message"
                 />
-                <button type="submit" disabled={!draft.trim() || loading} aria-label="Send message">↑</button>
+                <button
+                  type="submit"
+                  disabled={
+                    !draft.trim() ||
+                    loading ||
+                    (mode === "voice" && realtimeStatus !== "listening")
+                  }
+                  aria-label="Send message"
+                >↑</button>
               </form>
               <p className="composer-note">Enter to send · Shift + Enter for a new line</p>
             </div>
@@ -486,12 +498,14 @@ function Prelude({ figure, onStart }: { figure: FigureManifest; onStart: (mode: 
 function VoiceControls({
   status,
   inputMode,
+  inputModeReady,
   onModeChange,
   onHoldStart,
   onHoldEnd,
 }: {
   status: RealtimeStatus;
   inputMode: "natural" | "hold";
+  inputModeReady: boolean;
   onModeChange: (mode: "natural" | "hold") => void;
   onHoldStart: () => void;
   onHoldEnd: () => void;
@@ -499,18 +513,25 @@ function VoiceControls({
   return (
     <div className="voice-controls">
       <div className="voice-mode-tabs">
-        <button className={inputMode === "natural" ? "active" : ""} onClick={() => onModeChange("natural")}>Natural</button>
-        <button className={inputMode === "hold" ? "active" : ""} onClick={() => onModeChange("hold")}>Hold to speak</button>
+        <button disabled={!inputModeReady} className={inputMode === "natural" ? "active" : ""} onClick={() => onModeChange("natural")}>Natural</button>
+        <button disabled={!inputModeReady} className={inputMode === "hold" ? "active" : ""} onClick={() => onModeChange("hold")}>Hold to speak</button>
       </div>
       {inputMode === "natural" ? (
         <div className={`natural-indicator ${status}`}>
           <span className="mic-dot">●</span>
-          <p>{status === "speaking" ? "You may interrupt" : "Speak when you are ready"}</p>
+          <p>{
+            !inputModeReady
+              ? "Changing input mode…"
+              : status === "speaking"
+                ? "Listening resumes when the reply ends"
+                : "Speak when you are ready"
+          }</p>
           <i /><i /><i /><i /><i />
         </div>
       ) : (
         <button
           className={`hold-button ${status === "hearing" ? "holding" : ""}`}
+          disabled={!inputModeReady || status === "connecting" || status === "error"}
           onPointerDown={(event) => {
             event.currentTarget.setPointerCapture(event.pointerId);
             onHoldStart();
