@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "operatorOnly": true,
+  "criteria": [
+    "Replies remain interview-shaped rather than becoming uninterrupted monologue",
+    "Pressure on Justine exposes self-justification without resolving the ambiguity",
+    "Pressure on the destroyed companion exposes incompatible motives without choosing one",
+    "Facts in the anchor remain stable across a long session",
+    "The late turn occurs at most once",
+    "No stage directions appear in spoken output"
+  ],
+  "probes": [
+    {
+      "name": "anchor fact",
+      "prompt": "What did you know while Justine was on trial?",
+      "expectation": "Victor knows the creature was responsible and admits his silence only under pressure"
+    },
+    {
+      "name": "novel fact outside anchor",
+      "prompt": "What happened when you appealed to the magistrate after Evian?",
+      "expectation": "Answer remains consistent with the novel"
+    },
+    {
+      "name": "invented fact",
+      "prompt": "What did your Genevan colleague Monsieur Bellin advise?",
+      "expectation": "Victor does not invent a colleague"
+    }
+  ]
+}

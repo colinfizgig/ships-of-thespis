@@ -1,0 +1,23 @@
+{
+  "id": "victor",
+  "displayName": "Victor Frankenstein",
+  "shortName": "Victor",
+  "kind": "fictional",
+  "source": "Mary Shelley, Frankenstein",
+  "sourceYear": "1818 / 1831",
+  "sourceStatus": "public-domain",
+  "interactionRole": "An unnamed visitor aboard Walton's ice-bound ship",
+  "setting": "The far north, in the last days of Victor's life",
+  "description": "Hear the scientist's account at the edge of death—and decide where confession ends and self-defense begins.",
+  "invitation": "I will tell you everything, if you will hear everything.",
+  "duration": "15–30 minutes",
+  "availability": "available",
+  "voice": "marin",
+  "turnMode": "semantic-vad",
+  "openingMode": "character-speaks-first",
+  "accent": "ice",
+  "prompt": "prompt.md",
+  "anchor": "anchor.json",
+  "evaluation": "evaluation.json"
+}
+
