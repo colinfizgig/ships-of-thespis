@@ -258,10 +258,9 @@ function Library({
 
       <section className="hero">
         <p className="eyebrow"><span>Interrogable figures</span> · literature, history, theory</p>
-        <h1>A conversation is<br />a form of <em>reading.</em></h1>
+        <h1>Conversation as<br />a form of <em>reading.</em></h1>
         <p className="hero-copy">
-          Meet a voice held inside a text. Ask what the page cannot answer. Listen for the point
-          where testimony becomes performance—and performance becomes an argument.
+          Meet a voice held inside the text. Listen as testimony becomes performance.
         </p>
         <div className="hero-rule">
           <span>Choose an encounter</span>
