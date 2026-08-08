@@ -899,6 +899,31 @@ a:focus-visible {
   line-height: 1.48;
 }
 
+.voice-performing-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 34px;
+  color: #63736e;
+  font-family: var(--serif);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.voice-spinner {
+  width: 21px;
+  height: 21px;
+  border: 2px solid rgba(57, 120, 122, 0.2);
+  border-top-color: #39787a;
+  border-right-color: #78bbbd;
+  border-radius: 50%;
+  animation: voice-spin 800ms linear infinite;
+}
+
+.voice-response-reveal {
+  animation: voice-response-reveal 2s ease-out both;
+}
+
 .message.user {
   width: min(590px, 88%);
   margin-left: auto;
@@ -1135,6 +1160,15 @@ a:focus-visible {
 @keyframes waveform {
   from { height: 4px; }
   to { height: 15px; }
+}
+
+@keyframes voice-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes voice-response-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @media (max-width: 1080px) {

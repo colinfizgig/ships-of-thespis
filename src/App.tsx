@@ -79,7 +79,7 @@ function App() {
 
   useEffect(() => {
     transcriptEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages, loading]);
+  }, [messages, loading, realtime.voicePresentationActive, realtime.revealedVoiceMessageId]);
 
   const requestTextReply = useCallback(
     async (history: TranscriptMessage[]) => {
@@ -210,6 +210,9 @@ function App() {
         realtimeStatus={realtime.status}
         inputMode={realtime.inputMode}
         inputModeReady={realtime.inputModeReady}
+        voicePresentationActive={realtime.voicePresentationActive}
+        voicePresentationMessageId={realtime.voicePresentationMessageId}
+        revealedVoiceMessageId={realtime.revealedVoiceMessageId}
         transcriptEndRef={transcriptEndRef}
         onDraftChange={setDraft}
         onStart={startConversation}
@@ -313,6 +316,9 @@ interface EncounterProps {
   realtimeStatus: RealtimeStatus;
   inputMode: "natural" | "hold";
   inputModeReady: boolean;
+  voicePresentationActive: boolean;
+  voicePresentationMessageId: string | null;
+  revealedVoiceMessageId: string | null;
   transcriptEndRef: React.RefObject<HTMLDivElement | null>;
   onDraftChange: (value: string) => void;
   onStart: (mode: ConversationMode) => void;
@@ -338,6 +344,9 @@ function Encounter(props: EncounterProps) {
     realtimeStatus,
     inputMode,
     inputModeReady,
+    voicePresentationActive,
+    voicePresentationMessageId,
+    revealedVoiceMessageId,
     transcriptEndRef,
     onDraftChange,
     onStart,
@@ -403,12 +412,34 @@ function Encounter(props: EncounterProps) {
                   <p>The encounter is opening.</p>
                 </div>
               )}
-              {messages.map((message) => (
-                <article key={message.id} className={`message ${message.role}`}>
-                  <header>{message.role === "assistant" ? figure.shortName : "You"}</header>
-                  <p>{message.text}<span className={!message.final ? "stream-caret" : ""} /></p>
+              {messages.map((message) => {
+                const isHiddenVoiceResponse =
+                  mode === "voice" &&
+                  voicePresentationActive &&
+                  message.role === "assistant" &&
+                  message.id === voicePresentationMessageId;
+                if (isHiddenVoiceResponse) return null;
+
+                const revealClass =
+                  mode === "voice" && message.id === revealedVoiceMessageId
+                    ? "voice-response-reveal"
+                    : "";
+                return (
+                  <article key={message.id} className={`message ${message.role} ${revealClass}`}>
+                    <header>{message.role === "assistant" ? figure.shortName : "You"}</header>
+                    <p>{message.text}<span className={!message.final ? "stream-caret" : ""} /></p>
+                  </article>
+                );
+              })}
+              {mode === "voice" && voicePresentationActive && (
+                <article className="message assistant voice-performing" role="status">
+                  <header>{figure.shortName}</header>
+                  <div className="voice-performing-body">
+                    <span className="voice-spinner" aria-hidden="true" />
+                    <span>Speaking…</span>
+                  </div>
                 </article>
-              ))}
+              )}
               {loading && (
                 <article className="message assistant thinking">
                   <header>{figure.shortName}</header>
