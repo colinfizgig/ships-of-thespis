@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { figureFallbacks } from "./data/figures";
+import { CassExperience } from "./experiences/cass/CassExperience";
 import { useRealtime } from "./hooks/useRealtime";
 import type {
   ConversationMode,
@@ -197,34 +198,36 @@ function App() {
   };
 
   if (selectedFigure) {
-    return (
-      <Encounter
-        figure={selectedFigure}
-        figureNumber={String(figures.findIndex((figure) => figure.id === selectedFigure.id) + 1).padStart(2, "0")}
-        sessionStarted={sessionStarted}
-        mode={mode}
-        messages={messages}
-        draft={draft}
-        loading={loading}
-        notice={notice}
-        realtimeStatus={realtime.status}
-        inputMode={realtime.inputMode}
-        inputModeReady={realtime.inputModeReady}
-        voicePresentationActive={realtime.voicePresentationActive}
-        voicePresentationMessageId={realtime.voicePresentationMessageId}
-        revealedVoiceMessageId={realtime.revealedVoiceMessageId}
-        transcriptEndRef={transcriptEndRef}
-        onDraftChange={setDraft}
-        onStart={startConversation}
-        onSwitchMode={switchMode}
-        onSubmit={sendMessage}
-        onLeave={leaveConversation}
-        onExport={exportTranscript}
-        onInputModeChange={realtime.setInputMode}
-        onHoldStart={realtime.beginHold}
-        onHoldEnd={realtime.endHold}
-      />
-    );
+    const encounterProps = {
+      figure: selectedFigure,
+      figureNumber: String(figures.findIndex((figure) => figure.id === selectedFigure.id) + 1).padStart(2, "0"),
+      sessionStarted,
+      mode,
+      messages,
+      draft,
+      loading,
+      notice,
+      realtimeStatus: realtime.status,
+      inputMode: realtime.inputMode,
+      inputModeReady: realtime.inputModeReady,
+      voicePresentationActive: realtime.voicePresentationActive,
+      voicePresentationMessageId: realtime.voicePresentationMessageId,
+      revealedVoiceMessageId: realtime.revealedVoiceMessageId,
+      transcriptEndRef,
+      onDraftChange: setDraft,
+      onStart: startConversation,
+      onSwitchMode: switchMode,
+      onSubmit: sendMessage,
+      onLeave: leaveConversation,
+      onExport: exportTranscript,
+      onInputModeChange: realtime.setInputMode,
+      onHoldStart: realtime.beginHold,
+      onHoldEnd: realtime.endHold,
+    };
+
+    return selectedFigure.experienceType === "narrative"
+      ? <CassExperience {...encounterProps} />
+      : <Encounter {...encounterProps} />;
   }
 
   return <Library figures={figures} onChoose={chooseFigure} />;

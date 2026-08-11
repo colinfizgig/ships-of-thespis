@@ -19,8 +19,11 @@ characters/<id>/
 ├── manifest.json      Public identity and interface settings
 ├── prompt.md          Voice, conduct, disclosure schedule, and endings
 ├── anchor.json        Chronology, knowledge limits, and invariants
+├── story.md           Optional long-form memories and canonical transcript fragments
 └── evaluation.json    Operator-only test criteria and probes
 ```
+
+Simple figures use the prompt and anchor alone. Narrative figures can add `story.md`; the server folds it into the same protected instruction package without changing the public API.
 
 ## Local development
 

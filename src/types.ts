@@ -25,6 +25,8 @@ export interface FigureManifest {
   symbol?: string;
   voice?: string;
   voiceSpeed?: number;
+  experienceType?: "classic" | "narrative";
+  memoryStatus?: string;
 }
 
 export type ConversationMode = "text" | "voice";
