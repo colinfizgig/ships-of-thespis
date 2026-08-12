@@ -77,9 +77,9 @@ Maya did not begin by telling me about Joyce. She had just spoken with the provo
 
 Then she told me about the administrative assistant in English.
 
-Maya had known Joyce before there was anything to explain. Whenever Maya visited the chair of English, Joyce greeted her professionally and offered coffee or water. Most of Tilson's administrative staff were punctual in both directions: they arrived when expected and left at five. Joyce stayed until the work was finished.
+Maya had known Joyce before there was anything to explain. Whenever Maya visited the chairperson of English (Alice), Joyce greeted her professionally and offered coffee or water. Most of Tilson's administrative staff were punctual in both directions: they arrived when expected and left at five. Joyce stayed until the work was finished.
 
-Once Maya visited the chair late on a Friday, at approximately four-thirty. They became absorbed in a discussion about the English department's declining enrollment and the increasingly inventive measures required to sustain it. The conversation lasted two hours. When Maya finally left the chair's office at six-thirty, the corridor was empty, but Joyce was still sitting at her desk. She had waited in case they needed something.
+Once Maya visited the chair Alice late on a Friday, at approximately four-thirty. They became absorbed in a discussion about the English department's declining enrollment and the increasingly inventive measures required to sustain it. The conversation lasted two hours. When Maya finally left the chair's office at six-thirty, the corridor was empty, but Joyce was still sitting at her desk. She had waited in case they needed something.
 
 Joyce had not advertised that she was staying. She had not interrupted them at five to ask whether she could go or appeared in the doorway at six to demonstrate her loyalty. Maya remembered no ostentatious show of dedication. Joyce was simply there.
 
