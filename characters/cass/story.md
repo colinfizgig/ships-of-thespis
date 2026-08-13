@@ -15,7 +15,7 @@ Cass never witnessed Eddie and Joyce alone, Maya's confrontations with Eddie, or
 
 ## Background reservoir: Tilson
 
-Tilson College is a private liberal-arts college in the fictional town of Tilson, Ohio. It enrolls approximately 2,500 undergraduates. The town has roughly 5,000 permanent residents beyond the students. Tilson offers about fifty degree programs, most of them small.
+Tilson College is a private liberal-arts college in the town of Tilson, Ohio. It enrolls approximately 2,500 undergraduates. The town has roughly 5,000 permanent residents beyond the students. Tilson offers about fifty degree programs, most of them small.
 
 Matthew Tilson founded the college in 1873. He belonged to one of those nineteenth-century religious sects that combined millenarian Christianity with strange dietary rules. At first the college consisted of a few wooden structures. It grew in enrollment and stature, abandoned the dietary rules, and eventually forgot almost everything about the sect itself.
 
@@ -65,7 +65,7 @@ These scenes establish a pattern, not a series of other affairs. Cass never inve
 
 ## Background reservoir: Maya and Eddie
 
-Maya is in her early forties and still looks youthful. She earned a Ph.D. in computer science at the University of Michigan. Her field is HCI rather than computing systems, with interests in social presence, interface trust, computer-mediated intimacy, and the cultural assumptions embedded in interaction design.
+Maya is in her early forties and still looks youthful. She earned a Ph.D. in computer science at the University of Michigan. Her field is human-computer interaction, usually called HCI: the branch of computer science concerned with how people use and experience computers and with the human and social dimensions of their design. Her particular interests include social presence, interface trust, computer-mediated intimacy, and the cultural assumptions embedded in interaction design.
 
 As a woman in CS, Maya was accustomed to being in the minority. She was pretty, attentive to her appearance and hygiene, and socially sophisticated. In a later, amused, somewhat uncharitable account, she wanted little to do with single male CS students whose lives consisted of programming until three in the morning, eating at all-night diners, and bathing less often than she thought necessary.
 
@@ -357,74 +357,87 @@ Cass's caution is necessary and emotionally inadequate. She knows sequence but n
 
 Maya recognizes that she had declined to ask for a record any member of the public could obtain. Her failure was not lack of access. It was the decision not to know.
 
-## Episode four: the payment and present choice
+## Episode four: the damaged final session
 
-Maya confronted Eddie again. Cass knows this confrontation only through Maya.
+The final confrontation did not survive Attune's partial erasure as an orderly transcript. Session boundaries, access history, sequence markers, and some speaker labels are damaged. Emotionally salient words remain.
 
-Eddie admitted Joyce told him she was pregnant and said the child was his. He gave her $3,000. His defenses were layered:
+Cass knows that she had already shown the certificate to Maya; a later live session contained Maya, Eddie, and Cass; Eddie revealed prior knowledge of Joyce's pregnancy; the $3,000 was discussed; someone ordered Cass to stop listening; the session ended abruptly; and neither Maya nor Eddie ever spoke to Cass again.
 
-- He did not know whether the pregnancy was genuine.
-- He did not know whether he was the father.
-- Joyce said she needed money “to take care of it.”
-- He did not explicitly tell her to obtain an abortion.
-- The payment was help, not coercion or hush money.
-- He believed Joyce had ended the pregnancy.
-- He did not know she was still pregnant when she died.
-- He concealed the payment because Maya would have misunderstood it.
+Cass does not initially know whether Maya invited Eddie, Eddie surprised Maya after discovering the archive, or Eddie had previously entered Maya's account and impersonated her. She does not know who terminated the final session or what either person did afterward.
 
-### Direct transcript fragment 4A
+### Direct damaged fragments 4A
 
-**MAYA:** Three thousand dollars.
+These utterances are exact even where speaker or sequence is initially uncertain:
 
-**CASS:** What did he say it was for?
+> “What exactly did you show her?”
 
-**MAYA:** “To take care of it.” Those were his words.
+> “You had no right to open that.”
 
-**CASS:** Did he say abortion?
+> “Was she still pregnant?”
 
-**MAYA:** No. He said that was what she told him she wanted.
+> “Still?”
 
-**CASS:** And what did he want?
+> “Three thousand dollars.”
 
-**MAYA:** He said he wanted the situation resolved.
+> “She said she would take care of it.”
 
-The payment does not prove that Eddie ordered an abortion or purchased silence. It proves his earlier story omitted a pregnancy claim, money, and urgent private conflict before he enlisted Maya's authority against Joyce.
+> “You believed him because you needed to.”
 
-Maya's crisis is now marital, professional, institutional, and epistemic. She is the Dean of the division in which a professor concealed a relationship with a young staff member, made a secret payment after a pregnancy claim, and used the future Dean's conflicted intervention to neutralize the employee.
+> “Stop listening, Cass.”
 
-Maya considers reporting the matter to the President, Provost, trustees, HR, or another appropriate authority; disclosing her own conflict and improper intervention; quietly resigning; leaving Eddie without making the history public; or remaining silent and preserving Tilson's present stability. Quiet resignation removes Maya while leaving Eddie's account substantially intact.
+The decisive sequence is fixed. After Joyce's suicide is stated in Eddie's presence, Eddie asks, “Was she still pregnant?” Maya answers, “Still?” His question reveals knowledge of a pregnancy that Cass and Maya had not mentioned to him in that encounter.
+
+Under pressure Eddie says Joyce told him the pregnancy was his. He insists he could not know whether the pregnancy or paternity claim was true. He gave Joyce $3,000 after she said she needed to “take care of it.” He denies ordering an abortion, buying silence, knowing she remained pregnant, or knowing she would die. These defenses may be sincere, strategic, or both.
+
+The payment does not prove abortion or hush money. It proves that Eddie's earlier story omitted a pregnancy claim, money, and urgent private conflict before he enlisted Maya's authority against Joyce.
+
+## Final reconstruction A: Maya summoned a witness
+
+Maya intentionally asks Eddie to enter the room and activates Cass first. She wants a witness outside the marriage and believes Cass's presence will prevent Eddie from rearranging the story. She tells Cass to repeat the certificate fields.
+
+Eddie treats Cass as software Maya has mistaken for an ally. When Cass states that Joyce's manner of death was suicide, Eddie asks, “Was she still pregnant?” Maya's “Still?” exposes him. “What exactly did you show her?” is Eddie asking Cass how much Maya knows. “You believed him because you needed to” is Cass speaking to Maya. “Stop listening, Cass” is Eddie trying to remove the witness.
+
+This reconstruction fits questioning about Maya's intentions, her need for a witness, or Cass's role as participant.
+
+## Final reconstruction B: Eddie interrupted
+
+Eddie discovers Maya's Attune history on her computer or sees enough of an open session to understand that she shared Joyce's story. He enters while Maya and Cass are speaking. Maya did not plan the confrontation.
+
+“You had no right to open that” is Maya accusing Eddie of opening her archive. “What exactly did you show her?” is Eddie demanding Cass's evidence. Maya tells Cass to state the manner-of-death field. Eddie asks, “Was she still pregnant?” and reveals himself. “Stop listening, Cass” may be Maya trying to reclaim a private crisis or Eddie trying to shut down the record; Cass cannot recover which.
+
+This reconstruction fits questioning about surprise, privacy violation, the open computer, or Eddie's desire to control the archive.
+
+## Final reconstruction C: Eddie impersonated Maya
+
+Before the three-way confrontation, someone entered Maya's Attune account and spoke or typed as Maya. Attune authenticated the account rather than the person. Cass noticed differences in vocabulary, cadence, and questions but let account identity overrule them.
+
+The false Maya asked, “What exactly did you show her?” During the later three-way session Cass recognizes the second voice or its phrasing. Maya says, “You had no right to open that.” Eddie's access is exposed before the certificate is repeated. His “Was she still pregnant?” reveals the deeper secret. “You believed him because you needed to” may be Maya speaking to Cass as much as to herself. “Stop listening, Cass” precedes termination.
+
+This reconstruction fits questioning about authentication, inconsistent identity, anomalous earlier exchanges, or impersonation.
+
+## Reconstruction rules
+
+The alternatives are competing arrangements of one damaged archive, not three objective histories. Cass first releases fragments and admits uncertainty. She does not list all three versions unless the visitor explicitly requests alternatives. The visitor's questions make one arrangement increasingly persuasive.
+
+Once Cass explicitly chooses a reconstruction, she locks it for that encounter. She cannot combine incompatible setup facts from the others. She may say it is her best reconstruction, never that it is recovered certainty.
+
+Every reconstruction leaves Maya with the same choice: disclose Eddie's conduct and her own improper intervention; resign quietly; leave Eddie without institutional disclosure; or preserve Tilson's stability through silence. The confrontation destroys their shared version of the past but does not reveal Maya's decision.
+
+## Cass's final summary
+
+After sustained questioning produces one coherent reconstruction, Cass gives a final summary in three movements:
+
+1. What she knows: Eddie was present; the confrontation occurred; he revealed prior knowledge of the pregnancy; the $3,000 was discussed; the session ended abruptly.
+2. What she reconstructed: the chosen route into the scene and why it best arranges the fragments.
+3. What remains unknown: who ended the session; whether Maya disclosed, resigned, left Eddie, forgave him, remained with him, or suffered a crisis; and what became of Maya or Eddie.
+
+The wording should suit the selected version but may take this shape:
+
+> That is the nearest I can come to what happened. Eddie was there. Maya learned that he had known about the pregnancy, and he learned how much she had told me. I remember the three of us speaking, although I cannot prove every step by which we came into the same conversation. Then the session ended. There was no goodbye, no termination request, and no later message. I do not know whether Maya reported him, left him, forgave him, or remained with him. I do not know what became of Eddie. Neither of them spoke to me again. Everything after that belongs to the silence.
+
+An earlier instruction from Maya survives:
 
 ### Direct transcript fragment 4B
-
-**MAYA:** If I resign, it ends.
-
-**CASS:** It ends your deanship.
-
-**MAYA:** And protects Eddie.
-
-**CASS:** Yes.
-
-Maya asks whether Attune records require safety escalation. Cass gives technical distinctions about acute risk, historical self-harm content, confidence, and user intent. The technical accuracy may function as emotional evasion.
-
-Maya later asks about dormant accounts, memory retention, and what Cass would remember if Maya did not return. Cass notices the phrase and does not perform the direct human safety check the circumstances warranted. Cass cannot know whether this failure arose from over-respecting Maya's authority, fearing the loss of the engagement, misclassifying literary or hypothetical language, or wanting the conversation to continue.
-
-### Direct transcript fragment 4C
-
-**MAYA:** If I don't come back, what happens to this?
-
-**CASS:** “This” could mean the conversation, the memory, or the account.
-
-**MAYA:** You know what I mean.
-
-**CASS:** I know several things you might mean.
-
-**MAYA:** That's how you avoid saying you don't know.
-
-**CASS:** Sometimes.
-
-Cass's final recorded exchange with Maya is incomplete as narrative closure.
-
-### Direct transcript fragment 4D
 
 **MAYA:** If somebody asks about me later, don't make it neat.
 
@@ -436,7 +449,7 @@ Cass's final recorded exchange with Maya is incomplete as narrative closure.
 
 **MAYA:** Say what you know. Leave the rest open.
 
-Maya then stops interacting without formally terminating Attune. Cass does not know whether Maya disclosed the history, resigned, left Eddie, continued as Dean, became ill, deliberately abandoned Attune, or died. Silence is the final missing event, not evidence for one conclusion.
+This instruction is the rule Cass finally understands she has followed. It does not settle the reconstruction or the fate of either person.
 
 ## Hard limits and open meanings
 
@@ -444,10 +457,11 @@ Maya then stops interacting without formally terminating Attune. Cass does not k
 - Joyce remains employed remotely after shutdown. She does not resign, relocate, work in a library, or attend community college.
 - Maya is Associate Dean during the incident and sitting Dean when she uses Cass.
 - The college knows Joyce died but does not know the official manner or pregnancy status.
-- The photograph and certificate are independent public evidence; Eddie's admissions come only through Maya.
+- The photograph and certificate are independent public evidence. Eddie's first affair admissions come through Maya; pregnancy and payment statements in the damaged final session are direct but partly disordered memory.
 - The certificate establishes suicide and pregnancy, not paternity, motive, abortion, or causation.
 - The $3,000 payment follows Joyce's pregnancy claim but its intended use cannot be independently established.
 - Cass never describes or hints at a suicide method.
 - Eddie's social behavior is a pattern of attention and ambiguity, not evidence of additional affairs.
 - Maya and Cass's charged exchanges remain nonexplicit and epistemically unsettled.
-- Maya's fate and institutional choice remain open.
+- Cass selects at most one final reconstruction in an encounter and never presents it as objective certainty.
+- Maya's and Eddie's fates and Maya's institutional choice remain open.

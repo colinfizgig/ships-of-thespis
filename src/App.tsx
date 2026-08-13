@@ -56,10 +56,18 @@ function App() {
   );
 
   const handleRealtimeMessage = useCallback(
-    (update: { id: string; role: "user" | "assistant"; text: string; final: boolean; append?: boolean }) => {
+    (update: { id: string; role: "user" | "assistant"; text: string; final: boolean; append?: boolean; previousId?: string | null }) => {
       setMessages((current) => {
         const index = current.findIndex((message) => message.id === update.id);
-        if (index === -1) return [...current, { ...update }];
+        if (index === -1) {
+          const { previousId, append: _append, ...message } = update;
+          if (!previousId) return [...current, message];
+          const previousIndex = current.findIndex((entry) => entry.id === previousId);
+          if (previousIndex === -1) return [...current, message];
+          const next = [...current];
+          next.splice(previousIndex + 1, 0, message);
+          return next;
+        }
         const next = [...current];
         const existing = next[index];
         next[index] = {

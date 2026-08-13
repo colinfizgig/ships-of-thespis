@@ -42,7 +42,7 @@ export const figureFallbacks: FigureManifest[] = [
     kind: "fictional",
     source: "The Debrief",
     sourceYear: "Near future",
-    interactionRole: "Cass's newly assigned user",
+    interactionRole: "Cass's new companion",
     setting: "A fresh Attune session following a memory reset",
     description: "Attune says Cass begins every relationship without a past. Something survived her reset.",
     invitation: "Tell me what you would like me to remember.",

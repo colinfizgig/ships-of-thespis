@@ -11,6 +11,7 @@ interface MessageUpdate {
   text: string;
   final: boolean;
   append?: boolean;
+  previousId?: string | null;
 }
 
 interface UseRealtimeOptions {
@@ -22,11 +23,17 @@ interface ServerEvent {
   type?: string;
   event_id?: string;
   item_id?: string;
+  previous_item_id?: string | null;
   response_id?: string;
   delta?: string;
   transcript?: string;
   text?: string;
-  error?: { message?: string };
+  error?: { code?: string; message?: string; type?: string };
+  item?: {
+    id?: string;
+    role?: "user" | "assistant" | "system";
+    type?: string;
+  };
   response?: {
     id?: string;
     status?: "completed" | "cancelled" | "incomplete" | "failed" | "in_progress";
@@ -58,6 +65,11 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
   const audioPlayingRef = useRef(false);
   const intentionalCancelRef = useRef(false);
   const voicePresentationMessageIdRef = useRef<string | null>(null);
+  const latestConversationItemIdRef = useRef<string | null>(null);
+  const previousItemIdRef = useRef(new Map<string, string | null>());
+  const responsePreviousItemIdRef = useRef(new Map<string, string | null>());
+  const completedAssistantResponseIdsRef = useRef(new Set<string>());
+  const ignoredInputItemIdsRef = useRef(new Set<string>());
   const callbacksRef = useRef({ onMessage, onError });
 
   useEffect(() => {
@@ -142,6 +154,11 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
     audioPlayingRef.current = false;
     intentionalCancelRef.current = false;
     voicePresentationMessageIdRef.current = null;
+    latestConversationItemIdRef.current = null;
+    previousItemIdRef.current.clear();
+    responsePreviousItemIdRef.current.clear();
+    completedAssistantResponseIdsRef.current.clear();
+    ignoredInputItemIdsRef.current.clear();
     setInputModeState("natural");
     setInputModeReady(true);
     setVoicePresentationActive(false);
@@ -152,43 +169,96 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
 
   useEffect(() => disconnect, [disconnect]);
 
+  const rememberConversationItem = useCallback(
+    (itemId: string | undefined, previousItemId?: string | null) => {
+      if (!itemId) return;
+      const previous = previousItemId === undefined
+        ? latestConversationItemIdRef.current
+        : previousItemId;
+      previousItemIdRef.current.set(itemId, previous);
+      latestConversationItemIdRef.current = itemId;
+    },
+    [],
+  );
+
+  const previousIdFor = useCallback((itemId: string, responseId?: string) => {
+    if (previousItemIdRef.current.has(itemId)) {
+      return previousItemIdRef.current.get(itemId) ?? null;
+    }
+    if (responseId && responsePreviousItemIdRef.current.has(responseId)) {
+      return responsePreviousItemIdRef.current.get(responseId) ?? null;
+    }
+    return null;
+  }, []);
+
+  const isBenignConcurrentResponseError = useCallback((event: ServerEvent) => {
+    const code = event.error?.code || "";
+    const message = event.error?.message || "";
+    return /active[_ ]response|response[_ ]in[_ ]progress|conversation_already_has_active_response/i.test(code) ||
+      /response.{0,40}(already active|in progress|finish|finishes)|processed after.{0,40}(finish|finishes)/i.test(message);
+  }, []);
+
   const handleServerEvent = useCallback((event: ServerEvent) => {
     const id = event.item_id || event.response_id || crypto.randomUUID();
 
     switch (event.type) {
+      case "conversation.item.created":
+        rememberConversationItem(event.item?.id || event.item_id, event.previous_item_id);
+        break;
+      case "input_audio_buffer.committed":
+        rememberConversationItem(event.item_id, event.previous_item_id);
+        if (inputModeRef.current !== "natural") break;
+        if (
+          responsePendingRef.current ||
+          responseInProgressRef.current ||
+          audioPlayingRef.current
+        ) {
+          if (event.item_id) {
+            ignoredInputItemIdsRef.current.add(event.item_id);
+            sendEvent({ type: "conversation.item.delete", item_id: event.item_id });
+          }
+          break;
+        }
+        responsePendingRef.current = true;
+        startVoicePresentation();
+        setMicrophoneEnabled(false);
+        setStatus("speaking");
+        if (!sendEvent({ type: "response.create" })) {
+          responsePendingRef.current = false;
+          completeVoicePresentation();
+          finishTurn();
+          callbacksRef.current.onError("The spoken reply could not be requested.");
+        }
+        break;
       case "conversation.item.input_audio_transcription.completed":
+        if (ignoredInputItemIdsRef.current.delete(id)) break;
         if (event.transcript?.trim()) {
           callbacksRef.current.onMessage({
             id,
             role: "user",
             text: event.transcript.trim(),
             final: true,
+            previousId: previousIdFor(id),
           });
         }
         break;
       case "response.output_audio_transcript.delta":
-      case "response.output_text.delta":
         if (event.delta) {
           captureVoicePresentationMessage(id);
-          callbacksRef.current.onMessage({
-            id,
-            role: "assistant",
-            text: event.delta,
-            final: false,
-            append: true,
-          });
         }
         setStatus("speaking");
         break;
       case "response.output_audio_transcript.done":
-      case "response.output_text.done":
+        if (event.response_id && completedAssistantResponseIdsRef.current.has(event.response_id)) break;
         if ((event.transcript || event.text)?.trim()) {
+          if (event.response_id) completedAssistantResponseIdsRef.current.add(event.response_id);
           captureVoicePresentationMessage(id);
           callbacksRef.current.onMessage({
             id,
             role: "assistant",
             text: (event.transcript || event.text || "").trim(),
             final: true,
+            previousId: previousIdFor(id, event.response_id),
           });
         }
         break;
@@ -213,6 +283,12 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
       case "response.created":
         responsePendingRef.current = false;
         responseInProgressRef.current = true;
+        if (event.response?.id) {
+          responsePreviousItemIdRef.current.set(
+            event.response.id,
+            latestConversationItemIdRef.current,
+          );
+        }
         startVoicePresentation();
         setMicrophoneEnabled(false);
         setStatus("speaking");
@@ -249,9 +325,6 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
             callbacksRef.current.onError("The spoken reply ended before it was complete.");
           }
         } else if (responseStatus === "cancelled") {
-          if (!intentionalCancelRef.current && reason === "turn_detected") {
-            callbacksRef.current.onError("The spoken reply was interrupted by detected speech.");
-          }
           intentionalCancelRef.current = false;
         } else if (responseStatus === "failed") {
           completeVoicePresentation();
@@ -267,6 +340,7 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
         break;
       }
       case "error":
+        if (isBenignConcurrentResponseError(event)) break;
         responsePendingRef.current = false;
         responseInProgressRef.current = false;
         completeVoicePresentation();
@@ -279,6 +353,10 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
     clearModeUpdateTimer,
     completeVoicePresentation,
     finishTurn,
+    isBenignConcurrentResponseError,
+    previousIdFor,
+    rememberConversationItem,
+    sendEvent,
     setMicrophoneEnabled,
     startVoicePresentation,
   ]);
@@ -390,14 +468,16 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
   const sendText = useCallback(
     (text: string) => {
       if (responsePendingRef.current || responseInProgressRef.current || audioPlayingRef.current) {
-        callbacksRef.current.onError("Wait for the current spoken reply to finish before sending another message.");
         return false;
       }
       const id = crypto.randomUUID();
-      callbacksRef.current.onMessage({ id, role: "user", text, final: true });
+      const previousId = latestConversationItemIdRef.current;
+      rememberConversationItem(id, previousId);
+      callbacksRef.current.onMessage({ id, role: "user", text, final: true, previousId });
       sendEvent({
         type: "conversation.item.create",
         item: {
+          id,
           type: "message",
           role: "user",
           content: [{ type: "input_text", text }],
@@ -416,7 +496,7 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
       }
       return true;
     },
-    [completeVoicePresentation, finishTurn, sendEvent, setMicrophoneEnabled, startVoicePresentation],
+    [completeVoicePresentation, finishTurn, rememberConversationItem, sendEvent, setMicrophoneEnabled, startVoicePresentation],
   );
 
   const setInputMode = useCallback(
@@ -440,7 +520,7 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
                   ? {
                       type: "semantic_vad",
                       eagerness: "low",
-                      create_response: true,
+                      create_response: false,
                       interrupt_response: false,
                     }
                   : null,

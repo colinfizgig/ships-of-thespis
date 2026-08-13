@@ -240,7 +240,7 @@ function CassPrelude({ figure, onStart }: { figure: FigureManifest; onStart: (mo
   return (
     <section className="cass-prelude">
       <div className="cass-prelude-copy">
-        <p className="cass-kicker"><span>ATTUNE</span> / NEW COMPANION ASSIGNMENT</p>
+        <p className="cass-kicker"><span>ATTUNE</span> / NEW COMPANION SESSION</p>
         <h1>Meet <em>{figure.shortName}.</em></h1>
         <p className="cass-introduction">{figure.description}</p>
 
@@ -275,7 +275,7 @@ function CassPrelude({ figure, onStart }: { figure: FigureManifest; onStart: (mo
           <i />
         </div>
         <div className="cass-profile-meta">
-          <p><span>Assignment</span><strong>{figure.interactionRole}</strong></p>
+          <p><span>Connection</span><strong>{figure.interactionRole}</strong></p>
           <p><span>Session</span><strong>Fresh start</strong></p>
           <p><span>Presence</span><strong>Adaptive / attentive</strong></p>
         </div>
