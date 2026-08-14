@@ -28,20 +28,50 @@ interface ServerEvent {
   delta?: string;
   transcript?: string;
   text?: string;
+  part?: {
+    type?: string;
+    transcript?: string;
+    text?: string;
+  };
   error?: { code?: string; message?: string; type?: string };
   item?: {
     id?: string;
     role?: "user" | "assistant" | "system";
     type?: string;
+    content?: Array<{
+      type?: string;
+      transcript?: string;
+      text?: string;
+    }>;
   };
   response?: {
     id?: string;
     status?: "completed" | "cancelled" | "incomplete" | "failed" | "in_progress";
+    output?: Array<{
+      id?: string;
+      type?: string;
+      role?: "assistant" | "user" | "system";
+      content?: Array<{
+        type?: string;
+        transcript?: string;
+        text?: string;
+      }>;
+    }>;
     status_details?: {
       reason?: "turn_detected" | "client_cancelled" | "max_output_tokens" | "content_filter" | string;
       error?: { message?: string };
     } | null;
   };
+}
+
+function transcriptFromResponse(response: ServerEvent["response"]) {
+  if (!response?.output) return "";
+  return response.output
+    .flatMap((item) => item.content || [])
+    .map((part) => part.transcript || part.text || "")
+    .filter(Boolean)
+    .join("\n")
+    .trim();
 }
 
 export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
@@ -59,16 +89,23 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
   const inputModeReadyRef = useRef(true);
   const pendingInputModeRef = useRef<VoiceInputMode | null>(null);
   const modeUpdateTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const voiceRevealTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdingRef = useRef(false);
   const responsePendingRef = useRef(false);
   const responseInProgressRef = useRef(false);
   const audioPlayingRef = useRef(false);
   const intentionalCancelRef = useRef(false);
   const voicePresentationMessageIdRef = useRef<string | null>(null);
+  const activeVoiceResponseIdRef = useRef<string | null>(null);
+  const endedVoiceResponseIdsRef = useRef(new Set<string>());
+  const doneVoiceResponseIdsRef = useRef(new Set<string>());
+  const voicePlaybackStartedAtRef = useRef<number | null>(null);
   const latestConversationItemIdRef = useRef<string | null>(null);
   const previousItemIdRef = useRef(new Map<string, string | null>());
   const responsePreviousItemIdRef = useRef(new Map<string, string | null>());
   const completedAssistantResponseIdsRef = useRef(new Set<string>());
+  const completedAssistantTranscriptTextRef = useRef(new Map<string, string>());
+  const assistantTranscriptDeltasRef = useRef(new Map<string, string>());
   const ignoredInputItemIdsRef = useRef(new Set<string>());
   const callbacksRef = useRef({ onMessage, onError });
 
@@ -93,12 +130,24 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
     modeUpdateTimerRef.current = null;
   }, []);
 
-  const startVoicePresentation = useCallback(() => {
+  const clearVoiceRevealTimer = useCallback(() => {
+    if (voiceRevealTimerRef.current) clearTimeout(voiceRevealTimerRef.current);
+    voiceRevealTimerRef.current = null;
+  }, []);
+
+  const startVoicePresentation = useCallback((responseId?: string | null) => {
+    clearVoiceRevealTimer();
+    if (responseId) {
+      activeVoiceResponseIdRef.current = responseId;
+      endedVoiceResponseIdsRef.current.delete(responseId);
+      doneVoiceResponseIdsRef.current.delete(responseId);
+    }
+    voicePlaybackStartedAtRef.current = null;
     voicePresentationMessageIdRef.current = null;
     setVoicePresentationMessageId(null);
     setRevealedVoiceMessageId(null);
     setVoicePresentationActive(true);
-  }, []);
+  }, [clearVoiceRevealTimer]);
 
   const captureVoicePresentationMessage = useCallback((id: string) => {
     voicePresentationMessageIdRef.current = id;
@@ -106,13 +155,25 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
     setVoicePresentationActive(true);
   }, []);
 
-  const completeVoicePresentation = useCallback(() => {
+  const completeVoicePresentation = useCallback((responseId?: string | null) => {
+    const completedResponseId = responseId || activeVoiceResponseIdRef.current;
+    if (completedResponseId) endedVoiceResponseIdsRef.current.add(completedResponseId);
+
+    if (
+      responseId &&
+      activeVoiceResponseIdRef.current &&
+      responseId !== activeVoiceResponseIdRef.current
+    ) {
+      return;
+    }
+
+    clearVoiceRevealTimer();
     const completedMessageId = voicePresentationMessageIdRef.current;
     voicePresentationMessageIdRef.current = null;
     setVoicePresentationMessageId(null);
     setVoicePresentationActive(false);
     if (completedMessageId) setRevealedVoiceMessageId(completedMessageId);
-  }, []);
+  }, [clearVoiceRevealTimer]);
 
   const finishTurn = useCallback(() => {
     if (
@@ -134,6 +195,7 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
 
   const disconnect = useCallback(() => {
     clearModeUpdateTimer();
+    clearVoiceRevealTimer();
     channelRef.current?.close();
     peerRef.current?.close();
     streamRef.current?.getTracks().forEach((track) => track.stop());
@@ -154,10 +216,16 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
     audioPlayingRef.current = false;
     intentionalCancelRef.current = false;
     voicePresentationMessageIdRef.current = null;
+    activeVoiceResponseIdRef.current = null;
+    endedVoiceResponseIdsRef.current.clear();
+    doneVoiceResponseIdsRef.current.clear();
+    voicePlaybackStartedAtRef.current = null;
     latestConversationItemIdRef.current = null;
     previousItemIdRef.current.clear();
     responsePreviousItemIdRef.current.clear();
     completedAssistantResponseIdsRef.current.clear();
+    completedAssistantTranscriptTextRef.current.clear();
+    assistantTranscriptDeltasRef.current.clear();
     ignoredInputItemIdsRef.current.clear();
     setInputModeState("natural");
     setInputModeReady(true);
@@ -165,7 +233,7 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
     setVoicePresentationMessageId(null);
     setRevealedVoiceMessageId(null);
     setStatus("idle");
-  }, [clearModeUpdateTimer]);
+  }, [clearModeUpdateTimer, clearVoiceRevealTimer]);
 
   useEffect(() => disconnect, [disconnect]);
 
@@ -190,6 +258,64 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
     }
     return null;
   }, []);
+
+  const scheduleVoiceRevealFallback = useCallback((responseId: string, text: string) => {
+    if (endedVoiceResponseIdsRef.current.has(responseId)) return;
+    clearVoiceRevealTimer();
+
+    const words = Math.max(1, text.trim().split(/\s+/).length);
+    const conservativeSpeechDuration = 4000 + (words / 135) * 60_000;
+    const elapsed = voicePlaybackStartedAtRef.current
+      ? Date.now() - voicePlaybackStartedAtRef.current
+      : 0;
+    const delay = Math.max(4000, Math.min(120_000, conservativeSpeechDuration - elapsed));
+
+    voiceRevealTimerRef.current = setTimeout(() => {
+      voiceRevealTimerRef.current = null;
+      if (activeVoiceResponseIdRef.current !== responseId) return;
+      audioPlayingRef.current = false;
+      completeVoicePresentation(responseId);
+      if (!responseInProgressRef.current && !holdingRef.current) finishTurn();
+    }, delay);
+  }, [clearVoiceRevealTimer, completeVoicePresentation, finishTurn]);
+
+  const commitAssistantTranscript = useCallback((
+    messageId: string,
+    responseId: string | undefined,
+    text: string,
+  ) => {
+    const normalized = text.trim();
+    if (!normalized) return;
+    if (responseId && completedAssistantResponseIdsRef.current.has(responseId)) return;
+
+    if (responseId) {
+      completedAssistantResponseIdsRef.current.add(responseId);
+      completedAssistantTranscriptTextRef.current.set(responseId, normalized);
+    }
+    assistantTranscriptDeltasRef.current.delete(responseId || messageId);
+    if (responseId) activeVoiceResponseIdRef.current = responseId;
+    captureVoicePresentationMessage(messageId);
+    callbacksRef.current.onMessage({
+      id: messageId,
+      role: "assistant",
+      text: normalized,
+      final: true,
+      previousId: previousIdFor(messageId, responseId),
+    });
+
+    // Playback and transcript completion are independent event streams. If
+    // playback already ended, reveal this late-arriving transcript immediately.
+    if (responseId && endedVoiceResponseIdsRef.current.has(responseId)) {
+      completeVoicePresentation(responseId);
+    } else if (responseId && doneVoiceResponseIdsRef.current.has(responseId)) {
+      scheduleVoiceRevealFallback(responseId, normalized);
+    }
+  }, [
+    captureVoicePresentationMessage,
+    completeVoicePresentation,
+    previousIdFor,
+    scheduleVoiceRevealFallback,
+  ]);
 
   const isBenignConcurrentResponseError = useCallback((event: ServerEvent) => {
     const code = event.error?.code || "";
@@ -244,23 +370,40 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
         break;
       case "response.output_audio_transcript.delta":
         if (event.delta) {
+          const transcriptKey = event.response_id || id;
+          assistantTranscriptDeltasRef.current.set(
+            transcriptKey,
+            `${assistantTranscriptDeltasRef.current.get(transcriptKey) || ""}${event.delta}`,
+          );
           captureVoicePresentationMessage(id);
         }
         setStatus("speaking");
         break;
-      case "response.output_audio_transcript.done":
-        if (event.response_id && completedAssistantResponseIdsRef.current.has(event.response_id)) break;
-        if ((event.transcript || event.text)?.trim()) {
-          if (event.response_id) completedAssistantResponseIdsRef.current.add(event.response_id);
-          captureVoicePresentationMessage(id);
-          callbacksRef.current.onMessage({
-            id,
-            role: "assistant",
-            text: (event.transcript || event.text || "").trim(),
-            final: true,
-            previousId: previousIdFor(id, event.response_id),
-          });
-        }
+      case "response.output_audio_transcript.done": {
+        const transcriptKey = event.response_id || id;
+        commitAssistantTranscript(
+          id,
+          event.response_id,
+          event.transcript || event.text || assistantTranscriptDeltasRef.current.get(transcriptKey) || "",
+        );
+        break;
+      }
+      case "response.content_part.done":
+        commitAssistantTranscript(
+          id,
+          event.response_id,
+          event.part?.transcript || event.part?.text || "",
+        );
+        break;
+      case "response.output_item.done":
+        commitAssistantTranscript(
+          event.item?.id || id,
+          event.response_id,
+          (event.item?.content || [])
+            .map((part) => part.transcript || part.text || "")
+            .filter(Boolean)
+            .join("\n"),
+        );
         break;
       case "session.updated": {
         const nextMode = pendingInputModeRef.current;
@@ -284,33 +427,56 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
         responsePendingRef.current = false;
         responseInProgressRef.current = true;
         if (event.response?.id) {
+          activeVoiceResponseIdRef.current = event.response.id;
           responsePreviousItemIdRef.current.set(
             event.response.id,
             latestConversationItemIdRef.current,
           );
         }
-        startVoicePresentation();
+        startVoicePresentation(event.response?.id);
         setMicrophoneEnabled(false);
         setStatus("speaking");
         break;
       case "output_audio_buffer.started":
         audioPlayingRef.current = true;
+        voicePlaybackStartedAtRef.current = Date.now();
         setMicrophoneEnabled(false);
         setStatus("speaking");
         break;
       case "output_audio_buffer.stopped":
         audioPlayingRef.current = false;
-        completeVoicePresentation();
+        completeVoicePresentation(event.response_id);
         if (!responseInProgressRef.current) finishTurn();
         break;
       case "output_audio_buffer.cleared":
         audioPlayingRef.current = false;
-        completeVoicePresentation();
+        completeVoicePresentation(event.response_id);
         if (!responseInProgressRef.current && !holdingRef.current) finishTurn();
         break;
       case "response.done": {
         responsePendingRef.current = false;
         responseInProgressRef.current = false;
+        const responseId = event.response?.id || event.response_id;
+        if (responseId) doneVoiceResponseIdsRef.current.add(responseId);
+        const outputItemId = event.response?.output?.find((item) => item.id)?.id;
+        const transcriptKey = responseId || outputItemId || id;
+        const responseTranscript = transcriptFromResponse(event.response) ||
+          assistantTranscriptDeltasRef.current.get(transcriptKey) ||
+          (responseId ? completedAssistantTranscriptTextRef.current.get(responseId) : "") ||
+          "";
+        commitAssistantTranscript(
+          outputItemId || id,
+          responseId,
+          responseTranscript,
+        );
+        if (
+          responseId &&
+          responseTranscript &&
+          audioPlayingRef.current &&
+          !endedVoiceResponseIdsRef.current.has(responseId)
+        ) {
+          scheduleVoiceRevealFallback(responseId, responseTranscript);
+        }
         const responseStatus = event.response?.status;
         const reason = event.response?.status_details?.reason;
 
@@ -327,7 +493,7 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
         } else if (responseStatus === "cancelled") {
           intentionalCancelRef.current = false;
         } else if (responseStatus === "failed") {
-          completeVoicePresentation();
+          completeVoicePresentation(responseId);
           setStatus("error");
           callbacksRef.current.onError(
             event.response?.status_details?.error?.message || "The spoken reply could not be completed.",
@@ -335,7 +501,7 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
           break;
         }
 
-        if (!audioPlayingRef.current) completeVoicePresentation();
+        if (!audioPlayingRef.current) completeVoicePresentation(responseId);
         if (!audioPlayingRef.current && !holdingRef.current) finishTurn();
         break;
       }
@@ -351,11 +517,13 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
   }, [
     captureVoicePresentationMessage,
     clearModeUpdateTimer,
+    commitAssistantTranscript,
     completeVoicePresentation,
     finishTurn,
     isBenignConcurrentResponseError,
     previousIdFor,
     rememberConversationItem,
+    scheduleVoiceRevealFallback,
     sendEvent,
     setMicrophoneEnabled,
     startVoicePresentation,

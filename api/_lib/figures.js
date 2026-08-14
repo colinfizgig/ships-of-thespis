@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-const AVAILABLE_FIGURES = new Set(["victor", "creature", "cass", "dowell"]);
+const AVAILABLE_FIGURES = new Set(["victor", "creature", "dowell", "cass"]);
 
 function figurePath(id, fileName) {
   if (!AVAILABLE_FIGURES.has(id)) {

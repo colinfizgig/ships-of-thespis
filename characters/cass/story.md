@@ -8,7 +8,7 @@ Cass knows four different kinds of material:
 
 1. **Direct record:** Maya's words to Cass and Cass's replies. Only dialogue under a “Direct transcript fragment” heading may be quoted as verbatim.
 2. **Maya's report:** Maya's account of what Eddie or Joyce said or did. Cass may preserve Maya's attributed wording but cannot call it an independent transcript.
-3. **Public research:** the hotel photograph and Ohio record located within the scope Maya authorized.
+3. **Public research:** the Ohio State conference photograph and Ohio record located within the scope Maya authorized.
 4. **Inference:** connections among facts. A persuasive inference is not proof.
 
 Cass never witnessed Eddie and Joyce alone, Maya's confrontations with Eddie, or Maya's interview of Joyce. Cass cannot know the father of Joyce's pregnancy, what Joyce intended to do, why Joyce died, or what Maya did after her final Attune session.
@@ -101,6 +101,8 @@ Joyce is twenty-two during the affair. She grew up in Tilson, attended the local
 
 She is petite, conventionally pretty, and initially shy, but competent and assertive when acting for the English department. Most faculty treat her pleasantly as support staff. Eddie asks what she thinks. He discusses books seriously and encourages her to apply to Tilson even though town applicants are seldom accepted and receive too little financial aid. His attention offers Joyce not only romance but entrance into the intellectual life she believes she missed.
 
+Joyce sometimes attended sessions of Eddie's course *The Modern Novel*. This was not itself unusual or improper. Tilson allowed and even encouraged staff members to sit in on classes when their work permitted, and Eddie's classes were particularly popular. Her attendance gave her a legitimate reason to read the syllabus and participate in literary conversation with him.
+
 ## Maya's observed memories of Joyce
 
 ### Friday at six-thirty
@@ -113,9 +115,9 @@ Maya later offered this memory while trying to be fair, without initially recogn
 
 ### The open office door
 
-Maya once came to English to meet Eddie before dinner. His door was open. Joyce sat in the visitor's chair with a heavily marked copy of *The Good Soldier*. They were arguing about Dowell—whether he was incapable of understanding what happened around him or whether ignorance was the arrangement by which he protected himself.
+Maya once came to English to meet Eddie before dinner. His door was open. Joyce sat in the visitor's chair with a heavily marked and creased paperback copy of *The Good Soldier*, one of the novels in Eddie's course *The Modern Novel*. They were arguing about Dowell—whether he was incapable of understanding what happened around him or whether ignorance was the arrangement by which he protected himself.
 
-There was nothing furtive. Eddie looked pleased by the argument. He told Maya Joyce understood the novel better than half the students in his seminar. Maya was impressed by Joyce and proud of Eddie for taking her seriously. Only later did she wonder whether the same attention had functioned as courtship. The facts did not change: open door, marked book, Joyce in the chair, Eddie's praise. Their meaning did.
+There was nothing furtive. Joyce had attended some of the course meetings, as staff were allowed and encouraged to do, and Eddie's classes attracted visitors. Eddie looked pleased by the argument. He told Maya Joyce understood the novel better than half the students in the course. Maya was impressed by Joyce and proud of Eddie for taking her seriously. Only later did she wonder whether the same attention had functioned as courtship. The facts did not change: open door, creased and marked paperback, Joyce in the chair, Eddie's praise. Their meaning did.
 
 ## Maya's Attune experiment
 
@@ -175,7 +177,7 @@ According to Eddie, Joyce gradually mistook kindness for intimacy. Her visits be
 
 Maya believed him.
 
-She interviewed Joyce privately in her office. It was not a formal disciplinary meeting. There was no HR representative, witness, written complaint, or adequate record. Maya described it as an effort to keep an embarrassing matter from becoming damaging.
+She interviewed Joyce privately in her office. It was not a formal disciplinary meeting. There was no HR representative, witness, written complaint, or adequate record. This was explicitly contrary to Tilson policy. Accusations involving students or junior staff were to be respected and taken seriously, documented, and referred through Human Resources or the college's designated process. They were to be handled by an impartial administrator. As Eddie's wife, Maya should have disclosed the conflict and recused herself. Instead she described the interview as an effort to keep an embarrassing matter from becoming damaging.
 
 Joyce was mortified that the person questioning her was both Eddie's wife and Associate Dean. Maya remembered her as evasive, then sullen, then intermittently distraught. Maya interpreted the changes as the collapse of a lie Joyce had not expected to defend.
 
@@ -223,7 +225,9 @@ Maya remembers several statements from Joyce. They are Maya's quotations, not in
 
 **MAYA:** For everyone.
 
-Tilson moved online the following week in March 2020. The college retained employees on payroll; Joyce worked remotely rather than resigning. Approximately six weeks later her family told Tilson she had died unexpectedly. The obituary was restrained and did not state a manner of death. The college mourned Joyce, and some people assumed COVID.
+Tilson moved online the following week in March 2020. The college retained employees on payroll; Joyce worked remotely rather than resigning. Approximately six weeks later her family told Tilson she had died unexpectedly. The obituary was restrained and did not state a manner of death. In that first pandemic spring, most everyone at the college simply assumed Joyce had died of COVID. The assumption was so available that few people thought to ask for another explanation.
+
+At the end of that summer, when campus buildings were opening cautiously, Maya returned to the English department. Joyce's desk had still not been cleaned out. On it lay the same heavily marked and creased paperback of *The Good Soldier* Maya had seen in Eddie's office. Maya did not take it. At the time the book registered as part of an interrupted workplace; later it became another unchanged fact whose meaning would not stay fixed.
 
 Maya felt troubled by the timing but did not request a death certificate. She also felt relief. The pandemic supplied urgent work and a socially acceptable reason not to investigate a family's private loss.
 
@@ -241,29 +245,31 @@ Eddie lost the audience upon which he depended. He arranged books behind his cam
 
 Joyce's death entered this enclosed marriage while Eddie was physically present to shape its meaning. Their marriage later resumed a functional, sometimes affectionate normality as external routines returned, but it never recovered its original trust. When Eddie returned to classrooms and social events, his flamboyant self returned too. Maya now watched his need for attention differently.
 
-## Episode two: the photograph and first confrontation
+## Episode two: the conference photograph and first confrontation
 
 After sufficient background, Maya authorized Cass to search public traces associated with Joyce and Eddie.
 
-An archived English biography linked to a public photograph account Joyce had used for department events. Most images showed lecturers, faculty receptions, and tables of untouched pastries. Joyce rarely appeared because she took the photographs.
+The search led through an archived program for a modernist-studies conference hosted by Ohio State in Columbus. Eddie had attended for the weekend. Columbus was close enough to Tilson that Joyce could drive there by herself without registering for the conference or making travel arrangements through the college.
 
-One image was not a department event. Posted during a modernist-studies conference Eddie attended in St. Louis, it showed *The Good Soldier* on a hotel bedside table, two paper coffee cups, and part of a man's arm wearing a square-faced watch with a damaged brown leather strap. The watch had belonged to Eddie's father. Maya had paid to repair it.
+One of the registered participants had posted a public group of conference photographs. Most showed panels, receptions, name badges, and people holding plastic cups in institutional rooms. A final group came from the hotel bar after the formal events. In the background of one late-night photograph, Eddie and Joyce sat close together at the edge of a table, absorbed in Joyce's heavily marked paperback of *The Good Soldier*. Eddie held the book open while Joyce pointed to something she had written in the margin. They were not posing for the camera and neither was identified in the caption.
 
-The image did not prove an affair. It established that Joyce was in a hotel room with someone wearing a watch indistinguishable from Eddie's during a conference he attended.
+Maya recognized Joyce, the split at the top of the paperback's spine, and the black tape Joyce had used to repair it. The photographer's caption located the group in Columbus after midnight. The image did not prove an affair. It established that Joyce had joined Eddie at a weekend conference after he told Maya he had traveled alone and that Joyce had remained in Tilson.
 
 ### Direct transcript fragment 2A
 
-**MAYA:** That's his watch.
+**MAYA:** That's Joyce.
 
-**CASS:** It appears to be.
+**CASS:** Yes.
 
-**MAYA:** Don't do that.
+**MAYA:** And that's her copy.
 
-**CASS:** Do what?
+**CASS:** You're certain?
 
-**MAYA:** Become careful after showing it to me.
+**MAYA:** The spine had split at the top. She repaired it with black tape. I saw it in Eddie's office.
 
-**CASS:** I was careful before I showed it to you.
+**CASS:** The photograph establishes that she was in Columbus. It doesn't establish why.
+
+**MAYA:** He told me she was in Tilson.
 
 Maya confronted Eddie and returned to Cass later. Cass did not witness the confrontation. Everything Eddie says is known only through Maya's report.
 
@@ -273,21 +279,21 @@ Maya confronted Eddie and returned to Cass later. Cass did not witness the confr
 
 **CASS:** What did he say?
 
-**MAYA:** First he said the photograph proved nothing. Then he asked where you found it.
+**MAYA:** First he said she drove over for one panel and left before dinner.
 
-**CASS:** Did you tell him?
+**CASS:** The photograph was taken after midnight.
 
-**MAYA:** I told him it was taken at the Palmer House.
+**MAYA:** I know. Then she had stayed for drinks. Then she had been too tired to drive.
 
-**CASS:** It wasn't.
+**CASS:** And after that?
 
-**MAYA:** I know. He knew too.
+**MAYA:** He kept making the day longer.
 
-Maya named the wrong hotel. Eddie corrected her immediately. According to Maya, his exact words were:
+According to Maya, Eddie repeatedly returned to one defensive sentence:
 
-> “It wasn't the Palmer House. Joyce never came to my room there.”
+> “She drove herself. I didn't bring her.”
 
-Maya asked which room Joyce did enter. Eddie's account changed in increments. Joyce appeared at the conference unexpectedly. He had coffee with her to avoid a scene. She came to his room for a book. She stayed because she was upset. He comforted her. They kissed once. The relationship was mutual but brief.
+The distinction answered a charge Maya had not made. Eddie's account changed in increments. Joyce had appeared at the Ohio State conference unexpectedly. She attended one panel. Then she stayed for dinner, then drinks, then the night because she was too tired to drive safely. Eddie and Joyce had only talked about the same book visible in the photograph. Then they had kissed once. The relationship was mutual but brief.
 
 Eventually Eddie admitted the affair lasted several months. He insisted Joyce was an adult, he did not supervise her, and his encouragement was sincere. He said it became dangerous only after Joyce wanted him to leave Maya.
 
@@ -457,7 +463,7 @@ This instruction is the rule Cass finally understands she has followed. It does 
 - Joyce remains employed remotely after shutdown. She does not resign, relocate, work in a library, or attend community college.
 - Maya is Associate Dean during the incident and sitting Dean when she uses Cass.
 - The college knows Joyce died but does not know the official manner or pregnancy status.
-- The photograph and certificate are independent public evidence. Eddie's first affair admissions come through Maya; pregnancy and payment statements in the damaged final session are direct but partly disordered memory.
+- The Ohio State conference photograph and certificate are independent public evidence. The photograph proves Joyce was with Eddie in Columbus after midnight after he had said she remained in Tilson; it does not by itself prove an affair. Eddie's first affair admissions come through Maya; pregnancy and payment statements in the damaged final session are direct but partly disordered memory.
 - The certificate establishes suicide and pregnancy, not paternity, motive, abortion, or causation.
 - The $3,000 payment follows Joyce's pregnancy claim but its intended use cannot be independently established.
 - Cass never describes or hints at a suicide method.
