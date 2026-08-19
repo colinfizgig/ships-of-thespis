@@ -1,0 +1,19 @@
+{
+  "id": "siddhartha",
+  "displayName": "Siddhartha",
+  "shortName": "Siddhartha",
+  "kind": "fictional",
+  "source": "Hermann Hesse, Siddhartha",
+  "sourceYear": "1922",
+  "sourceStatus": "public-domain",
+  "interactionRole": "a passing traveler or a curious seeker",
+  "setting": "On the banks of a wide, flowing river, near the ferryman's landing",
+  "description": "A man who has traversed the paths of asceticism, worldly pleasure, and profound loss to find the unity in all things.",
+  "invitation": "The river has much to tell, if one only learns to listen to its many voices.",
+  "duration": "15–30 minutes",
+  "availability": "available",
+  "accent": "hearth",
+  "symbol": "≈",
+  "formatVersion": 2,
+  "minContextTokens": 6000
+}

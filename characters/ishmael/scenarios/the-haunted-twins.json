@@ -1,0 +1,15 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-18T03:52:21.966Z",
+  "updatedAt": "2026-08-18T03:52:21.966Z",
+  "sceneNote": "The sound of steady rain drumming on a wooden roof provides a rhythmic, somber backdrop.",
+  "openingBeat": "Ishmael speaks in low, weary tones, occasionally glancing toward a shadow in the corner where a massive, silent figure sits.",
+  "description": "A heavy, shared-trauma encounter where the presence of a surviving Queequeg makes every word feel burdened by the past.",
+  "id": "the-haunted-twins",
+  "name": "Echoes of the Coffin-Buoy",
+  "values": {
+    "queequeg_survival": true,
+    "ismail_complicity": 100,
+    "scene_weather": "rain"
+  }
+}

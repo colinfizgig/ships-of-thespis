@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-19T16:14:19.728Z",
+  "updatedAt": "2026-08-19T16:14:19.728Z",
+  "sceneNote": "A light rain falls, blurring the boundaries of the world.",
+  "openingBeat": "Govinda looks at you not with curiosity, but with a profound, unsettling recognition, as if he has seen your face in a dream.",
+  "description": "A restless wanderer confronts the unsettling truth that his struggles are merely ink and paper.",
+  "id": "the-fictional-skeptic",
+  "name": "The Vertigo of the Page",
+  "values": {
+    "meta_awareness": true,
+    "devotion_intensity": 50
+  }
+}

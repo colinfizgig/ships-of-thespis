@@ -1,0 +1,20 @@
+{
+  "formatVersion": 2,
+  "id": "modern-revival",
+  "name": "modern revival",
+  "description": "",
+  "values": {
+    "era": "1968",
+    "justine_fate": "confessed",
+    "elizabeth_fate": "alive-married",
+    "health": "recovering",
+    "confession_state": "notorious",
+    "modern_knowledge": true,
+    "scene_weather": "thaw",
+    "scene_time": "midnight-sun"
+  },
+  "sceneNote": "The ship sank and victor froze but has been revived after the thaw.",
+  "openingBeat": "",
+  "createdAt": "2026-08-14T18:33:43.558Z",
+  "updatedAt": "2026-08-14T18:33:43.558Z"
+}

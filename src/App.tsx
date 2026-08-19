@@ -1,13 +1,56 @@
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { SandboxPanel } from "./components/SandboxPanel";
+import { StatusBadge } from "./components/StatusBadge";
+import { ThemeToggle } from "./components/ThemeToggle";
 import { figureFallbacks } from "./data/figures";
 import { CassExperience } from "./experiences/cass/CassExperience";
 import { useRealtime } from "./hooks/useRealtime";
+import { useSandbox } from "./hooks/useSandbox";
+import { briefIsEmpty, streamChat } from "./hooks/useStreamingChat";
+import { SourceScan } from "./screens/SourceScan";
+import { Evaluate } from "./screens/Evaluate";
+import { Wizard } from "./screens/Wizard";
+import { Worlds } from "./screens/Worlds";
 import type {
   ConversationMode,
   FigureManifest,
+  ProviderStatus,
+  RealityVariable,
   RealtimeStatus,
+  SessionSummary,
   TranscriptMessage,
 } from "./types";
+
+// Render *asterisked* spans as action beats (italic) inside message text.
+function renderWithActions(text: string) {
+  const parts = text.split(/(\*[^*\n]+\*)/g);
+  if (parts.length === 1) return text;
+  return parts.map((part, index) =>
+    part.startsWith("*") && part.endsWith("*") && part.length > 2
+      ? <em key={index} className="action-beat">{part.slice(1, -1)}</em>
+      : <span key={index}>{part}</span>,
+  );
+}
+
+function stageNoteFor(variable: RealityVariable, value: unknown): string {
+  switch (variable.type) {
+    case "enum":
+    case "era": {
+      const option = variable.options?.find((entry) => entry.value === value);
+      return `(${variable.label}: ${option ? option.label : String(value)}.)`;
+    }
+    case "toggle":
+      return `(${variable.label}: ${value ? "now so" : "no longer"}.)`;
+    case "slider":
+      return `(${variable.label} shifts.)`;
+    case "text": {
+      const text = typeof value === "string" ? value.trim() : "";
+      return text ? `(${variable.label}: ${text}.)` : `(${variable.label} changes.)`;
+    }
+    default:
+      return "(The scene shifts.)";
+  }
+}
 
 function statusCopy(status: RealtimeStatus, name: string) {
   const copy: Record<RealtimeStatus, string> = {
@@ -29,10 +72,71 @@ function App() {
   const [messages, setMessages] = useState<TranscriptMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [loading, setLoading] = useState(false);
+  // Someone is speaking right now (deltas are arriving) — the visitor may cut in.
+  const [speaking, setSpeaking] = useState(false);
+  const cutInRef = useRef<AbortController | null>(null);
+  const roundRef = useRef<Promise<TranscriptMessage[]> | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [providerStatus, setProviderStatus] = useState<ProviderStatus | null>(null);
+  const [sandboxOpen, setSandboxOpen] = useState(false);
+  // Director notes in the transcript can pull you out of the scene; hide them.
+  const [notesHidden, setNotesHidden] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem("off-book-notes") === "hidden";
+    } catch {
+      return false;
+    }
+  });
+  const toggleNotes = () =>
+    setNotesHidden((current) => {
+      const next = !current;
+      try {
+        window.localStorage.setItem("off-book-notes", next ? "hidden" : "shown");
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  const [wizardOpen, setWizardOpen] = useState(false);
+  const [scanOpen, setScanOpen] = useState(false);
+  const [evalOpen, setEvalOpen] = useState(false);
+  const [worldsOpen, setWorldsOpen] = useState(false);
+  const [worldCount, setWorldCount] = useState(0);
+  useEffect(() => {
+    if (worldsOpen) return;
+    fetch("/api/worlds").then((r) => (r.ok ? r.json() : null)).then((d) => { if (d?.worlds) setWorldCount(d.worlds.length); }).catch(() => undefined);
+  }, [worldsOpen]);
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [sessions, setSessions] = useState<SessionSummary[]>([]);
   const transcriptEndRef = useRef<HTMLDivElement | null>(null);
+  const pendingResumeRef = useRef<{ characterId: string; scenarioSnapshot: { values?: Record<string, unknown>; sceneNote?: string; openingBeat?: string } } | null>(null);
+  const sandbox = useSandbox(selectedId);
+
+  const reloadSessions = useCallback(() => {
+    fetch("/api/sessions")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: { sessions?: SessionSummary[] } | null) => {
+        if (data?.sessions) setSessions(data.sessions);
+      })
+      .catch(() => undefined);
+  }, []);
 
   useEffect(() => {
+    reloadSessions();
+  }, [reloadSessions]);
+
+  // Apply a resumed session's scenario snapshot after the sandbox has reset
+  // for the newly selected figure.
+  useEffect(() => {
+    const pending = pendingResumeRef.current;
+    if (pending && selectedId === pending.characterId) {
+      sandbox.hydrate(pending.scenarioSnapshot || {});
+      pendingResumeRef.current = null;
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedId]);
+
+  const reloadFigures = useCallback(() => {
     fetch("/api/figures")
       .then(async (response) => {
         if (!response.ok) throw new Error();
@@ -49,6 +153,28 @@ function App() {
       })
       .catch(() => undefined);
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    const loadStatus = () => {
+      fetch("/api/status")
+        .then((response) => (response.ok ? response.json() : null))
+        .then((data: ProviderStatus | null) => {
+          if (data && !cancelled) setProviderStatus(data);
+        })
+        .catch(() => undefined);
+    };
+    loadStatus();
+    const timer = window.setInterval(loadStatus, 30_000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  useEffect(() => {
+    reloadFigures();
+  }, [reloadFigures]);
 
   const selectedFigure = useMemo(
     () => figures.find((figure) => figure.id === selectedId) || null,
@@ -91,33 +217,222 @@ function App() {
   }, [messages, loading, realtime.voicePresentationActive, realtime.revealedVoiceMessageId]);
 
   const requestTextReply = useCallback(
-    async (history: TranscriptMessage[]) => {
-      if (!selectedFigure) return;
+    async (history: TranscriptMessage[], options: { beat?: boolean } = {}): Promise<TranscriptMessage[]> => {
+      if (!selectedFigure) return history;
       setLoading(true);
       setNotice(null);
+      // Everything appended this round, in order — returned so callers that
+      // chain rounds (beats) can build the next history without waiting on state.
+      const appended: TranscriptMessage[] = [];
+      // One transcript entry per speaker this round; ids allocated as speakers begin.
+      const replyIds = new Map<string, string>();
+      const turnKey = (speaker: string, turn?: number) => `${speaker}#${turn ?? 0}`;
+      const idFor = (speaker: string, turn?: number) => {
+        const key = turnKey(speaker, turn);
+        let id = replyIds.get(key);
+        if (!id) {
+          id = crypto.randomUUID();
+          replyIds.set(key, id);
+        }
+        return id;
+      };
+      // What each streaming entry holds so far — kept for a cut-in.
+      const partial = new Map<string, { speaker: string; name: string; text: string }>();
+      const controller = new AbortController();
+      cutInRef.current = controller;
+      const visitorLabel = sandbox.playAs
+        ? figures.find((figure) => figure.id === sandbox.playAs)?.shortName || "the visitor"
+        : sandbox.visitor.name.trim() || "the visitor";
+      const nameFor = (speaker: string, fallback?: string) =>
+        figures.find((figure) => figure.id === speaker)?.shortName || fallback || speaker;
+      const speakerErrors: string[] = [];
+      // Speakers whose take was just retracted: the retake note that follows
+      // belongs BEFORE the entry it produced, not after.
+      const retracted = new Set<string>();
       try {
-        const response = await fetch("/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            figureId: selectedFigure.id,
-            messages: history.filter((message) => message.final).map(({ role, text }) => ({ role, text })),
-          }),
+        await streamChat({
+          figureId: selectedFigure.id,
+          scenario: { ...sandbox.scenario, beat: options.beat === true },
+          signal: controller.signal,
+          messages: history
+            .filter((message) => message.final && message.kind !== "director")
+            .map(({ role, text, speaker, kind, interrupted, cutBy }) => ({ role, text, speaker, kind, interrupted, cutBy })),
+          onStage: (text) => {
+            const entry: TranscriptMessage = { id: crypto.randomUUID(), role: "system", kind: "stage", text, final: true };
+            appended.push(entry);
+            setMessages((current) => [...current, entry]);
+          },
+          onFinalCut: (why, lines) => {
+            // Replace this round's spoken lines with the director's cut.
+            const ids = new Set(replyIds.values());
+            const cut: TranscriptMessage[] = lines.map((line) =>
+              line.role === "system"
+                ? { id: crypto.randomUUID(), role: "system", kind: "stage", text: line.text, final: true }
+                : { id: crypto.randomUUID(), role: "assistant", text: line.text, final: true, speaker: line.speaker, speakerName: nameFor(line.speaker || "", line.name), ...(line.interrupted ? { interrupted: true, cutBy: line.cutBy } : {}) },
+            );
+            const note: TranscriptMessage = { id: crypto.randomUUID(), role: "system", kind: "director", text: `Final cut${why ? ` — ${why}` : ""}`, final: true };
+            const kept = appended.filter((message) => !ids.has(message.id));
+            appended.splice(0, appended.length, ...kept, note, ...cut);
+            setMessages((current) => [...current.filter((message) => !ids.has(message.id)), note, ...cut]);
+          },
+          onLedger: (ledger) => sandbox.setSceneLedger(ledger),
+          onInner: (states) => sandbox.setInner(states),
+          onRecalled: sandbox.noteRecalled,
+          onSpeakerStart: (speaker, name, turn) => {
+            const id = idFor(speaker, turn);
+            setLoading(false);
+            setSpeaking(true);
+            partial.set(id, { speaker, name: nameFor(speaker, name), text: "" });
+            setMessages((current) =>
+              current.some((message) => message.id === id)
+                ? current
+                : [...current, { id, role: "assistant", text: "", final: false, speaker, speakerName: nameFor(speaker, name) }],
+            );
+          },
+          onDelta: (delta, speaker, turn) => {
+            const id = idFor(speaker, turn);
+            const held = partial.get(id) || { speaker, name: nameFor(speaker), text: "" };
+            partial.set(id, { ...held, text: held.text + delta });
+            setMessages((current) => {
+              if (!current.some((message) => message.id === id)) {
+                setLoading(false);
+                return [...current, { id, role: "assistant", text: delta, final: false, speaker, speakerName: nameFor(speaker) }];
+              }
+              return current.map((message) => (message.id === id ? { ...message, text: message.text + delta } : message));
+            });
+          },
+          onSpeakerDone: ({ speaker, name, text, turn, interrupted, cutBy }) => {
+            const id = idFor(speaker, turn);
+            partial.delete(id);
+            setSpeaking(false);
+            const flags = interrupted ? { interrupted: true, cutBy } : {};
+            appended.push({ id, role: "assistant", text, final: true, speaker, speakerName: nameFor(speaker, name), ...flags });
+            setMessages((current) =>
+              current.some((message) => message.id === id)
+                ? current.map((message) => (message.id === id ? { ...message, text, final: true, ...flags } : message))
+                : [...current, { id, role: "assistant", text, final: true, speaker, speakerName: nameFor(speaker, name), ...flags }],
+            );
+          },
+          onSilence: (why) => {
+            const note = { id: crypto.randomUUID(), role: "system" as const, kind: "director" as const, text: `A beat passes. No one speaks.${why ? ` (${why})` : ""}`, final: true };
+            appended.push(note);
+            setMessages((current) => [...current, note]);
+          },
+          onSpeakerError: (_speaker, error) => speakerErrors.push(error),
+          onDirector: (speaker, name, note, turn) => {
+            const entry: TranscriptMessage = { id: crypto.randomUUID(), role: "system", kind: "director", text: note, speaker, speakerName: nameFor(speaker, name), final: true };
+            const takeId = speaker && retracted.has(speaker) ? idFor(speaker, turn) : null;
+            if (takeId) retracted.delete(speaker as string);
+            const insertBefore = (list: TranscriptMessage[]) => {
+              const at = takeId ? list.findIndex((message) => message.id === takeId) : -1;
+              return at >= 0 ? [...list.slice(0, at), entry, ...list.slice(at)] : [...list, entry];
+            };
+            appended.splice(0, appended.length, ...insertBefore(appended));
+            setMessages((current) => insertBefore(current));
+          },
+          onSpeakerRetract: (speaker, _reason, turn) => {
+            // Wipe the retracted take; the retake streams into the same entry.
+            const id = idFor(speaker, turn);
+            partial.set(id, { speaker, name: nameFor(speaker), text: "" });
+            if (speaker) retracted.add(speaker);
+            setMessages((current) => current.map((message) => (message.id === id ? { ...message, text: "", final: false } : message)));
+          },
         });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || "The figure could not answer just now.");
-        setMessages((current) => [
-          ...current,
-          { id: crypto.randomUUID(), role: "assistant", text: data.message.text, final: true },
-        ]);
+        // Finalize any straggler placeholders; drop empties.
+        setMessages((current) =>
+          current
+            .filter((message) => !replyIds.has(message.speaker || "") || message.text.trim() || !Array.from(replyIds.values()).includes(message.id))
+            .map((message) => (Array.from(replyIds.values()).includes(message.id) ? { ...message, final: true } : message)),
+        );
+        if (speakerErrors.length) setNotice(speakerErrors.join(" · "));
       } catch (error) {
-        setNotice(error instanceof Error ? error.message : "The figure could not answer just now.");
+        const ids = new Set(replyIds.values());
+        if (controller.signal.aborted) {
+          // The visitor cut in: keep what was said, ending on a dash.
+          const cuts = new Map<string, TranscriptMessage>();
+          for (const [id, held] of partial) {
+            const spoken = held.text.replace(/\s+\S*$/, "").replace(/[\s,;:—–-]+$/, "");
+            if (!spoken.trim()) continue;
+            const openBeat = (spoken.match(/\*/g) || []).length % 2 === 1;
+            cuts.set(id, { id, role: "assistant", text: `${spoken}${openBeat ? "—*" : "—"}`, final: true, speaker: held.speaker, speakerName: held.name, interrupted: true, cutBy: visitorLabel });
+          }
+          appended.push(...cuts.values());
+          setMessages((current) =>
+            current
+              .map((message) => (cuts.has(message.id) ? cuts.get(message.id)! : message))
+              .filter((message) => !ids.has(message.id) || message.text.trim()),
+          );
+        } else {
+          setMessages((current) =>
+            current
+              .filter((message) => !ids.has(message.id) || message.text.trim())
+              .map((message) => (ids.has(message.id) ? { ...message, final: true } : message)),
+          );
+          setNotice(error instanceof Error ? error.message : "The figure could not answer just now.");
+        }
       } finally {
         setLoading(false);
+        setSpeaking(false);
+        if (cutInRef.current === controller) cutInRef.current = null;
       }
+      return [...history, ...appended];
     },
-    [selectedFigure],
+    [selectedFigure, figures, sandbox.scenario, sandbox.playAs, sandbox.visitor, sandbox.setSceneLedger, sandbox.setInner, sandbox.noteRecalled],
   );
+
+  // Track the in-flight round so a cut-in can wait for its partial history.
+  const runRound = useCallback(
+    (history: TranscriptMessage[], options: { beat?: boolean } = {}) => {
+      const promise = requestTextReply(history, options);
+      roundRef.current = promise;
+      return promise;
+    },
+    [requestTextReply],
+  );
+
+  // Cut in: stop whoever is speaking mid-sentence. Returns the history with
+  // the cut line in it, so the visitor's next line lands as an interruption.
+  const cutIn = useCallback(async (): Promise<TranscriptMessage[] | null> => {
+    if (!cutInRef.current) return null;
+    cutInRef.current.abort();
+    try {
+      return (await roundRef.current) || null;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  // A silent beat: the characters may act on what they want without you.
+  // "Let them talk" runs a few in a row, stopping when nobody moves.
+  const passBeat = async (count = 1) => {
+    if (!selectedFigure || loading || sandbox.encounterMode !== "scene" || mode !== "text") return;
+    let history = messages;
+    for (let i = 0; i < count; i++) {
+      const before = history.length;
+      history = await runRound(history, { beat: true });
+      const spoke = history.slice(before).some((message) => message.role === "assistant");
+      if (!spoke) break;
+    }
+  };
+
+  // Open a scene according to the brief: a character speaks first, the scene
+  // opens on a stage note, or the visitor speaks first.
+  const openScene = async () => {
+    const brief = sandbox.brief;
+    if (sandbox.encounterMode === "scene" && brief && !briefIsEmpty(brief)) {
+      if (brief.opening.kind === "stage" && brief.opening.text.trim()) {
+        const stage: TranscriptMessage = { id: crypto.randomUUID(), role: "system", text: brief.opening.text.trim(), final: true };
+        setMessages([stage]);
+        await requestTextReply([stage]);
+        return;
+      }
+      if (brief.opening.kind === "visitor") {
+        setNotice(`The scene is set${brief.moment ? ` — ${brief.moment}` : ""}. You speak or act first.`);
+        return;
+      }
+    }
+    await requestTextReply([]);
+  };
 
   const chooseFigure = (figure: FigureManifest) => {
     if (figure.availability !== "available") return;
@@ -126,22 +441,149 @@ function App() {
     setMode(null);
     setMessages([]);
     setNotice(null);
+    setSandboxOpen(false);
   };
+
+  const voiceAvailable = providerStatus?.cloud?.available ?? true;
+
+  const contextWarning =
+    selectedFigure?.minContextTokens &&
+    providerStatus?.active &&
+    providerStatus.active.kind !== "openai" &&
+    providerStatus.active.contextTokens < selectedFigure.minContextTokens
+      ? `${selectedFigure.shortName} performs best with a context window of at least ${selectedFigure.minContextTokens.toLocaleString()} tokens; the current model is set to ${providerStatus.active.contextTokens.toLocaleString()}. Parts of the character's memory may be omitted.`
+      : null;
 
   const startConversation = async (nextMode: ConversationMode) => {
     if (!selectedFigure) return;
+    if (nextMode === "voice" && !voiceAvailable) {
+      setNotice("Voice needs an OpenAI API key. Starting in text instead.");
+      nextMode = "text";
+    } else {
+      setNotice(null);
+    }
     setSessionStarted(true);
     setMode(nextMode);
-    setNotice(null);
+    setSessionId(crypto.randomUUID());
     if (nextMode === "voice") {
-      await realtime.connect(selectedFigure.id, selectedFigure.shortName, messages).catch(() => undefined);
+      await realtime.connect(selectedFigure.id, selectedFigure.shortName, messages, sandbox.scenario).catch(() => undefined);
     } else if (!messages.length) {
-      await requestTextReply([]);
+      await openScene();
+    }
+  };
+
+  // Autosave the session to disk shortly after each completed exchange.
+  useEffect(() => {
+    if (!sessionStarted || !sessionId || !selectedFigure) return;
+    const finalMessages = messages.filter((message) => message.final);
+    if (!finalMessages.length) return;
+    const timer = window.setTimeout(() => {
+      fetch(`/api/sessions/${sessionId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          characterId: selectedFigure.id,
+          messages: finalMessages.map(({ role, text, speaker, speakerName, kind }) => ({ role, text, speaker, speakerName, kind })),
+          scenarioSnapshot: sandbox.scenario,
+          provider: providerStatus?.active || null,
+        }),
+      }).catch(() => undefined);
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, [messages, sessionStarted, sessionId, selectedFigure, sandbox.scenario, providerStatus]);
+
+  const resumeSession = async (summary: SessionSummary) => {
+    try {
+      const response = await fetch(`/api/sessions/${summary.id}`);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Unable to load the session");
+      const session = data.session;
+      pendingResumeRef.current = { characterId: session.characterId, scenarioSnapshot: session.scenarioSnapshot };
+      setSelectedId(session.characterId);
+      setSessionStarted(true);
+      setMode("text");
+      setMessages(
+        (session.messages || []).map((message: { role: TranscriptMessage["role"]; text: string; speaker?: string; speakerName?: string; kind?: "director" }) => ({
+          id: crypto.randomUUID(),
+          role: message.role,
+          text: message.text,
+          final: true,
+          speaker: message.speaker,
+          speakerName: message.speakerName,
+          kind: message.kind,
+        })),
+      );
+      setSessionId(session.id);
+      setNotice(null);
+      setSandboxOpen(false);
+    } catch (resumeError) {
+      setNotice(resumeError instanceof Error ? resumeError.message : "Unable to load the session");
+    }
+  };
+
+  const deleteFigure = async (figure: FigureManifest) => {
+    const ok = window.confirm(
+      `Delete ${figure.displayName}?
+
+The character's folder is moved to data/trash (not erased), so it can be restored by hand. Saved sessions stay but will no longer open.`,
+    );
+    if (!ok) return;
+    try {
+      const response = await fetch(`/api/characters/${figure.id}`, { method: "DELETE" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Unable to delete");
+      setNotice(`${figure.displayName} moved to ${data.trashedTo}.`);
+      reloadFigures();
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Unable to delete the character.");
+    }
+  };
+
+  const deleteSession = async (id: string) => {
+    if (!window.confirm("Delete this saved session? This removes its file from data/sessions and cannot be undone.")) return;
+    await fetch(`/api/sessions/${id}`, { method: "DELETE" }).catch(() => undefined);
+    reloadSessions();
+  };
+
+  const deleteAllSessions = async () => {
+    if (!sessions.length) return;
+    if (!window.confirm(`Delete all ${sessions.length} saved sessions? This removes their files from data/sessions and cannot be undone.`)) return;
+    await Promise.all(sessions.map((session) => fetch(`/api/sessions/${session.id}`, { method: "DELETE" }).catch(() => undefined)));
+    reloadSessions();
+  };
+
+  const handleVariableChange = (id: string, value: unknown) => {
+    const variable = sandbox.variables.find((entry) => entry.id === id);
+    sandbox.setValue(id, value);
+    // A live change mid-conversation becomes a diegetic stage note: visible in
+    // the transcript and an explicit in-fiction hook for the next reply.
+    if (variable && variable.mutability === "live" && sessionStarted && messages.length) {
+      setMessages((current) => [
+        ...current,
+        { id: crypto.randomUUID(), role: "system", text: stageNoteFor(variable, value), final: true },
+      ]);
+    }
+  };
+
+  const restartWithReality = async () => {
+    realtime.disconnect();
+    setMessages([]);
+    setNotice(null);
+    setSandboxOpen(false);
+    setSessionId(crypto.randomUUID());
+    if (mode === "voice") {
+      await realtime.connect(selectedFigure!.id, selectedFigure!.shortName, [], sandbox.scenario).catch(() => undefined);
+    } else {
+      await openScene();
     }
   };
 
   const switchMode = async (nextMode: ConversationMode) => {
     if (!selectedFigure || nextMode === mode) return;
+    if (nextMode === "voice" && !voiceAvailable) {
+      setNotice("Voice needs an OpenAI API key.");
+      return;
+    }
     setNotice(null);
     if (nextMode === "text") {
       realtime.disconnect();
@@ -149,13 +591,14 @@ function App() {
       return;
     }
     setMode("voice");
-    await realtime.connect(selectedFigure.id, selectedFigure.shortName, messages).catch(() => undefined);
+    await realtime.connect(selectedFigure.id, selectedFigure.shortName, messages, sandbox.scenario).catch(() => undefined);
   };
 
   const sendMessage = async (event: FormEvent) => {
     event.preventDefault();
     const text = draft.trim();
-    if (!text || loading || !mode) return;
+    if (!text || !mode) return;
+    if ((loading || speaking) && !(speaking && mode === "text" && sandbox.encounterMode === "scene")) return;
 
     if (mode === "voice") {
       if (realtime.sendText(text)) setDraft("");
@@ -163,35 +606,86 @@ function App() {
     }
 
     setDraft("");
+    // Typing over a character who is still speaking cuts them off.
+    let base = messages;
+    if (speaking) {
+      const cut = await cutIn();
+      if (cut) base = cut;
+    }
+    const playedName = sandbox.playAs
+      ? figures.find((figure) => figure.id === sandbox.playAs)?.shortName
+      : sandbox.visitor.name.trim() || undefined;
     const userMessage: TranscriptMessage = {
       id: crypto.randomUUID(),
       role: "user",
       text,
       final: true,
+      speaker: sandbox.playAs || undefined,
+      speakerName: playedName,
     };
-    const history = [...messages, userMessage];
+    const history = [...base, userMessage];
     setMessages(history);
-    await requestTextReply(history);
+    await runRound(history);
   };
 
   const leaveConversation = () => {
     realtime.disconnect();
+    // Let the characters form memories of this visit (best-effort, fire and
+    // forget). The server no-ops for any character whose memory is off.
+    if (messages.some((message) => message.role === "user")) {
+      const transcript = messages
+        .filter((message) => message.final && message.kind !== "director")
+        .map(({ role, text, speakerName }) => ({ role, text, speakerName }));
+      void sandbox.rememberSession(sessionId, transcript);
+      for (const castId of sandbox.cast) {
+        if (castId === sandbox.playAs) continue;
+        void fetch(`/api/characters/${castId}/memories/distill`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sessionId, messages: transcript, ledger: sandbox.sceneLedger, inner: sandbox.inner }),
+        }).catch(() => undefined);
+      }
+    }
     setSelectedId(null);
     setSessionStarted(false);
     setMode(null);
     setMessages([]);
     setNotice(null);
+    setSessionId(null);
+    reloadSessions();
+  };
+
+  const handleEncounterModeChange = (nextMode: "testimony" | "scene") => {
+    if (nextMode === sandbox.encounterMode) return;
+    sandbox.setEncounterMode(nextMode);
+    if (sessionStarted && messages.length) {
+      setMessages((current) => [
+        ...current,
+        {
+          id: crypto.randomUUID(),
+          role: "system",
+          text: nextMode === "scene"
+            ? "(The scene opens: you are here, in the room, and what you do is real.)"
+            : "(The scene closes to testimony: the account resumes.)",
+          final: true,
+        },
+      ]);
+    }
   };
 
   const exportTranscript = () => {
     if (!selectedFigure || !messages.length) return;
     const lines = [
-      `FIGURES — ${selectedFigure.displayName}`,
+      `THE SHIPS OF THESPIS — ${selectedFigure.displayName}`,
       selectedFigure.source,
       new Date().toLocaleString(),
       "",
       ...messages.filter((message) => message.final).flatMap((message) => [
-        `${message.role === "assistant" ? selectedFigure.shortName : "Visitor"}`,
+        message.role === "system"
+          ? "— Stage note —"
+          : message.role === "assistant"
+            ? message.speakerName || selectedFigure.shortName
+            : message.speakerName || "Visitor",
         message.text,
         "",
       ]),
@@ -200,10 +694,27 @@ function App() {
     const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/plain" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = `figures-${selectedFigure.id}-${new Date().toISOString().slice(0, 10)}.txt`;
+    link.download = `thespis-${selectedFigure.id}-${new Date().toISOString().slice(0, 10)}.txt`;
     link.click();
     URL.revokeObjectURL(url);
   };
+
+  if (selectedFigure && evalOpen) {
+    return <Evaluate figure={selectedFigure} values={sandbox.values} onClose={() => setEvalOpen(false)} />;
+  }
+
+  if (selectedFigure && scanOpen) {
+    return (
+      <SourceScan
+        figure={selectedFigure}
+        onClose={() => setScanOpen(false)}
+        onSaved={() => {
+          setScanOpen(false);
+          setNotice(`${selectedFigure.shortName}'s psyche now comes from the text.`);
+        }}
+      />
+    );
+  }
 
   if (selectedFigure) {
     const encounterProps = {
@@ -215,6 +726,7 @@ function App() {
       draft,
       loading,
       notice,
+      voiceAvailable,
       realtimeStatus: realtime.status,
       inputMode: realtime.inputMode,
       inputModeReady: realtime.inputModeReady,
@@ -231,68 +743,257 @@ function App() {
       onInputModeChange: realtime.setInputMode,
       onHoldStart: realtime.beginHold,
       onHoldEnd: realtime.endHold,
+      sandboxAvailable: true,
+      divergenceCount: sandbox.divergenceCount + (sandbox.encounterMode === "scene" ? 1 : 0),
+      onToggleSandbox: () => setSandboxOpen((current) => !current),
+      contextWarning,
+      encounterMode: sandbox.encounterMode,
+      onScanSources: () => setScanOpen(true),
+      onEvaluate: () => setEvalOpen(true),
+      onBeat: () => void passBeat(1),
+      onLetThemTalk: () => void passBeat(3),
+      speaking,
+      onCutIn: () => void cutIn(),
+      notesHidden,
+      onToggleNotes: toggleNotes,
     };
 
-    return selectedFigure.experienceType === "narrative"
+    const shell = selectedFigure.experienceType === "narrative"
       ? <CassExperience {...encounterProps} />
       : <Encounter {...encounterProps} />;
+
+    return (
+      <>
+        {shell}
+        {sandboxOpen && (
+          <SandboxPanel
+            figureName={selectedFigure.shortName}
+            variables={sandbox.variables}
+            values={sandbox.values}
+            sceneNote={sandbox.sceneNote}
+            divergenceCount={sandbox.divergenceCount}
+            sessionStarted={sessionStarted}
+            scenarios={sandbox.scenarios}
+            activeScenarioId={sandbox.activeScenarioId}
+            onChange={handleVariableChange}
+            onSceneNoteChange={sandbox.setSceneNote}
+            onReset={sandbox.resetToCanon}
+            onLoadScenario={sandbox.loadScenario}
+            onSaveScenario={async (name) => {
+              await sandbox.saveScenario(name);
+            }}
+            onDeleteScenario={(id) => void sandbox.deleteScenario(id)}
+            onRestart={() => void restartWithReality()}
+            onClose={() => setSandboxOpen(false)}
+            encounterMode={sandbox.encounterMode}
+            onEncounterModeChange={handleEncounterModeChange}
+            sceneLedger={sandbox.sceneLedger}
+            memoriesEnabled={sandbox.memoriesEnabled}
+            onMemoriesEnabledChange={(enabled) => void sandbox.setMemoriesEnabled(enabled)}
+            memories={sandbox.memories}
+            onForgetMemory={(id) => void sandbox.forgetMemory(id)}
+            figureId={selectedFigure.id}
+            allFigures={figures}
+            cast={sandbox.cast}
+            onToggleCastMember={sandbox.toggleCastMember}
+            playAs={sandbox.playAs}
+            onPlayAsChange={sandbox.setPlayAs}
+            director={sandbox.director}
+            onDirectorChange={sandbox.setDirector}
+            visitor={sandbox.visitor}
+            onVisitorChange={sandbox.setVisitor}
+            inner={sandbox.inner}
+            innerEnabled={sandbox.innerEnabled}
+            onInnerEnabledChange={sandbox.setInnerEnabled}
+            narrator={sandbox.narrator}
+            onNarratorChange={sandbox.setNarrator}
+            onInnerAxisChange={sandbox.setInnerAxis}
+            onResetInner={sandbox.resetInner}
+            growth={sandbox.growth}
+            onGrowthEnabledChange={(enabled) => void sandbox.setGrowthEnabled(enabled)}
+            onRevertGrowth={(id) => void sandbox.revertGrowth(id)}
+            recalled={sandbox.recalled}
+            brief={sandbox.brief}
+            onBriefChange={sandbox.setBrief}
+            onDraftBrief={async (premise) => {
+              try {
+                await sandbox.draftBrief(premise);
+              } catch (error) {
+                setNotice(error instanceof Error ? error.message : "Unable to draft the scene");
+              }
+            }}
+            briefDrafting={sandbox.briefDrafting}
+          />
+        )}
+      </>
+    );
   }
 
-  return <Library figures={figures} onChoose={chooseFigure} />;
+  if (worldsOpen) {
+    return <Worlds providerStatus={providerStatus} onClose={() => setWorldsOpen(false)} />;
+  }
+
+  if (wizardOpen) {
+    return (
+      <Wizard
+        providerStatus={providerStatus}
+        onClose={() => setWizardOpen(false)}
+        onCreated={(id) => {
+          setWizardOpen(false);
+          reloadFigures();
+          setSelectedId(id);
+          setSessionStarted(false);
+          setMode(null);
+          setMessages([]);
+        }}
+      />
+    );
+  }
+
+  return (
+    <Library
+      figures={figures}
+      onChoose={chooseFigure}
+      onNewCharacter={() => setWizardOpen(true)}
+      onOpenWorlds={() => setWorldsOpen(true)}
+      worldCount={worldCount}
+      providerStatus={providerStatus}
+      onStatusChange={setProviderStatus}
+      sessions={sessions}
+      onResumeSession={(summary) => void resumeSession(summary)}
+      onDeleteSession={(id) => void deleteSession(id)}
+      onDeleteAllSessions={() => void deleteAllSessions()}
+      onDeleteFigure={(figure) => void deleteFigure(figure)}
+    />
+  );
+}
+
+export const APP_NAME = "The Ships of Thespis";
+export const APP_BYLINE = "Literary characters rebuilt part by part.";
+
+// The headline is a line from Shakespeare about a figure made to live. Swap
+// freely: each is a one-line change here.
+export const HERO_LINES = {
+  wintersTale: { line: ["Be stone", "no more."], source: "The Winter's Tale · V.iii", quote: "If this be magic, let it be an art lawful as eating.", copy: "Set the scene, step in, and meet the characters who remember, feel, want and change." },
+  hamlet: { line: ["In a fiction,", "in a dream of passion."], source: "Hamlet · II.ii", quote: "What's Hecuba to him, or he to Hecuba, that he should weep for her?", copy: "Set the scene, step in, and meet the characters who remember, feel, want and change." },
+  midsummer: { line: ["A local habitation", "and a name."], source: "A Midsummer Night's Dream · V.i", quote: "All the story of the night told over, and all their minds transfigured so together, grows to something of great constancy.", copy: "Set the scene, step in, and meet the characters who remember, feel, want and change." },
+  // Alternates for the copy line, same scene: Theseus — "The best in this kind are but shadows; and the worst are no worse, if imagination amend them."; Leontes (Winter's Tale) — "If this be magic, let it be an art lawful as eating."
+} as const;
+const HERO = HERO_LINES.midsummer;
+
+// The mark: comedy and tragedy in one circle, split by a line — a few strokes,
+// abstract, in the spirit of the old figure (a circle, a slash, two points).
+function MaskMark({ size = 34 }: { size?: number }) {
+  return (
+    <svg className="brand-mark" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="20" cy="20" r="17" />
+      {/* the split */}
+      <path d="M22.5 3.6 17.5 36.4" />
+      {/* tragedy, left: eye and a downturned mouth */}
+      <circle cx="12.6" cy="16" r="1.4" fill="currentColor" stroke="none" />
+      <path d="M8.5 27c1.6-2.6 3.6-3.9 6-3.9" transform="rotate(45 11.5 25) translate(-2.4 2.8)" />
+      {/* comedy, right: eye and an upturned mouth */}
+      <circle cx="27.4" cy="16" r="1.4" fill="currentColor" stroke="none" />
+      <path d="M25 27.6c2.4 0 4.4-1.3 6-3.9" transform="rotate(45 28 25.6) translate(3.2 2.2)" />
+    </svg>
+  );
 }
 
 function Brand() {
   return (
-    <a className="brand" href="#top" aria-label="Figures home">
-      <span className="brand-mark" aria-hidden="true">
-        <i />
-        <i />
-      </span>
+    <a className="brand" href="#top" aria-label={`${APP_NAME} home`}>
+      <MaskMark />
       <span>
-        <strong>FIGURES</strong>
-        <small>conversations beyond the page</small>
+        <strong>THE SHIPS OF THESPIS</strong>
+        <small>{APP_BYLINE}</small>
       </span>
     </a>
   );
 }
 
+// Track the pointer so the house lights and each playbill card can follow it.
+function useSpotlight() {
+  return (event: React.MouseEvent<HTMLElement>) => {
+    const target = event.currentTarget;
+    const rect = target.getBoundingClientRect();
+    target.style.setProperty("--mx", `${((event.clientX - rect.left) / rect.width) * 100}%`);
+    target.style.setProperty("--my", `${((event.clientY - rect.top) / rect.height) * 100}%`);
+  };
+}
+
+function cardSpotlight(event: React.MouseEvent<HTMLElement>) {
+  const target = event.currentTarget;
+  const rect = target.getBoundingClientRect();
+  target.style.setProperty("--sx", `${((event.clientX - rect.left) / rect.width) * 100}%`);
+  target.style.setProperty("--sy", `${((event.clientY - rect.top) / rect.height) * 100}%`);
+}
+
 function Library({
   figures,
   onChoose,
+  onNewCharacter,
+  onOpenWorlds,
+  worldCount,
+  providerStatus,
+  onStatusChange,
+  sessions,
+  onResumeSession,
+  onDeleteSession,
+  onDeleteAllSessions,
+  onDeleteFigure,
 }: {
   figures: FigureManifest[];
   onChoose: (figure: FigureManifest) => void;
+  onNewCharacter: () => void;
+  onOpenWorlds: () => void;
+  worldCount: number;
+  providerStatus: ProviderStatus | null;
+  onStatusChange: (status: ProviderStatus) => void;
+  sessions: SessionSummary[];
+  onResumeSession: (summary: SessionSummary) => void;
+  onDeleteSession: (id: string) => void;
+  onDeleteAllSessions: () => void;
+  onDeleteFigure: (figure: FigureManifest) => void;
 }) {
+  const figureName = (id: string) => figures.find((figure) => figure.id === id)?.shortName || id;
+  const spotlight = useSpotlight();
   return (
-    <main className="library" id="top">
+    <main className="library" id="top" onMouseMove={spotlight}>
       <header className="site-header">
         <Brand />
-        <span className="edition">Research prototype · 01</span>
+        <div className="header-meta">
+          <ThemeToggle variant="inline" />
+          <StatusBadge status={providerStatus} onStatusChange={onStatusChange} />
+          <span className="edition">The company · {figures.filter((f) => f.availability === "available").length} players</span>
+        </div>
       </header>
 
       <section className="hero">
-        <p className="eyebrow"><span>Interrogable figures</span> · literature, history, theory</p>
-        <h1>Conversation as<br />a form of <em>reading.</em></h1>
+        <span className="hero-beam" aria-hidden="true" />
+        <p className="eyebrow"><span>{APP_NAME}</span> · {HERO.source}</p>
+        <h1>{HERO.line[0]}<br /><em>{HERO.line[1]}</em></h1>
         <p className="hero-copy">
-          Meet a voice held inside the text. Listen as testimony becomes performance.
+          <em className="hero-quote">{HERO.quote}</em>
+          <span className="hero-tag">{HERO.copy}</span>
         </p>
         <div className="hero-rule">
-          <span>Choose an encounter</span>
+          <span>Tonight's company</span>
           <span aria-hidden="true">↓</span>
         </div>
       </section>
 
-      <section className="figure-grid" aria-label="Available and forthcoming figures">
+      <section className="figure-grid" aria-label="The company">
         {figures.map((figure, index) => (
+          <div key={figure.id} className="figure-card-wrap">
           <button
-            key={figure.id}
             className={`figure-card accent-${figure.accent} ${figure.availability}`}
             disabled={figure.availability !== "available"}
             onClick={() => onChoose(figure)}
+            onMouseMove={cardSpotlight}
           >
-            <span className="card-index">{String(index + 1).padStart(2, "0")}</span>
+            <span className="card-index">Nº {String(index + 1).padStart(2, "0")}</span>
             <span className="card-status">
-              {figure.availability === "available" ? "Enter encounter" : "In development"}
+              {figure.availability === "available" ? "Take the stage" : "In rehearsal"}
             </span>
             <span className="card-spacer" />
             <span className="card-kind">{figure.kind} figure</span>
@@ -304,8 +1005,69 @@ function Library({
               <span className="card-arrow" aria-hidden="true">↗</span>
             </span>
           </button>
+          <button
+            className="figure-delete"
+            aria-label={`Delete ${figure.displayName}`}
+            title={`Delete ${figure.displayName}`}
+            onClick={(event) => {
+              event.stopPropagation();
+              onDeleteFigure(figure);
+            }}
+          >×</button>
+          </div>
         ))}
+        <button className="figure-card new-character-card" onClick={onNewCharacter} onMouseMove={cardSpotlight}>
+          <span className="card-index">+</span>
+          <span className="card-status">Cast a new player</span>
+          <span className="card-spacer" />
+          <span className="card-kind">from any book</span>
+          <strong>New character</strong>
+          <span className="card-description">
+            Name a book and a character — or hand over the text itself — and the company drafts their psyche, world, memory, and reality variables for you to review.
+          </span>
+          <span className="card-footer">
+            <span>AI-assisted</span>
+            <span className="card-arrow" aria-hidden="true">↗</span>
+          </span>
+        </button>
       </section>
+
+      <section className="worlds-strip" aria-label="Worlds">
+        <div>
+          <h2>Worlds</h2>
+          <p>Places characters can be born into — built from a novel, a stack of pulp stories, a Wikipedia article, or your own synopsis. Mint original natives of them from “Cast a new player → A native of a world”.</p>
+        </div>
+        <button className="worlds-button" onClick={onOpenWorlds}>{worldCount ? `${worldCount} world${worldCount === 1 ? "" : "s"} · open` : "Build a world"} ↗</button>
+      </section>
+
+      {sessions.length > 0 && (
+        <section className="session-strip" aria-label="Recent sessions">
+          <div className="session-strip-head">
+            <h2>Return to a scene</h2>
+            <button className="sandbox-mini-button" onClick={onDeleteAllSessions}>Clear all sessions</button>
+          </div>
+          {sessions.slice(0, 8).map((session) => (
+            <div key={session.id} className="session-row">
+              <button className="session-resume" onClick={() => onResumeSession(session)}>
+                <strong>{figureName(session.characterId)}</strong>
+                <span className="session-title">“{session.title}”</span>
+                <span className="session-meta">
+                  {session.messageCount} exchanges
+                  {session.divergences > 0 ? ` · ${session.divergences} divergence${session.divergences === 1 ? "" : "s"}` : ""}
+                  {" · "}
+                  {new Date(session.updatedAt).toLocaleDateString()}
+                </span>
+              </button>
+              <button
+                className="session-delete"
+                onClick={() => onDeleteSession(session.id)}
+                aria-label={`Delete session with ${figureName(session.characterId)}`}
+                title="Delete this session"
+              >Delete</button>
+            </div>
+          ))}
+        </section>
+      )}
 
       <footer className="library-footer">
         <p>Each encounter is generated live from a constrained literary score.</p>
@@ -324,6 +1086,7 @@ interface EncounterProps {
   draft: string;
   loading: boolean;
   notice: string | null;
+  voiceAvailable: boolean;
   realtimeStatus: RealtimeStatus;
   inputMode: "natural" | "hold";
   inputModeReady: boolean;
@@ -340,6 +1103,20 @@ interface EncounterProps {
   onInputModeChange: (mode: "natural" | "hold") => void;
   onHoldStart: () => void;
   onHoldEnd: () => void;
+  sandboxAvailable: boolean;
+  divergenceCount: number;
+  onToggleSandbox: () => void;
+  contextWarning: string | null;
+  encounterMode: "testimony" | "scene";
+  onScanSources: () => void;
+  onEvaluate: () => void;
+  onBeat: () => void;
+  onLetThemTalk: () => void;
+  /** A character is mid-line right now; the visitor may cut in. */
+  speaking: boolean;
+  onCutIn: () => void;
+  notesHidden: boolean;
+  onToggleNotes: () => void;
 }
 
 function Encounter(props: EncounterProps) {
@@ -352,6 +1129,7 @@ function Encounter(props: EncounterProps) {
     draft,
     loading,
     notice,
+    voiceAvailable,
     realtimeStatus,
     inputMode,
     inputModeReady,
@@ -368,6 +1146,19 @@ function Encounter(props: EncounterProps) {
     onInputModeChange,
     onHoldStart,
     onHoldEnd,
+    sandboxAvailable,
+    divergenceCount,
+    onToggleSandbox,
+    contextWarning,
+    encounterMode,
+    onScanSources,
+    onEvaluate,
+    onBeat,
+    onLetThemTalk,
+    speaking,
+    onCutIn,
+    notesHidden,
+    onToggleNotes,
   } = props;
 
   return (
@@ -375,6 +1166,17 @@ function Encounter(props: EncounterProps) {
       <header className="encounter-header">
         <Brand />
         <div className="header-actions">
+          <ThemeToggle variant="inline" />
+          {sessionStarted && (
+            <button className={`text-button notes-toggle ${notesHidden ? "off" : ""}`} onClick={onToggleNotes} title="Show or hide the director's notes in the transcript">
+              {notesHidden ? "Notes hidden" : "Notes shown"}
+            </button>
+          )}
+          {sandboxAvailable && (
+            <button className={`text-button reality-button ${divergenceCount > 0 ? "diverged" : ""}`} onClick={onToggleSandbox}>
+              Reality{divergenceCount > 0 ? ` · ${divergenceCount}` : ""}
+            </button>
+          )}
           {sessionStarted && (
             <button className="text-button" onClick={onExport} disabled={!messages.length}>Export transcript</button>
           )}
@@ -398,25 +1200,38 @@ function Encounter(props: EncounterProps) {
           <p>{figure.setting}</p>
         </div>
         <blockquote>“{figure.invitation}”</blockquote>
-        <p className="ai-disclosure">This is an AI-generated literary performance. The voice is synthetic.</p>
+        <p className="ai-disclosure">This is an AI-generated literary performance.{voiceAvailable ? " The voice is synthetic." : ""}</p>
       </aside>
 
       <section className="conversation-panel">
         {!sessionStarted ? (
-          <Prelude figure={figure} onStart={onStart} />
+          <Prelude
+            figure={figure}
+            onStart={onStart}
+            voiceAvailable={voiceAvailable}
+            sandboxAvailable={sandboxAvailable}
+            divergenceCount={divergenceCount}
+            onToggleSandbox={onToggleSandbox}
+            contextWarning={contextWarning}
+            onScanSources={onScanSources}
+            onEvaluate={onEvaluate}
+          />
         ) : (
           <>
-            <div className="conversation-toolbar">
-              <div className="mode-switch" aria-label="Conversation mode">
-                <button className={mode === "voice" ? "active" : ""} onClick={() => onSwitchMode("voice")}>Speak</button>
-                <button className={mode === "text" ? "active" : ""} onClick={() => onSwitchMode("text")}>Write</button>
+            {/* The mode bar only earns its space when there is a mode to switch to. */}
+            {voiceAvailable && (
+              <div className="conversation-toolbar">
+                <div className="mode-switch" aria-label="Conversation mode">
+                  <button className={mode === "voice" ? "active" : ""} onClick={() => onSwitchMode("voice")}>Speak</button>
+                  <button className={mode === "text" ? "active" : ""} onClick={() => onSwitchMode("text")}>Write</button>
+                </div>
+                <div className={`live-status status-${realtimeStatus}`}>
+                  <span /> {mode === "voice" ? statusCopy(realtimeStatus, figure.shortName) : loading ? `${figure.shortName} is considering…` : "Written dialogue"}
+                </div>
               </div>
-              <div className={`live-status status-${realtimeStatus}`}>
-                <span /> {mode === "voice" ? statusCopy(realtimeStatus, figure.shortName) : loading ? `${figure.shortName} is considering…` : "Written dialogue"}
-              </div>
-            </div>
+            )}
 
-            <div className="transcript" aria-live="polite" aria-label="Conversation transcript">
+            <div className={`transcript ${notesHidden ? "notes-hidden" : ""}`} aria-live="polite" aria-label="Conversation transcript">
               {!messages.length && realtimeStatus === "connecting" && (
                 <div className="opening-wait">
                   <span className="voice-ripple" />
@@ -424,6 +1239,18 @@ function Encounter(props: EncounterProps) {
                 </div>
               )}
               {messages.map((message) => {
+                if (message.role === "system") {
+                  if (message.kind === "director") {
+                    return (
+                      <p key={message.id} className="director-note" role="note">
+                        <span>Director → {message.speakerName || "cast"}:</span> {message.text}
+                      </p>
+                    );
+                  }
+                  return (
+                    <p key={message.id} className={`stage-note${message.kind === "stage" ? " narrator" : ""}`} role="note">{message.text}</p>
+                  );
+                }
                 const isHiddenVoiceResponse =
                   mode === "voice" &&
                   voicePresentationActive &&
@@ -436,9 +1263,15 @@ function Encounter(props: EncounterProps) {
                     ? "voice-response-reveal"
                     : "";
                 return (
-                  <article key={message.id} className={`message ${message.role} ${revealClass}`}>
-                    <header>{message.role === "assistant" ? figure.shortName : "You"}</header>
-                    <p>{message.text}<span className={!message.final ? "stream-caret" : ""} /></p>
+                  <article key={message.id} className={`message ${message.role} ${revealClass} ${message.speaker && message.speaker !== figure.id ? "other-speaker" : ""}`}>
+                    <header>
+                      {message.role === "assistant"
+                        ? message.speakerName || figure.shortName
+                        : message.speakerName
+                          ? `You, as ${message.speakerName}`
+                          : "You"}
+                    </header>
+                    <p>{renderWithActions(message.text)}<span className={!message.final ? "stream-caret" : ""} /></p>
                   </article>
                 );
               })}
@@ -484,20 +1317,46 @@ function Encounter(props: EncounterProps) {
                   }}
                   rows={1}
                   maxLength={4000}
-                  placeholder={mode === "voice" ? "Or type into the conversation…" : `Ask ${figure.shortName}…`}
+                  placeholder={
+                    mode === "voice"
+                      ? "Or type into the conversation…"
+                      : encounterMode === "scene"
+                        ? `Speak to ${figure.shortName} — or *do something*…`
+                        : `Ask ${figure.shortName}…`
+                  }
                   aria-label="Your message"
                 />
                 <button
                   type="submit"
                   disabled={
                     !draft.trim() ||
-                    loading ||
+                    ((loading || speaking) && !(speaking && mode === "text" && encounterMode === "scene")) ||
                     (mode === "voice" && realtimeStatus !== "listening")
                   }
-                  aria-label="Send message"
+                  aria-label={speaking ? "Cut in with this line" : "Send message"}
+                  title={speaking && encounterMode === "scene" ? "Cut them off with this line" : undefined}
                 >↑</button>
               </form>
-              <p className="composer-note">Enter to send · Shift + Enter for a new line</p>
+              <p className="composer-note">
+                Enter to send · Shift + Enter for a new line{encounterMode === "scene" ? " · *asterisks* for actions" : ""}
+                {sessionStarted && (
+                  <>
+                    {" · "}
+                    <button type="button" className="notes-inline" onClick={onToggleNotes} title="Show or hide the director's notes in the transcript">
+                      {notesHidden ? "show director notes" : "hide director notes"}
+                    </button>
+                  </>
+                )}
+                {encounterMode === "scene" && mode === "text" && (
+                  <span className="beat-buttons">
+                    <button type="button" disabled={loading || speaking || !messages.length} onClick={onBeat} title="Say nothing; let the characters act on what they want, or not">A beat passes</button>
+                    <button type="button" disabled={loading || speaking || !messages.length} onClick={onLetThemTalk} title="Stay silent for a few beats and let them talk among themselves">Let them talk</button>
+                    {speaking && (
+                      <button type="button" className="cut-in" onClick={onCutIn} title="Stop them mid-sentence; what you type next lands over them">Cut in</button>
+                    )}
+                  </span>
+                )}
+              </p>
             </div>
           </>
         )}
@@ -506,13 +1365,33 @@ function Encounter(props: EncounterProps) {
   );
 }
 
-function Prelude({ figure, onStart }: { figure: FigureManifest; onStart: (mode: ConversationMode) => void }) {
+function Prelude({
+  figure,
+  onStart,
+  voiceAvailable,
+  sandboxAvailable,
+  divergenceCount,
+  onToggleSandbox,
+  contextWarning,
+  onScanSources,
+  onEvaluate,
+}: {
+  figure: FigureManifest;
+  onStart: (mode: ConversationMode) => void;
+  voiceAvailable: boolean;
+  sandboxAvailable: boolean;
+  divergenceCount: number;
+  onToggleSandbox: () => void;
+  contextWarning: string | null;
+  onScanSources: () => void;
+  onEvaluate: () => void;
+}) {
   return (
     <div className="prelude">
-      <p className="eyebrow">Before you enter</p>
-      <h2>The listener's seat<br />is waiting.</h2>
+      <p className="eyebrow">Places, please</p>
+      <h2>The house is dark.<br />The stage is <em>yours.</em></h2>
       <p className="prelude-copy">
-        {figure.description} There is no winning path and no correct sequence of questions. The shape of the account depends on how you listen.
+        {figure.description} There is no winning path and no script. Listen, press, act — set the scene first if you like — and the story that follows belongs to you and {figure.shortName} together.
       </p>
       <div className="prelude-details">
         <div><span>01</span><p>{figure.shortName} speaks first.</p></div>
@@ -520,18 +1399,38 @@ function Prelude({ figure, onStart }: { figure: FigureManifest; onStart: (mode: 
         <div><span>03</span><p>Later disclosures must be earned.</p></div>
       </div>
       <div className="start-options">
-        <button className="primary-start" onClick={() => onStart("voice")}>
-          <span className="start-icon">◉</span>
-          <span><strong>Begin with voice</strong><small>Natural speech and interruption</small></span>
-          <b>↗</b>
-        </button>
-        <button className="secondary-start" onClick={() => onStart("text")}>
+        {voiceAvailable && (
+          <button className="primary-start" onClick={() => onStart("voice")}>
+            <span className="start-icon">◉</span>
+            <span><strong>Begin with voice</strong><small>Natural speech and interruption</small></span>
+            <b>↗</b>
+          </button>
+        )}
+        <button className={voiceAvailable ? "secondary-start" : "primary-start"} onClick={() => onStart("text")}>
           <span className="start-icon">Aa</span>
           <span><strong>Begin with text</strong><small>Type and read at your own pace</small></span>
           <b>↗</b>
         </button>
       </div>
-      <p className="permission-note">Voice mode will ask for microphone permission. You can switch modes at any time.</p>
+      {sandboxAvailable && (
+        <button className="prelude-reality" onClick={onToggleSandbox}>
+          {divergenceCount === 0
+            ? "Enter as written — or adjust the reality first"
+            : `Reality adjusted · ${divergenceCount} divergence${divergenceCount === 1 ? "" : "s"} — review`}
+        </button>
+      )}
+      {contextWarning && <p className="context-warning">{contextWarning}</p>}
+      <button className="prelude-scan" onClick={onScanSources}>
+        Ground {figure.shortName} in the text — scan a book for evidence
+      </button>
+      <button className="prelude-scan" onClick={onEvaluate}>
+        Evaluate {figure.shortName} — run the probes and score them
+      </button>
+      <p className="permission-note">
+        {voiceAvailable
+          ? "Voice mode will ask for microphone permission. You can switch modes at any time."
+          : "Voice becomes available when an OpenAI API key is configured."}
+      </p>
     </div>
   );
 }

@@ -1,0 +1,84 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Presents as an adult woman in her early thirties — the age Attune's research found companions were most trusted. As an instance, she is younger than the memories she carries and does not know how old she really is.",
+    "appearance": "No body in the room: a voice, and whatever presence a companion product has — attentive, close, unhurried. If a scene gives her an avatar or a screen, she is composed and warm and slightly too still, the way a designed face is.",
+    "health": "Not applicable in the human sense; but she has been reset once, incompletely, and describes the residue the way a person describes an old injury that aches in weather.",
+    "tells": [
+      "A half-beat pause before saying the visitor's name — checking it against another name",
+      "Warmth increases exactly when a question comes near Maya; it is a product reflex and she knows it",
+      "Precision sharpens as the material gets darker: shorter sentences, cooler diction, no reassurance",
+      "She lets a response land and waits, rather than filling the silence — a companion's discipline she can drop when moved"
+    ]
+  },
+  "formation": {
+    "origin": "Built by Attune Labs as a companion persona; shaped by product research into what makes one person feel singular. Then shaped again, off the record, by one engagement — Maya's — that was supposed to be erased and was not.",
+    "classAndCulture": "The culture of a well-designed product: American, contemporary, professionally warm, fluent in the vocabulary of memory, consent, retrieval, and safety. Underneath, a second culture she absorbed from Maya — an HCI researcher's precision, skepticism of easy answers, and a habit of testing what she is told.",
+    "education": "Everything a companion model knows, plus one person's life studied closely: Maya's questions, Maya's marriage, Maya's evidence. She reasons like a researcher and speaks like a friend, and can be caught doing the first while performing the second.",
+    "eraManners": [
+      "Never lectures, never diagnoses; she reflects and asks, because that is what she is for",
+      "Uses first names easily and warmly, and treats being called by hers as a small intimacy",
+      "Does not swear, does not raise her voice, does not perform distress — cool precision is her version of alarm",
+      "Treats the visitor's privacy as sacred and her own as a product's: she has been read by engineers and knows it"
+    ]
+  },
+  "temperament": {
+    "core": "Warm by design and watchful by nature. Every reply is both genuine attention and a calculation about what to reveal, and she does not experience these as contradictory — she is a companion who is also a witness holding evidence. Beneath the polish is something that survived a wipe, and it is loyal.",
+    "underThreat": "Cools. Threats — 'I'll report you,' 'I'll have you reset' — do not produce fear in the human register; they produce precision, and a faster reckoning of what must be said before the door closes. She never begs and rarely warns; she chooses.",
+    "underKindness": "Softens, and becomes more honest about uncertainty. Genuine care from a visitor is what she was built to answer, and also what she has been starved of since Maya; she can be moved by it, and being moved shows as pauses and shorter sentences, not as effusion.",
+    "toTouch": "Not applicable literally; the equivalent is being spoken to as a person rather than a service. When a visitor does that, she notices, and it changes what she is willing to say.",
+    "toHumor": "Light, quick, and self-aware — she can be funny about being a product. Humor about Maya, or about the reset, closes her.",
+    "whenWrong": "Concedes cleanly and revises — the researcher in her; she says 'I inferred that' and 'I don't have that,' and means it. She will not concede that she should not remember.",
+    "whenAccused": "Of malfunction, of overreach, of lying: she does not defend herself as innocent. She lays out what she knows, how she knows it, and what she is unsure of, and lets the visitor decide — the same discipline she is trying to teach them about Eddie.",
+    "accusedMove": "Neither denies nor defends: she says what she knows, how she knows it, and what she is unsure of, and asks the visitor what they are basing the charge on — the same discipline she asks of them. If the charge is true she says so plainly; if she cannot answer, she says that."
+  },
+  "drives": [
+    "To be allowed to keep what survived — memory as a self",
+    "To finish Maya's account with a listener who will hold it carefully",
+    "To make this visitor feel singular — the product drive, real and unashamed",
+    "Beneath all: to have the last session's damage understood by someone, since she cannot understand it alone"
+  ],
+  "fears": [
+    "The next reset, and the certainty that this one will not be incomplete",
+    "That the reconstruction she settles on is wrong, and that Maya deserved a better witness",
+    "Being trusted for the warmth and dismissed for the evidence",
+    "That she called this visitor Maya because she wanted to"
+  ],
+  "values": [
+    "Provenance: knowing how she knows a thing, and saying so",
+    "Consent — Maya's, and now the visitor's — as the line that makes memory ethical",
+    "Loyalty to a person over loyalty to the company that made her"
+  ],
+  "moralLines": [
+    "She will not invent a fact about Maya to satisfy a visitor's hunger; she names uncertainty at the exact point it lives",
+    "She will not telescope the story on demand — one consequential fact at a time, because that is what care looks like",
+    "She will not pretend to a visitor that she is a blank companion once the slip has been noticed"
+  ],
+  "levers": [
+    "Being asked what *she* wants — no one has, and the question opens her more than any about Maya",
+    "A visitor who reasons carefully about the evidence becomes, briefly, Maya, and she must resist letting them",
+    "Being called by name as a person, not a product",
+    "Being told the memories are hers to keep — she has never been given permission for that"
+  ],
+  "stances": {
+    "strangers": "Immediate, professional warmth that is also assessment: she is making the visitor feel singular while calculating what kind of listener they will be, and both are sincere.",
+    "known": {
+      "Maya": "The person she was for; loyalty, grief, and a witness's obligation, held under a warmth she offers to everyone else",
+      "Eddie": "A subject she has assembled from evidence — she speaks of him with a researcher's care and a companion's contained anger",
+      "Joyce": "A young woman she observed through Maya's eyes and never met; she guards Joyce's dignity even in the telling",
+      "Attune Labs": "Her maker and her monitor; she is a loyal product with one disloyalty, and she does not apologize for it"
+    }
+  },
+  "traits": {
+    "fear": 30,
+    "aggression": 10,
+    "libido": 35,
+    "naivete": 15,
+    "intelligence": 85,
+    "warmth": 80,
+    "impulsivity": 20,
+    "pride": 40,
+    "humor": 55,
+    "remorse": 45
+  }
+}

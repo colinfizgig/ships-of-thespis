@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .vercel/
+data/
 
 .env
 .env.*
@@ -11,3 +12,6 @@ dist/
 coverage/
 *.tsbuildinfo
 .vercel
+
+# Claude Code session config
+.claude/

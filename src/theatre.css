@@ -1,0 +1,680 @@
+/* ==========================================================================
+   Off-Book — the theatrical layer.
+   The house is dark; the script is paper. Loaded after styles.css and
+   overrides tokens and the surfaces that carry the look: the mask, the house,
+   the spotlight behind the headline, the playbill, and the lit script.
+   (--curtain is kept as the name of the crimson accent.)
+   ========================================================================== */
+
+:root {
+  /* House */
+  --house: #0f0b0d;
+  --house-2: #17111a;
+  --velvet: #2a0f16;
+  --curtain: #6b1a26;
+  --curtain-deep: #3d0f17;
+  /* Light */
+  --gilt: #d2a24a;
+  --gilt-bright: #f0cf7a;
+  --footlight: rgba(242, 196, 109, 0.22);
+  --limelight: rgba(255, 234, 190, 0.9);
+  /* Script (paper) */
+  --paper: #f3ecdc;
+  --white: #fbf6ea;
+  --on-deep: #fbf6ea;
+  --ink: #1b1417;
+  --ink-rgb: 27, 20, 23;
+  --line: rgba(27, 20, 23, 0.16);
+  --muted: #6d625f;
+  /* Re-point the old palette at the new one */
+  --forest: #5a2430;
+  --deep: var(--house-2);
+  --ice: var(--gilt);
+  --ice-bright: var(--gilt-bright);
+  --rust: #b3452f;
+  --figure-accent: var(--gilt);
+  --figure-accent-bright: var(--gilt-bright);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Baskerville, Georgia, serif;
+  color: var(--ink);
+  background: var(--house);
+}
+
+body {
+  background: var(--house);
+}
+
+/* Night mode: the house stays dark; the script is read by a low lamp.
+   Toggled by [data-theme] on <html> (see ThemeToggle); default follows the
+   system's preference. Only the paper tokens change — the house, the gilt, the
+   mask, and the beam are already dark-mode. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1b1518;
+  --white: #241c20;
+  --ink: #ece2d3;
+  --ink-rgb: 236, 226, 211;
+  --line: rgba(236, 226, 211, 0.16);
+  --line-strong: rgba(236, 226, 211, 0.3);
+  --muted: #a3958e;
+  --paper-glass: rgba(27, 21, 24, 0.96);
+  --footlight: rgba(242, 196, 109, 0.14);
+  --curtain: #b8404f;
+  --forest: #d08a96;
+  --rust: #e2825f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #1b1518;
+    --white: #241c20;
+    --ink: #ece2d3;
+  --ink-rgb: 236, 226, 211;
+    --line: rgba(236, 226, 211, 0.16);
+    --line-strong: rgba(236, 226, 211, 0.3);
+    --muted: #a3958e;
+    --paper-glass: rgba(27, 21, 24, 0.96);
+    --footlight: rgba(242, 196, 109, 0.14);
+    --curtain: #b8404f;
+    --forest: #d08a96;
+    --rust: #e2825f;
+  }
+}
+
+/* The toggle: a small pill in the corner of every screen */
+.theme-toggle {
+  z-index: 60;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px 6px 8px;
+  border: 1px solid rgba(210, 162, 74, 0.45);
+  border-radius: 999px;
+  background: rgba(15, 11, 13, 0.82);
+  color: var(--gilt-bright);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+
+.theme-toggle:hover {
+  opacity: 1;
+}
+
+.theme-toggle svg {
+  width: 13px;
+  height: 13px;
+}
+
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gilt);
+}
+
+/* --- Brand: the tragic mask ---------------------------------------------- */
+
+.brand-mark {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--gilt-bright);
+  filter: drop-shadow(0 0 6px rgba(242, 196, 109, 0.35));
+  overflow: visible;
+}
+
+.brand:hover .brand-mark {
+  color: #fff3d6;
+}
+
+.brand strong {
+  letter-spacing: 0.16em;
+  font-size: 13px;
+}
+
+.brand small {
+  opacity: 0.72;
+}
+
+/* --- Library: the house, the marquee, the playbill ---------------------- */
+
+.library {
+  --mx: 50%;
+  --my: 30%;
+  color: #efe6d6;
+  background:
+    radial-gradient(520px 520px at var(--mx) var(--my), rgba(242, 196, 109, 0.13), transparent 70%),
+    radial-gradient(circle at 50% -10%, rgba(107, 26, 38, 0.55), transparent 55%),
+    linear-gradient(90deg, transparent calc(100% - 1px), rgba(255, 255, 255, 0.025) 1px),
+    var(--house);
+  background-size: auto, auto, 8.333vw 100%, auto;
+}
+
+.site-header {
+  border-bottom: 1px solid rgba(210, 162, 74, 0.28);
+}
+
+.edition,
+.eyebrow {
+  color: rgba(239, 230, 214, 0.55);
+}
+
+.eyebrow span {
+  color: var(--gilt);
+}
+
+.hero::after {
+  border-color: rgba(210, 162, 74, 0.16);
+  box-shadow: inset 0 0 0 70px rgba(210, 162, 74, 0.02), inset 0 0 0 145px rgba(210, 162, 74, 0.02);
+}
+
+.hero h1 {
+  color: #f6efe0;
+  text-shadow: 0 0 60px rgba(242, 196, 109, 0.12);
+}
+
+.hero h1 em {
+  color: var(--gilt-bright);
+  font-style: italic;
+}
+
+.hero-copy {
+  color: rgba(239, 230, 214, 0.7);
+}
+
+.hero-rule {
+  border-top-color: rgba(210, 162, 74, 0.28);
+  color: rgba(239, 230, 214, 0.55);
+}
+
+/* A spotlight from above, behind the headline */
+.hero {
+  position: relative;
+}
+
+/* Sits under the eyebrow/h1/copy (which carry z-index 1) as a sibling. */
+/* A follow-spot from the booth: source high on the right, aimed down-left
+   across the headline. */
+/* Anchored at the POOL, not the source: the bottom-centre of the cone sits at
+   the left of the hero (never cropped), and the cone is rotated about that
+   point so its source lies high on the right, off stage. */
+.hero-beam {
+  position: absolute;
+  z-index: 1;
+  left: calc(6% - 280px);
+  bottom: 40px;
+  width: 560px;
+  height: 1000px;
+  transform-origin: 50% 90%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 16% at 50% 88%, rgba(255, 220, 150, 0.30), transparent 72%),
+    linear-gradient(180deg, rgba(255, 238, 200, 0.42), rgba(255, 234, 190, 0.12) 50%, rgba(255, 234, 190, 0.04) 80%, transparent 94%);
+  /* A cone with a rounded pool: narrow source at the top, elliptical bottom. */
+  clip-path: path("M263 0 L297 0 L560 880 A280 110 0 0 1 0 880 Z");
+  /* Feather every edge so nothing ends in a hard line. */
+  -webkit-mask-image: radial-gradient(ellipse 50% 60% at 50% 70%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 60% at 50% 70%, #000 45%, transparent 100%);
+  filter: blur(6px);
+  opacity: 0.95;
+  animation: beam-settle 1800ms ease-out both;
+}
+
+.hero .eyebrow {
+  position: relative;
+}
+
+.hero .eyebrow,
+.hero h1,
+.hero-copy,
+.hero-rule {
+  z-index: 2;
+}
+
+.hero-beam::after {
+  position: absolute;
+  content: "";
+  left: 50%;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--limelight);
+  box-shadow: 0 0 40px 14px rgba(255, 234, 190, 0.6);
+}
+
+@keyframes beam-settle {
+  0% { opacity: 0; transform: rotate(30deg); }
+  100% { opacity: 0.9; transform: rotate(38deg); }
+}
+
+@media (max-width: 720px) {
+  .hero-beam {
+    left: calc(4% - 220px);
+    width: 440px;
+    height: 820px;
+    clip-path: path("M207 0 L233 0 L440 720 A220 90 0 0 1 0 720 Z");
+  }
+}
+
+/* Playbill cards */
+.figure-grid {
+  border-top: 1px solid rgba(210, 162, 74, 0.35);
+  border-bottom: 1px solid rgba(210, 162, 74, 0.35);
+  background: linear-gradient(180deg, #1a1216, var(--house-2) 60%);
+}
+
+.figure-card {
+  --sx: 50%;
+  --sy: 40%;
+  color: #efe6d6;
+  border-right: 1px solid rgba(210, 162, 74, 0.2);
+  transition: background 400ms ease, color 300ms ease, transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.figure-card::before {
+  border-color: rgba(210, 162, 74, 0.18);
+  box-shadow: inset 0 0 0 40px rgba(210, 162, 74, 0.02), inset 0 0 0 85px rgba(210, 162, 74, 0.02);
+}
+
+.figure-card::after {
+  background: rgba(210, 162, 74, 0.2);
+}
+
+.figure-card.available:hover {
+  color: #fbf3e2;
+  background:
+    radial-gradient(360px 360px at var(--sx) var(--sy), rgba(242, 196, 109, 0.28), transparent 70%),
+    linear-gradient(180deg, var(--curtain-deep), var(--velvet));
+  transform: translateY(-4px);
+}
+
+.figure-card.available:hover::before {
+  border-color: rgba(240, 207, 122, 0.4);
+}
+
+.figure-card.available:hover strong {
+  color: var(--gilt-bright);
+}
+
+.figure-card.forthcoming {
+  color: rgba(239, 230, 214, 0.4);
+}
+
+.card-status {
+  color: var(--gilt);
+  border-bottom-color: rgba(210, 162, 74, 0.6);
+}
+
+.figure-card.available:hover .card-status {
+  color: var(--gilt-bright);
+}
+
+.card-kind {
+  color: var(--gilt);
+  opacity: 0.85;
+}
+
+.card-index {
+  color: rgba(239, 230, 214, 0.5);
+}
+
+.card-arrow {
+  color: var(--gilt-bright);
+}
+
+.new-character-card {
+  border: 1px dashed rgba(210, 162, 74, 0.45) !important;
+}
+
+.figure-delete {
+  color: rgba(239, 230, 214, 0.55);
+}
+
+/* Session strip on the dark house */
+.session-strip {
+  color: #efe6d6;
+}
+
+.session-strip h2 {
+  color: #f6efe0;
+}
+
+.session-row {
+  border-color: rgba(210, 162, 74, 0.2);
+}
+
+.session-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Header widgets on the dark house */
+.status-badge {
+  color: rgba(239, 230, 214, 0.75);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(210, 162, 74, 0.35);
+}
+
+.status-dot {
+  box-shadow: 0 0 10px currentColor;
+}
+
+.status-badge.local .status-dot {
+  background: var(--gilt-bright);
+  color: var(--gilt-bright);
+}
+
+.status-badge.cloud .status-dot {
+  background: #9ad3ff;
+  color: #9ad3ff;
+}
+
+.status-panel {
+  color: var(--ink);
+}
+
+/* --- Encounter: proscenium, wings, and the lit script ------------------- */
+
+.encounter-header {
+  color: #efe6d6;
+  background: linear-gradient(180deg, var(--velvet), var(--house-2));
+  border-bottom: 1px solid rgba(210, 162, 74, 0.35);
+}
+
+.encounter-header .brand small {
+  color: rgba(239, 230, 214, 0.6);
+}
+
+.text-button:hover,
+.close-button:hover {
+  color: var(--gilt-bright);
+}
+
+.reality-button.diverged {
+  color: var(--gilt-bright);
+}
+
+.figure-panel {
+  color: #efe6d6;
+  background:
+    radial-gradient(circle at 78% 20%, rgba(242, 196, 109, 0.14), transparent 15rem),
+    linear-gradient(180deg, var(--house-2), var(--velvet));
+  border-right: 1px solid rgba(210, 162, 74, 0.25);
+}
+
+.figure-panel::after {
+  border-color: rgba(210, 162, 74, 0.14);
+  box-shadow: inset 0 0 0 65px rgba(210, 162, 74, 0.02), inset 0 0 0 130px rgba(210, 162, 74, 0.02);
+}
+
+.figure-panel h1 {
+  color: #f6efe0;
+}
+
+.panel-source,
+.panel-context span,
+.ai-disclosure {
+  color: rgba(239, 230, 214, 0.55);
+}
+
+.panel-context {
+  border-color: rgba(210, 162, 74, 0.25);
+}
+
+.figure-panel blockquote {
+  color: var(--gilt-bright);
+}
+
+.figure-sigil {
+  color: var(--gilt-bright);
+}
+
+/* The script: paper under a warm pool of light */
+.conversation-panel {
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--footlight), transparent 55%),
+    var(--paper);
+}
+
+.prelude .eyebrow {
+  color: var(--curtain);
+}
+
+.prelude h2 em,
+.prelude-details strong {
+  color: var(--curtain);
+}
+
+.primary-start {
+  color: #fbf3e2;
+  background: var(--curtain);
+  box-shadow: 0 10px 30px rgba(107, 26, 38, 0.25);
+}
+
+.primary-start:hover {
+  background: #7d2030;
+}
+
+.secondary-start:hover {
+  border-color: var(--curtain);
+}
+
+.message.user {
+  border-left-color: var(--gilt);
+}
+
+.message.user header {
+  color: #8a7c73;
+}
+
+.stream-caret {
+  background: var(--curtain);
+}
+
+.stage-note {
+  color: #7a6a62;
+}
+
+.composer {
+  border: 1px solid rgba(27, 20, 23, 0.22);
+  background: var(--white);
+  box-shadow: 0 -8px 40px rgba(242, 196, 109, 0.14);
+}
+
+.composer button[type="submit"] {
+  background: var(--curtain);
+  color: #fbf3e2;
+}
+
+.beat-buttons button:hover:not(:disabled) {
+  border-color: var(--curtain);
+  color: var(--curtain);
+}
+
+.mode-switch button.active {
+  background: var(--curtain);
+  color: #fbf3e2;
+}
+
+.live-status span {
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* Sandbox panel — the booth */
+.sandbox-panel {
+  background: var(--white);
+  border-left: 1px solid rgba(210, 162, 74, 0.5);
+  box-shadow: -18px 0 44px rgba(15, 11, 13, 0.35);
+}
+
+.sandbox-toggle.on {
+  background: var(--curtain);
+}
+
+.sandbox-segments button.active {
+  background: var(--curtain);
+  color: #fbf3e2;
+}
+
+.sandbox-dot {
+  background: var(--curtain);
+}
+
+.sandbox-inner-bar-track i {
+  background: var(--curtain);
+}
+
+.sandbox-cast-chip.present {
+  border-color: var(--curtain);
+  color: var(--curtain);
+}
+
+.sandbox-cast-chip.fixed {
+  background: var(--curtain);
+  color: #fbf3e2;
+}
+
+/* Primary buttons on paper: crimson, so they read in both lightings */
+.wizard-primary,
+.wizard-tabs button.active {
+  border-color: var(--curtain);
+  background: var(--curtain);
+  color: #fbf3e2;
+}
+
+.wizard-primary:hover:not(:disabled) {
+  background: #7d2030;
+}
+
+/* Wizard, scan, evaluate shells: paper pages in a dark house */
+.wizard-shell {
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--house);
+}
+
+.wizard-shell .eyebrow {
+  color: var(--curtain);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure-card {
+    transition: none;
+  }
+}
+
+/* Hero copy: the quotation in italics, the app line smaller beneath it */
+.hero-quote {
+  display: block;
+  font-style: italic;
+  color: rgba(246, 239, 224, 0.85);
+}
+
+.hero-tag {
+  display: block;
+  margin-top: 14px;
+  font-size: 0.82em;
+  font-style: normal;
+  color: rgba(239, 230, 214, 0.62);
+}
+
+/* The stage: a narrator's line, set apart from the visitor's own stage notes */
+.stage-note.narrator {
+  max-width: 560px;
+  padding: 4px 18px;
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--ink);
+  opacity: 0.78;
+  border-top: 1px solid rgba(210, 162, 74, 0.35);
+  border-bottom: 1px solid rgba(210, 162, 74, 0.35);
+}
+
+/* Cut in: stop whoever is speaking */
+.beat-buttons button.cut-in {
+  border-color: var(--curtain);
+  color: var(--curtain);
+  animation: cut-in-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes cut-in-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 64, 79, 0); }
+  50% { box-shadow: 0 0 0 4px rgba(184, 64, 79, 0.18); }
+}
+
+/* An interrupted line ends on a dash — let it hang */
+.message.assistant p:has(+ .stage-note) { margin-bottom: 0; }
+
+.theme-toggle.fixed {
+  position: fixed;
+  top: 18px;
+  right: 74px;
+}
+
+html[data-theme-inline] .theme-toggle.fixed {
+  display: none;
+}
+
+.theme-toggle.inline {
+  position: static;
+  opacity: 0.85;
+  padding: 5px 10px 5px 7px;
+  background: rgba(15, 11, 13, 0.35);
+}
+
+.wizard-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Hide the director's notes when the reader wants the scene alone */
+.transcript.notes-hidden .director-note {
+  display: none;
+}
+
+.text-button.notes-toggle.off {
+  opacity: 0.55;
+}
+
+/* Patience: a fast stock; crimson when spent */
+.sandbox-inner-patience .sandbox-inner-bar-track i {
+  background: var(--gilt);
+}
+
+.sandbox-inner-patience.spent .sandbox-inner-bar-track i {
+  background: var(--curtain);
+}
+
+/* The notes toggle stays reachable at every width */
+@media (max-width: 760px) {
+  .encounter-header .text-button.notes-toggle {
+    display: inline-block;
+  }
+}
+
+.notes-inline {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.notes-inline:hover {
+  color: var(--curtain);
+}

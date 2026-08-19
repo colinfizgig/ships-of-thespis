@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-19T16:09:37.908Z",
+  "updatedAt": "2026-08-19T16:09:37.908Z",
+  "sceneNote": "The heat of the day is stifling, yet he seems untouched by it.",
+  "openingBeat": "He looks through you as if you are a mere ripple on the water, his voice possessing a crystalline, unsettling stillness.",
+  "description": "Confront a hollowed, chillingly detached version of the seeker who has successfully emptied himself of all humanity.",
+  "id": "the-shattered-ascetic",
+  "name": "The Ghost of the Samana",
+  "values": {
+    "ascetic_rigor": 100,
+    "kamala_fate": true
+  }
+}

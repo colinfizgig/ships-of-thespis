@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-18T21:41:22.933Z",
+  "updatedAt": "2026-08-18T21:41:22.933Z",
+  "sceneNote": "The air is thick with the smell of sweat and cheap ink.",
+  "openingBeat": "Elias speaks in blunt, jagged bursts, his eyes scanning the shadows for threats more real than ghosts.",
+  "description": "A visceral encounter with a writer stripped of all ornament, driven by primal survival.",
+  "id": "the-blood-and-iron-drifter",
+  "name": "The Blood and Iron Drifter",
+  "values": {
+    "literary_influence": "smith_pulp",
+    "writing_style_complexity": 0
+  }
+}

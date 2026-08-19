@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-17T20:44:07.430Z",
+  "updatedAt": "2026-08-17T20:44:07.430Z",
+  "sceneNote": "The room is filled with the scent of expensive oils and the quiet rustle of fine silks.",
+  "openingBeat": "With a flourish of practiced grace, Marcus welcomes you, his words polished to a brilliant, ornamental sheen that masks the simpler truths beneath.",
+  "description": "Witness the splendor of a Roman Golden Age through a master of eloquence.",
+  "id": "the-silver-tongued-monarch",
+  "name": "The Gilded Rhetorician",
+  "values": {
+    "rhetoric_vs_philosophy": 90,
+    "imperial_finances_status": true
+  }
+}

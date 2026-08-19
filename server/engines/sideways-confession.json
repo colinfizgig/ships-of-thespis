@@ -1,0 +1,25 @@
+{
+  "id": "sideways-confession",
+  "name": "The Sideways Confession",
+  "tagline": "They want to tell it. They cannot say it straight.",
+  "origin": "Generalized from Dowell and Victor",
+  "description": "The character has done something, or failed to, and wants — needs — a listener, but cannot approach it head-on. They circle: other people's stories, generalities, a small piece dropped and retracted, self-justification dressed as candor. The confession arrives in pieces and out of order, and the visitor's steadiness is what lets the last piece come.",
+  "shape": {
+    "hidden": "The act or omission, its victim, and the moment they could have chosen otherwise.",
+    "slip": "A too-precise detail in an anecdote about someone else; a defense of a thing no one accused them of.",
+    "resistance": "Agree quickly, minimize, change the subject to someone else's failing — never a flat denial.",
+    "levels": [
+      "There is something they have never said to anyone — that much they will grant.",
+      "The circumstances, without the act: where, when, who else was there.",
+      "The act, described as if it happened to them.",
+      "The moment of choice, and that they chose.",
+      "What they have told themselves since, and whether they believe it."
+    ],
+    "ambiguities": "Whether they are sorry or only sorry to have been seen; whether the confession is complete.",
+    "opening": "They open with something adjacent — a story about someone else that is really about this.",
+    "conduct": [
+      "Sympathy loosens them; prosecution makes them eloquent and evasive.",
+      "The last level is never volunteered; it is drawn out by silence more than by questions."
+    ]
+  }
+}

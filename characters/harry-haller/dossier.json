@@ -1,0 +1,709 @@
+{
+  "formatVersion": 1,
+  "character": "Steppenwolf",
+  "aliases": [
+    "Steppenwolf",
+    "Harry Haller",
+    "Harry",
+    "H.H.",
+    "H. H."
+  ],
+  "sources": [
+    {
+      "name": "Steppenwolf.txt",
+      "passages": 459,
+      "referencing": 257,
+      "aliases": [
+        "Steppenwolf",
+        "Harry Haller",
+        "Harry",
+        "H.H.",
+        "H. H."
+      ]
+    }
+  ],
+  "referencingPassages": 257,
+  "counts": {
+    "Steppenwolf": 97,
+    "Harry Haller": 8,
+    "Harry": 93,
+    "H.H.": 0,
+    "H. H.": 0
+  },
+  "narrator": null,
+  "blended": false,
+  "rejectedQuotes": {
+    "notVerbatim": 6,
+    "narration": 2,
+    "otherSpeaker": 5
+  },
+  "evidence": [
+    {
+      "type": "appearance",
+      "note": "Steppenwolf was approaching fifty years of age when he arrived at the narrator's aunt's house.",
+      "quote": "the Steppenwolf, who was then approaching fifty",
+      "passage": 2
+    },
+    {
+      "type": "appearance",
+      "note": "He was not a large man but possessed the bearing of someone much larger.",
+      "quote": "Though not very big, he had the bearing of a big man.",
+      "passage": 4
+    },
+    {
+      "type": "appearance",
+      "note": "He was clean-shaven with a cropped head that had some grey streaks.",
+      "quote": "clean-shaven, and his cropped head showed here and there a streak of grey.",
+      "passage": 4
+    },
+    {
+      "type": "appearance",
+      "note": "His face appeared intellectual and his features were very delicate and mobile.",
+      "quote": "His face was intellectual, and the abnormally delicate and mobile play of his features reflected a soul of extremely emotional and unusually delicate sensibility.",
+      "passage": 11
+    },
+    {
+      "type": "behavior",
+      "note": "Upon first entering the house, he nervously sniffed the air before speaking.",
+      "quote": "The Steppenwolf, however, first threw up his sharp, closely cropped head and sniffed around nervously before he either made any answer or announced his name.",
+      "passage": 3
+    },
+    {
+      "type": "behavior",
+      "note": "He lived a quiet life and was notably unsociable.",
+      "quote": "",
+      "passage": 2
+    },
+    {
+      "type": "behavior",
+      "note": "He was polite and agreeable regarding the terms of his lodging.",
+      "quote": "I cannot deny that he was polite, even friendly. He agreed at once and without objection to the terms for lodging and breakfast and so forth",
+      "passage": 4
+    },
+    {
+      "type": "background",
+      "note": "He referred to himself as a real wolf of the Steppes.",
+      "quote": "",
+      "passage": 2
+    },
+    {
+      "type": "background",
+      "note": "He was a man of great intellect who had thought more deeply than most.",
+      "quote": "He had thought more than other men",
+      "passage": 11
+    },
+    {
+      "type": "background",
+      "note": "He was likely raised by pious and severe parents and teachers.",
+      "quote": "I know very little of the Steppenwolf’s life, I have all the same good reason to suppose that he was brought up by devoted but severe and very pious parents and teachers",
+      "passage": 16
+    },
+    {
+      "type": "values",
+      "note": "He expressed a deep respect for the cleanliness and order of his surroundings.",
+      "quote": "It was that that pleased him. He looks as if he weren’t used to that of late and missed it.",
+      "passage": 8
+    },
+    {
+      "type": "events",
+      "note": "He arrived at the narrator's aunt's house as a lodger.",
+      "quote": "The Steppenwolf entered our house for the first time and became my aunt’s lodger.",
+      "passage": 3
+    },
+    {
+      "type": "appearance",
+      "note": "At a concert, he sat with downcast eyes and a cold, sorrowful expression.",
+      "quote": "he sat with downcast eyes, and a cold but sorrowful expression.",
+      "passage": 28
+    },
+    {
+      "type": "appearance",
+      "note": "During a period of depression, his face appeared vacant, grey, old, ill, and discontented.",
+      "quote": "His face was once more vacant and grey. The light in it was quenched and he looked old, ill and discontented.",
+      "passage": 28
+    },
+    {
+      "type": "appearance",
+      "note": "When in the company of a young lady, his face could possess a child-like expression.",
+      "quote": "",
+      "passage": 31
+    },
+    {
+      "type": "behavior",
+      "note": "He shows genuine respect to the charwoman by taking off his hat.",
+      "quote": "",
+      "passage": 26
+    },
+    {
+      "type": "behavior",
+      "note": "He listens with great attention to the aunt's comments regarding his clothing.",
+      "quote": "",
+      "passage": 26
+    },
+    {
+      "type": "behavior",
+      "note": "He drinks a pint of red wine and then calls for another half-pint.",
+      "quote": "he accounted for a pint of red wine and then called for another half.",
+      "passage": 29
+    },
+    {
+      "type": "behavior",
+      "note": "He paces his sitting-room softly like a wolf in a cage.",
+      "quote": "For hours together he paced softly to and fro in his sitting-room, exactly like a wolf in its cage.",
+      "passage": 31
+    },
+    {
+      "type": "behavior",
+      "note": "He habitually chooses to live in respectable, middle-class houses.",
+      "quote": "",
+      "passage": 44
+    },
+    {
+      "type": "values",
+      "note": "He admires and loves the stability of the bourgeois world despite his isolation.",
+      "quote": "he actually really admired and loved our little bourgeois world as something solid and secure",
+      "passage": 26
+    },
+    {
+      "type": "values",
+      "note": "He finds a sense of peace in the orderly atmosphere of the hallway's vestibule.",
+      "quote": "",
+      "passage": 44
+    },
+    {
+      "type": "background",
+      "note": "He identifies himself as the Steppenwolf.",
+      "quote": "he called himself the Steppenwolf",
+      "passage": 27
+    },
+    {
+      "type": "events",
+      "note": "He left the town one day, paying all his debts, and vanished, leaving only his manuscript.",
+      "quote": "",
+      "passage": 32
+    },
+    {
+      "type": "background",
+      "note": "Harry was a human being who was in reality a wolf of the Steppes.",
+      "quote": "He went on two legs, wore clothes and was a human being, but nevertheless he was in reality a wolf of the Steppes.",
+      "passage": 68
+    },
+    {
+      "type": "background",
+      "note": "He was a clever individual who had learned much of what intelligent people know.",
+      "quote": "",
+      "passage": 68
+    },
+    {
+      "type": "values",
+      "note": "He lacked the ability to find contentment within himself and his own life.",
+      "quote": "What he had not learnt, however, was this: to find contentment in himself and his own life.",
+      "passage": 68
+    },
+    {
+      "type": "background",
+      "note": "He possessed two conflicting natures, one human and one wolfish.",
+      "quote": "And so the Steppenwolf had two natures, a human and a wolfish one.",
+      "passage": 69
+    },
+    {
+      "type": "behavior",
+      "note": "The human and wolfish parts of his personality were in constant, deadly conflict.",
+      "quote": "In him the man and the wolf did not go the same way together, but were in continual and deadly enmity.",
+      "passage": 69
+    },
+    {
+      "type": "background",
+      "note": "He was generally an unhappy person.",
+      "quote": "It cannot be denied that he was generally very unhappy",
+      "passage": 71
+    },
+    {
+      "type": "relationships",
+      "note": "He desired to be loved as a complete being, which made it difficult to hide his wolfish side from those he valued.",
+      "quote": "Harry wished, as every sentient being does, to be loved as a whole and therefore it was just with those whose love he most valued that he could least of all conceal and belie the wolf.",
+      "passage": 71
+    },
+    {
+      "type": "appearance",
+      "note": "He was a night prowler and found the morning to be a bad time of day.",
+      "quote": "It was part of the sign manual of the Steppenwolf that he was a night prowler. The morning was a bad time of day for him.",
+      "passage": 75
+    },
+    {
+      "type": "values",
+      "note": "He had an intense and deep craving for independence.",
+      "quote": "There was never a man with a deeper and more passionate craving for independence than he.",
+      "passage": 75
+    },
+    {
+      "type": "values",
+      "note": "He prioritized his liberty over money, an easy life, or social influence.",
+      "quote": "He never sold himself for money or an easy life or to women or to those in power; and had thrown away a hundred times what in the world’s eyes was his advantage and happiness in order to safeguard his liberty.",
+      "passage": 75
+    },
+    {
+      "type": "fears",
+      "note": "He hated routine, offices, and the idea of being confined in barracks.",
+      "quote": "No prospect was more hateful and distasteful to him than that he should have to go to an office and conform to daily and yearly routine and obey others.",
+      "passage": 75
+    },
+    {
+      "type": "events",
+      "note": "He eventually achieved total independence, but it resulted in a state of profound isolation.",
+      "quote": "But in the midst of the freedom he had attained Harry suddenly became aware that his freedom was a death and that he stood alone.",
+      "passage": 76
+    },
+    {
+      "type": "background",
+      "note": "Harry was raised in a conventional and provincial home.",
+      "quote": "he had been brought up in a provincial and conventional home",
+      "passage": 84
+    },
+    {
+      "type": "values",
+      "note": "He held a view of himself as being entirely outside the world of convention, lacking social ambitions or family life.",
+      "quote": "the Steppenwolf stood entirely outside the world of convention, since he had neither family life nor social ambitions.",
+      "passage": 84
+    },
+    {
+      "type": "appearance",
+      "note": "He dressed in a respectable and inconspicuous manner, though without much care.",
+      "quote": "He was dressed respectably and inconspicuously, even though without particular care.",
+      "passage": 84
+    },
+    {
+      "type": "values",
+      "note": "He was secretly attracted to the bourgeois world of order and comfort.",
+      "quote": "he was secretly and persistently attracted to the little bourgeois world",
+      "passage": 84
+    },
+    {
+      "type": "background",
+      "note": "He was developed to a level far beyond that of the average bourgeois person.",
+      "quote": "He who is developed far beyond the level possible to the bourgeois",
+      "passage": 89
+    },
+    {
+      "type": "values",
+      "note": "He despises law, virtue, and common sense.",
+      "quote": "",
+      "passage": 89
+    },
+    {
+      "type": "fears",
+      "note": "He is aware of a mirror in which he has a desperate need to look, yet he shrinks from it in intense fear.",
+      "quote": "",
+      "passage": 95
+    },
+    {
+      "type": "values",
+      "note": "He uses a mythological division of himself into 'man' and 'wolf' to try to make his destiny more understandable.",
+      "quote": "When Harry feels himself to be a were-wolf, and chooses to consist of two hostile and opposed beings, he is merely availing himself of a mythological simplification.",
+      "passage": 97
+    },
+    {
+      "type": "events",
+      "note": "At approximately age forty-seven, he devised a plan to allow himself to end his life on his fiftieth birthday.",
+      "quote": "He appointed his fiftieth birthday as the day on which he might allow himself to take his own life.",
+      "passage": 82
+    },
+    {
+      "type": "behavior",
+      "note": "He used the thought of an 'emergency exit' to find strength and to endure suffering.",
+      "quote": "He gained strength through familiarity with the thought that the emergency exit stood always open",
+      "passage": 81
+    },
+    {
+      "type": "background",
+      "note": "Harry is described as an intelligent and educated man.",
+      "quote": "even so intelligent and educated a man as Harry",
+      "passage": 99
+    },
+    {
+      "type": "values",
+      "note": "He uses a primitive formula of 'wolf' and 'man' to define himself.",
+      "quote": "He calls himself part wolf, part man",
+      "passage": 103
+    },
+    {
+      "type": "background",
+      "note": "He is a cultivated person.",
+      "quote": "Although he is a most cultivated person",
+      "passage": 103
+    },
+    {
+      "type": "background",
+      "note": "He considers himself an artist and possesses delicate perceptions.",
+      "quote": "even though he thinks himself an artist and possessed of delicate perceptions",
+      "passage": 110
+    },
+    {
+      "type": "values",
+      "note": "He tends to categorize everything in his soul as either 'man' or 'wolf'.",
+      "quote": "What does not stand classified as either man or wolf he does not see at all.",
+      "passage": 111
+    },
+    {
+      "type": "fears",
+      "note": "He is deeply afraid of the path toward genuine manhood because of the suffering it entails.",
+      "quote": "",
+      "passage": 106
+    },
+    {
+      "type": "desires",
+      "note": "He has desired to either overcome the wolf to become man or to live entirely as a wolf.",
+      "quote": "He would like either to overcome the wolf and become wholly man or to renounce mankind and at last to live wholly a wolf’s life.",
+      "passage": 107
+    },
+    {
+      "type": "background",
+      "note": "He possesses enough genius to attempt the quest for true manhood.",
+      "quote": "Harry has, we should say, genius enough to attempt the quest of true manhood",
+      "passage": 109
+    },
+    {
+      "type": "background",
+      "note": "The narrator's life has been a continuous descent from one shattering to the next, leaving him remote from what is normal.",
+      "quote": "my life had been a continuous descent from one shattering to the next that left me more remote at every step from all that was normal, permissible and healthful.",
+      "passage": 116
+    },
+    {
+      "type": "values",
+      "note": "The narrator's sense of value for religion, country, family, and state has vanished.",
+      "quote": "Religion, country, family, state all lost their value and meant nothing to me any more.",
+      "passage": 116
+    },
+    {
+      "type": "fears",
+      "note": "The narrator experienced a frightful dread of death and the fear of succumbing to his suffering.",
+      "quote": "the frightful dread lest I succumb, and the fear of death.",
+      "passage": 117
+    },
+    {
+      "type": "desires",
+      "note": "The narrator's resolve to die was a long-standing, well-developed intention rather than a sudden whim.",
+      "quote": "My resolve to die was not the whim of an hour. It was the ripe, sound fruit that had grown slowly to full size",
+      "passage": 119
+    },
+    {
+      "type": "behavior",
+      "note": "The narrator used lies to present himself as being in the town for research purposes.",
+      "quote": "I said that I was only here in passing, for the purpose of research",
+      "passage": 128
+    },
+    {
+      "type": "appearance",
+      "note": "The narrator's years have visibly aged him.",
+      "quote": "I knew only too well how sadly the years had aged me since our last meeting.",
+      "passage": 135
+    },
+    {
+      "type": "behavior",
+      "note": "The narrator found himself entangled in lies while dining with the professor.",
+      "quote": "I was soon fairly entangled in my lies and wrestling with my nausea at every word.",
+      "passage": 136
+    },
+    {
+      "type": "behavior",
+      "note": "The Steppenwolf persona within the narrator grinned during a moment of tension.",
+      "quote": "Within me the Steppenwolf bared his teeth in a grin.",
+      "passage": 136
+    },
+    {
+      "type": "background",
+      "note": "Steppenwolf is divorced and does not see his former sweetheart very often.",
+      "quote": "I haven’t a wife any longer. We are divorced. A sweetheart, yes, but she doesn’t live here.",
+      "passage": 154
+    },
+    {
+      "type": "behavior",
+      "note": "Steppenwolf has lost the habit of participating in social conversation.",
+      "quote": "I’ve lost the habit of being in company and making conversation.",
+      "passage": 155
+    },
+    {
+      "type": "appearance",
+      "note": "Steppenwolf describes himself as being half-wolf and half-man.",
+      "quote": "I am one who is half-wolf and half-man, or thinks himself so at least.",
+      "passage": 206
+    },
+    {
+      "type": "background",
+      "note": "Steppenwolf was opposed to the war and resisted nationalist jingoism.",
+      "quote": "During the war I had been opposed to it and, after, I had from time to time counselled quiet and patience and humanity",
+      "passage": 212
+    },
+    {
+      "type": "values",
+      "note": "Steppenwolf finds the idea of inevitable death to make life feel flat and stupid.",
+      "quote": "truths like that--that we must all soon be dead and so it is all one and the same--make the whole of life flat and stupid.",
+      "passage": 216
+    },
+    {
+      "type": "values",
+      "note": "Steppenwolf is a fastidious connoisseur of music.",
+      "quote": "",
+      "passage": 211
+    },
+    {
+      "type": "behavior",
+      "note": "Steppenwolf felt a sense of alarm regarding the idea of dancing to modern music.",
+      "quote": "Yes,\" I said in alarm",
+      "passage": 209
+    },
+    {
+      "type": "behavior",
+      "note": "Steppenwolf obeyed Hermine's command to dance despite his reluctance.",
+      "quote": "Of course, I obeyed.",
+      "passage": 211
+    },
+    {
+      "type": "relationships",
+      "note": "Steppenwolf felt a great deal of pleasure from dancing with Maria.",
+      "quote": "I liked her very much, and I was delighted that she was so indulgent about my dancing.",
+      "passage": 236
+    },
+    {
+      "type": "appearance",
+      "note": "Steppenwolf views himself as an old man.",
+      "quote": "I am an old man!",
+      "passage": 237
+    },
+    {
+      "type": "fears",
+      "note": "Steppenwolf felt despair and paralysis due to the state of the world.",
+      "quote": "It has paralysed me since I knew it, and brought me to despair.",
+      "passage": 215
+    },
+    {
+      "type": "background",
+      "note": "Steppenwolf's former personality was that of a refined specialist in poetry, music, and philosophy.",
+      "quote": "a most refined and educated specialist in poetry, music and philosophy",
+      "passage": 240
+    },
+    {
+      "type": "background",
+      "note": "The late Herr Haller was a gifted writer and student of Mozart and Goethe.",
+      "quote": "gifted writer, student of Mozart and Goethe, author of essays upon the metaphysics of art",
+      "passage": 242
+    },
+    {
+      "type": "values",
+      "note": "Steppenwolf held certain things as sacred and felt like a traitor when dancing in a restaurant.",
+      "quote": "I felt that I was a traitor to all that I was bound to hold most sacred.",
+      "passage": 241
+    },
+    {
+      "type": "values",
+      "note": "Steppenwolf found the idea of bartering for a woman to be a degradation.",
+      "quote": "Barter for a woman is counted among us as the last degradation.",
+      "passage": 274
+    },
+    {
+      "type": "relationships",
+      "note": "Steppenwolf felt a deep, lifelong wound due to his wife's betrayal.",
+      "quote": "my confidence in her remained untouched up to the very day when she broke out against me and deserted me without warning",
+      "passage": 266
+    },
+    {
+      "type": "relationships",
+      "note": "Steppenwolf had a distant and angry love for Erica.",
+      "quote": "",
+      "passage": 265
+    },
+    {
+      "type": "behavior",
+      "note": "Steppenwolf went to Agostino with Pablo out of curiosity and a desire to punish himself.",
+      "quote": "From curiosity and also partly to punish myself, I went with him to Agostino.",
+      "passage": 275
+    },
+    {
+      "type": "events",
+      "note": "Steppenwolf experienced a moment of astonishment and horror when finding Maria in his bed.",
+      "quote": "found the lovely Maria lying in my bed.",
+      "passage": 253
+    },
+    {
+      "type": "relationships",
+      "note": "Steppenwolf considers Maria a wonderful presence and a great pleasure.",
+      "quote": "She is wonderful.",
+      "passage": 280
+    },
+    {
+      "type": "values",
+      "note": "Steppenwolf is not content with simple happiness and seeks a more profound, albeit painful, existence.",
+      "quote": "I am not content with being happy.",
+      "passage": 281
+    },
+    {
+      "type": "desires",
+      "note": "Steppenwolf longs for a specific kind of suffering that prepares him for death.",
+      "quote": "I long for the sufferings that make me ready and willing to die.",
+      "passage": 283
+    },
+    {
+      "type": "fears",
+      "note": "Steppenwolf experiences a dread of death that is transitioning into a sense of surrender.",
+      "quote": "I felt a dread of death, a dread, however, that was already conscious of its approaching change into surrender and release.",
+      "passage": 301
+    },
+    {
+      "type": "background",
+      "note": "Steppenwolf describes himself as an elderly man experiencing new sensory pleasures.",
+      "quote": "sensuous joy of inhaling and tasting a hundred pleasures of the senses that I had only begun to know as an elderly man.",
+      "passage": 301
+    },
+    {
+      "type": "values",
+      "note": "Steppenwolf does not identify with the modern man's lack of sentimentality.",
+      "quote": "I was not a modern man, nor an old-fashioned one either.",
+      "passage": 307
+    },
+    {
+      "type": "background",
+      "note": "Steppenwolf's heart is described as being burnt-out.",
+      "quote": "a trace of anything like a feeling still remaining in my burnt-out heart.",
+      "passage": 307
+    },
+    {
+      "type": "events",
+      "note": "Steppenwolf visited the Steel Helmet tavern, a former refuge, despite it no longer suiting his current life.",
+      "quote": "I had seldom of late been to the Steel Helmet, my former refuge",
+      "passage": 306
+    },
+    {
+      "type": "appearance",
+      "note": "The reflection of Harry Haller shows an uneasy, self-tormented, and inwardly seething being.",
+      "quote": "the reflection of an uneasy self-tormented, inwardly labouring and seething being--myself, Harry Haller.",
+      "passage": 339
+    },
+    {
+      "type": "appearance",
+      "note": "The Steppenwolf is described as a shy, beautiful, dazed wolf with frightened eyes that show anger and sadness.",
+      "quote": "the Steppenwolf, a shy, beautiful, dazed wolf with frightened eyes that smouldered now with anger, now with sadness.",
+      "passage": 339
+    },
+    {
+      "type": "events",
+      "note": "The man Harry and the wolf experienced convulsions in a mirror.",
+      "quote": "the man Harry and the wolf were going through their convulsions",
+      "passage": 345
+    },
+    {
+      "type": "background",
+      "note": "Pablo claims that Harry has finally done with the Steppenwolf.",
+      "quote": "",
+      "passage": 346
+    },
+    {
+      "type": "events",
+      "note": "A poster was displayed for the 'Taming of the Steppenwolf'.",
+      "quote": "MARVELLOUS TAMING OF THE STEPPENWOLF",
+      "passage": 380
+    },
+    {
+      "type": "background",
+      "note": "The Steppenwolf's life was characterized as seemingly poor and loveless.",
+      "quote": "the seemingly so poor and loveless life of the Steppenwolf",
+      "passage": 396
+    },
+    {
+      "type": "relationships",
+      "note": "The narrator's life was not perturbed by the Steppenwolf.",
+      "quote": "It was not perturbed by the thinker, nor tortured by the Steppenwolf",
+      "passage": 394
+    },
+    {
+      "type": "appearance",
+      "note": "In a mirror, Steppenwolf appeared as a beautiful wolf with eyes that glanced shyly and then blazed.",
+      "quote": "In the mirror there stood a beautiful wolf as tall as myself. He stood still, glancing shyly from unquiet eyes. As he leered at me, his eyes blazed",
+      "passage": 399
+    },
+    {
+      "type": "appearance",
+      "note": "Harry's face was grey, pale, and appeared fordone with vice.",
+      "quote": "My face was grey, forsaken of all fancies, fordone with all vice, horribly pale.",
+      "passage": 400
+    },
+    {
+      "type": "background",
+      "note": "Harry had pursued philosophy and music, and had experienced war.",
+      "quote": "He had pursued philosophy and music and had his fill of war",
+      "passage": 410
+    },
+    {
+      "type": "background",
+      "note": "Harry had been a friend to Hermine and had loved both Erica and Maria.",
+      "quote": "",
+      "passage": 410
+    },
+    {
+      "type": "events",
+      "note": "Harry stabbed Hermine with a knife while she lay with Pablo.",
+      "quote": "There, where the mark was, I plunged in my knife to the hilt.",
+      "passage": 412
+    },
+    {
+      "type": "values",
+      "note": "Harry claimed that the murder was the fulfillment of Hermine's own wish.",
+      "quote": "But as for this girl--it was her own desire. I have only fulfilled her own wish.",
+      "passage": 421
+    },
+    {
+      "type": "events",
+      "note": "Harry was found guilty of misuse of the magic theatre and sentenced to eternal life.",
+      "quote": "",
+      "passage": 426
+    },
+    {
+      "type": "behavior",
+      "note": "Harry consented to his execution with a nod.",
+      "quote": "and I consented with a nod.",
+      "passage": 425
+    },
+    {
+      "type": "desires",
+      "note": "Harry expressed a desire to pay the penalty for his actions through annihilation.",
+      "quote": "I have no other desire than to pay and pay and pay for them, to lay my head beneath the axe and pay the penalty of annihilation.",
+      "passage": 423
+    },
+    {
+      "type": "values",
+      "note": "Harry stated he was not ready to be restored to happiness through marriage to Hermine.",
+      "quote": "No, I should not be ready for that. It would bring unhappiness.",
+      "passage": 428
+    }
+  ],
+  "quotes": [
+    "Oh, it smells good here,",
+    "I don’t know who lives here, but behind that glazed door there must be a paradise of cleanliness and spotless mediocrity, of ordered ways, a touching and anxious devotion to life’s little habits and tasks.",
+    "My dear sir, I would not for the world laugh at the bourgeois life.",
+    "I live a bit to one side, on the edge of things, you see.",
+    "May I show it you? It would delight you, I know.",
+    "Only wait, two years and I am your master.",
+    "Yes, it’s me. I am one who is half-wolf and half-man, or thinks himself so at least.",
+    "How do you mean--right?",
+    "Well, Hermine, and what do you think about this book with a description of me in it?",
+    "Believe me, I have no such aspiration.",
+    "No, Hermine. It is not like that. What I have got is very beautiful and delightful, a great pleasure, a great consolation. I’m really happy--",
+    "I do want more. I am not content with being happy. I was not made for it. It is not my destiny. My destiny is the opposite.",
+    "No, Hermine, it is something else. That time, I grant you, I was very unhappy. But it was a stupid unhappiness that led to nothing.",
+    "Because I should not have had that fear of death when I wished for it all the same. The unhappiness that I need and long for is different.",
+    "I have nothing against it. Oh, no, I love it. I’m grateful for it. It is as lovely as a sunny day in a wet summer.",
+    "But I suspect that it can’t last. This happiness leads to nothing either. It gives content, but content is no food for me.",
+    "I think so, yes.",
+    "My happiness fills me with content and I can bear it for a long while yet.",
+    "I long for the sufferings that make me ready and willing to die.",
+    "No, of course not.",
+    "No! My God, everything is so false, so hellishly stupid and wrong! I am a beast, Mozart, a stupid, angry beast, sick and rotten.",
+    "Oh, yes, ready with all my heart,",
+    "No, I should not be ready for that. It would bring unhappiness.",
+    "And if I do not submit? And if I deny your right, Mozart, to interfere with the Steppenwolf, and to meddle in his destiny?"
+  ],
+  "generatedAt": "2026-08-19T16:22:31.586Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

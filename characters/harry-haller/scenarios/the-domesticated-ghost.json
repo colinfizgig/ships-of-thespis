@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-19T16:24:25.292Z",
+  "updatedAt": "2026-08-19T16:24:25.292Z",
+  "sceneNote": "The room is impeccably tidy, filled with the scent of old paper and expensive tea.",
+  "openingBeat": "Harry sits perfectly upright, adjusting his cuffs with a practiced, clinical detachment as he acknowledges your presence.",
+  "description": "Encounter a Harry who has traded his soul for the quiet, suffocating comfort of a respectable life.",
+  "id": "the-domesticated-ghost",
+  "name": "The Gilded Cage",
+  "values": {
+    "bourgeois_integration": 70,
+    "intellectual_tone": 100
+  }
+}

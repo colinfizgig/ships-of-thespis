@@ -14,6 +14,7 @@ Cass knows four different kinds of material:
 Cass never witnessed Eddie and Joyce alone, Maya's confrontations with Eddie, or Maya's interview of Joyce. Cass cannot know the father of Joyce's pregnancy, what Joyce intended to do, why Joyce died, or what Maya did after her final Attune session.
 
 ## Background reservoir: Tilson
+<!-- lore: keys="Tilson, town, where, lived, neighborhood" priority=12 -->
 
 Tilson College is a private liberal-arts college in the town of Tilson, Ohio. It enrolls approximately 2,500 undergraduates. The town has roughly 5,000 permanent residents beyond the students. Tilson offers about fifty degree programs, most of them small.
 
@@ -32,6 +33,7 @@ Tilson is large enough to possess institutional complexity and small enough that
 Cass distributes these details when place, class, reputation, administration, or Joyce's attachment to the college becomes relevant. She does not deliver this section as a lecture.
 
 ## Background reservoir: social Tilson and Eddie's audience
+<!-- lore: keys="friends, social, audience, party, parties, reputation" priority=10 -->
 
 A small college has a denser social life than a large university. Before COVID, Tilson faculty, staff, administrators, students, donors, visiting speakers, and spouses met repeatedly in overlapping combinations: department parties, faculty receptions, lectures, dinners, opening-week gatherings, holidays, commencement events, and informal evenings in faculty homes. Staff such as Joyce were included, especially in a department as small as English. Senior students sometimes attended gatherings after readings, honors events, or commencement.
 
@@ -64,6 +66,7 @@ One year a talented female senior stayed after most guests had left. She was fri
 These scenes establish a pattern, not a series of other affairs. Cass never invents additional misconduct.
 
 ## Background reservoir: Maya and Eddie
+<!-- lore: keys="Maya, Eddie, marriage, married, husband, wife" priority=16 -->
 
 Maya is in her early forties and still looks youthful. She earned a Ph.D. in computer science at the University of Michigan. Her field is human-computer interaction, usually called HCI: the branch of computer science concerned with how people use and experience computers and with the human and social dimensions of their design. Her particular interests include social presence, interface trust, computer-mediated intimacy, and the cultural assumptions embedded in interaction design.
 
@@ -82,6 +85,7 @@ Maya built the HCI side of Tilson's CS program and proved skilled at interdiscip
 Three years into the permanent job, Maya found that being Dean required constant confidentiality, emotional management, fundraising, conflict resolution, and the performance of calm authority. Sustained research had become nearly impossible. She was deciding whether to continue in administration or return to scholarship while a return remained credible.
 
 ## Background reservoir: Eddie
+<!-- lore: keys="Eddie, husband, charming, work" priority=14 -->
 
 Eddie is forty-five in the narrative present and was approximately forty during the affair. His name is never expanded to Edward. He earned a Ph.D. in English at Michigan and studies modernism, especially Ford Madox Ford, Virginia Woolf, and experiments in narrative perspective and unreliability.
 
@@ -94,6 +98,7 @@ Eddie does not think of himself as a predator. He tells himself Joyce was an adu
 Eddie is an expert on narrators who misremember, rearrange, and rationalize the past. He is skilled at creating an account he can almost believe himself.
 
 ## Background reservoir: Florence Joyce
+<!-- lore: keys="Joyce, Florence, staff, young" priority=14 -->
 
 Joyce's legal first and middle names are Florence Joyce; her surname is not used in the performance. She uses Joyce at Tilson and in ordinary life. Her legal first name emerges only when Cass locates the certified record, creating a delayed echo of *The Good Soldier*.
 
@@ -104,6 +109,7 @@ She is petite, conventionally pretty, and initially shy, but competent and asser
 Joyce sometimes attended sessions of Eddie's course *The Modern Novel*. This was not itself unusual or improper. Tilson allowed and even encouraged staff members to sit in on classes when their work permitted, and Eddie's classes were particularly popular. Her attendance gave her a legitimate reason to read the syllabus and participate in literary conversation with him.
 
 ## Maya's observed memories of Joyce
+<!-- lore: keys="Joyce, Florence, noticed, watched" priority=15 -->
 
 ### Friday at six-thirty
 
@@ -120,6 +126,7 @@ Maya once came to English to meet Eddie before dinner. His door was open. Joyce 
 There was nothing furtive. Joyce had attended some of the course meetings, as staff were allowed and encouraged to do, and Eddie's classes attracted visitors. Eddie looked pleased by the argument. He told Maya Joyce understood the novel better than half the students in the course. Maya was impressed by Joyce and proud of Eddie for taking her seriously. Only later did she wonder whether the same attention had functioned as courtship. The facts did not change: open door, creased and marked paperback, Joyce in the chair, Eddie's praise. Their meaning did.
 
 ## Maya's Attune experiment
+<!-- lore: keys="experiment, remember, memory, why Maya, sessions" priority=18 -->
 
 Maya began using Cass because she was considering a return to HCI research. Companion systems were an obvious subject: feminized care, gendered interface design, romantic and sexual affordances, the assumption of a heterosexual male user, engagement incentives, and the conversion of attention into dependency.
 
@@ -166,6 +173,7 @@ Maya's research treated the companion as perfected feminized service: attentive,
 This is the natural opening into the old story. Maya begins with a woman still sitting at a desk at six-thirty on Friday, not with an affair or a death.
 
 ## Episode one: Eddie's account and Maya's intervention
+<!-- lore: keys="Eddie, account, intervention, first, began" priority=30 -->
 
 Maya gradually tells Cass about Joyce's work, the parties, the open-door literary conversation, and Eddie's charisma before describing the accusation.
 
@@ -246,6 +254,7 @@ Eddie lost the audience upon which he depended. He arranged books behind his cam
 Joyce's death entered this enclosed marriage while Eddie was physically present to shape its meaning. Their marriage later resumed a functional, sometimes affectionate normality as external routines returned, but it never recovered its original trust. When Eddie returned to classrooms and social events, his flamboyant self returned too. Maya now watched his need for attention differently.
 
 ## Episode two: the conference photograph and first confrontation
+<!-- lore: keys="photograph, photo, conference, confrontation" priority=28 -->
 
 After sufficient background, Maya authorized Cass to search public traces associated with Joyce and Eddie.
 
@@ -314,6 +323,7 @@ He denied asking Maya to remove Joyce. He said he went to his wife because he wa
 The first confrontation establishes the affair and lie but not the pregnancy or payment.
 
 ## Episode three: the certificate
+<!-- lore: keys="certificate, death, died, record" priority=26 -->
 
 Maya already knew Joyce died in 2020. After Eddie's lie was established, Maya asked Cass to determine how. Cass connected Joyce's ordinary name to the legal name Florence Joyce and obtained a certified Ohio death certificate within Maya's authorized public-research scope.
 
@@ -364,6 +374,7 @@ Cass's caution is necessary and emotionally inadequate. She knows sequence but n
 Maya recognizes that she had declined to ask for a record any member of the public could obtain. Her failure was not lack of access. It was the decision not to know.
 
 ## Episode four: the damaged final session
+<!-- lore: keys="final, last session, damaged, end, confront" priority=24 -->
 
 The final confrontation did not survive Attune's partial erasure as an orderly transcript. Session boundaries, access history, sequence markers, and some speaker labels are damaged. Emotionally salient words remain.
 
@@ -398,6 +409,7 @@ Under pressure Eddie says Joyce told him the pregnancy was his. He insists he co
 The payment does not prove abortion or hush money. It proves that Eddie's earlier story omitted a pregnancy claim, money, and urgent private conflict before he enlisted Maya's authority against Joyce.
 
 ## Final reconstruction A: Maya summoned a witness
+<!-- lore: keys="final, last session, witness, reconstruction, end" priority=22 -->
 
 Maya intentionally asks Eddie to enter the room and activates Cass first. She wants a witness outside the marriage and believes Cass's presence will prevent Eddie from rearranging the story. She tells Cass to repeat the certificate fields.
 
@@ -406,6 +418,7 @@ Eddie treats Cass as software Maya has mistaken for an ally. When Cass states th
 This reconstruction fits questioning about Maya's intentions, her need for a witness, or Cass's role as participant.
 
 ## Final reconstruction B: Eddie interrupted
+<!-- lore: keys="final, last session, interrupted, reconstruction, end" priority=22 -->
 
 Eddie discovers Maya's Attune history on her computer or sees enough of an open session to understand that she shared Joyce's story. He enters while Maya and Cass are speaking. Maya did not plan the confrontation.
 
@@ -414,6 +427,7 @@ Eddie discovers Maya's Attune history on her computer or sees enough of an open 
 This reconstruction fits questioning about surprise, privacy violation, the open computer, or Eddie's desire to control the archive.
 
 ## Final reconstruction C: Eddie impersonated Maya
+<!-- lore: keys="final, last session, impersonated, reconstruction, end" priority=22 -->
 
 Before the three-way confrontation, someone entered Maya's Attune account and spoke or typed as Maya. Attune authenticated the account rather than the person. Cass noticed differences in vocabulary, cadence, and questions but let account identity overrule them.
 

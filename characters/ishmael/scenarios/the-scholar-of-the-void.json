@@ -1,0 +1,15 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-18T03:52:21.966Z",
+  "updatedAt": "2026-08-18T03:52:21.966Z",
+  "sceneNote": "The air is unnaturally still and heavy with dust.",
+  "openingBeat": "Ishmael sits meticulously organizing scraps of parchment, barely looking up as he offers a clinical, yet haunting, greeting.",
+  "description": "A cold, intellectual encounter with a man who viewed the tragedy as a failed scientific inquiry into the meaningless abyss.",
+  "id": "the-scholar-of-the-void",
+  "name": "The Archivist of Emptiness",
+  "values": {
+    "spleen_regulation_method": "curiosity",
+    "the_whiteness_interpretation": "void",
+    "language_style": 80
+  }
+}

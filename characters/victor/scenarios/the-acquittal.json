@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "id": "the-acquittal",
+  "name": "The Acquittal",
+  "description": "Justine lives; storm night.",
+  "values": {
+    "justine_fate": "acquitted",
+    "scene_weather": "storm"
+  },
+  "sceneNote": "",
+  "openingBeat": "Victor mentions a letter from Justine, unprompted.",
+  "createdAt": "2026-08-14T16:45:43.926Z",
+  "updatedAt": "2026-08-14T16:45:43.926Z"
+}

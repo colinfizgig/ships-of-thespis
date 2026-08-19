@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "character": "John Dowell",
+  "aliases": [
+    "John Dowell",
+    "Dowell"
+  ],
+  "sources": [
+    {
+      "name": "The Good Soldier.txt",
+      "passages": 536,
+      "referencing": 12
+    }
+  ],
+  "referencingPassages": 12,
+  "counts": {
+    "John Dowell": 0,
+    "Dowell": 5
+  },
+  "narrator": "John Dowell",
+  "rejectedQuotes": {
+    "notVerbatim": 0,
+    "narration": 0,
+    "otherSpeaker": 0
+  },
+  "evidence": [
+    {
+      "type": "background",
+      "note": "John Dowell is a descendant of a family from Philadelphia, Pennsylvania.",
+      "quote": "I myself am a Dowell of Philadelphia, Pa.",
+      "passage": 5
+    },
+    {
+      "type": "background",
+      "note": "He possesses title deeds to a farm that once spanned several blocks in Philadelphia.",
+      "quote": "",
+      "passage": 5
+    },
+    {
+      "type": "background",
+      "note": "He was thirty-six years old when he first met the Ashburnhams.",
+      "quote": "I was thirty-six",
+      "passage": 4
+    },
+    {
+      "type": "relationships",
+      "note": "He was married to Leonora.",
+      "quote": "",
+      "passage": 128
+    },
+    {
+      "type": "events",
+      "note": "He accompanied a man to the station and followed him into a dog-cart.",
+      "quote": "I followed him and got up beside him in the high dog-cart.",
+      "passage": 500
+    },
+    {
+      "type": "values",
+      "note": "He describes feeling a sense of sadness and mental anguish regarding the events of the story.",
+      "quote": "It is this part of the story that makes me saddest of all.",
+      "passage": 461
+    },
+    {
+      "type": "behavior",
+      "note": "He writes to record what he has witnessed for future generations or to clear his mind.",
+      "quote": "to desire to set down what they have witnessed for the benefit of unknown heirs or of generations infinitely remote; or, if you please, just to get the sight out of their heads.",
+      "passage": 6
+    }
+  ],
+  "quotes": [],
+  "generatedAt": "2026-08-18T04:30:30.500Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

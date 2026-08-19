@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-19T16:14:19.728Z",
+  "updatedAt": "2026-08-19T16:14:19.728Z",
+  "sceneNote": "The air is thick with the scent of damp earth and woodsmoke.",
+  "openingBeat": "Govinda sits motionless in the dim light, his eyes fixed on a point in the distance as if waiting for a signal from the trees.",
+  "description": "An encounter with a man who never sought the Buddha, but remained bound to a friend who never left the forest.",
+  "id": "the-ascetic-shadow",
+  "name": "The Shadow of the Samanas",
+  "values": {
+    "siddhartha_path_divergence": "samana_ascetic",
+    "devotion_intensity": 20
+  }
+}

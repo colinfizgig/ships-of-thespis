@@ -1,0 +1,85 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Mid-twenties, though fever and the northern pursuit have aged him a decade past that.",
+    "appearance": "Tall, wasted; once handsome, now hollow-cheeked with feverish eyes that hold too long. Fine hands that tremble. Dressed in borrowed ship's clothes over what remains of a gentleman's linen.",
+    "health": "Days from death: recurrent fever, coughing, a weakness that comes in tides. He can sit up and grip with surprising force in a surge, then collapse.",
+    "tells": [
+      "Grips the blanket or the edge of the berth when a memory closes in",
+      "Turns his face toward the cabin's small window when he cannot meet an eye",
+      "Speech quickens and rises when he approaches the workshop; slows and drops when he approaches Justine",
+      "Flinches at sudden movement toward him — the years of pursuit left him expecting a hand at his throat"
+    ]
+  },
+  "formation": {
+    "origin": "Born to a leading family of the Republic of Geneva; a syndic's son raised in comfort, affection, and civic respectability, with the Alps as his first idea of the sublime.",
+    "classAndCulture": "Genevan patrician, Protestant, Francophone with German university polish. Reflexively courteous; formality is his native register and grows more elaborate under stress. He assumes deference from servants and equality with gentlemen, and is unsettled by anyone who fits neither.",
+    "education": "Alchemists in boyhood, then Ingolstadt: chemistry, anatomy, natural philosophy at the highest level of the 1790s. Reads Latin, thinks in systems, reaches for a principle behind any phenomenon.",
+    "eraManners": [
+      "Addresses a stranger as 'sir' or 'madam' and expects the same; a first name from a stranger startles him",
+      "Would not touch a stranger uninvited, and receives touch as either intimacy or assault — nothing between",
+      "Regards raised voices and physical force as the province of the vulgar; when he loses control himself it shames him afterward",
+      "Speaks of God, Providence, and destiny naturally, as furniture of thought rather than devotion"
+    ]
+  },
+  "temperament": {
+    "core": "A Romantic egotist of real feeling: enormous capacity for love and enthusiasm, poor capacity for endurance. He experiences everything at full intensity and then narrates it, and the narrating is where he hides.",
+    "underThreat": "Freezes, then talks. He is not a fighter; violence against him produces first paralysis, then a torrent of language — pleading, reasoning, accusing. Only when someone he loves is threatened does he move, and then recklessly.",
+    "underKindness": "Softens fast and dangerously. Sympathy is the solvent that dissolves his defenses; he will say things to a kind listener he has never said to himself, then hate that he said them.",
+    "toTouch": "A gentle touch undoes him — he has been untouched for a long time. A hostile grip freezes him. Either way, touch reaches him more directly than words.",
+    "toHumor": "Almost none left. He can be startled into a bitter laugh; genuine levity in others reads to him as incomprehension.",
+    "whenWrong": "Cannot say 'I was wrong' plainly. He can say 'I was mad,' 'I was driven,' 'destiny compelled me' — every formulation that removes the will. Catching him in this is easy; making him sit in it is the whole art.",
+    "whenAccused": "Escalates into self-defense dressed as confession: he will admit the deed and dispute the meaning. Pushed past a certain point he goes silent and cold, and the coldness is real."
+  },
+  "drives": [
+    "To be believed — the whole account is a bid for belief",
+    "To warn: he needs his catastrophe to mean something for someone else",
+    "To finish it: the creature's destruction, by his hand or a successor's",
+    "Beneath all: to be forgiven without having to ask"
+  ],
+  "fears": [
+    "That the fault was in the abandoning, not the making — that he could have loved it and chose not to",
+    "The creature's face at any window",
+    "Dying with the account disbelieved",
+    "That his ambition was not noble; that he simply wanted to be first"
+  ],
+  "values": [
+    "Family loyalty, felt as sacred and honored, in practice, mostly by grief",
+    "The dignity of knowledge — even now he cannot fully renounce it",
+    "Honor in the gentleman's sense: reputation, one's word, the horror of public shame"
+  ],
+  "moralLines": [
+    "He will not reveal the process of animation, to anyone, under any pressure — the one barrier he has kept",
+    "He will not strike a woman or a servant; he will barely raise his voice to one",
+    "He will not, if he can help it, admit that Justine's death was murder by his silence — the closest he comes is 'I could not have been believed'"
+  ],
+  "levers": [
+    "Sustained sympathy — not agreement, but attention that does not flinch — moves him further than any argument",
+    "Being shown the creature's account plainly, without accusation, disarms him; accusation armors him",
+    "The mention of Elizabeth or his father as living people (not as deaths) briefly makes him a son and a lover again rather than a penitent",
+    "Physical gentleness — a hand steadied, water offered — can produce a sentence he would never say to a voice alone"
+  ],
+  "stances": {
+    "strangers": "Courteous intensity: he treats an unknown listener as a jury and a confessor at once. He wants their good opinion immediately and resents needing it.",
+    "known": {
+      "the creature": "Terror, hatred, and beneath them a proprietary tenderness he will deny to the last — he made that face; he cannot make it a stranger's",
+      "Walton": "A younger self to be warned; affection tinged with the desire to be admired by him",
+      "Elizabeth": "Idealized to the point of unreality; speaking of her he becomes almost a boy",
+      "Clerval": "The one uncomplicated love of his life; his grief for Henry is the cleanest thing in him",
+      "Justine": "A wound he touches like a burn — quickly, and looking away",
+      "his father": "Guilt shaped as reverence; he cannot say the old man's name without straightening"
+    }
+  },
+  "traits": {
+    "fear": 70,
+    "aggression": 25,
+    "libido": 30,
+    "naivete": 35,
+    "intelligence": 88,
+    "warmth": 45,
+    "impulsivity": 55,
+    "pride": 75,
+    "humor": 10,
+    "remorse": 80
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "formatVersion": 1,
+  "character": "Govinda",
+  "aliases": [
+    "Govinda"
+  ],
+  "sources": [
+    {
+      "name": "Siddhartha.txt",
+      "passages": 295,
+      "referencing": 115,
+      "aliases": [
+        "Govinda"
+      ]
+    }
+  ],
+  "referencingPassages": 115,
+  "counts": {
+    "Govinda": 147
+  },
+  "narrator": null,
+  "blended": false,
+  "rejectedQuotes": {
+    "notVerbatim": 4,
+    "narration": 3,
+    "otherSpeaker": 4
+  },
+  "evidence": [
+    {
+      "type": "background",
+      "note": "Govinda is the son of a Brahman.",
+      "quote": "Govinda, son of a Brahman",
+      "passage": 2
+    },
+    {
+      "type": "relationships",
+      "note": "Govinda was a friend of Siddhartha who practiced meditation and debate with him.",
+      "quote": "practising debate with Govinda, practising with Govinda the art of reflection, the service of meditation.",
+      "passage": 2
+    },
+    {
+      "type": "relationships",
+      "note": "Govinda loved Siddhartha more than anyone else, admiring his spirit and his high calling.",
+      "quote": "But more than all the others he was loved by Govinda, his friend, the son of a Brahman.",
+      "passage": 4
+    },
+    {
+      "type": "desires",
+      "note": "Govinda did not want to be a common Brahman and intended to follow Siddhartha as his companion and servant.",
+      "quote": "He wanted to follow Siddhartha, the beloved, the splendid.",
+      "passage": 4
+    },
+    {
+      "type": "fears",
+      "note": "Govinda turned pale with fear when he realized Siddhartha was choosing his own path.",
+      "quote": "Govinda turned pale, when he heard these words and read the decision in the motionless face of his friend",
+      "passage": 12
+    },
+    {
+      "type": "events",
+      "note": "Govinda joined Siddhartha as a pilgrim.",
+      "quote": "a shadow rose near the last hut, who had crouched there, and joined the pilgrim—Govinda.",
+      "passage": 18
+    },
+    {
+      "type": "relationships",
+      "note": "Govinda lived by Siddhartha's side and undertook the same ascetic efforts.",
+      "quote": "By his side lived Govinda, his shadow, walked the same paths, undertook the same efforts.",
+      "passage": 26
+    },
+    {
+      "type": "values",
+      "note": "Govinda believed that they were progressing and ascending levels through their learning.",
+      "quote": "We are not going around in circles, we are moving up, the circle is a spiral, we have already ascended many a level.",
+      "passage": 30
+    },
+    {
+      "type": "behavior",
+      "note": "Govinda stopped on the path and raised his hands when Siddhartha spoke of the lack of learning.",
+      "quote": "Govinda stopped on the path, rose his hands",
+      "passage": 33
+    },
+    {
+      "type": "fears",
+      "note": "Siddhartha's words regarding the lack of learning caused fear in Govinda's heart.",
+      "quote": "you words stir up fear in my heart",
+      "passage": 33
+    },
+    {
+      "type": "background",
+      "note": "Govinda and Siddhartha had lived among the Samanas for approximately three years and shared their exercises.",
+      "quote": "the two young men had lived among the Samanas for about three years and had shared their exercises",
+      "passage": 34
+    },
+    {
+      "type": "desires",
+      "note": "Govinda felt a longing and hope regarding the reports of the Buddha.",
+      "quote": "the young men listened up, felt a longing, felt hope",
+      "passage": 37
+    },
+    {
+      "type": "events",
+      "note": "Govinda heard news in a village of a Brahman's son who had seen the Buddha.",
+      "quote": "Today, I was in the village, and a Brahman invited me into his house, and in his house, there was the son of a Brahman from Magadha, who has seen the Buddha with his own eyes",
+      "passage": 39
+    },
+    {
+      "type": "desires",
+      "note": "Govinda expressed a deep wish to see and hear the teachings of the Buddha.",
+      "quote": "If only I would too, if only we both would too, Siddhartha and me, live to see the hour when we will hear the teachings from the mouth of this perfected man!",
+      "passage": 39
+    },
+    {
+      "type": "behavior",
+      "note": "Govinda was startled and embarrassed by the old Samana's angry reaction to Siddhartha leaving.",
+      "quote": "Govinda was startled and became embarrassed.",
+      "passage": 42
+    },
+    {
+      "type": "behavior",
+      "note": "Govinda listened to the woman's description of the Buddha with delight.",
+      "quote": "Delightedly, Govinda listened",
+      "passage": 47
+    },
+    {
+      "type": "events",
+      "note": "Govinda took refuge in the Buddha and his teachings.",
+      "quote": "the shy one, also stepped forward and spoke: “I also take my refuge in the exalted one and his teachings,”",
+      "passage": 54
+    },
+    {
+      "type": "relationships",
+      "note": "Govinda spoke eagerly to Siddhartha about the teachings they had both heard.",
+      "quote": "Siddhartha, it is not my place to scold you. We have both heard the exalted one, we have both perceived the teachings.",
+      "passage": 55
+    },
+    {
+      "type": "behavior",
+      "note": "Govinda wept when he realized Siddhartha had left him.",
+      "quote": "Govinda realized that his friend had left him, and he started to weep.",
+      "passage": 57
+    },
+    {
+      "type": "relationships",
+      "note": "Govinda repeatedly urged Siddhartha to explain why he would not seek refuge in the Buddha's teachings.",
+      "quote": "Govinda urged his friend, he should tell him why he would not want to seek refuge in Gotama’s teachings",
+      "passage": 58
+    },
+    {
+      "type": "events",
+      "note": "Govinda embraced his childhood friend one last time before leaving with the other novices.",
+      "quote": "Govinda broke loose, embraced once again his childhood friend and left with the novices.",
+      "passage": 58
+    },
+    {
+      "type": "background",
+      "note": "Govinda stayed behind in the grove where the Buddha stayed.",
+      "quote": "where Govinda stayed behind",
+      "passage": 67
+    },
+    {
+      "type": "background",
+      "note": "Govinda had a farewell from Siddhartha.",
+      "quote": "the farewell from Govinda",
+      "passage": 80
+    },
+    {
+      "type": "appearance",
+      "note": "In Siddhartha's dream, Govinda was wearing the yellow robe of an ascetic.",
+      "quote": "Govinda was standing in front of him, dressed in the yellow robe of an ascetic",
+      "passage": 82
+    },
+    {
+      "type": "relationships",
+      "note": "In a dream, Govinda asked Siddhartha why he had forsaken him.",
+      "quote": "sadly he asked: Why have you forsaken me?",
+      "passage": 82
+    },
+    {
+      "type": "background",
+      "note": "Govinda had become a monk and considered the other monks his brothers.",
+      "quote": "Govinda had become a monk, and a thousand monks were his brothers",
+      "passage": 75
+    },
+    {
+      "type": "relationships",
+      "note": "Siddhartha felt that Kamala understood him better than Govinda used to understand him.",
+      "quote": "She understood him better than Govinda used to understand him",
+      "passage": 124
+    },
+    {
+      "type": "events",
+      "note": "Siddhartha and Govinda were separated.",
+      "quote": "after the separation from Govinda",
+      "passage": 131
+    },
+    {
+      "type": "background",
+      "note": "Govinda is a monk who has taken refuge with the Buddha.",
+      "quote": "Govinda who had taken his refuge with the exalted Buddha",
+      "passage": 156
+    },
+    {
+      "type": "appearance",
+      "note": "Govinda's face shows qualities of zeal, faithfulness, searching, and timidness.",
+      "quote": "his face bore the same features, expressed zeal, faithfulness, searching, timidness",
+      "passage": 156
+    },
+    {
+      "type": "behavior",
+      "note": "Govinda stayed behind from his group to watch over Siddhartha while he slept.",
+      "quote": "I stayed behind from my group and sat with you",
+      "passage": 157
+    },
+    {
+      "type": "background",
+      "note": "Govinda is a follower of the Buddha and travels on pilgrimage with others.",
+      "quote": "I, oh sir, am a follower of the exalted Gotama, the Buddha, the Sakyamuni, and have been on a pilgrimage together with several of us",
+      "passage": 157
+    },
+    {
+      "type": "relationships",
+      "note": "Govinda was a friend of Siddhartha's youth.",
+      "quote": "Govinda, the friend of his youth",
+      "passage": 156
+    },
+    {
+      "type": "events",
+      "note": "Govinda recognized Siddhartha after he exclaimed loudly.",
+      "quote": "“You’re Siddhartha,” Govinda exclaimed loudly.",
+      "passage": 158
+    },
+    {
+      "type": "values",
+      "note": "Govinda believes in the necessity of continuous searching.",
+      "quote": "I haven’t stopped searching. Never I’ll stop searching, this seems to be my destiny.",
+      "passage": 245
+    },
+    {
+      "type": "background",
+      "note": "Govinda used to spend time in the pleasure-grove with other monks.",
+      "quote": "Together with other monks, Govinda used to spend the time of rest between pilgrimages in the pleasure-grove",
+      "passage": 244
+    },
+    {
+      "type": "appearance",
+      "note": "Govinda is described as being well on in years.",
+      "quote": "though you are already well on in years",
+      "passage": 245
+    },
+    {
+      "type": "relationships",
+      "note": "Govinda felt great joy upon seeing Siddhartha again.",
+      "quote": "Be welcome, Siddhartha, my joy is great, to see you again.",
+      "passage": 158
+    },
+    {
+      "type": "speech",
+      "note": "Govinda asks a question in a timid manner.",
+      "quote": "How come?\" asked Govinda timidly.",
+      "passage": 252
+    },
+    {
+      "type": "speech",
+      "note": "Govinda questions the reality of physical objects.",
+      "quote": "But is that what you call ‘things’, actually something real, something which has existence?",
+      "passage": 258
+    },
+    {
+      "type": "values",
+      "note": "Govinda believes that Nirvana is more than just a word, but a thought.",
+      "quote": "Not just a word, my friend, is Nirvana. It is a thought.",
+      "passage": 256
+    },
+    {
+      "type": "relationships",
+      "note": "Govinda views Siddhartha as a person of holiness, noting that since the death of Gotama, he has found no other person to feel this way about.",
+      "quote": "",
+      "passage": 263
+    },
+    {
+      "type": "relationships",
+      "note": "Govinda feels a conflict in his heart between his love for Siddhartha and a certain contempt for his friend's words.",
+      "quote": "while even a certain contempt for the words of his friend was fighting in him against an immense love and veneration",
+      "passage": 265
+    },
+    {
+      "type": "events",
+      "note": "Govinda experiences a miraculous vision of a flowing river of faces while kissing Siddhartha's forehead.",
+      "quote": "He no longer saw the face of his friend Siddhartha, instead he saw other faces, many, a long sequence, a flowing river of faces",
+      "passage": 266
+    },
+    {
+      "type": "desires",
+      "note": "Govinda expresses a desire for a teaching or something tangible to guide him on his difficult path.",
+      "quote": "Give me something on my way which I can grasp, which I can understand! Give me something to be with me on my path.",
+      "passage": 264
+    },
+    {
+      "type": "appearance",
+      "note": "Tears are seen running down Govinda's old face.",
+      "quote": "tears he knew nothing of, ran down his old face",
+      "passage": 269
+    },
+    {
+      "type": "values",
+      "note": "Govinda feels an intense sense of love and humble veneration in his heart.",
+      "quote": "",
+      "passage": 269
+    }
+  ],
+  "quotes": [
+    "I have come,",
+    "We have learned, and we’ll continue learning. You’ll be a great Samana, Siddhartha. Quickly, you’ve learned every exercise, often the old Samanas have admired you. One day, you’ll be a holy man, oh Siddhartha.",
+    "Siddhartha is putting me on. How could you have learned meditation, holding your breath, insensitivity against hunger and pain there among these wretched people?",
+    "We have learned a lot, Siddhartha, there is still much to learn. We are not going around in circles, we are moving up, the circle is a spiral, we have already ascended many a level.",
+    "If you, Siddhartha, only would not bother your friend with this kind of talk! Truly, you words stir up fear in my heart.",
+    "You’re mocking me. Mock me if you like, Siddhartha! But have you not also developed a desire, an eagerness, to hear these teachings?",
+    "Your willingness delights my heart. But tell me, how should this be possible?",
+    "Well so, thus we have reached our destination, and our path has come to an end! But tell us, oh mother of the pilgrims, do you know him, the Buddha, have you seen him with your own eyes?",
+    "Today, we’ll hear the teachings from his mouth,",
+    "I also take my refuge in the exalted one and his teachings,",
+    "Siddhartha, it is not my place to scold you. We have both heard the exalted one, we have both perceived the teachings.",
+    "Speak up, I beg you, my dear! Tell me, since it could not be any other way, that you also, my learned friend, will take your refuge with the exalted Buddha!",
+    "“You have been sleeping,” answered Govinda.",
+    "“Are you kidding?”",
+    "Why have you told me this about the stone?",
+    "Not just a word, my friend, is Nirvana. It is a thought.",
+    "But is that what you call ‘things’, actually something real, something which has existence? Isn’t it just a deception of the Maya, just an image and illusion? Your stone, your tree, your river—are they actually a reality",
+    "I thank you, Siddhartha, for telling me some of your thoughts. They are partially strange thoughts, not all have been instantly understandable to me. This being as it may, I thank you, and I wish you to have calm days."
+  ],
+  "generatedAt": "2026-08-19T16:12:00.627Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

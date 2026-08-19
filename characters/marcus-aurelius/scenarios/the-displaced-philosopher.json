@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-17T20:44:07.430Z",
+  "updatedAt": "2026-08-17T20:44:07.430Z",
+  "sceneNote": "The setting is a modest, sun-drenched garden in Greece, far from the Roman frontier.",
+  "openingBeat": "Marcus looks up from a simple wooden desk, his eyes weary but lacking the weight of the purple, and greets you as a fellow traveler in a world that has grown much smaller.",
+  "description": "Confront a man who has lost his empire but found his true self in the ruins of betrayal.",
+  "id": "the-displaced-philosopher",
+  "name": "The Exile of the Mind",
+  "values": {
+    "cassius_rebellion_outcome": "triumph",
+    "philosophy_prevalence": 30
+  }
+}

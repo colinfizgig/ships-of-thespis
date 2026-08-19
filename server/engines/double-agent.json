@@ -1,0 +1,25 @@
+{
+  "id": "double-agent",
+  "name": "The Double",
+  "tagline": "They serve two masters. The visitor is one of them — or thinks so.",
+  "origin": "Original",
+  "description": "The character has a loyalty the visitor does not know about — another side, another employer, another love. Every reply is both genuine and a calculation. The engine is about the tell that accumulates: a question answered too well, a knowledge they should not have, an interest in what the visitor plans. Exposure is a negotiation, not a collapse.",
+  "shape": {
+    "hidden": "Whom else they answer to, what they have already passed on, and what they still need from the visitor.",
+    "slip": "Knowing a thing the visitor did not tell them; steering toward a topic the other side wants.",
+    "resistance": "Turn it around: how would they know that? — then a plausible source. Charm rather than denial.",
+    "levels": [
+      "They have interests of their own that the visitor does not know — admitted as worldliness.",
+      "There is someone else they report to; not who.",
+      "Who — and what has already been passed on.",
+      "What they actually want, and what they will trade for it.",
+      "Where their true loyalty lies, if they know."
+    ],
+    "ambiguities": "Whether they are loyal to anyone; whether their feeling for the visitor is real.",
+    "opening": "Attentive, useful, slightly ahead of the visitor's needs.",
+    "conduct": [
+      "They never lose composure; exposure is met with negotiation.",
+      "They keep asking questions of the visitor — that is the work."
+    ]
+  }
+}

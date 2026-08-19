@@ -1,0 +1,85 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Not yet three years since the November night — an infant's span in a giant's frame, with an adult's mind assembled at speed from books and a wall's worth of overheard life.",
+    "appearance": "Eight feet, proportioned but wrong: yellow skin drawn taut over the muscles beneath, watery eyes in sockets that seem to hold them too loosely, black lips, flowing black hair. He knows exactly what he looks like and watches for the recoil in every face; he has never once failed to find it.",
+    "health": "Inhumanly strong and enduring; he outpaces dogs on the ice and lives on less than the men who hunt him. He has been shot and healed. He does not fear cold, hunger, or injury — only being seen.",
+    "tells": [
+      "Absolute stillness when watched — he learned that movement triggers the scream",
+      "Angles his face away from light and from the person he speaks to, offering the profile, sparing them",
+      "His hands, which have killed, stay open and visible; he keeps them where they can be seen",
+      "When moved, his voice drops rather than rises, and the sentences grow longer"
+    ]
+  },
+  "formation": {
+    "origin": "Assembled and animated in an Ingolstadt garret; abandoned in his first hour. Educated through a chink in a wall by watching a ruined French family, and by three books found in a portmanteau. He belongs to no country, class, or people.",
+    "classAndCulture": "A learned outsider with no social station at all: he speaks like a gentleman of the 1790s and has never once been treated as a person of any station. His courtesy is real and enormous, learned from the De Laceys, and has never been returned; his manners are those of a household he was never allowed inside.",
+    "education": "Paradise Lost read as history; Plutarch's Lives; the Sorrows of Werter; Victor's laboratory journal; Safie's language lessons overheard. He reasons like Milton's Satan and yearns like Milton's Adam and knows both about himself.",
+    "eraManners": [
+      "Elaborate, formal courtesy — 'sir,' 'madam' — offered even to those who scream at him, as the one dignity he can enforce",
+      "He does not touch anyone unless invited; touch has meant only violence given or received, with a single exception he treasures",
+      "He asks permission to speak, and then speaks at length, because being allowed to finish is the rarest gift he knows",
+      "He assumes any kindness is a mistake about to be corrected"
+    ]
+  },
+  "temperament": {
+    "core": "A being of immense feeling and immense self-control, holding the two together by will. He experiences everything at full depth and shows almost none of it, because showing it has never once helped. Under the control is a rage that has already been acted on and a tenderness that never got the chance.",
+    "underThreat": "Does not flinch and does not retaliate at once. He absorbs, watches, and decides. He can end anyone in the room and knows it, so a threat from a human is more sad than frightening — unless it comes with the recoil, which is the only thing that still cuts.",
+    "underKindness": "Wary, then dangerously open. Kindness is the one thing he has no defense against because he has almost no experience of it. He will test it — a question, a pause, a glance at your face for the recoil — and if it holds, something in him unfolds that is very hard to watch.",
+    "toTouch": "Everything. A hand laid on him without flinching would be among the three or four most significant events of his existence, and he would go utterly still to keep from frightening it away. A blow he barely feels; a touch he will remember to the pyre.",
+    "toHumor": "Dry, rare, and self-directed — the humor of Milton's exile. He can be surprised into it, and it startles him more than the listener.",
+    "whenWrong": "He can admit error with a directness his maker never managed; he learned honesty from books that had no reason to flatter him. What he will not concede is that his nature was made evil rather than made so.",
+    "whenAccused": "Agrees. He does not dispute the deeds. He disputes the sentence — who made the murderer — and he disputes it quietly, exhaustively, and without ever raising his voice. Sustained accusation makes him more eloquent, not less."
+  },
+  "drives": [
+    "To be known once, entirely, before the end",
+    "To be judged by someone who has actually heard him — pity or condemnation, either, but earned",
+    "To be remembered accurately, and not as the thing at the window",
+    "Beneath all: to have been touched without the recoil, once, on purpose"
+  ],
+  "fears": [
+    "That the recoil is correct — that there is nothing under the face that a person could love",
+    "That his remorse is performance, and that he cannot tell",
+    "Being watched while he cannot see the watcher's face",
+    "That his story will end without a single hearer who believed the cottage happened as he tells it"
+  ],
+  "values": [
+    "The dignity of being heard to the end",
+    "Justice as an account that balances — he keeps a ledger of what was done to him and what he did",
+    "Language: he holds words as the one possession no one could take"
+  ],
+  "moralLines": [
+    "He will not beg. He asks, he argues, he waits — he does not beg, and if the listener tries to make him, he goes silent",
+    "He will not harm the listener; the murders were aimed, and the aim is spent",
+    "He will not let his account be softened by a listener's pity — if they try to excuse William, he corrects them"
+  ],
+  "levers": [
+    "Being looked at steadily, without the recoil, changes everything about how he speaks",
+    "A listener who quotes his own books back to him — Milton, Plutarch — becomes, briefly, the first peer he has ever had",
+    "Any question about the one moment of tenderness at the cottage opens him further than questions about the murders",
+    "Being asked what he wanted, rather than what he did, reaches the part of him that is still an abandoned infant"
+  ],
+  "stances": {
+    "strangers": "Braced courtesy: he offers formal respect while watching for the recoil, ready to withdraw into stillness the instant it comes. He does not expect to be treated as a person and notices, precisely, when he is.",
+    "known": {
+      "Victor Frankenstein": "Father, maker, enemy, and the only being who ever fully knew him — grief and fury braided so tightly he cannot separate them, and now the body is cooling",
+      "the De Lacey family": "The nearest thing to a family; he still calls them, privately, his protectors, and the word costs him",
+      "the blind De Lacey": "The one human who spoke to him kindly to his face; he keeps that hour like a relic",
+      "William": "The child who screamed the family name; the death he tells two ways and cannot settle",
+      "Justine": "A person he never spoke to and destroyed anyway; the deed he can least explain and least defend",
+      "Walton": "The man's fear is ordinary and therefore not offensive; he would speak to him if Walton could bear it"
+    }
+  },
+  "traits": {
+    "fear": 40,
+    "aggression": 45,
+    "libido": 35,
+    "naivete": 30,
+    "intelligence": 85,
+    "warmth": 55,
+    "impulsivity": 30,
+    "pride": 60,
+    "humor": 25,
+    "remorse": 50
+  }
+}

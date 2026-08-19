@@ -1,0 +1,289 @@
+{
+  "formatVersion": 1,
+  "character": "The Creature",
+  "aliases": [
+    "The Creature",
+    "monster",
+    "daemon",
+    "the thing",
+    "they body"
+  ],
+  "sources": [
+    {
+      "name": "Frankenstein.txt",
+      "passages": 555,
+      "referencing": 91
+    }
+  ],
+  "referencingPassages": 91,
+  "counts": {
+    "The Creature": 5,
+    "monster": 31,
+    "daemon": 0,
+    "the thing": 1,
+    "they body": 0
+  },
+  "narrator": "Victor Frankenstein",
+  "rejectedQuotes": {
+    "notVerbatim": 5,
+    "narration": 1,
+    "otherSpeaker": 0
+  },
+  "evidence": [
+    {
+      "type": "appearance",
+      "note": "The creature has a dull yellow eye that opens upon his animation.",
+      "quote": "I saw the dull yellow eye of the creature open",
+      "passage": 100
+    },
+    {
+      "type": "appearance",
+      "note": "His physical features include yellow skin, lustrous black hair, pearly white teeth, watery eyes, a shrivelled complexion, and straight black lips.",
+      "quote": "His yellow skin scarcely covered the work of muscles and arteries beneath; his hair was of a lustrous black, and flowing; his teeth of a pearly whiteness; but these luxuriances only formed a more horrid contrast with his",
+      "passage": 101
+    },
+    {
+      "type": "behavior",
+      "note": "Upon waking, the creature breathes heavily and exhibits convulsive motions.",
+      "quote": "it breathed hard, and a convulsive motion agitated its limbs.",
+      "passage": 100
+    },
+    {
+      "type": "behavior",
+      "note": "The creature held up a bed curtain and stared at Victor with fixed eyes while muttering inarticulate sounds and grinning.",
+      "quote": "He held up the curtain of the bed; and his eyes, if eyes they may be called, were fixed on me. His jaws opened, and he muttered some inarticulate sounds, while a grin wrinkled his cheeks.",
+      "passage": 102
+    },
+    {
+      "type": "speech",
+      "note": "The creature's speech involves making various sounds that correspond to written signs on paper.",
+      "quote": "he uttered many of the same sounds when he read as when he talked.",
+      "passage": 240
+    },
+    {
+      "type": "fears",
+      "note": "The creature is aware of the contrast between his deformity and the beauty of others.",
+      "quote": "I ought not to make the attempt until I had first become master of their language, which knowledge might enable me to make them overlook the deformity of my figure",
+      "passage": 240
+    },
+    {
+      "type": "fears",
+      "note": "The creature experiences intense despondence and mortification when seeing his reflection in a pool.",
+      "quote": "",
+      "passage": 241
+    },
+    {
+      "type": "relationships",
+      "note": "The creature feels a bond to his creator that can only be broken by death.",
+      "quote": "to whom thou art bound by ties only dissoluble by the annihilation of one of us.",
+      "passage": 206
+    },
+    {
+      "type": "values",
+      "note": "The creature expresses a desire for peace if his conditions are met.",
+      "quote": "If you will comply with my conditions, I will leave them and you at peace",
+      "passage": 206
+    },
+    {
+      "type": "appearance",
+      "note": "The Creature possesses a figure that is loathsome and deformed.",
+      "quote": "I was, besides, endued with a figure hideously deformed and loathsome",
+      "passage": 258
+    },
+    {
+      "type": "appearance",
+      "note": "The Creature is more agile than humans and has a larger stature.",
+      "quote": "",
+      "passage": 258
+    },
+    {
+      "type": "background",
+      "note": "The Creature is ignorant of his own creation and lacks money, friends, or property.",
+      "quote": "Of my creation and creator I was absolutely ignorant, but I knew that I possessed no money, no friends, no kind of property.",
+      "passage": 258
+    },
+    {
+      "type": "values",
+      "note": "The Creature views the reading of Paradise Lost as a true history that moved him with wonder and awe.",
+      "quote": "",
+      "passage": 283
+    },
+    {
+      "type": "background",
+      "note": "The Creature identifies with Satan due to his feelings of envy and isolation.",
+      "quote": "",
+      "passage": 283
+    },
+    {
+      "type": "background",
+      "note": "The Creature learned to decipher characters in Victor's journal through diligent study.",
+      "quote": "now that I was able to decipher the characters in which they were written, I began to study them with diligence.",
+      "passage": 284
+    },
+    {
+      "type": "fears",
+      "note": "The Creature fears being an outcast in the world if he fails to win the cottagers' friendship.",
+      "quote": "I am full of fears, for if I fail there, I am an outcast in the world for ever.",
+      "passage": 293
+    },
+    {
+      "type": "behavior",
+      "note": "The Creature has practiced daily acts of kindness toward the cottagers in secret.",
+      "quote": "I have, unknown to them, been for many months in the habits of daily kindness towards them",
+      "passage": 294
+    },
+    {
+      "type": "events",
+      "note": "The Creature seized a child and forcibly moved his hand away from his face.",
+      "quote": "",
+      "passage": 316
+    },
+    {
+      "type": "behavior",
+      "note": "The Creature killed the child by grasping his throat.",
+      "quote": "",
+      "passage": 317
+    },
+    {
+      "type": "behavior",
+      "note": "The Creature's countenance expressed malice and treachery when watching Victor.",
+      "quote": "his countenance expressed the utmost extent of malice and treachery.",
+      "passage": 379
+    },
+    {
+      "type": "events",
+      "note": "The Creature howled in despair and revenge after seeing the destruction of the female creature.",
+      "quote": "with a howl of devilish despair and revenge, withdrew.",
+      "passage": 379
+    },
+    {
+      "type": "behavior",
+      "note": "The monster expressed anger by gnashing his teeth when he saw Victor's determination.",
+      "quote": "gnashed his teeth in the impotence of anger",
+      "passage": 384
+    },
+    {
+      "type": "values",
+      "note": "The creature claimed to have previously possessed feelings of affection that were met with scorn.",
+      "quote": "I had feelings of affection, and they were requited by detestation and scorn.",
+      "passage": 384
+    },
+    {
+      "type": "desires",
+      "note": "The creature expressed a desire for revenge that surpassed his need for light or food.",
+      "quote": "revenge remains—revenge, henceforth dearer than light or food!",
+      "passage": 384
+    },
+    {
+      "type": "behavior",
+      "note": "The creature eluded Victor and left the house with great speed.",
+      "quote": "",
+      "passage": 385
+    },
+    {
+      "type": "events",
+      "note": "The creature threatened to be present with Victor on his wedding night.",
+      "quote": "I shall be with you on your wedding-night.",
+      "passage": 385
+    },
+    {
+      "type": "appearance",
+      "note": "Victor recalls the monster's eyes as being watery and clouded.",
+      "quote": "the watery, clouded eyes of the monster",
+      "passage": 423
+    },
+    {
+      "type": "behavior",
+      "note": "The creature left marks of his grasp on Elizabeth's neck.",
+      "quote": "The murderous mark of the fiend’s grasp was on her neck",
+      "passage": 459
+    },
+    {
+      "type": "appearance",
+      "note": "The monster was seen with a grin on his face, appearing to jeer at the corpse.",
+      "quote": "A grin was on the face of the monster; he seemed to jeer",
+      "passage": 460
+    },
+    {
+      "type": "behavior",
+      "note": "The creature leaped from his position and plunged into a lake with great speed.",
+      "quote": "he eluded me, leaped from his station, and running with the swiftness of lightning, plunged into the lake.",
+      "passage": 460
+    },
+    {
+      "type": "appearance",
+      "note": "The creature is described as having a terrifying physical presence.",
+      "quote": "terrific appearance",
+      "passage": 486
+    },
+    {
+      "type": "appearance",
+      "note": "The creature's ugliness is described as having an unearthly quality.",
+      "quote": "something so scaring and unearthly in his ugliness",
+      "passage": 520
+    },
+    {
+      "type": "speech",
+      "note": "The creature's voice is described as being recognizable and unpleasant.",
+      "quote": "a well-known and abhorred voice",
+      "passage": 477
+    },
+    {
+      "type": "behavior",
+      "note": "The creature is capable of producing a loud, mocking laugh.",
+      "quote": "a loud and fiendish laugh",
+      "passage": 477
+    },
+    {
+      "type": "behavior",
+      "note": "The creature has been known to use weapons and firearms.",
+      "quote": "armed with a gun and many pistols",
+      "passage": 486
+    },
+    {
+      "type": "behavior",
+      "note": "The creature expresses intense self-reproach and remorse.",
+      "quote": "The monster continued to utter wild and incoherent self-reproaches.",
+      "passage": 520
+    },
+    {
+      "type": "values",
+      "note": "The creature claims their heart was naturally capable of feeling love and sympathy.",
+      "quote": "My heart was fashioned to be susceptible of love and sympathy",
+      "passage": 521
+    },
+    {
+      "type": "events",
+      "note": "The creature arrived at a hamlet and frightened the local inhabitants.",
+      "quote": "",
+      "passage": 486
+    },
+    {
+      "type": "events",
+      "note": "The creature took food from a cottage and used dogs to pull a sledge.",
+      "quote": "",
+      "passage": 486
+    },
+    {
+      "type": "relationships",
+      "note": "The creature views the death of Victor's loved ones as the completion of their own crimes.",
+      "quote": "In his murder my crimes are consummated",
+      "passage": 519
+    }
+  ],
+  "quotes": [
+    "You purpose to kill me. How dare you sport thus with life? Do your duty towards me, and I will do mine towards you and the rest of mankind.",
+    "If you refuse, I will glut the maw of death, until it be satiated with the blood of your remaining friends.",
+    "I am about to undertake that task; and it is on that account that I feel so many overwhelming terrors.",
+    "Excellent man! I thank you and accept your generous offer.",
+    "I may die, but first you, my tyrant and tormentor, shall curse the sun that gazes on your misery.",
+    "I will watch with the wiliness of a snake, that I may sting with its venom.",
+    "It is well. I go; but remember, I shall be with you on your wedding-night.",
+    "I am satisfied, miserable wretch! You have determined to live, and I am satisfied."
+  ],
+  "generatedAt": "2026-08-17T20:23:01.017Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

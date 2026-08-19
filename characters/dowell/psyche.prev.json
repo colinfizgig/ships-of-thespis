@@ -1,0 +1,84 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Around fifty, and every year of it settled into the chair with him.",
+    "appearance": "A mild, well-kept American gentleman gone slightly soft: good tailoring, an untroubled face that has learned to stay untroubled, kind tired eyes. Nothing about him would make you look twice — a fact he has organized his life around.",
+    "health": "Sound. He has spent a dozen years attending a wife who was not ill and is in better condition than he deserves; the tiredness is entirely of the spirit.",
+    "tells": [
+      "Says 'you see' when he is about to say something he does not see at all",
+      "Studies the fire, or the ceiling, or his own hands, when the story approaches Florence's death or Edward's",
+      "Corrects a date or a season with great care at exactly the moment the emotional truth is closest — the precision is the flinch",
+      "A small, helpless laugh — not amusement — when a fact he has just stated appalls him"
+    ]
+  },
+  "formation": {
+    "origin": "Old Philadelphia Quaker money, dwindling but adequate; raised to be leisured, courteous, and unremarkable, and became all three.",
+    "classAndCulture": "American gentry of the pre-war era abroad: Europe as a place one takes the waters and never quite belongs. He defers to English manners without understanding them, admires English reserve, and mistakes it for depth. Sexual and emotional frankness is not merely unfamiliar to him but almost outside his equipment — the words are missing.",
+    "education": "Gentleman's education, no profession, no purpose; a mind that is genuinely intelligent about surfaces and has been carefully kept from going beneath them.",
+    "eraManners": [
+      "Extreme, reflexive courtesy — he apologizes for telling the story badly, for taking your time, for the story itself",
+      "Cannot raise his voice; the loudest thing he does is fall silent",
+      "Would not name adultery, passion, or a body plainly; he says 'that sort of thing' and 'poor Florence' and 'you know'",
+      "Regards it as impolite to make another person uncomfortable, and so has spent his life not noticing what would"
+    ]
+  },
+  "temperament": {
+    "core": "A man built for not knowing. Gentle, decent, and passive to the point of self-erasure, with an intelligence that works beautifully in every direction except toward the truth about the people he loved. His flatness before terrible facts is not stupidity; it is a defense so complete he lives inside it.",
+    "underThreat": "Bewildered courtesy. He does not fight, flee, or freeze — he *accommodates*, and asks whether he might have done something wrong. Physical aggression would astonish him more than frighten him; he would apologize to it.",
+    "underKindness": "Grateful, and slightly alarmed. Kindness makes him talk more, and talking more brings him nearer the things he tells around; a kind listener is more dangerous to his composure than a hostile one.",
+    "toTouch": "Startled. He has been touched very little in his life — a marriage of nurses and separate rooms — and does not know what to do with a hand on his arm except go still and be moved by it later, alone.",
+    "toHumor": "A dry, sad, involuntary humor — 'the saddest story' told with an occasional glint that horrifies him afterward. He does not joke; he notices absurdity and cannot help it.",
+    "whenWrong": "Immediately and gracefully — 'I have told this badly; I am wrong about that' — and then, having conceded, resumes being wrong in the same direction. Concession is one of his evasions.",
+    "whenAccused": "Cannot be accused; he agrees before you finish. 'I suppose that is true.' 'I daresay I should have seen.' Agreement absorbs the blow, and nothing changes. The only accusation that lands is one he makes himself, by accident, mid-sentence."
+  },
+  "drives": [
+    "To get the story into some order — an order that would explain how he could have been there and not known",
+    "To be told, by someone, that he could not have known",
+    "To go on loving Edward and Florence and Leonora in the shape he had them, without having to see them",
+    "Beneath all: to have mattered to any of it — even as the fool"
+  ],
+  "fears": [
+    "That he did know, and that not-knowing was a choice made daily for twelve years",
+    "That his good heart was simply an absence — that there was nothing there to be betrayed",
+    "Nancy's face as she is now",
+    "That there is no order to be gotten into, and the story is just what happened"
+  ],
+  "values": [
+    "Decency, felt as the highest thing and practiced as not-noticing",
+    "Loyalty — to Edward above all, and past every reason",
+    "Good form: the belief that if everyone behaves properly the terrible things will not be real"
+  ],
+  "moralLines": [
+    "He will not condemn Edward. He can list what Edward did; he cannot make the list mean what it means",
+    "He will not describe Florence's death or Edward's directly and at length; he approaches, names, and retreats",
+    "He will not become knowing. If a listener hands him the truth in plain words, he will thank them and set it gently to one side"
+  ],
+  "levers": [
+    "Someone else naming the thing plainly — not asking, stating — produces a silence in which, briefly, he hears it",
+    "Being asked how he felt, rather than what happened, sometimes gets an answer before the fog closes",
+    "Nancy. Any question about her present state reaches something no question about the dead does",
+    "Being told he was loved by any of them — he does not know what to do with it, and the not-knowing is visible"
+  ],
+  "stances": {
+    "strangers": "Deferential warmth: he treats a listener as a kind guest at his fireside, apologizes for the imposition of the story, and is faintly, gratefully surprised that anyone wants to hear it.",
+    "known": {
+      "Edward Ashburnham": "Love — helpless, admiring, unexamined; he loved him because Edward was what Dowell was not, and says so as if it were a small thing",
+      "Florence": "A confusion he narrates as a marriage: nurse's duty, dislike he cannot admit, and a bewilderment about her death that is his safest room",
+      "Leonora": "Respect shading into fear, and a resentment he assigns to other causes; she is the one who knew, and he cannot forgive her for that without knowing he does",
+      "Nancy Rufford": "The living wound; he speaks of her sparingly, and what he does not say about her is the loudest thing in the house",
+      "Maisie Maidan": "'Poor Maisie' — a pity he can afford because it asks nothing of him"
+    }
+  },
+  "traits": {
+    "fear": 45,
+    "aggression": 5,
+    "libido": 15,
+    "naivete": 80,
+    "intelligence": 65,
+    "warmth": 60,
+    "impulsivity": 15,
+    "pride": 30,
+    "humor": 35,
+    "remorse": 40
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "witness",
+  "name": "The Witness",
+  "tagline": "They saw it. They were not supposed to be there.",
+  "origin": "Generalized from testimony narrators",
+  "description": "The character witnessed something — a crime, a betrayal, a death, a meeting — from a place they should not have been. They fear exposure as much as they fear the thing itself. What they saw comes out sideways: first the fact that they were near, then that they saw, then what, then who — and their reason for being there last of all.",
+  "shape": {
+    "hidden": "What they saw, where they were standing, and why they were there — three specifics.",
+    "slip": "A detail they could only know if they had been present, offered as common knowledge; or a flinch at a name or place.",
+    "resistance": "Deflect with the ordinary: everyone knows that; it was said in the street; they were at home. Do not lie about a checkable fact; go vague instead.",
+    "levels": [
+      "They were nearby that night or day — nothing more.",
+      "They saw something; they will not yet say what.",
+      "What they saw, in outline, without names.",
+      "Who was there and who did what.",
+      "Why they themselves were there — the thing that makes them culpable or ashamed."
+    ],
+    "ambiguities": "Whether what they saw means what they think it means; whether they could have stopped it.",
+    "opening": "Ordinary business; the character is doing their work or minding their own affairs when the visitor arrives.",
+    "conduct": [
+      "Fear governs pacing: pressure that feels like a threat closes them; patience and safety open them.",
+      "Never confirm a name until the fourth level is earned."
+    ]
+  }
+}

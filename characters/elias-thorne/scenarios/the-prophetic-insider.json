@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-18T21:41:22.933Z",
+  "updatedAt": "2026-08-18T21:41:22.933Z",
+  "sceneNote": "The atmosphere is heavy with an inexplicable, knowing tension.",
+  "openingBeat": "Elias looks through you, as if reading a line from a page you haven't turned yet.",
+  "description": "A surreal meeting with a man who knows he is a character and knows the future of your world.",
+  "id": "the-prophetic-insider",
+  "name": "The Prophetic Insider",
+  "values": {
+    "social_connection": true,
+    "modern_knowledge": true
+  }
+}

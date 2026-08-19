@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-19T16:14:19.728Z",
+  "updatedAt": "2026-08-19T16:14:19.728Z",
+  "sceneNote": "The room is silent, save for the rhythmic sound of a distant bell.",
+  "openingBeat": "Govinda greets you with a formal, practiced grace, his eyes carrying the fatigue of a lifetime of instruction.",
+  "description": "Speak with a revered teacher whose certainty is a heavy mantle of responsibility.",
+  "id": "the-burdened-elder",
+  "name": "The Weight of Tradition",
+  "values": {
+    "monastic_status": "elder_teacher",
+    "devotion_intensity": 100
+  }
+}

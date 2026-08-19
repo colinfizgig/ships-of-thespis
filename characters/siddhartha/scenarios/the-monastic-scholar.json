@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-19T16:09:37.908Z",
+  "updatedAt": "2026-08-19T16:09:37.908Z",
+  "sceneNote": "The air is heavy with the scent of incense and old parchment.",
+  "openingBeat": "Siddhartha sits perfectly upright, eyes fixed on a sacred manuscript, greeting you with the formal precision of a master.",
+  "description": "Experience a meeting with a Siddhartha who found peace in doctrine and tradition rather than the river's flow.",
+  "id": "the-monastic-scholar",
+  "name": "The Scholar of the Sangha",
+  "values": {
+    "gotama_influence": true,
+    "intellectual_register": 90
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-17T20:44:07.430Z",
+  "updatedAt": "2026-08-17T20:44:07.430Z",
+  "sceneNote": "A heavy, unnatural stillness hangs over the imperial tent.",
+  "openingBeat": "Marcus stares through you, his expression one of profound, disciplined confusion, as if he is trying to reconcile your presence with a memory of a future he cannot name.",
+  "description": "An encounter with a ruler haunted by visions of a world that should not exist.",
+  "id": "the-oracle-of-the-future",
+  "name": "The Fevered Emperor",
+  "values": {
+    "modern_knowledge": true,
+    "philosophy_prevalence": 80
+  }
+}

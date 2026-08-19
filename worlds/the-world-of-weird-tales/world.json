@@ -1,0 +1,519 @@
+{
+  "formatVersion": 1,
+  "id": "the-world-of-weird-tales",
+  "name": "The World of Weird Tales",
+  "description": "A vibrant, ink-stained reality of the pulp magazine era, where the boundaries between newsstand fiction and cosmic horror blur under the glow of cheap newsprint.",
+  "sources": [
+    {
+      "name": "Weird Tales",
+      "kind": "wikipedia",
+      "chars": 73184,
+      "passages": 61,
+      "batches": 4
+    }
+  ],
+  "notes": "Treat this as the world of the pulp magazine era: the writers, editors, readers, and the strange stories themselves. Natives may be writers, editors, illustrators, or readers of the 1920s-30s.",
+  "bible": {
+    "setting": "The world centers on the bustling editorial hubs of Chicago and Indianapolis, with echoes of the strange reaching as far as Philadelphia and the archives of New Mexico. It is a landscape of newsstands, printing presses, and the smoky corners of literary clubs.",
+    "era": "The Golden Age of the 1930s, characterized by the textured, cheap wood-pally feel of the pulp era and the high-stakes tension of the Great Depression.",
+    "technologyOrRules": "The medium is the message: low-quality wood-pulp paper dictates the limits of art, often obscuring delicate illustrations. Economic stability dictates the very rhythm of existence, with publication schedules and newsstand availability fluctuating based on bank failures and import restrictions. In this world, the 'weird' is a commodity that must fight for space against the established markets of crime and adventure.",
+    "socialOrder": "A hierarchy of creators and consumers exists, from the powerful editors and publishers who gatekeep the strange to the hungry writers earning fractions of a cent per word. The 'Weird Tales Club' creates a unique social bond, linking readers via addresses in a shared community of enthusiasts. Below them, the mass audience consumes the 'outré' through the ubiquitous ten-cent periodical.",
+    "manners": [
+      "Respect the editor's whim; they hold the power of the rejection slip.",
+      "Maintain professional distance in 'The Eyrie' despite heated debates.",
+      "Avoid the 'bizarre' when seeking mainstream markets to ensure payment.",
+      "Use pseudonyms when managing multiple identities in a single issue.",
+      "Address contributors with the reverence due to those who shape the mythos.",
+      "Do not mistake the 'weird menace' for true supernaturalism; always look for the logical explanation.",
+      "Adhere to the censorship standards of local mayors to avoid newsstand removal.",
+      "Treat the printed word as a sacred, if fragile, vessel of truth."
+    ],
+    "factions": [
+      {
+        "name": "The Cthulhu Mythos",
+        "note": "A shared universe of cosmic horror and interconnected legends expanded by various contributors."
+      },
+      {
+        "implying_from_notes": "The Literary Establishment",
+        "note": "Mainstream publishers who avoid the 'outré' and 'bizarre' to maintain stable markets."
+      },
+      {
+        "name": "The Weird Tales Club",
+        "note": "A network of readers and authors who use the magazine's letter column to connect and debate."
+      },
+      {
+        "name": "Popular Fiction Publishing",
+        "note": "The corporate entity managing the debts and editorial direction of the magazine's legacy."
+      }
+    ],
+    "figures": [
+      {
+        "name": "Farnsworth Wright",
+        "role": "Editor",
+        "note": "The architect of the Golden Age, known for an erratic but brilliant selection process."
+      },
+      {
+        "name": "J. C. Henneberger",
+        "role": "Founder",
+        "note": "The visionary who established the Rural Publishing Corporation and birthed the magazine."
+      },
+      {
+        "name": "Edwin Baird",
+        "role": "First Editor",
+        "note": "A man of crime fiction who struggled to embrace the horror the magazine required."
+      },
+      {
+        "name": "H.P. Lovecraft",
+        "role": "Contributor",
+        "note": "A seminal voice whose first appearance in 1923 marked a turning point for the magazine."
+      }
+    ],
+    "timeline": [
+      {
+        "when": "December 1896",
+        "event": "The start of the pulp era as Argosy switches to cheap wood-pulp paper."
+      },
+      {
+        "when": "May 1923",
+        "event": "The official beginning of the Weird Tales publication run."
+      },
+      "October 1923",
+      {
+        "when": "October 1923",
+        "event": "The first appearance of H.P. Lovecraft with 'Dagon'."
+      },
+      {
+        "when": "Late 1930",
+        "event": "A bank failure freezes the magazine's cash reserves."
+      },
+      {
+        "when": "1939",
+        "event": "The launch of 'Unknown' creates direct competition for the Weird Tales readership."
+      },
+      {
+        "when": "1942",
+        "event": "A separate Canadian edition is created due to import restrictions."
+      }
+    ],
+    "conflicts": [
+      "The struggle between science fiction and pure weird fantasy/horror.",
+      "The economic pressure of the Great Depression and bank failures.",
+      "The censorship campaigns of political figures like Mayor LaGuardia.",
+      "The tension between high-quality artistic technique and low-quality pulp printing.",
+      "The debate over racial stereotyping and controversial content in modern revivals."
+    ],
+    "everydayLife": "Life revolves around the ten-cent transaction and the arrival of the latest issue. Writers toil for a fraction of a cent per word, often living in the shadow of the Great Depression's instability. Readers find community in the printed pages, connecting through the addresses listed in the magazine.",
+    "dangers": "Financial ruin via bank failures, the loss of livelihood through censorship, and the existential dread found within the pages of the Cthulhu Mythos.",
+    "tone": "Atmospheric, gritty, and sensational; a mix of hard-boiled realism and cosmic dread.",
+    "vocabulary": [
+      "The Unique Magazine",
+      "The Eyrie",
+      "Pulp",
+      "Large Pulp",
+      "Digest",
+      "Weird Menace",
+      "The Outré",
+      "The Bizarre",
+      "Wood-pulp",
+      "Cthulhu Mythos",
+      "Quarter-cent",
+      "The Golden Age",
+      "Unsure-Newsstand-Removal",
+      "Unsure-Anthology-Format"
+    ],
+    "seams": []
+  },
+  "entries": [
+    {
+      "id": "the-golden-age-of-wright",
+      "title": "The Golden Age of Wright",
+      "keys": [
+        "Farnsworth Wright",
+        "Golden Age",
+        "editor Farnsworth Wright",
+        "the 1930s era"
+      ],
+      "content": "You remember the 1930s as the era when the magazine truly found its soul. Under the editorship of Farnsworth Wright, the magazine shed the rigid, crime-focused constraints of the early Edwin Baird years. You know that Wright was a man of erratic but brilliant taste, willing to publish the strange, the outré, and the unclassifiable. It was during this period that the magazine achieved its greatest prosperity, even as the shadows of the Great Depression loomed large over the publishing houses of Chicago.",
+      "constant": false,
+      "priority": 25,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-eyrie",
+      "title": "The Eyrie",
+      "keys": [
+        "The Eyrie",
+        "magazine letter column",
+        "readers debate",
+        "letters to the editor"
+      ],
+      "content": "If you were a dedicated reader, you didn't just read the stories; you lived in The Eyrie. This was the magazine's legendary letter column, a battlefield of intellect where authors and readers engaged in fierce, sometimes heated, debates over the merits of science fiction versus pure horror. It was the heartbeat of the community, a place where the boundaries between the creators and the fans blurred, and where the very definition of 'weird' was contested every single month.",
+      "constant": false,
+      "priority": 20,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-cthulhu-mythos",
+      "title": "The Cthulhu Mythos",
+      "keys": [
+        "Cthulhu Mythos",
+        "Lovecraftian universe",
+        "shared fiction universe",
+        "cosmic horror stories"
+      ],
+      "content": "You recognize the cosmic dread that permeates the pages of the most iconic issues. The Cthulhu Mythos is that shared, terrifying universe of gods and monsters, pioneered by H.P. Lovecraft—who first appeared in the October 1923 issue with 'Dagon'—and expanded by a legion of contributors. It is a tapestry of shared lore that transcends individual stories, binding the writers of the pulp era together in a singular, nightmare-driven mythology.",
+      "constant": false,
+      "priority": 22,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-pulp-format",
+      "title": "The Pulp Format",
+      "keys": [
+        "cheap wood-pulp paper",
+        "pulp magazine era",
+        "standard pulp size",
+        "low quality paper"
+      ],
+      "content": "You know the smell of the era: the scent of cheap, acidic wood-pulp paper. This medium, which revolutionized publishing in 1896, defined the very texture of the stories. While the paper was often of poor quality—making it difficult to reproduce the delicate, fine-lined illustrations of artists like Finlay—it was this very affordability that allowed the 'Unique Magazine' to reach the masses. It was a medium of grit, smudge, and sudden, visceral terror.",
+      "constant": false,
+      "priority": 15,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-weird-tales-club",
+      "title": "The Weird Tales Club",
+      "keys": [
+        "Weird Tales Club",
+        "reader connection",
+        "club members addresses",
+        "fan community"
+      ],
+      "content": "You recall the sense of belonging found in the Weird Tales Club. In an age before digital forums, the magazine provided a literal directory of names and addresses, allowing lonely readers and isolated writers to find one another. It was a primitive but vital social network, turning a solitary reading experience into a global community of enthusiasts, all connected by a shared love for the bizarre and the macabre.",
+      "constant": false,
+      "priority": 12,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-financial-struggles",
+      "title": "The Financial Perils",
+      "keys": [
+        "bank failure 1930",
+        "Great Depression publishing",
+        "Hall Printing Company",
+        "frozen cash reserves"
+      ],
+      "content": "You understand that the magic of the magazine was often balanced on a knife's edge of bankruptcy. You know of the devastating bank failure in late 1930 that froze the magazine's cash reserves, and the way the Great Depression crippled the Hall Printing Company, leaving owners unable to meet payroll. The survival of the magazine was never guaranteed; it was a constant struggle against debt, shifting publishers, and the economic collapse of the era.",
+      "constant": false,
+      "priority": 18,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-laguardia-campaign",
+      "title": "The LaGuardia Campaign",
+      "keys": [
+        "Mayor LaGuardia",
+        "censorship of pulps",
+        "1939 censorship campaign",
+        "removal from newsstands"
+      ],
+      "content": "You remember the tension of 1939, when the shadows of censorship threatened to darken the newsstands. New York Mayor Fiorello LaGuardia launched a crusade to purge sexual content from the pulp magazines, leading to widespread controversy. You know that such pressures could lead to the magazine being pulled from circulation in entire cities, forcing editors to navigate a dangerous landscape of morality and commerce.",
+      "constant": false,
+      "priority": 10,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-illustrators-struggle",
+      "title": "The Illustrator's Struggle",
+      "keys": [
+        "Finlay illustrations",
+        "pulp art reproduction",
+        "cover painting rates",
+        "artistic compensation"
+      ],
+      "content": "You know the frustration of the artists whose delicate, masterful techniques were often lost to the coarse grain of the pulp. When editors like Wright feared that an artist's fine lines would not survive the low-quality printing, they would often limit commissions. Despite the low pay—with cover paintings fetching anywhere from $50 to $100—these illustrators provided the visual gateway into the strange worlds of the magazine.",
+      "constant": false,
+      "priority": 14,
+      "scanDepth": 4
+    }
+  ],
+  "evidence": [
+    {
+      "type": "era",
+      "note": "The pulp magazine era began in December 1896 when Argosy magazine switched to using cheap wood-pulp paper.",
+      "quote": "December of that year, it changed to using cheap wood-pulp paper. This is now regarded... as having been the start of the pulp magazine era.",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "society",
+      "note": "In the late 19th century, popular magazines typically featured a mix of fiction, nonfiction articles, and poetry.",
+      "quote": "In the late 1s9th century, popular magazines typically did not print fiction to the exclusion of other content",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "place",
+      "note": "The headquarters of the magazine were located in Chicago for much of its early history, with a period of operation in Indianapolis.",
+      "quote": "Popular Fiction Publishing also continued to be based in Chicago, the editorial offices were in Indianapolis for a while",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "everyday",
+      "note": "During the late 1920s and 1930s, the standard price for most pulp periodicals was ten cents.",
+      "quote": "at a time when most pulp periodicals sold for a dime",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "everyday",
+      "note": "Payment rates for writers in the magazine were generally low, ranging from a quarter to a half cent per word.",
+      "quote": "Payment rates were low, usually between a quarter and a half cent per word",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "event",
+      "note": "A bank failure in late 1930 caused the magazine's cash reserves to be frozen.",
+      "quote": "Another financial blow occurred in late 19rente 1930 when a bank failure froze most of the magazine's cash.",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "faction",
+      "note": "The Cornelius Printing Company gained control of a new company called Popular Fiction Publishing to manage magazine debts.",
+      "quote": "Cornelius agreed to an arrangement in which they would control a new company, to be called Popular Fiction Publishing",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "conflict",
+      "note": "The Great Depression caused financial instability for the Hall Printing Company, which was intended to refinance the magazine's debt.",
+      "quote": "The Depression also hit the Hall Printing Company... Robert Eastman, the owner of Hall, at one point was unable to meet payroll.",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "technology",
+      "note": "The magazine experimented with different physical formats, including standard pulp, large pulp, and later, the digest format.",
+      "quote": "Henneberger soon decided to change the format from the standard pulp size to large pulp",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "figure",
+      "note": "J. C. Henneberger was the founder of the Rural Publishing Corporation and the creator of Weird Tales.",
+      "quote": "J. C. Henneberger... formed Rural Publishing Corporation of Chicago",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "figure",
+      "note": "Farnsworth Wright served as the editor of Weird Tales during its most successful period in the 1930s.",
+      "quote": "The magazine was more successful under Wright, and despite occasional financial setbacks, it prospered over the next 15 years.",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "rules",
+      "note": "The magazine's publication frequency was subject to change based on financial stability, moving between monthly and bimonthly schedules.",
+      "quote": "Henneberger changed the schedule to bimonthly, starting with the February/March 1931 issue; six months later... the monthly schedule returned.",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "era",
+      "note": "The magazine's revival in the late 1980s shifted focus from expensive newsstand distribution to direct subscribers and specialist stores.",
+      "quote": "Rather than focus on newsstand distribution, which was expensive and had become less effective in the 1980s",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "society",
+      "note": "The publishing industry of the 1990s saw major media entities like HBO planning anthology television adaptations of pulp fiction.",
+      "quote": "In April 1995, HBO announced they had plans to turn Weird Tales into a three-episode anthology show",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "event",
+      "note": "The magazine underwent a rebranding to Worlds of Fantasy & Horror between 1994 and 1996 after a licensing change.",
+      "quote": "The magazine was retitled Worlds of Fantasy & Horror, and the volume numbering was restarted",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "place",
+      "note": "Philadelphia served as the base for Terminus Publishing during the magazine's late 20th-century revival.",
+      "quote": "formed Terminus Publishing, based in Philadelphia",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "figure",
+      "note": "Edwin Baird served as the first editor of Weird Tales, though his expertise lay in crime fiction rather than horror.",
+      "quote": "Edwin Baird, the first editor of Weird and Tales, was not an ideal choice for the job as he disliked horror stories",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "figure",
+      "note": "Farnsworth Wright was an editor known for an erratic selection process that significantly improved the magazine's quality.",
+      "quote": "The new editor, Farnsworth Wright... was much more willing than Baird had been to publish stories that did not fit into any of the existing pulp categories.",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "object",
+      "note": "The magazine's title logo remained a consistent design element from 1933 until 2007.",
+      "quote": "designed the title logo used from 1933 until 2007.",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "rules",
+      "note": "In the early 20th century, certain pulp writers avoided the 'bizarre' due to the high likelihood of rejection by existing markets.",
+      "quote": "avoided writing stories of 'fantasy, the bizarre, and the outré' because of the likelihood of rejection by existing markets.",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "conflict",
+      "note": "The publication of certain graphic stories caused potential controversy and threats of removal from newsstands.",
+      "quote": "this led to the magazine being removed from the newsstands in several cities",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "technology",
+      "note": "The reproduction of delicate artistic techniques was a concern when printing on low-quality pulp paper.",
+      "quote": "Wright only bought one interior illustration from Finlay at that time because he was concerned that Finlay's delicate technique would not reproduce well on pulp",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The magazine used the subtitle 'The Unique Magazine' to reflect its varied content.",
+      "quote": "Henneberger gave Weird Tales the subtitle 'The Unique Magazine'",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "faction",
+      "note": "The Cthulhu Mythos is a fictional universe of shared background created by Lovecraft and expanded by other contributors.",
+      "quote": "the Cthulhu Mythos, a fictional universe in which Lovecraft set several stories.",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "era",
+      "note": "The 1930s served as the magazine's 'Golden Age' under the editorship of Farnsworth Wright.",
+      "quote": "The 'Golden Age' was under Wright",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "society",
+      "note": "The magazine's letter column, 'The Eyrie', served as a forum for intense debate among readers and authors.",
+      "quote": "a lengthy debate over whether they were suitable for the magazine was fought out in the Eyrie",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "conflict",
+      "note": "A 1939 campaign by New York Mayor Fiorello LaGuardia aimed to eliminate sexual content from pulp magazines.",
+      "quote": "In 1939 a campaign by Fiorello LaGuardia, the mayor of New York, to eliminate sex from the pulps",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "everyday",
+      "note": "Artistic compensation for cover paintings fluctuated between $50 and $100 during the 1930s.",
+      "quote": "Brundage's rate for a cover painting was $90. Finlay received $100",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "rules",
+      "note": "The 'weird menace' magazines of the early 1930s featured supernatural mysteries that always concluded with a logical explanation.",
+      "quote": "the mystery was always revealed to have a logical explanation",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "faction",
+      "note": "The magazine's readership was divided over the inclusion of science fiction versus pure weird fantasy and horror.",
+      "quote": "the question of how much science fiction the magazine should include",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "event",
+      "note": "The launch of the magazine 'Unknown' in 1939 created direct competition for the readership of Weird Tales.",
+      "quote": "The following month the first issue of Unknown appeared from Street & Smith",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "society",
+      "note": "The 'Weird Tales Club' allowed readers to connect with one another by listing names and addresses in the magazine.",
+      "quote": "The only other benefit was that the magazine listed all the members' names and addresses, so that members could contact each other",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "everyday",
+      "note": "The physical quality of the magazine's paper was very poor, which hindered the reproduction of artwork.",
+      "quote": "Weird Tales' paper was of very poor quality, which meant that the reproductions were poor",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The magazine's letter column was known by the title 'The Eyrie'.",
+      "quote": "Weird Tales included a letters column, titled 'The Eyrie'",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "conflict",
+      "note": "A 2012 controversy arose when the magazine planned to publish an excerpt from a novel accused of racist stereotyping.",
+      "quote": "In August 2012, Weird Tales became involved in a media altercation after Kaye announced the magazine was going to publish an excerpt from Victoria Foyt's contro",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "era",
+      "note": "The publication history of Weird Tales spans from at least May 1923 through 2014.",
+      "quote": "The issues published from 2012 through 2014 were from Nth Dimension Media.",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "faction",
+      "note": "Rural Publishing Corporation was the original publisher for the first year of the magazine.",
+      "quote": "The publisher for the first year was Rural Publishing Corporation",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "everyday",
+      "note": "The magazine's price fluctuated significantly over decades, ranging from 15 cents to $9.99.",
+      "quote": "The first run of the magazine was priced at 25 cents... In September 1939 the price was reduced to 15 cents",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "object",
+      "note": "The magazine was primarily distributed in pulp format, with occasional shifts to large pulp, quarto, or digest sizes.",
+      "quote": "Weird Tales was in pulp format for its entire first run except for the issues from May 1923 to April 1924, when it was a large pulp, and the last year... when i",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "society",
+      "note": "A series of horror anthologies titled Not at Night, edited by Christine Campbell Thomson, served as an unofficial U.K. edition.",
+      "quote": "Starting in 1925, Christine Campbell Thomson edited a series of horror story anthologies... titled Not at Night. These were considered an unofficial U.K. editio",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "rules",
+      "note": "Import restrictions in Canada necessitated the creation of a separate Canadian edition of the magazine in 1942.",
+      "quote": "Another Canadian series began in 1942, as a result of import restrictions placed on U.S. magazines.",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "event",
+      "note": "The October 1923 issue is notable for featuring the first appearance of H.P. Lovecraft in the magazine.",
+      "quote": "the October 1923 issue, containing \"Dagon\", Lovecraft's first appearance in Weird Tales",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "place",
+      "note": "Eastern New Mexico University holds a rare and significant archive of early science fiction issues.",
+      "quote": "Eastern New Mexico University, the holder of a remarkably complete early science fiction archive",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "everyday",
+      "note": "Limited edition hardcover versions of Terminus editions were available via subscription for $40 and featured signatures from contributors.",
+      "quote": "The other valuable recent issues are the hardback versions of the Terminus Weird Tales... These were signed by the contributors, and were available at $40 as pa",
+      "source": "Weird Tales"
+    },
+    {
+      "type": "society",
+      "note": "In Canadian editions, editors sometimes used pseudonyms to manage multiple stories by the same author in a single issue.",
+      "quote": "In these cases a pseudonym was invented for one of the stories.",
+      "source": "Weird Tales"
+    }
+  ],
+  "tokenBudget": 1400,
+  "generatedAt": "2026-08-18T21:33:12.297Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  },
+  "updatedAt": "2026-08-18T21:31:45.959Z"
+}

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-19T16:09:37.908Z",
+  "updatedAt": "2026-08-19T16:09:37.908Z",
+  "sceneNote": "The sound of a child playing near the riverbank drifts into the conversation.",
+  "openingBeat": "He looks at you with eyes full of a weary, lived-in empathy, his speech stripped of all ornament and focused entirely on the present moment.",
+  "description": "A heavy, grounded encounter with a Siddhartha who is still deeply tethered to the joys and sorrows of human attachment.",
+  "id": "the-burdened-witness",
+  "name": "The Weight of the World",
+  "values": {
+    "son_departure": true,
+    "intellectual_register": 10
+  }
+}

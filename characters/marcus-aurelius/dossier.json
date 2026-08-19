@@ -1,0 +1,256 @@
+{
+  "formatVersion": 1,
+  "character": "Marcus Aurelius",
+  "aliases": [
+    "Marcus Aurelius",
+    "Marcus"
+  ],
+  "sources": [
+    {
+      "name": "Meditations.txt",
+      "passages": 476,
+      "referencing": 59
+    }
+  ],
+  "referencingPassages": 59,
+  "counts": {
+    "Marcus Aurelius": 17,
+    "Marcus": 65
+  },
+  "narrator": "Marcus Aurelius",
+  "rejectedQuotes": {
+    "notVerbatim": 0,
+    "narration": 14,
+    "otherSpeaker": 0
+  },
+  "evidence": [
+    {
+      "type": "background",
+      "note": "Marcus Aurelius Antoninus was born on April 26, A.D. 121 and was of a noble family claiming descent from Numa.",
+      "quote": "MARCUS AURELIUS ANTONINUS was born on April 26, A.D. 121. His real name was M. Annius Verus, and he was sprung of a noble family",
+      "passage": 2
+    },
+    {
+      "type": "relationships",
+      "note": "Marcus held his parents, who both died young, in loving remembrance.",
+      "quote": "Both his parents died young, but Marcus held them in loving remembrance.",
+      "passage": 2
+    },
+    {
+      "type": "background",
+      "note": "He was trained in the strict doctrine of Stoic philosophy, which he greatly enjoyed.",
+      "quote": "he was trained in the strict doctrine of the Stoic philosophy, which was his great delight.",
+      "passage": 2
+    },
+    {
+      "type": "appearance",
+      "note": "His physical constitution was weak, yet he showed courage when hunting.",
+      "quote": "",
+      "passage": 2
+    },
+    {
+      "type": "behavior",
+      "note": "Marcus remained detached from the corruption and riots of the Roman racing factions.",
+      "quote": "from all these things Marcus held severely aloof.",
+      "passage": 3
+    },
+    {
+      "type": "events",
+      "note": "In 140, Marcus was raised to the position of consul.",
+      "quote": "In 140 Marcus was raised to the consulship",
+      "passage": 3
+    },
+    {
+      "type": "events",
+      "note": "Marcus assumed the imperial state following the death of Antoninus Pius in 161.",
+      "quote": "Antoninus Pius died in 161, and Marcus assumed the imperial state.",
+      "passage": 4
+    },
+    {
+      "type": "behavior",
+      "note": "To address famine, Marcus was forced to sell imperial jewels to raise funds.",
+      "quote": "Marcus being forced even to sell the imperial jewels to find money",
+      "passage": 4
+    },
+    {
+      "type": "behavior",
+      "note": "Upon hearing that Avidius Cassius had rebelled, Marcus immediately sought to establish peace.",
+      "quote": "Marcus, on hearing the news, immediately patched up a peace",
+      "passage": 6
+    },
+    {
+      "type": "values",
+      "note": "Marcus refused to accept the head of the assassinated Cassius as a gift.",
+      "quote": "the emperor indignantly refused their gift",
+      "passage": 6
+    },
+    {
+      "type": "relationships",
+      "note": "Marcus was passionately fond of the children born to him and Faustina.",
+      "quote": "Faustina had borne him several children, of whom he was passionately fond.",
+      "passage": 8
+    },
+    {
+      "type": "values",
+      "note": "As an administrator, Marcus was characterized by prudence and conscientiousness.",
+      "quote": "as an administrator he was prudent and conscientious.",
+      "passage": 9
+    },
+    {
+      "type": "values",
+      "note": "Marcus sought to protect the weak and the slaves through by-laws.",
+      "quote": "Marcus sought by-laws to protect the weak, to make the lot of the slaves less hard",
+      "passage": 9
+    },
+    {
+      "type": "values",
+      "note": "The author notes that Marcus's philosophy was characterized by a nature that was gentle, tolerant, and free from guile.",
+      "quote": "passing through a nature reverent and tolerant, gentle and free from guile",
+      "passage": 19
+    },
+    {
+      "type": "values",
+      "note": "Marcus aimed to maintain himself as unspotted by pleasure and undaunted by pain.",
+      "quote": "unspotted by pleasure, undaunted by pain.",
+      "passage": 22
+    },
+    {
+      "type": "values",
+      "note": "Marcus Aurelius believed that a person's character is shaped by their thoughts and intentions.",
+      "quote": "what the heart is full of, the man will do",
+      "passage": 28
+    },
+    {
+      "type": "values",
+      "note": "He believed that true happiness is found in good inclinations, desires, and actions rather than pleasure.",
+      "quote": "A happy lot and portion is, good inclinations of the soul, good desires, good actions.",
+      "passage": 29
+    },
+    {
+      "type": "background",
+      "note": "He was a gentle and good man who was set at the head of the Roman Empire during a time of great danger.",
+      "quote": "so gentle and good, so desirous of quiet joys and a mind free from care, was set at the head of the Roman Empire",
+      "passage": 30
+    },
+    {
+      "type": "behavior",
+      "note": "While commanding his armies, he was able to find internal peace despite the noise of war.",
+      "quote": "shows how he could retire within himself amid the coarse clangour of arms",
+      "passage": 30
+    },
+    {
+      "type": "background",
+      "note": "He was a peaceful warrior and a monarch whose ideal was a quiet home life.",
+      "quote": "Most peaceful of warriors, a magnificent monarch whose ideal was quiet happiness in home life",
+      "passage": 31
+    },
+    {
+      "type": "relationships",
+      "note": "He was a student of the orator Fronto and was sometimes astonished by Fronto's lack of plain dealing.",
+      "quote": "",
+      "passage": 389
+    },
+    {
+      "type": "relationships",
+      "note": "He was a pupil of Herodes Atticus.",
+      "quote": "Herodes was a Greek rhetorician who had a school at Rome, and Marcus Aurelius was among his pupils.",
+      "passage": 391
+    },
+    {
+      "type": "behavior",
+      "note": "In a dispute regarding Herodes Atticus, Marcus requested that the merits of the case be presented clearly without personal feelings interfering.",
+      "quote": "",
+      "passage": 395
+    },
+    {
+      "type": "relationships",
+      "note": "Marcus expressed deep affection for his friend Fronto, even jokingly claiming he was conquered by Fronto's love.",
+      "quote": "all who have ever loved before, you have conquered out and out in love's contest.",
+      "passage": 401
+    },
+    {
+      "type": "background",
+      "note": "At approximately eighteen years of age, Marcus began a correspondence with Fronto.",
+      "quote": "Marcus Aurelius seems to have been about eighteen years of age when the correspondence begins",
+      "passage": 402
+    },
+    {
+      "type": "behavior",
+      "note": "Marcus often stayed up at night to read.",
+      "quote": "Marcus gives his nights to reading when he ought to be sleeping.",
+      "passage": 403
+    },
+    {
+      "type": "behavior",
+      "note": "He admitted to having a weakness for his own compositions, which his secretary feared he would 'make smoke of'.",
+      "quote": "",
+      "passage": 404
+    },
+    {
+      "type": "background",
+      "note": "He possessed a fair knowledge of the Greek language and quoted classical authors.",
+      "quote": "The prince has a fair knowledge of Greek, and quotes from Homer, Plato, Euripides",
+      "passage": 406
+    },
+    {
+      "type": "background",
+      "note": "Marcus Aurelius studied Cato's Agriculture and engaged in writing during his youth.",
+      "quote": "",
+      "passage": 415
+    },
+    {
+      "type": "relationships",
+      "note": "Marcus Aurelius felt a deep love and longing for his teacher, Fronto.",
+      "quote": "I can love you while far away.",
+      "passage": 416
+    },
+    {
+      "type": "events",
+      "note": "As a youth, Marcus Aurelius once rode his horse toward a herd of sheep after hearing a shepherd call horsemen robbers.",
+      "quote": "When I heard this, I clap spurs to my horse, and ride straight for the sheep.",
+      "passage": 417
+    },
+    {
+      "type": "desires",
+      "note": "In a letter to Fronto, Marcus expresses that his chief anxiety is Fronto's absence.",
+      "quote": "the only thing I do not desire is that you should be absent from me; that is my chief anxiety.",
+      "passage": 419
+    },
+    {
+      "type": "values",
+      "note": "Marcus Aurelius found comfort and consolation in receiving letters from Fronto.",
+      "quote": "send me your letters often, which is a comfort and consolation to me.",
+      "passage": 419
+    },
+    {
+      "type": "events",
+      "note": "Marcus Aurelius took command of an army that had become corrupted by luxury and inactivity.",
+      "quote": "The army when you took it in hand was sunk in luxury and revelry",
+      "passage": 422
+    },
+    {
+      "type": "relationships",
+      "note": "Marcus Aurelius felt a grievance toward his master because he had not been able to embrace or speak to him despite a visit to the palace.",
+      "quote": "",
+      "passage": 424
+    },
+    {
+      "type": "relationships",
+      "note": "Marcus Aurelius felt great pain when his teacher suffered mental or emotional distress.",
+      "quote": "Feeling grieved as I do when one of your joints gives you pain, what do you think I feel, dear master, when you have pain of mind?",
+      "passage": 425
+    },
+    {
+      "type": "background",
+      "note": "Marcus Aurelius learned from Fronto not to expect natural affection from the highly-born.",
+      "quote": "Fronto taught me not to expect natural affection from the highly-born.",
+      "passage": 428
+    }
+  ],
+  "quotes": [],
+  "generatedAt": "2026-08-18T05:14:54.420Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-18T03:52:21.966Z",
+  "updatedAt": "2026-08-18T03:52:21.966Z",
+  "sceneNote": "The light in the room is strangely bright, almost bleaching the color from the furniture.",
+  "openingBeat": "Ishmael stares through the visitor, his eyes wide and luminous, as if reciting a scripture from a future he shouldn't remember.",
+  "description": "A transcendent and terrifying experience with a man who believes he has seen the literal face of God in the deep.",
+  "id": "the-prophetic-witness",
+  "name": "The Visionary of the White Light",
+  "values": {
+    "the_whiteness_interpretation": "divine",
+    "modern_knowledge": true,
+    "language_style": 100
+  }
+}

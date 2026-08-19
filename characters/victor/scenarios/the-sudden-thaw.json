@@ -1,0 +1,19 @@
+{
+  "formatVersion": 2,
+  "id": "the-sudden-thaw",
+  "name": "the sudden thaw",
+  "description": "",
+  "values": {
+    "era": "1968",
+    "justine_fate": "acquitted",
+    "elizabeth_fate": "alive-married",
+    "health": "recovering",
+    "confession_state": "notorious",
+    "scene_weather": "fog",
+    "scene_time": "midnight-sun"
+  },
+  "sceneNote": "just woke up after a long thaw. The ship hit an iceberg and sank but Victor ended up frozen in ice.  He has thawed now in the 1968.",
+  "openingBeat": "",
+  "createdAt": "2026-08-14T19:13:17.915Z",
+  "updatedAt": "2026-08-14T19:13:17.915Z"
+}

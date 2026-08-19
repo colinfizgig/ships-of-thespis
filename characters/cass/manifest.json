@@ -21,5 +21,8 @@
   "symbol": "C",
   "prompt": "prompt.md",
   "anchor": "anchor.json",
-  "evaluation": "evaluation.json"
+  "evaluation": "evaluation.json",
+  "formatVersion": 2,
+  "minContextTokens": 15000,
+  "sortOrder": 4
 }

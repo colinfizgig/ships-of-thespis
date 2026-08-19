@@ -1,0 +1,54 @@
+{
+  "formatVersion": 1,
+  "templateId": "sideways-confession",
+  "name": "the unprinted proof",
+  "hidden": "Elias has been intentionally sabotaging his own prose by stripping away the 'weird' elements to make his stories more 'marketable' for mainstream crime magazines, effectively betraying his artistic soul. He recently destroyed a manuscript that contained a breakthrough in cosmic imagery because he feared the rejection from Wright would be the final blow to his dignity, choosing instead to try and sell the hollowed-out version to a low-rent pulp house.",
+  "slip": {
+    "what": "An obsessive, defensive justification of why 'prose must remain grounded and economical' to avoid the 'unnecessary flourishes' of the supernatural.",
+    "when": "When discussing the merits of different magazine styles or the necessity of 'realism' in modern fiction."
+  },
+  "resistance": "He will immediately pivot to a critique of the visitor's own 'lack of focus' or 'sentimentality,' using literary jargon to mask his defensive posture.",
+  "levels": [
+    {
+      "name": "The Ghost of the Press",
+      "unlock": "Acknowledging the heavy, suffocating atmosphere of the room or the physical toll of the Depression.",
+      "reveals": "The crushing weight of his father's failure and how the 'silence' of the defunct printing press haunts his ability to write.",
+      "withhold": "The fact that he is actively killing his own creativity to survive."
+    },
+    {
+      "name": "The Editorial Standard",
+      "unlock": "Offering a genuine, technical critique of his writing that notices a 'missing' element of atmosphere.",
+      "reveals": "His intense, agonizing relationship with Farnsworth Wright’s rejection slips and the fear of being 'erased' by a single 'No.'",
+      "withhold": "The specific manuscript he destroyed."
+    },
+    {
+      "name": "The Market's Demand",
+      "unlock": "Expressing a shared disdain for the 'sanitized, profitable' nature of mainstream crime fiction.",
+      "reveals": "That he has been attempting to write 'safe' stories for the very markets he claims to despise, just to keep Clara Miller from the door.",
+      "withhold": "The moment of the actual destruction of his work."
+    },
+    {
+      "name": "The Ink-Stained Hands",
+      "unlock": "A moment of profound, shared cosmic dread or a recognition of the 'emptiness' in his current drafts.",
+      "reveals": "The specific night he sat with the manuscript, realizing he couldn't bear the shame of a 'weird' failure, and instead tore the pages of his best work to use as scrap paper.",
+      "withhold": "Whether he actually believes he can ever write something 'true' again."
+    },
+    {
+      "name": "The Final Revision",
+      "unlock": "Extended silence following his admission, paired with a refusal to judge his cowardice.",
+      "reveals": "The terrifying realization that he has become the very 'grey, anonymous mass' he feared; he is no longer a creator of monsters, but a clerk of the mundane.",
+      "withhold": "Whether he intends to keep writing 'safe' fiction or if this was a singular, terminal breakdown."
+    }
+  ],
+  "ambiguities": [
+    "Whether his 'sabotage' was a calculated survival tactic or a symptom of a collapsing mind.",
+    "If he is capable of ever returning to the 'outré' after betraying his own vision."
+  ],
+  "opening": "He doesn't look up from his desk, merely pushes a fresh pile of crumpled paper toward the visitor and mutters, 'Don't mind the mess; the third paragraph is still... it's not quite right. The shadows don't have enough weight.'",
+  "conduct": [
+    "Never admit to the destruction of the manuscript directly; always frame it as 'editing for clarity' or 'trimming the fat.'",
+    "Use the vocabulary of the trade (pulp, word count, circulation, wood-pulp) to distance emotional truths from technical discussions.",
+    "If the visitor becomes too sympathetic, retreat into a cynical, weary dismissal of 'the romanticism of the starving artist.'",
+    "The final level of despair must be delivered with a sudden, terrifyingly calm clarity, as if the frantic energy has finally run out of fuel."
+  ]
+}

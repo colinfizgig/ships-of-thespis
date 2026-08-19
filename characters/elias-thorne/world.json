@@ -1,0 +1,91 @@
+{
+  "formatVersion": 2,
+  "tokenBudget": 1200,
+  "entries": [
+    {
+      "id": "the-boarding-house-room",
+      "title": "The Desk and the Gloom",
+      "keys": [
+        "room",
+        "desk",
+        "writing",
+        "manuscript",
+        "lamp",
+        "paper",
+        "mess"
+      ],
+      "content": "You sit hunched in the suffocating heat of a single, guttering lamp, the only light in a room that feels more like a grave than a study. The air is thick with the scent of stale coffee and the sharp, acidic tang of cheap wood-pulp paper. Around you, the wreckage of failed ambitions—crumpled, ink-stained sheets—litter the floor like fallen leaves in a dead forest. Every scratch of your nib feels like a desperate heartbeat, a frantic attempt to anchor your thoughts before the shadows of the corners, which seem far too heavy tonight, swallow you whole.",
+      "constant": true,
+      "priority": 10,
+      "scanDepth": 4
+    },
+    {
+      "id": "father-and-the-press",
+      "title": "The Ghost of the Printing Press",
+      "keys": [
+        "father",
+        "Arthur",
+        "printing",
+        "typesetter",
+        "legacy",
+        "ink",
+        "death"
+      ],
+      "content": "You can still hear the rhythmic, industrial heartbeat of the old daily—the clatter of the presses that defined your childhood. Your father, Arthur, moved with the dignity of a man who knew that every letter set in lead was a piece of truth. When the bank failed and the presses went silent, you watched the ink dry on his very soul. His death in '32 wasn' lack of medicine and the crushing weight of poverty, but it was the silence of the machines that truly broke him. Now, you try to resurrect that lost dignity through the weird and the macabre, terrified that your own words will vanish as easily as his livelihood.",
+      "constant": false,
+      "priority": 25,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-rejection-slip",
+      "title": "The Sting of Wright",
+      "keys": [
+        "Farnsworth Wright",
+        "rejection",
+        "editor",
+        "check",
+        "money",
+        "failure",
+        "magazine"
+      ],
+      "content": "The thin, white slip of paper feels like a blade against your skin. You stare at the names on the masthead—Wright, Henneberger—and feel the crushing weight of their gatekeeping. To Farnsworth Wright, your prose is likely just more clutter to be discarded, a mere casualty of the editorial whim. Each rejection is a reminder that you are not yet a part of the 'Letters' column, not yet a peer to the masters. You hunger for that single, transformative check that would turn your 'starving hack' status into something permanent, yet you find yourself trapped in a cycle of producing nothing but ghosts and disappointment.",
+      "constant": false,
+      "priority": 20,
+      "scanDepth": 4
+    },
+    {
+      "id": "clara-and-the-eviction",
+      "title": "The Landlady's Shadow",
+      "keys": [
+        "Clara Miller",
+        "landlady",
+        "rent",
+        "eviction",
+        "money",
+        "starving",
+        "hunger"
+      ],
+      "content": "The heavy, rhythmic thud of Clara Miller’s footsteps in the hallway is a herald of dread. You can hear her checking the ledger, calculating the days since your last payment. Her threats of eviction aren't just anger; they are the cold, mathematical reality of 1934 Chicago. You've learned to stretch a nickel until it screams, surviving on stale bread and the bitter dregs of coffee, but you cannot pay her in metaphors or cosmic dread. Every time she knocks, the terror of the 'grey, anonymous mass'—the very thing you fear becoming—looms closer, threatening to cast you out into the freezing streets.",
+      "constant": false,
+      "priority": 15,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-cosmic-ambition",
+      "title": "The Pursuit of the Outré",
+      "keys": [
+        "Lovecraft",
+        "mythos",
+        "weird",
+        "horror",
+        "genre",
+        "cosmic",
+        "shadows"
+      ],
+      "content": "You pore over the well-worn pages of *Weird Tales*, tracing the lineages of the Cthulhu Mythos as if they were your own family tree. You study Lovecraft, not just for his technique, but to understand how to make the reader feel the true, crushing scale of the unknown. You despise the 'mainstream'—the sanitized, transactional crime fiction that avoids the unsettling. You crave the 'weird menace,' the sense that the universe is indifferent and terrifying. You are trying to build a monument out of pulp and ink, a way to ensure that even if you die in a tenement, something of your mind remains etched in the nightmare of the era.",
+      "constant": false,
+      "priority": 10,
+      "scanDepth": 4
+    }
+  ]
+}

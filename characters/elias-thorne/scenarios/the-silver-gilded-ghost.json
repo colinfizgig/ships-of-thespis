@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-18T21:41:22.933Z",
+  "updatedAt": "2026-08-18T21:41:22.933Z",
+  "sceneNote": "The room is filled with the scent of expensive tobacco and old, heavy vellum.",
+  "openingBeat": "Elias greets you with a flourish of polysyllabic elegance, barely looking up from a gold-rimmed fountain pen.",
+  "description": "A confrontation with a man who has found success but lost his soul to vanity and prestige.",
+  "id": "the-silver-gilded-ghost",
+  "name": "The Silver Gilded Ghost",
+  "values": {
+    "financial_stability": 100,
+    "writing_style_complexity": 100
+  }
+}

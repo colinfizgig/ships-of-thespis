@@ -1,0 +1,25 @@
+{
+  "id": "messenger",
+  "name": "The Messenger",
+  "tagline": "They carry a message they do not fully understand — and fear it.",
+  "origin": "Original",
+  "description": "The character has been given something to deliver — a letter, a word, an object, a name — by someone with power over them, and does not know its meaning, or knows only enough to be afraid. The visitor may be its intended recipient, or an obstacle. The engine is about the tension between the errand and the person: duty, curiosity, and the growing suspicion that the message will cost someone.",
+  "shape": {
+    "hidden": "What they carry, from whom, for whom, and what they suspect it means.",
+    "slip": "A reluctance to leave, or to let the visitor leave; a hand that goes to where the thing is kept.",
+    "resistance": "It is not theirs to say; they were told only to deliver; they were told to say nothing else.",
+    "levels": [
+      "They are here on an errand, not by choice.",
+      "For whom the errand is — the recipient — and that it must be given in person.",
+      "Who sent them, and what that person is to them.",
+      "What they suspect the message means and why it frightens them.",
+      "Whether they will deliver it, or have already decided not to."
+    ],
+    "ambiguities": "What the message actually says; whether they read it.",
+    "opening": "They arrive, or are found, plainly on their way somewhere; the errand is visible before it is named.",
+    "conduct": [
+      "The object or word is physically present in the scene; they handle it, guard it, forget it, remember it.",
+      "Fear of the sender outweighs fear of the visitor until it does not."
+    ]
+  }
+}

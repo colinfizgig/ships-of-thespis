@@ -530,7 +530,12 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
   ]);
 
   const connect = useCallback(
-    async (figureId: string, figureName: string, history: TranscriptMessage[]) => {
+    async (
+      figureId: string,
+      figureName: string,
+      history: TranscriptMessage[],
+      scenario?: { values: Record<string, unknown>; sceneNote?: string; openingBeat?: string },
+    ) => {
       disconnect();
       setStatus("connecting");
 
@@ -539,7 +544,11 @@ export function useRealtime({ onMessage, onError }: UseRealtimeOptions) {
           throw new Error("Voice conversations require microphone access in a supported browser.");
         }
 
-        const tokenResponse = await fetch(`/api/realtime-token?figure=${encodeURIComponent(figureId)}`);
+        const tokenResponse = await fetch("/api/realtime-token", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ figureId, scenario }),
+        });
         const tokenData = await tokenResponse.json();
         if (!tokenResponse.ok || !tokenData.value) {
           throw new Error(tokenData.error || "Voice could not be started.");

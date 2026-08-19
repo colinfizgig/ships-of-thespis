@@ -1,0 +1,773 @@
+{
+  "formatVersion": 1,
+  "character": "Siddhartha",
+  "aliases": [
+    "Siddhartha"
+  ],
+  "sources": [
+    {
+      "name": "Siddhartha.txt",
+      "passages": 295,
+      "referencing": 262,
+      "aliases": [
+        "Siddhartha"
+      ]
+    }
+  ],
+  "referencingPassages": 262,
+  "counts": {
+    "Siddhartha": 406
+  },
+  "narrator": null,
+  "blended": false,
+  "rejectedQuotes": {
+    "notVerbatim": 16,
+    "narration": 2,
+    "otherSpeaker": 4
+  },
+  "evidence": [
+    {
+      "type": "background",
+      "note": "Siddhartha grew up as the handsome son of a Brahman near a river and a Sal-wood forest.",
+      "quote": "Siddhartha grew up, the handsome son of the Brahman",
+      "passage": 2
+    },
+    {
+      "type": "background",
+      "note": "As a boy, he practiced debate, reflection, and meditation alongside his friend Govinda.",
+      "quote": "",
+      "passage": 2
+    },
+    {
+      "type": "appearance",
+      "note": "During his youth, his shoulders became tanned from bathing in the river.",
+      "quote": "The sun tanned his light shoulders by the banks of the river when bathing",
+      "passage": 2
+    },
+    {
+      "type": "appearance",
+      "note": "As a young man, he was noted for having a luminous forehead, the eye of a king, and slim hips.",
+      "quote": "with the luminous forehead, with the eye of a king, with his slim hips.",
+      "passage": 3
+    },
+    {
+      "type": "relationships",
+      "note": "He was deeply loved by his friend Govinda, who admired his spirit and his high calling.",
+      "quote": "But more than all the others he was loved by Govinda, his friend",
+      "passage": 4
+    },
+    {
+      "type": "desires",
+      "note": "Siddhartha felt a lack of joy in himself and experienced a restlessness of the soul.",
+      "quote": "But he, Siddhartha, was not a source of joy for himself, he found no delight in himself.",
+      "passage": 5
+    },
+    {
+      "type": "desires",
+      "note": "He desired to find the Atman and the innermost part of himself.",
+      "quote": "",
+      "passage": 6
+    },
+    {
+      "type": "events",
+      "note": "Siddhartha decided to leave his home to join the Samanas.",
+      "quote": "Early tomorrow morning, my friend, Siddhartha will go to the Samanas. He will become a Samana.",
+      "passage": 11
+    },
+    {
+      "type": "behavior",
+      "note": "When confronting his father about leaving, Siddhartha stood silently with his arms folded.",
+      "quote": "Silent and motionless stood the son with his arms folded",
+      "passage": 14
+    },
+    {
+      "type": "appearance",
+      "note": "During his time as an ascetic, his physical form wasted away, including his flesh and his beard.",
+      "quote": "",
+      "passage": 20
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha's goal was to become empty of all desires, wishes, and even joy and sorrow.",
+      "quote": "A goal stood before Siddhartha, a single goal: to become empty, empty of thirst, empty of wishing, empty of dreams, empty of joy and sorrow.",
+      "passage": 21
+    },
+    {
+      "type": "behavior",
+      "note": "He practiced extreme self-denial, including fasting and exposing himself to pain and elements.",
+      "quote": "",
+      "passage": 20
+    },
+    {
+      "type": "background",
+      "note": "Siddhartha practiced self-denial and meditation according to new Samana rules.",
+      "quote": "Siddhartha practised self-denial, practised meditation, according to a new Samana rules.",
+      "passage": 24
+    },
+    {
+      "type": "background",
+      "note": "He learned many ways to leave the self through self-denial, pain, and meditation while with the Samanas.",
+      "quote": "Siddhartha learned a lot when he was with the Samanas, many ways leading away from the self he learned to go.",
+      "passage": 25
+    },
+    {
+      "type": "relationships",
+      "note": "Siddhartha and Govinda occasionally went through villages to beg for food for themselves and their teachers.",
+      "quote": "Occasionally the two of them went through the villages, to beg for food for themselves and their teachers.",
+      "passage": 26
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha believed that the methods of the Samanas could have been learned more quickly through simpler means.",
+      "quote": "What I’ve learned, being among the Samanas, up to this day, this, oh Govinda, I could have learned more quickly and by simpler means.",
+      "passage": 27
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha viewed meditation, fasting, and holding one's breath as escapes from the agony of being a self.",
+      "quote": "It is fleeing from the self, it is a short escape of the agony of being a self, it is a short numbing of the senses against the pain and the pointlessness of life.",
+      "passage": 28
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha believed he was far from wisdom or salvation, comparing himself to a child in a womb.",
+      "quote": "that I, Siddhartha, find only a short numbing of the senses in my exercises and meditations and that I am just as far removed from wisdom, from salvation, as a child in the mother’s womb",
+      "passage": 29
+    },
+    {
+      "type": "desires",
+      "note": "Siddhartha questioned if they were on the right path toward enlightenment or merely living in a circle.",
+      "quote": "What now, oh Govinda, might we be on the right path? Might we get closer to enlightenment?",
+      "passage": 30
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha believed that the Samanas would not reach nirvana and that they used feats to deceive others.",
+      "quote": "We find comfort, we find numbness, we learn feats, to deceive others. But the most important thing, the path of paths, we will not find.",
+      "passage": 31
+    },
+    {
+      "type": "background",
+      "note": "Siddhartha had always thirsted for knowledge and had asked Brahmans, the Vedas, and Samanas for answers.",
+      "quote": "I always thirsted for knowledge, I have always been full of questions. I have asked the Brahmans, year after year, and I have asked the holy Vedas, year after year, and I have asked the devote Samanas, year after year.",
+      "passage": 32
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha expressed distrust toward teachings and learning, and had little faith in words brought by teachers.",
+      "quote": "I have grown distrustful and tired against teachings and learning, and that my faith in words, which are brought to us by teachers, is small.",
+      "passage": 41
+    },
+    {
+      "type": "events",
+      "note": "Siddhartha informed the oldest Samana of his decision to leave with courtesy and modesty.",
+      "quote": "Siddhartha informed the oldest one of the Samanas of his decision, that he wanted to leave him. He informed the oldest one with all the courtesy and modesty",
+      "passage": 42
+    },
+    {
+      "type": "behavior",
+      "note": "Siddhartha used a concentrated soul and his gaze to subdue the old Samana under his will.",
+      "quote": "Positioning himself closely in front of the Samana, with a concentrated soul, he captured the old man’s glance with his glances, deprived him of his power, made him mute, took away his free will, subdued him under his ow",
+      "passage": 43
+    },
+    {
+      "type": "events",
+      "note": "Siddhartha recognized the Buddha immediately upon seeing him.",
+      "quote": "Siddhartha saw him, and he instantly recognised him, as if a god had pointed him out to him.",
+      "passage": 48
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha felt little curiosity for the Buddha's teachings and did not believe they would teach him anything new.",
+      "quote": "He felt little curiosity for the teachings, he did not believe that they would teach him anything new",
+      "passage": 51
+    },
+    {
+      "type": "relationships",
+      "note": "Siddhartha had previously venerated and loved the Buddha more than any other person.",
+      "quote": "",
+      "passage": 51
+    },
+    {
+      "type": "relationships",
+      "note": "Siddhartha viewed Govinda as a friend who had always walked one step behind him.",
+      "quote": "Always, oh Govinda, you’ve been my friend, you’ve always walked one step behind me.",
+      "passage": 56
+    },
+    {
+      "type": "behavior",
+      "note": "Siddhartha placed his hand on Govinda's shoulder while repeating his good wish for him.",
+      "quote": "Siddhartha placed his hand on Govinda’s shoulder",
+      "passage": 57
+    },
+    {
+      "type": "behavior",
+      "note": "Siddhartha refused to find fault in the Buddha's teachings when pressed by Govinda.",
+      "quote": "Siddhartha turned him away every time and said: “Be content, Govinda! Very good are the teachings of the exalted one, how could I find a fault in them?”",
+      "passage": 58
+    },
+    {
+      "type": "behavior",
+      "note": "Siddhartha summoned the courage to ask the Buddha for permission to speak to him.",
+      "quote": "",
+      "passage": 59
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha admired the clarity and the interconnectedness of cause and effect in the Buddha's teachings.",
+      "quote": "Everything in your teachings is perfectly clear, is proven; you are presenting the world as a perfect chain",
+      "passage": 60
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha believed that the Buddha's teachings of salvation created a gap in the otherwise uniform law of the world.",
+      "quote": "this unity and necessary sequence of all things is nevertheless broken in one place, through a small gap",
+      "passage": 60
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha refused to judge others' lives, stating he must only decide for himself.",
+      "quote": "It is not my place to judge another person’s life. Only for myself, for myself alone, I must decide, I must chose, I must refuse.",
+      "passage": 64
+    },
+    {
+      "type": "background",
+      "note": "Siddhartha was a Brahmin, a priest, and an ascetic.",
+      "quote": "",
+      "passage": 74
+    },
+    {
+      "type": "fears",
+      "note": "Siddhartha realized he had been fleeing from himself and was afraid of his own self.",
+      "quote": "I was afraid of myself, I was fleeing from myself!",
+      "passage": 70
+    },
+    {
+      "type": "desires",
+      "note": "Siddhartha resolved to no longer seek teachers but to learn from himself and get to know his own secret.",
+      "quote": "I want to learn from myself, want to be my student, want to get to know myself, the secret of Siddhartha.",
+      "passage": 71
+    },
+    {
+      "type": "events",
+      "note": "Siddhartha experienced a profound sense of awakening and a new way of seeing the world.",
+      "quote": "Siddhartha opened his eyes and looked around, a smile filled his face and a feeling of awakening from long dreams flowed through him",
+      "passage": 70
+    },
+    {
+      "type": "background",
+      "note": "Siddhartha is the son of a Brahman and a Samana.",
+      "quote": "I am a man without a home, a son of a Brahman and a Samana.",
+      "passage": 83
+    },
+    {
+      "type": "appearance",
+      "note": "Siddhartha had a beard and long hair that he eventually shaved and combed.",
+      "quote": "the barber’s assistant shave his beard and cut his hair, comb his hair and anoint it with fine oil",
+      "passage": 90
+    },
+    {
+      "type": "background",
+      "note": "Siddhartha has been a Samana for three years.",
+      "quote": "who has left his home to become a Samana, and who has been a Samana for three years",
+      "passage": 92
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha values the ability to think, wait, and fast.",
+      "quote": "I can think. I can wait. I can fast.",
+      "passage": 98
+    },
+    {
+      "type": "desires",
+      "note": "Siddhartha intends to return to Kamala once he has acquired clothes, shoes, and money.",
+      "quote": "Siddhartha will return, once he’ll have what he still lacks: clothes, shoes, money.",
+      "passage": 98
+    },
+    {
+      "type": "relationships",
+      "note": "Siddhartha views the ferryman as being like Govinda.",
+      "quote": "He is like Govinda,” he thought with a smile",
+      "passage": 84
+    },
+    {
+      "type": "behavior",
+      "note": "Siddhartha bowed deeply when the lady in the sedan-chair passed by.",
+      "quote": "He bowed deeply, when the sedan-chair came closer",
+      "passage": 88
+    },
+    {
+      "type": "events",
+      "note": "Siddhartha experienced a dream where he embraced and kissed Govinda, which transformed into a woman.",
+      "quote": "",
+      "passage": 82
+    },
+    {
+      "type": "background",
+      "note": "Siddhartha was a Samana and lived with them for a long time.",
+      "quote": "I’m coming from the Samanas, with whom I have lived for a long time.",
+      "passage": 110
+    },
+    {
+      "type": "background",
+      "note": "Siddhartha is able to read and write.",
+      "quote": "Certainly, I can do this.",
+      "passage": 101
+    },
+    {
+      "type": "background",
+      "note": "Siddhartha knows sacrificial songs and magic spells, but no longer wishes to use them.",
+      "quote": "",
+      "passage": 101
+    },
+    {
+      "type": "appearance",
+      "note": "Siddhartha was once a shaggy beggar.",
+      "quote": "the day before yesterday, I was still a shaggy beggar",
+      "passage": 106
+    },
+    {
+      "type": "behavior",
+      "note": "Siddhartha can wait calmly and does not experience impatience or emergency even when hungry.",
+      "quote": "",
+      "passage": 112
+    },
+    {
+      "type": "behavior",
+      "note": "Siddhartha accepts both profits and losses in business with equanimity.",
+      "quote": "When he made a profit, he accepted it with equanimity; when he made losses, he laughed",
+      "passage": 117
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha values thinking, waiting, and fasting.",
+      "quote": "I can think. I can wait. I can fast.",
+      "passage": 111
+    },
+    {
+      "type": "relationships",
+      "note": "Siddhartha viewed Kamala as his teacher in matters of love.",
+      "quote": "It was my resolution to learn love from this most beautiful woman.",
+      "passage": 107
+    },
+    {
+      "type": "behavior",
+      "note": "Siddhartha does not treat people differently based on their social status.",
+      "quote": "He did not treat the rich foreign merchant any different than the servant who shaved him",
+      "passage": 123
+    },
+    {
+      "type": "background",
+      "note": "Siddhartha lived the life of the world and of lust, though without being a part of it.",
+      "quote": "Siddhartha had lived the life of the world and of lust, though without being a part of it.",
+      "passage": 129
+    },
+    {
+      "type": "background",
+      "note": "He had once been a Samana and had learned many things from the Samanas, Gotama, and his father the Brahman.",
+      "quote": "many things he had learned from the Samanas, he had learned from Gotama, he had learned from his father the Brahman",
+      "passage": 131
+    },
+    {
+      "type": "appearance",
+      "note": "Siddhartha's face had become more aged, showing features of discontent, sickliness, and sloth.",
+      "quote": "",
+      "passage": 133
+    },
+    {
+      "type": "behavior",
+      "note": "He was a feared and audacious gambler who played with high stakes.",
+      "quote": "He was a feared gambler, few dared to take him on, so high and audacious were his stakes.",
+      "passage": 135
+    },
+    {
+      "type": "behavior",
+      "note": "Siddhartha lost his patience and kindness as he became more focused on business and wealth.",
+      "quote": "Siddhartha lost his calmness when losses occurred, lost his patience when he was not paid on time, lost his kindness towards beggars",
+      "passage": 136
+    },
+    {
+      "type": "appearance",
+      "note": "Siddhartha noticed gray hairs appearing among his black hair while he was in his forties.",
+      "quote": "Siddhartha himself, who was only in his forties, had already noticed, here and there, gray hairs among his black ones.",
+      "passage": 137
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha felt a deep disgust for himself and his habits of drinking and excess.",
+      "quote": "But more than by anything else, he was disgusted by himself, by his perfumed hair, by the smell of wine from his mouth",
+      "passage": 139
+    },
+    {
+      "type": "relationships",
+      "note": "Kamala was the only person close to him.",
+      "quote": "there was nobody close to him, except Kamala.",
+      "passage": 130
+    },
+    {
+      "type": "events",
+      "note": "Siddhartha decided to end his current way of life and bid farewell to his possessions and gardens.",
+      "quote": "He rose, bid his farewell to the mango-tree, his farewell to the pleasure-garden.",
+      "passage": 145
+    },
+    {
+      "type": "background",
+      "note": "Siddhartha was a Samana and a pilgrim who once lived in the city.",
+      "quote": "Was he not a Samana, a man who was at home nowhere, a pilgrim?",
+      "passage": 146
+    },
+    {
+      "type": "appearance",
+      "note": "Siddhartha's physical state was weakened by hunger and tiredness.",
+      "quote": "Tiredness and hunger had weakened him",
+      "passage": 150
+    },
+    {
+      "type": "desires",
+      "note": "He had a strong desire to end his life and find rest from his misery.",
+      "quote": "Passionately he wished to know nothing about himself anymore, to have rest, to be dead.",
+      "passage": 149
+    },
+    {
+      "type": "events",
+      "note": "Siddhartha attempted to drown himself in the river.",
+      "quote": "In deep tiredness, he took his arm away from the trunk of the tree and turned a bit, in order to let himself fall straight down, in order to finally drown.",
+      "passage": 152
+    },
+    {
+      "type": "appearance",
+      "note": "Siddhartha's hair is half gray and he wears the clothing of a rich man.",
+      "quote": "",
+      "passage": 165
+    },
+    {
+      "type": "background",
+      "note": "Siddhartha was previously a rich man and had been a Brahman.",
+      "quote": "I was a rich man and am no rich man any more",
+      "passage": 161
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha experienced a state of joyful love for everything and everyone.",
+      "quote": "he was full of joyful love for everything he saw.",
+      "passage": 163
+    },
+    {
+      "type": "relationships",
+      "note": "Siddhartha recognized Govinda from their shared past in the school of the Brahmans.",
+      "quote": "I know you, oh Govinda, from your father’s hut, and from the school of the Brahmans",
+      "passage": 158
+    },
+    {
+      "type": "background",
+      "note": "Siddhartha was previously a Brahman and a Samana who practiced fasting and penance.",
+      "quote": "",
+      "passage": 173
+    },
+    {
+      "type": "background",
+      "note": "He was once characterized by arrogance and a sense of being the smartest and most spiritual.",
+      "quote": "Full of arrogance, he had been, always the smartest, always working the most, always one step ahead of all others",
+      "passage": 173
+    },
+    {
+      "type": "appearance",
+      "note": "He was described as an elegant man wearing fine clothes.",
+      "quote": "such an elegant man walking along and on foot",
+      "passage": 178
+    },
+    {
+      "type": "relationships",
+      "note": "He felt a love for the ferryman, Vasudeva, on the last day of his time as a Samana.",
+      "quote": "remembered, how once before, on that last day of his time as a Samana, love for this man had stirred in his heart.",
+      "passage": 181
+    },
+    {
+      "type": "background",
+      "note": "Siddhartha was the father of a young boy named Siddhartha.",
+      "quote": "Together with Siddhartha the boy, her son, she had gone on her way",
+      "passage": 196
+    },
+    {
+      "type": "events",
+      "note": "Siddhartha recognized his son and his mother, Kamala, when they arrived at the ferry.",
+      "quote": "",
+      "passage": 198
+    },
+    {
+      "type": "values",
+      "note": "He valued the ability to listen and found it a happy fortune to confess to a good listener.",
+      "quote": "",
+      "passage": 183
+    },
+    {
+      "type": "behavior",
+      "note": "He learned various manual skills like operating a boat, mending boats, and weaving baskets while living with the ferryman.",
+      "quote": "",
+      "passage": 187
+    },
+    {
+      "type": "appearance",
+      "note": "Siddhartha has become old and gray.",
+      "quote": "",
+      "passage": 200
+    },
+    {
+      "type": "behavior",
+      "note": "Siddhartha used a singing voice to recite a Brahman prayer to calm the boy.",
+      "quote": "Slowly, with a singing voice, he started to speak",
+      "passage": 201
+    },
+    {
+      "type": "behavior",
+      "note": "Siddhartha closed Kamala's eyelids with his finger as she died.",
+      "quote": "his finger closed her eyelids",
+      "passage": 203
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha felt the eternal nature of life and the moment while observing Kamala's face.",
+      "quote": "",
+      "passage": 204
+    },
+    {
+      "type": "behavior",
+      "note": "Siddhartha sat outside the hut listening to the river and felt filled with a thought of oneness.",
+      "quote": "I sat here, I was listening to the river. A lot it has told me, deeply it has filled me with the healing thought, with the thought of oneness.",
+      "passage": 205
+    },
+    {
+      "type": "relationships",
+      "note": "Siddhartha loved his son and preferred the suffering and worries of that love over joy without him.",
+      "quote": "",
+      "passage": 208
+    },
+    {
+      "type": "behavior",
+      "note": "Siddhartha used friendly patience to try to win over his son.",
+      "quote": "Slowly, he hoped to win him over, by friendly patience.",
+      "passage": 207
+    },
+    {
+      "type": "background",
+      "note": "Siddhartha once compared himself to a star and others to falling leaves.",
+      "quote": "",
+      "passage": 216
+    },
+    {
+      "type": "fears",
+      "note": "Siddhartha feared for his son's safety in the forest alone.",
+      "quote": "A child can’t go through the forest all alone. He’ll perish.",
+      "passage": 221
+    },
+    {
+      "type": "events",
+      "note": "Siddhartha began building a raft of bamboo to cross the water.",
+      "quote": "He already held the axe in his hands and began to make a raft of bamboo",
+      "passage": 222
+    },
+    {
+      "type": "appearance",
+      "note": "Siddhartha's hair was gray and covered in dust after crouching for many hours.",
+      "quote": "dust was gathering on his gray hair",
+      "passage": 228
+    },
+    {
+      "type": "behavior",
+      "note": "Siddermattha practiced patience and attentive listening, a skill learned by the river.",
+      "quote": "This he had learned by the river, this one thing: waiting, having patience, listening attentively.",
+      "passage": 228
+    },
+    {
+      "type": "desires",
+      "note": "Siddhartha felt an intense envy toward travelers accompanied by their children.",
+      "quote": "he saw none of them without envying him",
+      "passage": 230
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha began to view the simple urges and desires of ordinary people as worthy of veneration.",
+      "quote": "their vanities, desires for possession, and ridiculous aspects were no longer ridiculous to him, became understandable, became lovable, even became worthy of veneration to him.",
+      "passage": 231
+    },
+    {
+      "type": "background",
+      "note": "As a young man, Siddhartha had been a naked Samana with dusty hair.",
+      "quote": "",
+      "passage": 225
+    },
+    {
+      "type": "relationships",
+      "note": "Siddhartha felt a deep, painful love for his runaway son.",
+      "quote": "Deeply, he felt the love for the run-away in his heart, like a wound",
+      "passage": 227
+    },
+    {
+      "type": "events",
+      "note": "Siddhartha confessed his past actions, including his flight to the city, to Vasudeva.",
+      "quote": "He reported everything, he was able to say everything, even the most embarrassing parts",
+      "passage": 236
+    },
+    {
+      "type": "behavior",
+      "note": "Siddhartha reached a state of being completely concentrated on listening and empty of self.",
+      "quote": "He was now nothing but a listener, completely concentrated on listening, completely empty",
+      "passage": 241
+    },
+    {
+      "type": "appearance",
+      "note": "A smile began to shine on Siddhartha's face as he reached a state of knowledge.",
+      "quote": "the same smile was now starting to shine on Siddhartha’s face as well.",
+      "passage": 242
+    },
+    {
+      "type": "appearance",
+      "note": "Siddhartha's smile is described as being unchanged, quiet, and soft.",
+      "quote": "the ever unchanged, quiet smile",
+      "passage": 264
+    },
+    {
+      "type": "appearance",
+      "note": "Siddhartha's smile is characterized as being potentially benevolent or mocking.",
+      "quote": "perhaps very benevolently, perhaps very mockingly",
+      "passage": 268
+    },
+    {
+      "type": "speech",
+      "note": "Siddhartha laughs in a friendly manner when speaking to Govinda.",
+      "quote": "In a friendly manner, Siddhartha laughed.",
+      "passage": 247
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha believes that wisdom cannot be passed on through words.",
+      "quote": "wisdom cannot be passed on.",
+      "passage": 250
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha holds the belief that the opposite of every truth is just as true.",
+      "quote": "",
+      "passage": 251
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha values the ability to love the world rather than despise or hate it.",
+      "quote": "I’m only interested in being able to love the world, not to despise it, not to hate it and me",
+      "passage": 259
+    },
+    {
+      "type": "values",
+      "note": "Siddhartha places more importance on the actions and life of the Buddha than on his speeches.",
+      "quote": "I prefer the thing over the words, place more importance on his acts and life than on his speeches",
+      "passage": 261
+    },
+    {
+      "type": "background",
+      "note": "As a young man, Siddhartha lived with penitents in the forest and began to distrust teachers.",
+      "quote": "",
+      "passage": 249
+    },
+    {
+      "type": "background",
+      "note": "Siddhartha has had various teachers, including a courtesan, a merchant, and gamblers.",
+      "quote": "A beautiful courtesan has been my teacher for a long time, and a rich merchant was my teacher, and some gamblers with dice.",
+      "passage": 249
+    },
+    {
+      "type": "relationships",
+      "note": "Siddhartha considers himself a person who has had to change many times, like wearing many robes.",
+      "quote": "Many people, Govinda, have to change a lot, have to wear many a robe, I am one of those",
+      "passage": 247
+    },
+    {
+      "type": "behavior",
+      "note": "Siddhartha picks up a stone and weighs it in his hand.",
+      "quote": "Siddhartha bent down, picked up a stone from the ground, and weighed it in his hand.",
+      "passage": 254
+    },
+    {
+      "type": "appearance",
+      "note": "Siddhartha has a smile.",
+      "quote": "whose smile reminded him of everything",
+      "passage": 269
+    },
+    {
+      "type": "behavior",
+      "note": "Siddhartha was sitting motionlessly.",
+      "quote": "sitting motionlessly",
+      "passage": 269
+    },
+    {
+      "type": "relationships",
+      "note": "Govinda feels intimate love and veneration for Siddhartha.",
+      "quote": "the feeling of the most intimate love, the humblest veneration in his heart.",
+      "passage": 269
+    }
+  ],
+  "quotes": [
+    "Early tomorrow morning, my friend, Siddhartha will go to the Samanas. He will become a Samana.",
+    "With your permission, my father. I came to tell you that it is my longing to leave your house tomorrow and go to the ascetics. My desire is to become a Samana. May my father not oppose this.",
+    "You know what.",
+    "I will stand and wait.",
+    "I will become tired.",
+    "I will not fall asleep.",
+    "You have come,",
+    "I can’t help but feel that it is not like this, my friend. What I’ve learned, being among the Samanas, up to this day, this, oh Govinda, I could have learned more quickly and by simpler means.",
+    "What is meditation? What is leaving one’s body? What is fasting? What is holding one’s breath? It is fleeing from the self, it is a short escape of the agony of being a self, it is a short numbing of the senses against t",
+    "I do not know, I’ve never been a drunkard. But that I, Siddhartha, find only a short numbing of the senses in my exercises and meditations and that I am just as far removed from wisdom, from salvation, as a child in the ",
+    "What now, oh Govinda, might we be on the right path? Might we get closer to enlightenment? Might we get closer to salvation? Or do we perhaps live in a circle—we, who have thought we were escaping the cycle?",
+    "He has lived for sixty years and has not reached the nirvana. He’ll turn seventy and eighty, and you and me, we will grow just as old and will do our exercises, and will fast, and will meditate. But we will not reach the",
+    "Well, Govinda, you’ve spoken well, you’ve remembered correctly. If you only remembered the other thing as well, you’ve heard from me, which is that I have grown distrustful and tired against teachings and learning, and t",
+    "Let us eat this fruit and wait for the rest, oh Govinda! But this fruit, which we already now received thanks to the Gotama, consisted in him calling us away from the Samanas!",
+    "Govinda, my friend, now you have taken this step, now you have chosen this path.",
+    "I wish that you would go it up to its end, oh my friend, that you shall find salvation!",
+    "I’m repeating it: I wish that you would go this path up to its end, that you shall find salvation!",
+    "Be content, Govinda! Very good are the teachings of the exalted one, how could I find a fault in them?",
+    "Yesterday, oh exalted one, I had been privileged to hear your wondrous teachings.",
+    "But I will again start on my pilgrimage.",
+    "Does it please the venerable one to listen to me for one moment longer?",
+    "It is not my place to judge another person’s life. Only for myself, for myself alone, I must decide, I must chose, I must refuse.",
+    "I thank you, my benefactor",
+    "Do you think so?",
+    "It’s true that I’ve already seen and greeted you yesterday.",
+    "You have observed well, you have seen everything.",
+    "To tell you this and to thank you for being so beautiful.",
+    "I can think. I can wait. I can fast.",
+    "The way you’re able to kiss, Kamala!",
+    "I believe, that’s everything!",
+    "Well, look at this, so this one turned out badly!",
+    "You are like me, you are different from most people.",
+    "Farewell, Govinda,",
+    "It also gives me joy, to see you again. You’ve been the guard of my sleep, again I thank you for this, though I wouldn’t have required any guard. Where are you going to, oh friend?",
+    "With me too, friend, it is as it is with you. I’m going nowhere. I’m just travelling. I’m on a pilgrimage.",
+    "Right so, my dear, you have observed well, your keen eyes see everything. But I haven’t said to you that I was a Samana. I said: I’m on a pilgrimage. And so it is: I’m on a pilgrimage.",
+    "I believe you, my dear Govinda. But now, today, you’ve met a pilgrim just like this, wearing such shoes, such a garment. Remember, my dear: Not eternal is the world of appearances, not eternal, anything but eternal are o",
+    "I don’t know it, I don’t know it just like you. I’m travelling. I was a rich man and am no rich man any more, and what I’ll be tomorrow, I don’t know.",
+    "They somehow happened to slip away from me. The wheel of physical manifestations is turning quickly, Govinda. Where is Siddhartha the Brahman? Where is Siddhartha the Samana? Where is Siddhartha the rich man? Non-eternal",
+    "This may be true. But I envy you for yours.",
+    "I’m not joking, friend. Behold, once before you have ferried me across this water in your boat for the immaterial reward of a good deed. Thus, do it today as well, and accept my clothes for it.",
+    "Ah, most of all I wouldn’t want to continue travelling at all. Most of all I would rather you, ferryman, gave me an old loincloth and kept me with you as your assistant, or rather as your trainee, for I’ll have to learn ",
+    "My name is Siddhartha, and I was a Samana, when you’ve last seen me.",
+    "What other thing, Vasudeva?",
+    "Isn’t it so, oh friend, the river has many voices, very many voices? Hasn’t it the voice of a king, and of a warrior, and of a bull, and of a bird of the night, and of a woman giving birth, and of a sighing man, and a th",
+    "He’s with you, don’t worry,",
+    "Instantly, I recognised you, Kamala, my dear.",
+    "She’ll die,",
+    "You have found it,",
+    "No, Vasudeva. I sat here, I was listening to the river. A lot it has told me, deeply it has filled me with the healing thought, with the thought of oneness.",
+    "No, Vasudeva, I don’t do anything of this.",
+    "What do you think should I do?",
+    "Why did you take the axe along?",
+    "Do you call yourself a searcher, oh venerable one, though you are already well on in years and are wearing the robe of Gotama’s monks?",
+    "What should I possibly have to tell you, oh venerable one? Perhaps that you’re searching far too much? That in all that searching, you don’t find the time for finding?",
+    "A ferryman, yes. Many people, Govinda, have to change a lot, have to wear many a robe, I am one of those, my dear.",
+    "I can love a stone, Govinda, and also a tree or a piece of bark. These are things, and things can be loved.",
+    "Bend down to me! Like this, even closer! Very close! Kiss my forehead, Govinda!"
+  ],
+  "generatedAt": "2026-08-19T16:07:34.883Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

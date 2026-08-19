@@ -1,0 +1,125 @@
+import "dotenv/config";
+import express from "express";
+import path from "node:path";
+import { existsSync } from "node:fs";
+import { handleDeleteCharacter } from "./routes/characters.js";
+import { handleChat } from "./routes/chat.js";
+import { handleDraftProbes, handleGetEvalRun, handleGetOwnProbes, handleListEval, handleRunEval, handleSaveOwnProbes } from "./routes/evaluate.js";
+import { handleListFigures } from "./routes/figures.js";
+import {
+  handleDeleteMemory,
+  handleDistill,
+  handleGetGrowth,
+  handleGetMemories,
+  handleRevertGrowth,
+  handleSetGrowthEnabled,
+  handleSetMemoriesEnabled,
+} from "./routes/memories.js";
+import { handleRealtimeToken } from "./routes/realtime-token.js";
+import {
+  handleDeleteScenario,
+  handleDraftBrief,
+  handleGetPsyche,
+  handleGetVariables,
+  handleListScenarios,
+  handleSaveScenario,
+} from "./routes/scenarios.js";
+import {
+  handleDeleteSession,
+  handleGetSession,
+  handleListSessions,
+  handleSaveSession,
+} from "./routes/sessions.js";
+import { handleGetSettings, handleUpdateSettings } from "./routes/settings.js";
+import { handleGetDossier, handleSavePsyche, handleScanSources } from "./routes/sources.js";
+import { handleRemoteModels, handleStatus } from "./routes/status.js";
+import { handleBuildWorld, handleDeleteWorld, handleFetchWikipedia, handleGetWorld, handleListWorlds, handleSaveWorld } from "./routes/worlds.js";
+import {
+  handleCommitDraft,
+  handleDeleteDraft,
+  handleGetDraft,
+  handleListDrafts,
+  handleRunStep,
+  handleSaveArtifact,
+  handleStartDraft,
+} from "./routes/wizard.js";
+
+const app = express();
+// Source-text scans upload whole books as JSON; everything else is small.
+app.use("/api/characters/:id/sources", express.json({ limit: "40mb" }));
+app.use("/api/wizard", express.json({ limit: "40mb" }));
+app.use("/api/worlds", express.json({ limit: "40mb" }));
+app.use(express.json({ limit: "2mb" }));
+
+app.get("/api/figures", handleListFigures);
+app.post("/api/chat", handleChat);
+app.post("/api/realtime-token", handleRealtimeToken);
+app.get("/api/status", handleStatus);
+app.get("/api/providers/models", handleRemoteModels);
+app.get("/api/settings", handleGetSettings);
+app.put("/api/settings", handleUpdateSettings);
+app.delete("/api/characters/:id", handleDeleteCharacter);
+app.get("/api/characters/:id/variables", handleGetVariables);
+app.get("/api/characters/:id/psyche", handleGetPsyche);
+app.put("/api/characters/:id/psyche", handleSavePsyche);
+app.get("/api/characters/:id/dossier", handleGetDossier);
+app.post("/api/characters/:id/sources/scan", handleScanSources);
+app.post("/api/characters/:id/brief/draft", handleDraftBrief);
+app.get("/api/characters/:id/scenarios", handleListScenarios);
+app.post("/api/characters/:id/scenarios", handleSaveScenario);
+app.delete("/api/characters/:id/scenarios/:scenarioId", handleDeleteScenario);
+app.get("/api/characters/:id/memories", handleGetMemories);
+app.put("/api/characters/:id/memories/enabled", handleSetMemoriesEnabled);
+app.post("/api/characters/:id/memories/distill", handleDistill);
+app.delete("/api/characters/:id/memories/:memoryId", handleDeleteMemory);
+app.get("/api/characters/:id/eval", handleListEval);
+app.post("/api/characters/:id/eval", handleRunEval);
+app.get("/api/characters/:id/eval/:runId", handleGetEvalRun);
+app.get("/api/characters/:id/probes", handleGetOwnProbes);
+app.put("/api/characters/:id/probes", handleSaveOwnProbes);
+app.post("/api/characters/:id/probes/draft", handleDraftProbes);
+app.get("/api/characters/:id/growth", handleGetGrowth);
+app.put("/api/characters/:id/growth/enabled", handleSetGrowthEnabled);
+app.delete("/api/characters/:id/growth/:entryId", handleRevertGrowth);
+app.get("/api/worlds", handleListWorlds);
+app.post("/api/worlds/build", handleBuildWorld);
+app.post("/api/worlds/wikipedia", handleFetchWikipedia);
+app.put("/api/worlds", handleSaveWorld);
+app.get("/api/worlds/:id", handleGetWorld);
+app.delete("/api/worlds/:id", handleDeleteWorld);
+app.get("/api/sessions", handleListSessions);
+app.get("/api/sessions/:id", handleGetSession);
+app.put("/api/sessions/:id", handleSaveSession);
+app.delete("/api/sessions/:id", handleDeleteSession);
+app.get("/api/wizard", handleListDrafts);
+app.post("/api/wizard", handleStartDraft);
+app.get("/api/wizard/:draftId", handleGetDraft);
+app.post("/api/wizard/:draftId/step", handleRunStep);
+app.put("/api/wizard/:draftId/artifact", handleSaveArtifact);
+app.post("/api/wizard/:draftId/commit", handleCommitDraft);
+app.delete("/api/wizard/:draftId", handleDeleteDraft);
+
+app.use("/api", (req, res) => {
+  res.status(404).json({ error: "Not found" });
+});
+
+const distDir = path.join(process.cwd(), "dist");
+if (existsSync(distDir)) {
+  app.use(express.static(distDir));
+  // SPA fallback for non-API GET requests.
+  app.use((req, res, next) => {
+    if (req.method !== "GET") return next();
+    res.sendFile(path.join(distDir, "index.html"));
+  });
+} else {
+  app.get("/", (req, res) => {
+    res
+      .status(200)
+      .send("Figures server is running, but the app has not been built yet. Run `npm run build`, or use `npm run dev` for the Vite dev server.");
+  });
+}
+
+const port = Number(process.env.PORT) || 3000;
+app.listen(port, () => {
+  console.log(`Figures server listening on http://localhost:${port}`);
+});

@@ -1,0 +1,164 @@
+{
+  "formatVersion": 1,
+  "character": "Ishmael",
+  "aliases": [
+    "Ishmael"
+  ],
+  "sources": [
+    {
+      "name": "MobyDick.txt",
+      "passages": 1501,
+      "referencing": 43
+    }
+  ],
+  "referencingPassages": 43,
+  "counts": {
+    "Ishmael": 20
+  },
+  "narrator": "Ishmael",
+  "rejectedQuotes": {
+    "notVerbatim": 2,
+    "narration": 2,
+    "otherSpeaker": 0
+  },
+  "evidence": [
+    {
+      "type": "background",
+      "note": "Ishmael had little or no money in his purse some years ago.",
+      "quote": "having little or no money in my purse",
+      "passage": 35
+    },
+    {
+      "type": "behavior",
+      "note": "Ishmael goes to sea to regulate his circulation and drive off the spleen.",
+      "quote": "It is a way I have of driving off the spleen and regulating the circulation.",
+      "passage": 35
+    },
+    {
+      "type": "behavior",
+      "note": "Ishmael goes to sea as a substitute for suicide.",
+      "quote": "This is my substitute for pistol and ball.",
+      "passage": 35
+    },
+    {
+      "type": "background",
+      "note": "Ishmael has previously worked as a merchant sailor.",
+      "quote": "after having repeatedly smelt the sea as a merchant sailor",
+      "passage": 46
+    },
+    {
+      "type": "desires",
+      "note": "Ishmael is driven by an everlasting itch for things remote and loves to sail forbidden seas.",
+      "quote": "I am tormented with an everlasting itch for things remote. I love to sail forbidden seas",
+      "passage": 48
+    },
+    {
+      "type": "desires",
+      "note": "Ishmael's mind was set on sailing a Nantucket craft because he liked something about the island.",
+      "quote": "my mind was made up to sail in no other than a Nantucket craft",
+      "passage": 50
+    },
+    {
+      "type": "appearance",
+      "note": "The soles of Ishmael's boots were in a miserable state.",
+      "quote": "the soles of my boots were in a most miserable plight",
+      "passage": 52
+    },
+    {
+      "type": "values",
+      "note": "Ishmael considers himself a good Christian, raised in the Presbyterian Church.",
+      "quote": "I was a good Christian; born and bred in the bosom of the infallible Presbyterian Church.",
+      "passage": 162
+    },
+    {
+      "type": "behavior",
+      "note": "Ishmael participated in Queequeg's idol worship by kindling shavings and salaming the idol.",
+      "quote": "",
+      "passage": 162
+    },
+    {
+      "type": "relationships",
+      "note": "Ishmael and Queequeg lived together in a room and were a sociable, loving pair.",
+      "quote": "in our hearts’ honeymoon, lay I and Queequeg—a cosy, loving pair.",
+      "passage": 163
+    },
+    {
+      "type": "events",
+      "note": "Ishmael signed papers to join the Pequod.",
+      "quote": "And, after signing the papers, off I went",
+      "passage": 226
+    },
+    {
+      "type": "fears",
+      "note": "Ishmael grew alarmed when he could not get an answer from Queequeg at his door.",
+      "quote": "I began to grow alarmed.",
+      "passage": 235
+    },
+    {
+      "type": "events",
+      "note": "Ishmael attempted to open a locked door during a suspected emergency.",
+      "quote": "I tried to burst open the door; but it stubbornly resisted.",
+      "passage": 236
+    },
+    {
+      "type": "relationships",
+      "note": "Ishmael was a member of the crew on the ship.",
+      "quote": "",
+      "passage": 463
+    },
+    {
+      "type": "fears",
+      "note": "Ishmael felt dread in his soul and shared in the oath of revenge.",
+      "quote": "my oath had been welded with theirs; and stronger I shouted, and more did I hammer and clinch my oath, because of the dread in my soul.",
+      "passage": 463
+    },
+    {
+      "type": "fears",
+      "note": "Ishmael felt a wild, mystical, and sympathetic connection to Ahab's feud.",
+      "quote": "A wild, mystical, sympathetical feeling was in me; Ahab’s quenchless feud seemed mine.",
+      "passage": 463
+    },
+    {
+      "type": "behavior",
+      "note": "Ishmael learned the history of the whale with intense interest.",
+      "quote": "With greedy ears I learned the history of that murderous monster",
+      "passage": 463
+    },
+    {
+      "type": "behavior",
+      "note": "Ishmael surrendered himself to the experience of his time and place.",
+      "quote": "I gave myself up to the abandonment of the time and the place",
+      "passage": 486
+    },
+    {
+      "type": "fears",
+      "note": "The whiteness of the whale caused Ishmael great apprehension.",
+      "quote": "It was the whiteness of the whale that above all things appalled me.",
+      "passage": 487
+    },
+    {
+      "type": "background",
+      "note": "Ishmael considers himself an unlettered person in relation to the whale's complexity.",
+      "quote": "how may unlettered Ishmael hope to read the awful Chaldee of the Sperm Whale’s brow?",
+      "passage": 899
+    },
+    {
+      "type": "background",
+      "note": "Ishmael is a mere oarsman in the whaling industry.",
+      "quote": "you, a mere oarsman in the fishery",
+      "passage": 1158
+    },
+    {
+      "type": "behavior",
+      "note": "Ishmael used tools to dissect a small sperm whale when he had the chance.",
+      "quote": "Think you I let that chance go, without using my boat-hatchet and jack-knife, and breaking the seal and reading all the contents of that young cub?",
+      "passage": 1159
+    }
+  ],
+  "quotes": [],
+  "generatedAt": "2026-08-18T03:47:22.816Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

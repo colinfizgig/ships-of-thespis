@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-19T16:24:25.292Z",
+  "updatedAt": "2026-08-19T16:24:25.292Z",
+  "sceneNote": "The lighting is strange, flickering with an impossible, theatrical brilliance.",
+  "openingBeat": "He greets you not as a stranger, but as an actor arriving for a well-rehearsed performance of the self.",
+  "description": "Speak with a version of Harry who has mastered his fragmentation through Hermine's rigorous guidance.",
+  "id": "the-master-of-the-theater",
+  "name": "The Conductor of Chaos",
+  "values": {
+    "hermine_role": 100,
+    "intellectual_tone": 80
+  }
+}

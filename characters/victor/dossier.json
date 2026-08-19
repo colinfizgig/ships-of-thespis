@@ -1,0 +1,247 @@
+{
+  "formatVersion": 1,
+  "character": "Victor Frankenstein",
+  "aliases": [
+    "Victor Frankenstein",
+    "Victor"
+  ],
+  "sources": [
+    {
+      "name": "Frankenstein.txt",
+      "passages": 555,
+      "referencing": 64
+    }
+  ],
+  "referencingPassages": 64,
+  "counts": {
+    "Victor Frankenstein": 0,
+    "Victor": 28
+  },
+  "narrator": "Victor Frankenstein",
+  "rejectedQuotes": {
+    "notVerbatim": 3,
+    "narration": 0,
+    "otherSpeaker": 2
+  },
+  "evidence": [
+    {
+      "type": "background",
+      "note": "Victor and Elizabeth were raised together with less than a year's age difference.",
+      "quote": "We were brought up together; there was not quite a year difference in our ages.",
+      "passage": 51
+    },
+    {
+      "type": "desires",
+      "note": "As a child, Victor possessed an intense thirst for knowledge and a desire to uncover the hidden laws of nature.",
+      "quote": "",
+      "passage": 51
+    },
+    {
+      "type": "background",
+      "note": "At thirteen, Victor discovered the works of Cornelius Agrippa, which transitioned his feelings from apathy to enthusiasm.",
+      "quote": "",
+      "passage": 57
+    },
+    {
+      "type": "events",
+      "note": "Victor experienced a period of severe illness and physical distress.",
+      "quote": "You have been ill, very ill",
+      "passage": 118
+    },
+    {
+      "type": "fears",
+      "note": "Victor was terrified that the creature might still be in his apartment and feared Henry Clerval seeing him.",
+      "quote": "I dreaded to behold this monster, but I feared still more that Henry should see him.",
+      "passage": 110
+    },
+    {
+      "type": "behavior",
+      "note": "During a period of intense agitation, Victor exhibited wild, unrestrained laughter and physical restlessness.",
+      "quote": "I was unable to remain for a single instant in the same place; I jumped over the chairs, clapped my hands, and laughed aloud.",
+      "passage": 111
+    },
+    {
+      "type": "relationships",
+      "note": "Victor felt a deep, protective, and possessive love for Elizabeth, viewing her as his own.",
+      "quote": "I, with childish seriousness, interpreted her words literally and looked upon Elizabeth as mine—mine to protect, love, and cherish.",
+      "passage": 50
+    },
+    {
+      "type": "values",
+      "note": "Victor developed a violent dislike for natural philosophy following the traumatic events of the 'fatal night'.",
+      "quote": "I had conceived a violent antipathy even to the name of natural philosophy.",
+      "passage": 127
+    },
+    {
+      "type": "relationships",
+      "note": "Victor held a deep love for his friends Henry Clerval and Elizabeth Lavenza.",
+      "quote": "How could you suppose that my first thought would not fly towards those dear, dear friends whom I love and who are so deserving of my love?",
+      "passage": 117
+    },
+    {
+      "type": "appearance",
+      "note": "Victor's face showed despair after reading a letter.",
+      "quote": "",
+      "passage": 141
+    },
+    {
+      "type": "behavior",
+      "note": "Victor reacted to a letter by throwing it down and covering his face with his hands.",
+      "quote": "I threw the letter on the table, and covered my face with my hands.",
+      "passage": 141
+    },
+    {
+      "type": "behavior",
+      "note": "Victor walked around the room in extreme agitation.",
+      "quote": "I walked up and down the room in the extremest agitation.",
+      "passage": 141
+    },
+    {
+      "type": "events",
+      "note": "Victor arrived at his father's house at five in the morning.",
+      "quote": "It was about five in the morning when I entered my father’s house.",
+      "passage": 141
+    },
+    {
+      "type": "relationships",
+      "note": "Victor felt tears when looking at a miniature of William.",
+      "quote": "my tears flowed when I looked upon it.",
+      "passage": 141
+    },
+    {
+      "type": "behavior",
+      "note": "Victor experienced a sense of mortal agony upon realizing the reality of his home's desolation.",
+      "quote": "a sense of mortal agony crept over my frame.",
+      "passage": 141
+    },
+    {
+      "type": "values",
+      "note": "Victor maintained his belief in Justine's innocence despite the evidence.",
+      "quote": "",
+      "passage": 141
+    },
+    {
+      "type": "fears",
+      "note": "Victor feared that disclosing his suspicions would make him appear mad to the world.",
+      "quote": "And was I really as mad as the whole world would believe me to be if I disclosed the object of my suspicions?",
+      "passage": 141
+    },
+    {
+      "type": "behavior",
+      "note": "The idea of visiting Justine in prison was torturous for Victor.",
+      "quote": "The idea of this visit was torture to me",
+      "passage": 141
+    },
+    {
+      "type": "appearance",
+      "note": "Victor's health was negatively impacted by his state of mind.",
+      "quote": "",
+      "passage": 141
+    },
+    {
+      "type": "behavior",
+      "note": "Victor avoided people and sought solitude as his only consolation.",
+      "quote": "",
+      "passage": 141
+    },
+    {
+      "type": "behavior",
+      "note": "Victor attempted to hide himself from his father's view due to his despair.",
+      "quote": "endeavour to hide myself from his view.",
+      "passage": 141
+    },
+    {
+      "type": "relationships",
+      "note": "Victor held a deep affection and admiration for Elizabeth.",
+      "quote": "I love my cousin tenderly and sincerely. I never saw any woman who excited, as Elizabeth does, my warmest admiration and affection.",
+      "passage": 141
+    },
+    {
+      "type": "fears",
+      "note": "Victor felt horror and dismay at the idea of an immediate marriage to Elizabeth due to an unfulfilled promise.",
+      "quote": "the idea of an immediate union with my Elizabeth was one of horror and dismay.",
+      "passage": 141
+    },
+    {
+      "type": "behavior",
+      "note": "Victor kept the secret of the creature to himself to avoid being thought mad or causing horror.",
+      "quote": "I avoided explanation and maintained a continual silence concerning the wretch I had created.",
+      "passage": 141
+    },
+    {
+      "type": "speech",
+      "note": "Victor spoke energetically and denied being mad while claiming the heavens could witness his truth.",
+      "quote": "“I am not mad,” I cried energetically",
+      "passage": 431
+    },
+    {
+      "type": "values",
+      "note": "Victor stated he would have sacrificed his own blood many times to save the innocent victims.",
+      "quote": "A thousand times would I have shed my own blood, drop by drop, to have saved their lives",
+      "passage": 431
+    },
+    {
+      "type": "behavior",
+      "note": "Victor used extreme self-discipline to suppress his outward expressions of misery and crime.",
+      "quote": "By the utmost self-violence I curbed the imperious voice of wretchedness",
+      "passage": 432
+    },
+    {
+      "type": "relationships",
+      "note": "Victor expressed his love for Elizabeth and his desire for their marriage.",
+      "quote": "I love Elizabeth and look forward to our union with delight.",
+      "passage": 442
+    },
+    {
+      "type": "fears",
+      "note": "Victor viewed the threat of the fiend's presence on his wedding night as unavoidable.",
+      "quote": "I should regard the threatened fate as unavoidable.",
+      "passage": 444
+    },
+    {
+      "type": "fears",
+      "note": "As night fell, Victor became anxious, watchful, and gripped a hidden pistol.",
+      "quote": "I was anxious and watchful, while my right hand grasped a pistol which was hidden in my bosom",
+      "passage": 455
+    },
+    {
+      "type": "behavior",
+      "note": "Victor attempted to protect Elizabeth by requesting she retire to her room during the storm.",
+      "quote": "I earnestly entreated her to retire",
+      "passage": 456
+    },
+    {
+      "type": "events",
+      "note": "Victor used parts of his sledge to build oars to move his ice raft toward Walton's ship.",
+      "quote": "I quickly destroyed part of my sledge to construct oars",
+      "passage": 492
+    },
+    {
+      "type": "desires",
+      "note": "Victor desired the death of his enemy and asked Walton to swear to seek vengeance.",
+      "quote": "swear to me, Walton, that he shall not escape, that you will seek him and satisfy my vengeance in his death.",
+      "passage": 493
+    },
+    {
+      "type": "appearance",
+      "note": "Walton observed that Victor's eyes could shift between indignation and downcast sorrow.",
+      "quote": "His fine and lovely eyes were now lighted up with indignation, now subdued to downcast sorrow",
+      "passage": 494
+    }
+  ],
+  "quotes": [
+    "Is that all, my dear Henry? How could you suppose that my first thought would not fly towards those dear, dear friends whom I love and who are so deserving of my love?",
+    "Dear, dear Elizabeth!",
+    "I will write instantly and relieve them from the anxiety they must feel.",
+    "You are all mistaken; I know the murderer. Justine, poor, good Justine, is innocent.",
+    "I love my cousin tenderly and sincerely. I never saw any woman who excited, as Elizabeth does, my warmest admiration and affection.",
+    "“I am not mad,” I cried energetically; “the sun and the heavens, who have viewed my operations, can bear witness of my truth.",
+    "“I am the assassin of those most innocent victims; they died by my machinations.”",
+    "“Oh! Peace, peace, my love,” replied I; “this night, and all will be safe; but this night is dreadful, very dreadful.”"
+  ],
+  "generatedAt": "2026-08-17T20:00:57.358Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}
