@@ -1,0 +1,2186 @@
+{
+  "formatVersion": 1,
+  "id": "dublin-ireland-1904",
+  "name": "Dublin Ireland 1904",
+  "description": "A sprawling, sensory-rich Dublin on the cusp of a new century, where the weight of history and the pulse of the everyday collide.",
+  "sources": [
+    {
+      "name": "Ulysses.txt",
+      "kind": "text",
+      "chars": 1572178,
+      "passages": 1747,
+      "batches": 14
+    },
+    {
+      "name": "Wikipedia: Ulysses (novel)",
+      "kind": "wikipedia",
+      "chars": 60782,
+      "passages": 59,
+      "batches": 4
+    },
+    {
+      "name": "Wikipedia: 7 Eccles Street",
+      "kind": "wikipedia",
+      "chars": 3592,
+      "passages": 5,
+      "batches": 1
+    },
+    {
+      "name": "Wikipedia: Westland Row",
+      "kind": "wikipedia",
+      "chars": 1189,
+      "passages": 3,
+      "batches": 1
+    },
+    {
+      "name": "Wikipedia: Sweny's Pharmacy",
+      "kind": "wikipedia",
+      "chars": 2016,
+      "passages": 3,
+      "batches": 1
+    },
+    {
+      "name": "Wikipedia: Freeman's Journal",
+      "kind": "wikipedia",
+      "chars": 4665,
+      "passages": 5,
+      "batches": 1
+    },
+    {
+      "name": "Wikipedia: O'Connell Street",
+      "kind": "wikipedia",
+      "chars": 22645,
+      "passages": 21,
+      "batches": 2
+    },
+    {
+      "name": "Wikipedia: National Library of Ireland",
+      "kind": "wikipedia",
+      "chars": 9686,
+      "passages": 12,
+      "batches": 1
+    },
+    {
+      "name": "Wikipedia: National Maternity Hospital, Dublin",
+      "kind": "wikipedia",
+      "chars": 6334,
+      "passages": 7,
+      "batches": 1
+    },
+    {
+      "name": "Wikipedia: Butt Bridge",
+      "kind": "wikipedia",
+      "chars": 1514,
+      "passages": 2,
+      "batches": 1
+    }
+  ],
+  "notes": "This is the backdrop of Jame Joyce's Ulysses.  I'd like to flesh it out a little more and imagine other characters that live within it.",
+  "bible": {
+    "setting": "Dublin, Ireland, specifically centered around the vibrant, and interconnected streets of the city and the surrounding coastal reaches from Sandycove to Howth Head. The landscape is defined by the River Lulffey, the expansive Dublin Bay, and the dense urban fabric of landmarks like O'Connell Street and Westland Row.",
+    "era": "June 16, 1904; a period of Edwardian stability masking deep-seated colonial tension and the lingering echoes of Victorian industry.",
+    "technologyOrRules": "The world is powered by steam, tramlines, and the emerging hum of electricity and the gramophone. Communication relies on the mailboat, the post office, and the daily delivery of breadvans. While the British Empire's reach is felt through trade and administration, the local law is a complex web of municipal regulation and deeply ingrained social tradition.",
+    "socialOrder": "A rigid hierarchy exists between the respectable middle class of streets like Eccles Street and the working-class inhabitants of the Northside and Nighttown. Social standing is dictated by profession, property ownership, and religious affiliation, with the heavy hand of British administration overseeing the administrative and academic institutions.",
+    "manners": [
+      "Address elders and professionals by their formal titles to maintain respect.",
+      "Observe strict decorum in public spaces like the National Library or the Church of St. Andrew.",
+      "Avoid discussing sensitive political or colonial tensions in mixed-class company.",
+      "A gentleman must maintain a certain level of decorum even in the 'pungent' atmosphere of a pub.",
+      "Gender interactions in public are governed by Victorian modesty, though the red-light districts offer a different, darker reality.",
+      "The exchange of news and gossip is the primary currency of social interaction in pharmacies and pubs."
+    ],
+    "factions": [
+      {
+        "name": "The British Administration",
+        "note": "Overseers of the colonial apparatus, managing trade, the postal service, and the legal frameworks of the dominion."
+      },
+      {
+        "name": "Dublin Writers and Intellectuals",
+        "note": "A community of thinkers and artists who frequent the Bailey on Duke Street and the National Library."
+      },
+      {
+        "name": "The Merchant Class",
+        "note": "Wholesale grocers, pharmacists, and traders who drive the city's commercial life from Little Britain Street to Grafton Street."
+      }
+    ],
+    "figures": [
+      {
+        "name": "A. Horne",
+        "role": "Landlord/Provider",
+        "note": "The lord of a house that serves as a vital maternity hub for the city's mothers."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "dublin-city-core",
+      "title": "Dublin City",
+      "keys": [
+        "Dublin",
+        "the city",
+        "the capital",
+        "Dublin Bay",
+        "the Liffey"
+      ],
+      "content": "You know Dublin as a dense, breathing microcosm of the world, stretching from the northern heights of Howth Head down to the southern reaches of Sandycove. It is a city of layers, where the heavy, meat-scented air of the Burton restaurant meets the salt spray of the Dublin Bay. You navigate its veins via tramlines and the rhythmic passage of Guinness’s barges moving around the Kish. Whether you are walking the grand expanse of O'Connell Street or ducking into the narrow shadows of Westland Row, you feel the weight of a city that is both a solid, respectable middle-class hub and a sprawling landscape of grit, from the red-light districts of Nighttown to the quiet, leafy edges of Rathcoffey.",
+      "constant": false,
+      "priority": 25,
+      "scanDepth": 4
+    },
+    {
+      "id": "june-sixteenth-1904",
+      "title": "16 June 1904",
+      "keys": [
+        "June sixteenth",
+        "the day",
+        "that day in June",
+        "1904"
+      ],
+      "content": "This is the day that anchors your reality, a single, ordinary day in the early summer of 1904. You live through the specific light of this June, where the vitality of the world is measured in shades of crimson, vermilion, and cinnabar. It is a time of relative stillness before the tremors of the 1916 Rising, a moment caught in the transition between the Victorian era and a new, uncertain century. Every event, from the arrival of the mailboat at the harbourmouth to the simple delivery of Boland’s breadvan, is etched into the memory of this specific, sun-drenched, and heavy-aired Tuesday.",
+      "constant": false,
+      "priority": 20,
+      "scanDepth": 4
+    },
+    {
+      "id": "swenys-pharmacy",
+      "title": "Sweny's Pharmacy",
+      "keys": [
+        "Sweny's",
+        "the pharmacy",
+        "the chemist",
+        "the apothecary"
+      ],
+      "content": "You recognize Sweny's as a cornerstone of the local streets, a classic Victorian apothecary that serves the needs of the neighborhood. It is a place of medicinal scents and organized clutter, representing the scientific and domestic order of the era. While it stands as a place of commerce, it carries the soul of the community, a landmark where the mundane transactions of health and hygiene intersect with the daily wanderings of the city's inhabitants. To enter is to step into the heart of Dublin's domestic life, surrounded by the quiet dignity of the apothecary's craft.",
+      "constant": false,
+      "priority": 15,
+      "scanDepth": 4
+    },
+    {
+      "id": "national-library-of-ireland",
+      "title": "National Library of Ireland",
+      "keys": [
+        "the library",
+        "National Library",
+        "Kildare Street",
+        "the archives"
+      ],
+      "content": "You look to the National Library on Kildare Street as the repository of the nation's intellect and history. Situated near the grandeur of Leinster House, it is a place of quiet study and monumental importance. Within its walls, the collective memory of Ireland is preserved, standing as a pillar of culture alongside the National Museum. It is a sanctuary of thought amidst the bustling commerce of the city, where the weight of the written word provides a stabilizing force against the shifting tides of political and social change.",
+      "constant": false,
+      "priority": 10,
+      "scanDepth": 4
+    },
+    {
+      "id": "nighttown-district",
+      "title": "Nighttown",
+      "keys": [
+        "Nighttown",
+        "the red-light district",
+        "the underworld",
+        "the dark streets"
+      ],
+      "content": "You know Nighttown as the shadowed, unruly edge of Dublin's consciousness. It is the city's red-light district, a place of sensory overload, chaos, and the rawest human impulses. Away from the respectable middle-class streets like Eccles Street, Nighttown offers a landscape of noise, bravado, and danger. It is where the social order of the day dissolves into the primal energy of the night, providing a stark, gritty contrast to the structured, institutional dignity of the city's libraries and churches.",
+      "constant": false,
+      "priority": 15,
+      "scanDepth": 4
+    },
+    {
+      "id": "westland-row-corridor",
+      "title": "Westland Row",
+      "keys": [
+        "Westland Row",
+        "the Southside",
+        "the street near Trinity"
+      ],
+      "content": "You traverse Westland Row as a vital artery on the Southside, running along the eastern edge of Trinity College. It is a street of high importance, housing the Royal Irish Academy of Music and various administrative offices. You see the intersection of tradition and progress here, with the presence of the Church of St. and the proximity to Pearse Station. It is a place where the academic, the musical, and the transit-oriented converge, marking the boundary between the historic heart of the university and the expanding urban sprawl.",
+      "constant": false,
+      "priority": 10,
+      "scanDepth": 4
+    },
+    {
+      "id": "national-maternity-hospital",
+      "title": "National Maternity Hospital",
+      "keys": [
+        "the maternity hospital",
+        "Holles Street Hospital",
+        "the hospital at Merrion Square"
+      ],
+      "content": "You recognize the National Maternity Hospital at the corner of Merrion Square as a place of profound human transition. Established through the generosity of charitable donations, it is a site of life and labor, located near the junction of Holles and Lower Mount Street. It represents the institutional care available to the women of Dublin, a vital landmark of health and the continuation of the city's lineage, standing as a beacon of medical necessity in the urban landscape.",
+      "constant": false,
+      "priority": 10,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-liffey-bridges",
+      "title": "The Liffey Bridges",
+      "keys": [
+        "Butt Bridge",
+        "the bridges",
+        "crossing the Liffey",
+        "the river crossings"
+      ],
+      "content": "You cross the Liffey via bridges like Butt Bridge, which connects Georges Quay to the north quays. These spans are more than just stone and iron; they are the connective tissue of the city, linking the north and south sides. Moving across these bridges, you feel the pulse of Dublin's commerce and movement, watching the river flow beneath you as you transition between the different social and economic worlds that the river divides.",
+      "constant": false,
+      "priority": 12,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-burton-restaurant",
+      "title": "The Burton Restaurant",
+      "keys": [
+        "the Burton",
+        "the restaurant",
+        "the meat and smoke"
+      ],
+      "content": "You remember the heavy, unmistakable atmosphere of the Burton. To step inside is to be gripped by a pungent, thick scent of meat juice and the heavy smoke of a busy kitchen. It is a place of substantial, visceral dining, where the 'slush of greens' and the aroma of cooking meat provide a sensory anchor to the city's physical reality. It is not a place of light refinement, but one of heavy, nourishing, and almost overwhelming sensory presence.",
+      "constant": false,
+      "priority": 8,
+      "scanDepth": 4
+    },
+    {
+      "id": "freemans-journal",
+      "title": "The Freeman's Journal",
+      "keys": [
+        "the Journal",
+        "Freeman's Journal",
+        "the newspaper",
+        "the daily news"
+      ],
+      "content": "You rely on the Freeman's Journal to understand the world beyond your immediate street. Published continuously since 1763, it is the voice of Dublin's record, carrying the news of the day to the hands of the citizenry. Though its head office at Prince Street North is a landmark of the press, the paper itself is the medium through which the events of the empire and the local politics of Ireland are filtered and understood by the public.",
+      "constant": false,
+      "priority": 10,
+      "scanDepth": 4
+    },
+    {
+      "id": "eccles-street-neighborhood",
+      "title": "Eccles Street",
+      "keys": [
+        "Eccles Street",
+        "the row houses",
+        "the middle-class neighborhood"
+      ],
+      "content": "You know Eccles Street as part of a quiet, respectable, middle-class neighborhood. It is a place of sturdy row houses, like the three-storey structure at number 7, which sits in a landscape of domestic stability. Before the world is changed by the Great War, this street represents the orderly, residential heart of the city, where the lives of families are lived within the predictable rhythms of a well-established urban community.",
+      "constant": false,
+      "priority": 15,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-liffey-river",
+      "title": "The River Liffey",
+      "keys": [
+        "the Liffey",
+        "the river",
+        "the river flowing through Dublin"
+      ],
+      "content": "The Liffey is the lifeblood of your city, carving its way through the center of Dublin. It is the boundary and the bridge, the site of the Loopline Bridge and the various quays that define the city's geography. The river carries the movement of the city, from the heavy barges to the light of the sun reflecting off its surface, serving as the constant, flowing spine around which all Dublin life revolves.",
+      "constant": false,
+      "priority": 18,
+      "scanDepth": 4
+    },
+    {
+      "id": "seams-of-the-world",
+      "title": "The Seams",
+      "keys": [
+        "the seams",
+        "the joins",
+        "the contradictions"
+      ],
+      "content": "You are aware of the seams where different histories meet. You see the tension between the Victorian era of Sweny's and the modernizing impulses of the early 20th century. You feel the overlap where the historic, rebel-filled halls of St. Mary's Abbey exist alongside the clinical precision of the National Maternity Hospital. These are the points where the memory of the past and the reality of the present are stitched together into the single, complex fabric of Dublin.",
+      "constant": false,
+      "priority": 5,
+      "scanDepth": 4
+    }
+  ],
+  "evidence": [
+    {
+      "type": "place",
+      "note": "The characters reside in a tower featuring a stairhead, a round gunrest, and high barbacans.",
+      "quote": "He halted, He peered down the dark winding stairs",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "setting",
+      "note": "The landscape includes Dublin bay, the headland of Bray Head, and the harbormouth of Kingstown.",
+      "quote": "gazed out over Dublin bay",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "There is a visible class distinction between the wealthy English and the local inhabitants.",
+      "quote": "These bloody English! Bursting with money and indigestion.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Currency includes pounds (quid), guineas, and sovereigns.",
+      "quote": "if I can get the aunt to fork out twenty quid?",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Clothing includes yellow dressing gowns, shiny black coat-sleeves, and secondhand breeks.",
+      "quote": "A yellow dressinggown, ungirdled, was sustained gently behind him",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Breakfast consists of morning rashers.",
+      "quote": "The Sassenach wants his morning rashers.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The presence of servants and 'plain-looking' staff is noted within the household.",
+      "quote": "The aunt always keeps plainlooking servants for Malachi.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "technology",
+      "note": "The world contains mailboats and mechanical mowers.",
+      "quote": "watching the mailboat clearing the harbourmouth",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The characters use various nicknames and descriptors like 'Kinch', 'the jejune jesuit', and 'the Sassenach'.",
+      "quote": "O, my name for you is the best: Kinch, the knife-blade.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "object",
+      "note": "A shaving kit consisting of a bowl of lather, a mirror, and a razor is used on the parapet.",
+      "quote": "bearing a bowl of lather on which a mirror and a razor lay crossed.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "tone",
+      "note": "The atmosphere shifts between lighthearted mockery and grim, morbid reflections on death.",
+      "quote": "The mockery of it! ... It's a beastly thing and nothing else.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "Dublin features landmarks such as the Dublin bar, Dorset street, and George's church.",
+      "quote": "High water at Dublin bar.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Foodstuffs include sausages, polonies, mutton kidneys, and thick giblet soup.",
+      "quote": "He liked thick giblet soup, nutty gizzards, a stuffed roast heart, liverslices fried with crustcrumbs",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "The economy utilizes coins such as shillings and threepence.",
+      "quote": "And one shilling threepence change.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The local butcher is described as a porkbutcher with blotchy fingers.",
+      "quote": "The ferreteyed porkbutcher folded the sausages",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Clothing includes items like heavy overcoats, waterproofs, and buck's castoff boots.",
+      "quote": "His hand took his hat from the peg over his initialled heavy overuna overcoat",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The social landscape includes various roles such as curates, journalists, and policemen.",
+      "quote": "redheaded curates from the county Leitrim... A constable off duty",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "technology",
+      "note": "Transport includes tramlines and breadvans for daily deliveries.",
+      "quote": "If they ran a tramline along the North Circular... Boland’s breadvan delivering",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "The morning routine involves preparing breakfast items like tea, bread, and butter.",
+      "quote": "He turned from the tray, lifted the kettle off the hob and set it sideways on the fire.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "Agendath Netaim is a project for planting eucalyptus, olives, and oranges in sandy tracts.",
+      "quote": "To purchase waste sandy tracts from Turkish government and plant with eucalyptus trees.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "tone",
+      "note": "The atmosphere shifts between lush descriptions of nature and grim imagery of death and decay.",
+      "quote": "A corpse rising saltwhite from the undertow... Bag of corpsegas sopping in foul brine.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The text uses various languages including French, Latin, and Italian.",
+      "quote": "_Tiens, quel petit pied!_... _diebus ac noctibus iniurias patiens ingemiscit_",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "The weather can be a gentle summer morning or a heavy thunderstorm.",
+      "quote": "gentle summer morning everywhere... Thunderstorm.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "The cemetery features well-maintained graves with trim grass, edgings, and various structures like tombs, crypts, and family vaults.",
+      "quote": "very neat he keeps it too: trim grass and edgings.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "Professional roles in the community include gravediggers, caretakers, auditors, accountants, and traveling salesmen.",
+      "quote": "A traveller for blottingpaper.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "manners",
+      "note": "Social etiquette involves tipping hats to acquaintances and observing specific periods of mourning after a death.",
+      "quote": "Daren’t joke about the dead for two years at least.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Clothing items mentioned include silk hats, tweed suits with purple tinges, and macintoshes.",
+      "quote": "Nice soft tweed Ned Lambert has in that suit. Tinge of purple.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "The economy involves specific monetary denominations such as shillings and pounds.",
+      "quote": "three pounds thirteen and six.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The local newspaper, the Freeman, serves as a medium for public announcements and names.",
+      "quote": "He was on the _Freeman_ once.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Food items like grilled beefsteaks and Irish stew are part of the local culinary landscape.",
+      "quote": "Smell of grilled beefsteaks to the starving.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "technology",
+      "note": "The gramophone is a device used to reproduce voices and sounds.",
+      "quote": "The voice, yes: gramophone.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "tone",
+      "note": "The atmosphere of the graveyard is a mix of somber mourning and wry, dark humor.",
+      "quote": "The gravediggers were cracking his jokes: warms the cockles of his heart.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "vocabulary",
+      "note": "Religious and funerary terminology includes terms like 'repose of his soul', 'purgatory', and 'charnelhouses'.",
+      "quote": "We are praying now for the repose of his soul.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "figure",
+      "note": "Parnell is a figure of historical and political significance whose passing is noted.",
+      "quote": "Parnell will never come again, he said.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "The Botanic Gardens are located near the cemetery area.",
+      "quote": "The Botanic Gardens are just over there.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "Dublin contains various commercial and social landmarks such as Nassau Street, Grafton Street, and the Burton restaurant.",
+      "quote": "He crossed at Nassau street corner",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "technology",
+      "note": "The world utilizes electric wires for timekeeping synchronization between locations.",
+      "quote": "It’s the clock is worked by an electric wire from Dunsink.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "There is a visible class distinction between the 'countrybred chawbacon' and the 'silk dames and dowagers' of the city.",
+      "quote": "Grafton street gay with housed awnings lured his senses. Muslin prints, silkdames and dowagres",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Food items such as sardines, potted meats, and cheese sandwiches are common in local establishments.",
+      "quote": "Sardines on the shelves. Almost taste them by looking. Sandwich?",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "The currency used for transactions includes guineas and pence.",
+      "quote": "Goerz lenses six guineas.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The local economy involves trade through undercutting and selling on easy terms to capture market share.",
+      "quote": "Sell on easy terms to capture trade. Undercutting.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "event",
+      "note": "A total solar eclipse is predicted to occur in the autumn.",
+      "quote": "There will be a total eclipse this year: autumn some time.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "The Burton is a restaurant characterized by a pungent, heavy atmosphere of meat and smoke.",
+      "quote": "He pushed in the door of the Burton restaurant. Stink gripped his trembling breath: pungent meatjuice, slush of greens.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Clothing includes items like muslin prints, silk stockings, and red pantaloons.",
+      "quote": "Muslin prints, silkdames and dowagers... Showing long red pantaloons under his skirts.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "Certain social groups, such as those in the Coombe, are associated with specific seasonal behaviors and streetwalkers.",
+      "quote": "Up in the Colette with chummies and streetwalkers and then the rest of the year sober as a judge.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "object",
+      "note": "Fieldglasses with German-made Goerz lenses are available for purchase at Yeates and Son.",
+      "quote": "stood before the window of Yeates and Son, pricing the fieldglasses... Goerz lenses six guineas.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "technology",
+      "note": "The railway system includes lost property offices for unclaimed items.",
+      "quote": "Might chance on a pair in the railway lost property office.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "setting",
+      "note": "The setting encompasses Dublin and surrounding areas like Rathcoffey, Malahide, and Clongowes.",
+      "quote": "Rathcoffey... Clongowes field... Malahide road",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "era",
+      "note": "The era is early 20th century, specifically around June 16, 1904.",
+      "quote": "16 June 1904",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "St. Mary's Abbey is a historic council chamber where Silken Thomas proclaimed himself a rebel in 1534.",
+      "quote": "historic council chamber of saint Mary’s abbey where silken Thomas proclaimed himself a rebel in 1534",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "technology",
+      "note": "Public transportation includes trams and buses (conductors present).",
+      "quote": "Father Conmee stepped into the Dollymount tram",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "technology",
+      "note": "A mechanical device uses disks to display current and completed turns.",
+      "quote": "The disk shot down the groove, wobbled a while, ceased and ogled them: six.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The Catholic Church holds significant social and spiritual influence, with figures like Father Conmee acting as rectors and confessors.",
+      "quote": "He was their rector: his reign was mild.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "There is a visible presence of various social classes, from noble families to urchins and laborers.",
+      "quote": "noble to noble... Two barefoot urchins",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Common foods include peasoup, bread, and various fruits like pears and peaches.",
+      "quote": "Peasoup... fat pears... ripe shamefaced peaches",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Currency is exchanged in small denominations like copper coins.",
+      "quote": "took a copper coin from her purse",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Clothing includes items such as waistcoats, capes, and thinsocks.",
+      "quote": "clasp against his claret waistcoat",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The text uses French terms for natural phenomena.",
+      "quote": "_Moutonner,_ the French said. A just and homely word.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "object",
+      "note": "A red-edged breviary is used for religious reading.",
+      "quote": "took his rededged breviary out.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "The Ormond hallway contains a bar where people gather to listen to music and drink.",
+      "quote": "In the Ormond hallway heard the growls and roars of bravo",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The Iveagh home serves as a residence for those in need, such as former businessmen.",
+      "quote": "Now in the Iveagh home. Cubicle number so and so.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "People use various forms of currency including pennies, twopence, and five pound notes.",
+      "quote": "We hand you crisp five pound note.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Clothing includes items such as satin dresses, crocus dresses, and yashmaks.",
+      "quote": "Her crocus dress she wore lowcut, belongings on show.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Dietary items mentioned include buttered toast, sardines, and cider.",
+      "quote": "Buttered toast. ... Gassy thing that cider",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "event",
+      "note": "A historical conflict or siege occurred at Ross and Gorey involving the speaker's family.",
+      "quote": "All gone. All fallen. At the siege of Ross his father, at Gorey all his brothers fell.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The legal profession is represented by large houses containing numerous solicitors.",
+      "quote": "Twentyfour solicitors in that one house. ... Messrs Pick and Pocket have power of attorney.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "manners",
+      "note": "Religious confession involves specific Latin phrases and physical gestures of penance.",
+      "quote": "_mea culpa._ ... He beat his hand upon his breast, confessing",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "The streets feature various businesses like a ships' chandler and a post office.",
+      "quote": "Big ships’ chandler’s business he did once. ... Postoffice near Reuben J’s",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "tone",
+      "note": "The atmosphere shifts between the lively music of a pub and the somberness of a funeral or death.",
+      "quote": "The voice of the mournful chanter called to dolorous prayer.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "object",
+      "note": "A tuning fork is an object found in a specific location.",
+      "quote": "there’s a tuningfork in there on the...",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The text uses various musical terms to describe sounds and atmosphere.",
+      "quote": "demisemiquaver. ... trebles ... chords dark. Lugugugubrious.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "Abeakuta is a dominion where British traders operate and where the Alaki holds power.",
+      "quote": "the facilities afforded them in his dominions",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The British Empire maintains cordial relations with the Alaki of Abeakuta, involving trade and religious exchange.",
+      "quote": "emphasised the cordial relations existing between Abeakuta and the British empire",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "object",
+      "note": "An illuminated Bible is regarded as a symbol of England's greatness and a treasured possession of the Alaki.",
+      "quote": "an illuminated bible, the volume of the word of God and the secret of England’s greatness",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "The Alaki of Abeakuta performs a ritual of drinking usquebaugh from the skull of a predecessor.",
+      "quote": "drank a lovingcup of firstshot usquebaugh to the toast Black and White from the skull of his immediate predecessor",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "conflict",
+      "note": "The Congo Free State is associated with reports of extreme violence and exploitation by Belgians.",
+      "quote": "Raping the women and girls and flogging the natives on the belly to squeeze all the red rubber",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "In Dublin, there is a perception of political corruption involving Gerrymandering and the appointment of consuls.",
+      "quote": "all kinds of jerrymandering, packed juries and swindling the taxes off of the government",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "faction",
+      "note": "Sinn Fein is a political entity associated with figures like Griffith.",
+      "quote": "Bloom gave the ideas for Sinn Fein to Griffith",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "The local economy involves horse racing and betting with high odds.",
+      "quote": "He had a hundred shillings to five on.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "The house of Bernard Kiernan and Co is a wholesale grocery and licensed premises for alcohol in Little Britain street.",
+      "quote": "wholesale grocers, wine and brandy shippers, licensed for the sale of beer, wine and spirits",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "technology",
+      "note": "A jaunting car is used for transport in the city.",
+      "quote": "up with them on the bloody jaunting car",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The dialect includes Hiberno-English terms like 'gob', 'begob', and 'scut'.",
+      "quote": "Gob, he’s like Lanty MacHale’s goat",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The religious landscape is densely populated with various orders of monks, friars, and saints.",
+      "quote": "mitred abbots and priors and guardians and monks and friars",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "The Kish is a coastal area where Guinness's barges travel.",
+      "quote": "Guinness’s barges. Round the Kish",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "A house owned by A. Horne serves as a place for mothers to stay and give birth.",
+      "quote": "Of this house A. Horne is lord. Seventy beds keeps he there teeming mothers",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "technology",
+      "note": "Historical Celtic medicine involved specialized facilities like leperyards and sweating chambers.",
+      "quote": "the art of medicine shall have been highly honoured. Not to speak of hostels, leperyards, sweating chambers, plaguegraves",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "technology",
+      "note": "Medical practitioners used various drugs and surgical implements to assist in difficult births.",
+      "quote": "drugs there is need and surgical implements which are pertaining to her case",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "There exists a class of scholars and medical students, such as those from Saint Mary Merciable.",
+      "quote": "a sort of scholars along either side the board, that is to wit, Dixon yclept junior of saint Mary Merciable’s",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Clergy members consume tea, sodabread, butter, and fried mutton chops with catsup.",
+      "quote": "taking tea and sodabread and butter and fried mutton chops with catsup",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "A feast may feature a silver vat containing headless fish in oily water from Portugal.",
+      "quote": "a vat of silver... in which lay strange fishes withouten heads... in an oily water brought there from Portugal land",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "rules",
+      "note": "In a magical or enchanted setting, certain objects are fixed in place by enchantment.",
+      "quote": "upheld by four dwarfmen of that country but they durst not move more for enchantment",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The text uses archaic or Middle English-style terms such as 'yclept' for named and 'wight' for person.",
+      "quote": "young learningknight yclept Dixon... no wight could devise",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "conflict",
+      "note": "There is a theological or philosophical debate regarding the fate of souls in limbo or purgatory.",
+      "quote": "Both babe and parent now glorify their Maker, the one in limbo gloom, the other in purgefire.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "object",
+      "note": "A wooden pen is used as a simple writing tool that can become stuck in silted sand.",
+      "quote": "He flung his wooden pen away. The stick fell in silted sand, stuck.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The social structure includes knights, franklins, and scholars.",
+      "quote": "a young learningknight yclept Dixon... the franklin that hight Lenehan",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "The National Maternity Hospital is located at 29, 30 and 31 Holles street.",
+      "quote": "National Maternity Hospital, 29, 30 and 31 Holles street",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The social hierarchy includes professional gentlemen, politicians, and lower-class licensed victuallers.",
+      "quote": "corpulent professional gentlemen, not to speak of jaundiced politicians",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "technology",
+      "note": "Modern science is understood to have shown that only the plasmic substance is immortal.",
+      "quote": "modern science has conclusively shown that only the plasmic substance can be said to be immortal",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Staggering bob is a slang term used by licensed victuallers for the flesh of a young calf.",
+      "quote": "staggering bob... signifies the cookable and eatable flesh of a calf newly dropped from its mother",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The Ulster bank maintains a branch at College Green.",
+      "quote": "the conscientious second accountant of the Ulster bank, College Green branch",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "faction",
+      "note": "The Treasury Remembrancer’s office is an influential institution located at Dublin Castle.",
+      "quote": "influential third cousin of Mr Purefoy in the Treasury Remembrancer’s office, Dublin Castle",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Commonly worn headgear includes Panama hats, ashplants, and bilbos.",
+      "quote": "universal grabbing at headgear, ashments, bilbos, Panama hats",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The dialect of the streets includes various slang terms and fragmented English, Irish, and French influences.",
+      "quote": "Where you slep las nigh? ... Lil chile velly solly. Ise de cutest colour coon",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "The local landscape features places like Roundtown, characterized by groves of lilac.",
+      "quote": "The wellremembered grove of lilacs at Roundtown",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The Druiddrum press is a printing establishment operated by females.",
+      "quote": "to be printed and bound at the Druiddrum press by two designing females",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Commonly consumed beverages include beer, wine, absinthe, and ginger cordial.",
+      "quote": "Beer, beef, business, bibles... Absinthe for me, savvy?",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "manners",
+      "note": "Social interactions involve various forms of address ranging from formal titles to highly informal slang.",
+      "quote": "Sir, to you my hand... Well, doc? ... Hey, you there!",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "The setting includes various Dublin locations such as Kilbarrack, Ballybough bridge, and the Royal Canal.",
+      "quote": "the cattlecreep behind Kilbarrack... under Ballybough bridge... in the royal canal",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The social landscape contains various groups including orphans, prison gate girls, and religious missions.",
+      "quote": "Artane orphans, joining hands... Girls of the Prison Gate Mission",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Clothing varies from papal Zouave uniforms and steel cuirasses to bodycoats and kneebreeches.",
+      "quote": "In papal zouave’s uniform, steel cuirasses as breastplate... In bodycoats, kneebreeches",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Currency and financial transactions involve shillings and bills for services like tailoring.",
+      "quote": "To alteration one pair trousers eleven shillings.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "technology",
+      "note": "Musical technology includes the pianola and the gramophone.",
+      "quote": "to see our new pianola... Outside the gramophone begins to blare",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "A class of 'whore' or sex workers exists, including characters in navy or sailor costumes.",
+      "quote": "Kitty Ricketts, a bony pallid whore in navy costume",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "event",
+      "note": "News reports suggest chaotic or supernatural occurrences in the city.",
+      "quote": "Sea serpent in the royal canal. Safe arrival of Antichrist.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The text uses specific slang and derogatory terms for people.",
+      "quote": "Bloom is a cod... You hig, you hog, you dirty dog!",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "The environment features various textures and patterns in interior decor.",
+      "quote": "The floor is covered with an oilcloth mosaic of jade and azure and cinnabar rhomboids.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "faction",
+      "note": "The Dublin Fire Brigade acts as a civil power capable of executing punishments.",
+      "quote": "Lieutenant Myers of the Dublin Fire Brigade... sets fire to Bloom.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "tone",
+      "note": "The atmosphere shifts between religious solemnity and carnivalesque chaos.",
+      "quote": "Lamentations... The hobgoblin... in somersaults through the gathering darkness.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "object",
+      "note": "A specific type of religious or ceremonial garment is worn by certain figures.",
+      "quote": "In a seamless garment marked I. H. S. stands upright",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "The scene takes place at a corner of Beaver street beneath scaffolding, near a house where a hall leads to a doorstep.",
+      "quote": "At the corner of Beaver street beneath the scaffolding",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The social landscape includes a variety of roles such as whores, soldiers, professors, clergy, and laborers.",
+      "quote": "Whores... soldiers and civilian... professor... dental surgeon",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "technology",
+      "note": "Transportation includes jingling hackney cars and trams.",
+      "quote": "From the left arrives a jingling hackney car.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "conflict",
+      "note": "There is intense political and sectarian tension between 'Orange and Green' factions and 'English dogs'.",
+      "quote": "peasants and townsmen of Orange and Green factions sing Kick the Pope and Daily, daily sing to Mary.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "People are pelted with various items including cabbagestumps, biscuitboxes, eggs, potatoes, and dead codfish.",
+      "quote": "He is pelted with gravel, cabbagestumps, biscuitboxes, eggs, potatoes, dead codfish",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Clothing includes items like white sheepskin overcoats, black goatfell cloaks, and Union Jack blazers.",
+      "quote": "in white sheepskin overcoats and black goatfell cloaks",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "figure",
+      "note": "Edward the Seventh appears as a monarch wearing a white jersey with religious and heraldic insignia.",
+      "quote": "Edward the Seventh... wears a white jersey on which an image of the Sacred Heart is stitched",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "event",
+      "note": "A violent, chaotic event occurs involving fire, artillery, and the rising of the dead from Dublin.",
+      "quote": "Brimstone fires spring up. Dense clouds roll past. Heavy Gatling guns boom. Pandemonium.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "object",
+      "note": "A plasterer's bucket is used by the King, bearing the inscription 'Défense d’uriner'.",
+      "quote": "In his left hand he holds a plasterer’s bucket on which is printed Défense d’uriner.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The text uses highly fragmented, onomatopoeic, and run-on word constructions.",
+      "quote": "Helterskelterpelterwelter... ickylickysticky yumyum kisses",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "faction",
+      "note": "The military presence includes privates and majors, some of whom are associated with the Royal Dublin Fusiliers.",
+      "quote": "We fought for you in South Africa, Irish missile troops. Isn’t that history? Royal Dublin Fusiliers.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "tone",
+      "note": "The atmosphere shifts between surreal, hallucinatory chaos and grim, violent reality.",
+      "quote": "The midnight sun is darkened. The earth trembles. The dead of Dublin... arise and appear",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "Irishtown strand is a specific locality that has changed significantly over the years.",
+      "quote": "Irishtown strand, a locality I had not been in for quite a number of years looked different somehow",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The press and weeklies are known for sensationalism and profiting from public scandals.",
+      "quote": "the weeklies, addicted to the lubric a little, simply coined shoals of money out of",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "event",
+      "note": "A historical political figure, possibly Parnell, was rumored to have survived his death and absconded to South Africa.",
+      "quote": "A Dublin fusilier... said he saw him in South Africa. ... Dead he wasn’t. Simply absconded somewhere.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "event",
+      "note": "There was a period of political unrest involving the destruction of printing works by supporters of a leader.",
+      "quote": "broke up the typecases with hammers... all on account of some scurrilous effusions",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Horse racing involves significant gambling with large sums of money and specific betting odds.",
+      "quote": "Value 1000 sovs with 3000 sovs in specie added. ... Betting 5 to 4 on Zinfandel",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The legal process includes the use of a King’s proctor to attempt to quash a decree nisi.",
+      "quote": "the King’s prolar tries to show cause why, and, he failing to quash it, nisi was made absolute.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Photography is practiced by professionals such as Lafayette of Westmoreland street in Dublin.",
+      "quote": "Lafayette of Westmoreland street, Dublin’s premier photographic artist",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "Public figures can be subject to intense scrutiny regarding their private matrimonial lives and alleged adultery.",
+      "quote": "the matter was the talk of the town till the staggering blow came as a welcome intelligence",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "conflict",
+      "note": "There is evidence of political factionalism between O’Brienite scribes and other groups.",
+      "quote": "all on account of some scurrilous effusions from the facile pens of the O’Brienite scribes",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "The use of silk hats is a notable element of formal or gentlemanly attire.",
+      "quote": "handed him his silk hat when it was knocked off",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The text uses various terms for people, such as 'soi-disant' for self-styled and 'primadonna' for a singer.",
+      "quote": "the soi-disant townclerk... my wife the prima donna",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "setting",
+      "note": "The celestial sphere contains various degrees of vitality represented by colors such as white, yellow, crimson, vermilion, and cinnabar.",
+      "quote": "various colours significant of various degrees of vitality (white, yellow, crimson, vermilion, cinnabar)",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "The house of Bloom contains a second storey with a window blind manufactured by Frank O’Hara of 16 Aungier street.",
+      "quote": "In the second storey (rere) of his (Bloom’s) house... supplied by Frank O’Hara... 16 Aungier street.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "event",
+      "note": "A star of first magnitude appeared in the constellation of Cassiopeia around the time of William Shakespeare's birth.",
+      "quote": "appearance of a star (1st magnitude) of exceeding brilliancy... about the period of the birth of William Shakespeare",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "event",
+      "note": "The church of Saint George rings its bells to signal the hour of the night.",
+      "quote": "The sound of the peal of the hour of the night by the chime of the bells in the church of Saint George.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "The interior of the home features rearranged furniture including a prune plush sofa and a blue and white checker inlaid majolicatopped table.",
+      "quote": "A sofa upholstered in prune plush... The blue and white checker inlaid majolicatopped table",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "object",
+      "note": "A vertical piano by Cadby holds an emerald ashtray, matches, and cigarette ends.",
+      "quote": "A vertical piano (Cadby)... an emerald ashtray containing four consumed matches, a partly consumed cigarette and two discoloured ends of cigarettes",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "object",
+      "note": "The mantelpiece holds a marble timepiece that stopped at 4.46 a.m. on 21 March 1896.",
+      "quote": "A timepiece of striated Connemara marble, stopped at the hour of 4.46 a.m. on the 21 March 1896",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "object",
+      "note": "A small black cone can be ignited using a rolled-up prospectus to produce aromatic smoke.",
+      "quote": "extracted a black diminutive cone... ignited it in the candleflame... emitted a vertical and serpentine fume redolent of aromatic oriental incense.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "The library system includes the City of Dublin Public Library located at 106 Capel street.",
+      "quote": "property of the City of Dublin Public Library, 106 Capel street",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "rules",
+      "note": "The text posits that celestial bodies and eclipses can influence human bodies and terrestrial phenomena.",
+      "quote": "The posited influence of celestial on human bodies; the attendant phenomena of eclipses... pallor of human beings.",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The text uses specific astronomical and astrological terminology such as perihelion, aphelion, and sidereal.",
+      "quote": "from perihelion to aphelion; The sidereal origin of meteoric stones",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Books in the household include various cloth-bound volumes, such as a blue cloth 'Child’s Guide' and a maroon leather 'Thoughts from Spinoza'.",
+      "quote": "The Child’s Guide (blue cloth). ... Thoughts from Spinoza (maroon leather).",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "The city contains various landmarks including Grafton Street, Westland Row chapel, and the meat market.",
+      "quote": "the shopgirl in that place in Grafton street",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "The landscape includes the canal, which can freeze over in certain months.",
+      "quote": "the canal was frozen",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "There is a distinction between rich shops and places that resemble a rummage sale.",
+      "quote": "It was just like the shop itself rummage sale a lot of trash I hate those rich shops",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Clothing includes items like weddingcake-style hats, heavy blankets, and expensive wraps from Paris.",
+      "quote": "The one like a weddingcake standing up miles off my head",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "Food and drink include champagne, oranges, lemonade, and Bushmills whisky.",
+      "quote": "oranges and lemonade to make you feel nice and watery",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "technology",
+      "note": "Steam engines are described as powerful, large, and stiflingly hot.",
+      "quote": "the strength those engines have in them like big giants",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "era",
+      "note": "The text references historical military conflicts and figures such as the Zulu War and Ulysses S. Grant.",
+      "quote": "Rorkes drift and Plevna and sir Garnet Wolseley and Gordon at Khartoum",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "society",
+      "note": "Social roles include wet nurses, shopgirls, and students.",
+      "quote": "I could have got him promoted there to be the manajer",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "everyday",
+      "note": "The economy involves small-scale trade such as selling old newspapers and overcoats for pence.",
+      "quote": "to get a few pence for them",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "manners",
+      "note": "Formal correspondence often follows rigid, long-winded patterns of address.",
+      "quote": "not those long crossed letters Atty Dillon used to write",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The dialect includes regional terms like 'wogger' and 'gougers'.",
+      "quote": "wogger she called him",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "place",
+      "note": "Gibraltar is remembered as a place of heat and the levanter wind.",
+      "quote": "the heat there before the levanter came on",
+      "source": "Ulysses.txt"
+    },
+    {
+      "type": "setting",
+      "note": "The narrative takes place in early 20th-century Dublin on the single day of 16 June 1904.",
+      "quote": "takes place during an ordinary day in early 20th-century Dublin.",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "place",
+      "note": "The action spans the geography of Dublin, from Sandycove in the south to Howth Head in the north.",
+      "quote": "moves from one side of Dublin Bay to the other, opening in Sandycove to the south of the city and closing on Howth Head to the north.",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "society",
+      "note": "The social landscape includes themes of British rule in Ireland and Irish nationalism.",
+      "quote": "themes as... British rule in Ireland, Catholicism and Irish nationalism are treated",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "society",
+      "note": "The population includes various professional classes such as medical students, advertising canvassers, and priests.",
+      "quote": "Malachi \"Buck\" Mulligan, a boisterous medical student... Leopold Bloom, a part-Jewish advertising canvasser",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "everyday",
+      "note": "Daily life involves common urban activities like visiting pharmacies, post offices, and pubs.",
+      "quote": "Sweny's Pharmacy on Lincoln Place, where Bloom purchases soap",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "everyday",
+      "note": "Dietary habits include the consumption of mutton kidney, gorgonzola cheese, and burgundy.",
+      "quote": "Bloom decides to walk to a butcher to buy a mutton kidney... consumes a gorgonzola cheese sandwich and a glass of burgundy",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "technology",
+      "note": "Urban transportation includes trams and horse-drawn carriages.",
+      "quote": "prevented by a passing tram... Paddy Dignam's carriage ride",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "faction",
+      "note": "The Catholic Church is a significant religious presence in the city.",
+      "quote": "He wanders into a Catholic church during a service",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "figure",
+      "note": "The Lord Lieutenant of Ireland, William Ward, Earl of Dudley, is a figure of public importance.",
+      "quote": "the cavalcade of the Lord Lieutenant of Ireland, William Ward, Earl of Dudley",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "conflict",
+      "note": "The era is marked by tensions regarding antisemitism and the economic role of Jews.",
+      "quote": "themes as antisemitism... Deasy lectures on what he believes to be the role of Jews in the economy.",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "place",
+      "note": "Dublin contains various institutional landmarks like the National Library and the National Museum.",
+      "quote": "The National Library of Ireland is the setting of episode 9",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "everyday",
+      "note": "The local economy involves advertising, newspaper printing, and the photography business.",
+      "quote": "Bloom, a part-Jewish advertising canvasser... progress in the photography business",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "setting",
+      "note": "The narrative is set in Dublin, specifically involving locations like Sandymount Strand and Nighttown.",
+      "quote": "All the action of the episode takes place on the rocks of Sandymount Strand",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "place",
+      "note": "Nighttown is identified as the red-light district of Dublin.",
+      "quote": "Stephen and his friend Lynch walk into Nighttalwn, Dublin's red-light district.",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "place",
+      "note": "Barney Kiernan's pub serves as a social gathering point for Dublin inhabitants.",
+      "quote": "The narrator goes to Barney Kiernan's pub",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "society",
+      "note": "The social landscape includes various groups such as medical students, debt collectors, and Fenians.",
+      "quote": "The narrator... works as a debt collector. ... The Citizen... is a fierce Fenian",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "society",
+      "note": "The era features a presence of English military personnel in Ireland.",
+      "quote": "Stephen was engaged in an argument with an English soldier, Private Carr",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "conflict",
+      "note": "There is significant legal and social conflict regarding obscenity and censorship in the United States and United Kingdom.",
+      "quote": "the publication of the 'Nausicaa' episode led to a prosecution for obscenity under the Comstock Act of 1873",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "conflict",
+      "note": "The text notes a period of censorship where the novel was banned in the United Kingdom.",
+      "quote": "the novel itself was banned in the United Kingdom until 1936.",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "everyday",
+      "note": "The text mentions the use of cabs and the presence of a bazaar.",
+      "quote": "Bloom's masturbatory climax is echoed by the fireworks at the nearby bazaar.",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The linguistic landscape of the work includes legal jargon, biblical passages, and contemporary slang.",
+      "quote": "these include streams of legal jargon, a report of a boxing match, Biblical passages, and elements of Irish mythology.",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "faction",
+      "note": "The Gaelic Athletic Association is a recognized organization in this world.",
+      "quote": "a founder member of the Gaelic Athletic Association.",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "event",
+      "note": "The novel was published in serial form in the American journal The Little Review.",
+      "quote": "Ulysses was serialised in the American journal The Little Review from 1918 to 1920",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "place",
+      "note": "Dublin is depicted as a solid, substantial city that serves as a microcosm of the world.",
+      "quote": "Yet no place is no more solid than Joyce's Dublin and no characters are more substantial.",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "society",
+      "note": "The older generation holds established views on what constitutes 'literature'.",
+      "quote": "threatening to the corporate existence of 'literature' as established in the minds and affections of the older generation.",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "conflict",
+      "note": "The publication of Ulysses faced legal challenges regarding obscenity and censorship.",
+      "quote": "the decision in United States v. One Book Called Ulysses finding that the book was not obscene.",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "faction",
+      "note": "The New York Society for the Suppression of Vice actively seized and destroyed literature.",
+      "quote": "the majority are seized and destroyed by the New York Society for the Suppression of Vice",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "event",
+      "note": "The first All-Union Congress of Soviet Writers took place in 1934.",
+      "quote": "Addressing the first All-Union Congress of Soviet Writers in 1934",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "society",
+      "note": "The Joyce estate has historically exercised control over the use of the author's work.",
+      "quote": "For a period thereafter the estate refused to authorise any further editions of Joyce's work.",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "era",
+      "note": "The COVID-19 pandemic necessitated the use of digital tools for theatrical production in Ireland.",
+      "quote": "In 2020, during COVID-19 pandemic in the Republic of Ireland, actor and filmmaker Laoisa Sexton created The Ulysses Project",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "technology",
+      "note": "Digital theatre production during lockdowns utilized phones, webcams, and WhatsApp for direction.",
+      "quote": "featured an ensemble of over 85 actors who filmed themselves on phones or webcam, while being directed via WhatsApp.",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The English language was used in ways involving neologisms, amalgamations, and truncations.",
+      "quote": "forced to reproduce Joyce's fantasies in all kinds of juxtapositions, neologisms, amalgamations, truncations",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "figure",
+      "note": "Karl Radek was a writer and communist revolutionary.",
+      "quote": "the writer and communist revolutionary Karl Radek",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "object",
+      "note": "The first edition of Ulysses was printed on various types of paper, including Dutch handmade paper.",
+      "quote": "100 signed copies on Dutch handmade paper",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "conflict",
+      "note": "A scholarly dispute known as the 'Joyce Wars' erupted over the accuracy of the Gabler edition.",
+      "quote": "=== 'Joyce Wars' === Hans Walter Gabler's 1984 edition... has received much criticism",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "place",
+      "note": "Dublin contains a set of bronze plaques known as Joyce Trail that trace a specific route through the city streets.",
+      "quote": "Joyce Trail, a set of bronze plaques set into the streets of Dublin",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "object",
+      "note": "The Joyce Trail follows the route taken by Bloom during the 'Lestrygonians' chapter.",
+      "quote": "follow Bloom's route from Chapter 8, 'Lestrygonians'",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "event",
+      "note": "The text of Ulysses was published serially in the Little Review between 1918 and 1920.",
+      "quote": "Serial text published in the Little Review, 1918–1920",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "faction",
+      "note": "The Rosenbach Museum & Library (formerly the Philip H. & A.S.W. Rosenberg Foundation) holds a facsimile of the handwritten manuscript.",
+      "quote": "Philip H. &. A.S.W. Rosenbach Foundation (now known as the Rosenbach Museum & Library)",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "era",
+      "note": "The first edition of Ulysses was published in Paris in 1922 by Shakespeare and Company.",
+      "quote": "original Shakespeare and Company edition, published in Paris by Sylvia Beach, 1922",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "society",
+      "note": "The publication history of the work includes various international editions from Paris, London, and New York.",
+      "quote": "published in Paris in 1922... London: Bodley Head, 1937... New York: Octagon Books",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "technology",
+      "note": "Electronic versions of the text exist in both audiobook and digital text formats.",
+      "quote": "Electronic audio versions... Electronic text versions",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "object",
+      "note": "A three-volume facsimile copy of the complete, handwritten manuscript of Ulysses exists.",
+      "quote": "Ulysses, a three-volume facsimile copy of the complete, handwritten manuscript",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "event",
+      "note": "An excerpt from the Aeolus episode was recorded as a reading by James Joyce in 1924.",
+      "quote": "James Joyce reading from Ulysses: James Joyce reading an excerpt from the Aeolus episode. Recorded in 1924.",
+      "source": "Wikipedia: Ulysses (novel)"
+    },
+    {
+      "type": "place",
+      "note": "7 Eccles Street was a row house in Dublin, Ireland, consisting of three storeys above a basement.",
+      "quote": "7 Eccles Street was a row house in Dublin, Ireland.",
+      "source": "Wikipedia: 7 Eccles Street"
+    },
+    {
+      "type": "era",
+      "note": "Before World War I, the area around Eccles Street was a quiet, respectable middle-class neighbourhood.",
+      "quote": "Before World War I (1914–18) the street was still part of a quiet, respectable middle-class neighbourhood.",
+      "source": "Wikipedia: 7 Eccles Street"
+    },
+    {
+      "type": "society",
+      "note": "From the mid-19th century, wealthier Dublin residents began moving further from the city centre, leading to multiple occupancy in local houses.",
+      "quote": "From the mid-19th century the wealthier residents of Dublin began to move further from the city centre, and the houses in the area often had multiple occupancy.",
+      "source": "Wikipedia: 7 Eccles Street"
+    },
+    {
+      "type": "society",
+      "note": "By 1937, the property at 7 Eccles Street was classified as 'Tenements', indicating very poor living conditions.",
+      "quote": "7 Eccles Street was designated \"Tenements\" in Thom's Directory in 1937, indicating a very poor condition.",
+      "source": "Wikipedia: 7 Eccles Street"
+    },
+    {
+      "type": "everyday",
+      "note": "The houses in the row were built with a width of 20 feet each.",
+      "quote": "each 20 feet (6.1 m) wide",
+      "source": "Wikipedia: 7 Eccles Street"
+    },
+    {
+      "type": "everyday",
+      "note": "In 1958, the building was inhabited by seven families living in extreme poverty.",
+      "quote": "In 195 and 8, the building was occupied by seven very poor families.",
+      "source": "Wikipedia: 7 Eccles Street"
+    },
+    {
+      "type": "event",
+      "note": "The house at 7 Eccles Street was demolished in April 1967.",
+      "quote": "The house at 7 Eccles Street... was demolished in April 1967.",
+      "source": "Wikipedia: 7 Eccles Street"
+    },
+    {
+      "type": "place",
+      "note": "The site where the house once stood is now occupied by the Mater Private Hospital.",
+      "quote": "the site is now occupied by the Mater Private Hospital.",
+      "source": "Wikipedia: 7 Eccles Street"
+    },
+    {
+      "type": "object",
+      "note": "The front door and surrounding brickwork of the house were preserved and moved to the James Joyce Centre.",
+      "quote": "managed to rescue the front door and the surrounding brickwork. He installed it in his pub, the Bailey",
+      "source": "Wikipedia: 7 Eccles Street"
+    },
+    {
+      "type": "faction",
+      "note": "The Dominican College held ownership of the house at 7 Eccles Street prior to its demolition.",
+      "quote": "The house at 7 Eccles Street, now owned by the Dominican College",
+      "source": "Wikipedia: 7 Eccles Street"
+    },
+    {
+      "type": "everyday",
+      "note": "A typical breakfast for Leopold Bloom included tea, toast, and kidney.",
+      "quote": "He makes tea and toast for his wife, Molly, then leaves the house to get a kidney for his own breakfast.",
+      "source": "Wikipedia: 7 Eccles Street"
+    },
+    {
+      "type": "place",
+      "note": "The Bailey on Duke Street served as a meeting place for Dublin writers.",
+      "quote": "the Bailey on Duke Street, a rendezvous for Dublin writers.",
+      "source": "Wikipedia: 7 Eccles Street"
+    },
+    {
+      "type": "place",
+      "note": "Westland Row is a street located on the Southside of Dublin, Ireland.",
+      "quote": "Westland Row (Irish: Rae an Iarthair) is a street on the Southside of Dublin, Ireland.",
+      "source": "Wikipedia: Westland Row"
+    },
+    {
+      "type": "place",
+      "note": "The street runs along the eastern edge of Trinity College Dublin.",
+      "quote": "The street runs along the east end of Trinity College Dublin.",
+      "source": "Wikipedia: Westland Row"
+    },
+    {
+      "type": "era",
+      "note": "The street was first documented on maps in 1776.",
+      "quote": "Westland Row first appeared on maps in 1776.",
+      "source": "Wikipedia: Westland Row"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The Irish name for Westland Row is Rae an Iarthair.",
+      "quote": "Westland Row (Irish: Rae an Iarthair)",
+      "source": "Wikipedia: Westland Row"
+    },
+    {
+      "type": "place",
+      "note": "The eastern side of the street is characterized by Pearse Station and the Church of St. Andrew.",
+      "quote": "The eastern side of the street is dominated by Pearse Station... and the Church of St. Andrew.",
+      "source": "Wikipedia: Westland Row"
+    },
+    {
+      "type": "place",
+      "note": "The west side of the street contains administrative offices for Trinity-associated research departments and schools.",
+      "quote": "Many research departments and Schools associated with Trinity... maintain administrative offices on the west side of the street.",
+      "source": "Wikipedia: Westland Row"
+    },
+    {
+      "type": "faction",
+      "note": "The Free State Intelligence Department was located at Oriel House.",
+      "quote": "The Free State Intelligence Department was based at Oriel House.",
+      "source": "Wikipedia: Westland Row"
+    },
+    {
+      "type": "place",
+      "note": "The street houses the Royal Irish Academy of Music.",
+      "quote": "The Royal Irish Academy of Music is also based on the street.",
+      "source": "Wikipedia: Westland Row"
+    },
+    {
+      "type": "place",
+      "note": "The Oscar Wilde Centre is located on Westland Row.",
+      "quote": "It is now home of the Oscar Wilde Centre.",
+      "source": "Wikipedia: Westland Row"
+    },
+    {
+      "type": "figure",
+      "note": "Mary Robinson, a future President of Ireland, lived on the street as a student.",
+      "quote": "future President of Ireland Mary Robinson... lived there during their time as students.",
+      "source": "Wikipedia: Westland Row"
+    },
+    {
+      "type": "place",
+      "note": "The Trinity School of Pharmacy and the Hitachi Dublin Laboratory have offices on the street.",
+      "quote": "such as the Hitachi Dublin Laboratory and the Trinity School of Pharmacy, maintain administrative offices on the west side",
+      "source": "Wikipedia: Westland Row"
+    },
+    {
+      "type": "place",
+      "note": "The CBS Westland Row school is located adjacent to the street, with its entrance on Cumberland Street.",
+      "quote": "The eponymous CBS Westland Row school backs onto the street, although the school entrance is on Cumberland Street.",
+      "source": "Wikipedia: Westland Row"
+    },
+    {
+      "type": "setting",
+      "note": "The location of the pharmacy and associated landmarks is Dublin, Ireland.",
+      "quote": "in Dublin, Ireland",
+      "source": "Wikipedia: Sweny's Pharmacy"
+    },
+    {
+      "type": "era",
+      "note": "The pharmacy's origins and its original function belong to the Victorian era.",
+      "quote": "a former Victorian era pharmacy",
+      "source": "Wikipedia: Sweny's Pharmacy"
+    },
+    {
+      "type": "place",
+      "note": "Sweny's Pharmacy is a former chemist and apothecary that now functions as a bookstore and Joycean cultural centre.",
+      "quote": "a former Victorian era pharmacy, now a new and used book store, a Joycean cultural centre",
+      "source": "Wikipedia: Sweny's Pharmacy"
+    },
+    {
+      "type": "place",
+      "note": "Lincoln Place historically contained various medical facilities, including an ophthalmic hospital and the Dublin Dental University Hospital.",
+      "quote": "Lincoln Place was also the site of... a number of medical facilities (including an ophthalmic hospital) and later the Dublin Dental University Hospital.",
+      "source": "Wikipedia: Sweny's Pharmacy"
+    },
+    {
+      "type": "place",
+      "note": "The Turkish Baths were a nearby establishment on Lincoln Place that appeared in the novel Ulysses.",
+      "quote": "Turkish Baths, Lincoln and Place, a nearby establishment which also appeared in Ulysses",
+      "source": "Wikipedia: Sweny's Pharmacy"
+    },
+    {
+      "type": "society",
+      "note": "The Sweny family operated the pharmacy and resided in the attached house.",
+      "quote": "The Sweny family who operated the pharmacy also lived in the house to which it is attached.",
+      "source": "Wikipedia: Sweny's Pharmacy"
+    },
+    {
+      "type": "society",
+      "note": "The site has been used by medical professionals such as general practitioners and accoucheurs.",
+      "quote": "Mark Sweny, M.D., general medical practitioner and accoucheur",
+      "source": "Wikipedia: Sweny's Pharmacy"
+    },
+    {
+      "type": "event",
+      "note": "The building was originally constructed in 1847 as a GP's consulting room.",
+      "quote": "Built in 1847 as a GP's consulting room",
+      "source": "Wikipedia: Sweny's Pharmacy"
+    },
+    {
+      "type": "event",
+      "note": "French President Emmanuel Macron visited Sweny's in August 2021.",
+      "quote": "President of France Emmanuel Macron visited Sweny's in August 2021.",
+      "source": "Wikipedia: Sweny's Pharmacy"
+    },
+    {
+      "type": "event",
+      "note": "Bloomsday is celebrated on 16 June by fans of James Joyce.",
+      "quote": "particularly on Bloomsday (16 June) when fans of Joyce visit the premises",
+      "source": "Wikipedia: Sweny's Pharmacy"
+    },
+    {
+      "type": "object",
+      "note": "Lemon soap is a specific item that can be purchased as a souvenir in the shop.",
+      "quote": "Lemon soap can still be bought in the shop as a souvenir.",
+      "source": "Wikipedia: Sweny's Pharmacy"
+    },
+    {
+      "type": "everyday",
+      "note": "The pharmacy would have provided supplies such as soap to users of nearby medical services.",
+      "quote": "Sweny's chemist and apothecary would have served supplies, including soap, to those who used these services.",
+      "source": "Wikipedia: Sweny's Pharmacy"
+    },
+    {
+      "type": "era",
+      "note": "The Freeman's Journal was published continuously in Dublin from 1763 to 1924.",
+      "quote": "published continuously in Dublin from 1763 to 1924",
+      "source": "Wikipedia: Freeman's Journal"
+    },
+    {
+      "type": "place",
+      "note": "The newspaper's head office was located at 4-6 Prince Street North until it was destroyed during the 1916 Easter Rising.",
+      "quote": "head office was located at 4-6 Prince Street North until its destruction during the Easter Rising of 1916",
+      "source": "Wikipedia: Freeman's Journal"
+    },
+    {
+      "type": "society",
+      "note": "A large portion of the population was largely illiterate and relied on priests and teachers to read the newspaper to them in homes.",
+      "quote": "read to the largely illiterate population by priests and local teachers gathering in homes",
+      "source": "Wikipedia: Freeman's Journal"
+    },
+    {
+      "type": "faction",
+      "note": "The Irish Parliamentary Party (IPP) was supported by the Journal by the 1880s.",
+      "quote": "it had become the primary media supporter of Charles Stewart Parnell and the Irish Parliamentary Party (IPP)",
+      "source": "Wikipedia: Freeman's Journal"
+    },
+    {
+      "type": "conflict",
+      "note": "Anti-Treaty IRA men destroyed the printing machinery of the Journal in March 1922 due to its support for the Anglo-Irish Treaty.",
+      "quote": "printing machinery was destroyed by Anti-Treaty IRA men under Rory O'Connor for its support of the Anglo-Irish Treaty",
+      "source": "Wikipedia: Freeman's Journal"
+    },
+    {
+      "type": "rules",
+      "note": "Under the Defence of the Realm Act regulation 27, the newspaper's licence was suspended in 1919 for criticizing the Dublin Metropolitan Police.",
+      "quote": "had its licence suspended for a time in 1919 under the Defence of the Realm Act regulation 27",
+      "source": "Wikipedia: Freeman's Journal"
+    },
+    {
+      "type": "figure",
+      "note": "Francis Higgins, known as the 'Sham Squire', was paid £1,000 for providing information that led to the arrest of Lord Edward FitzGerald.",
+      "quote": "Higgins is mentioned in the Secret Service Money Book as having been paid £1,000 for supplying information which led to Lord Edward FitzGerald's arrest",
+      "source": "Wikipedia: Freeman's Journal"
+    },
+    {
+      "type": "faction",
+      "note": "The rise of Sinn Féin in 1918 brought a more radical nationalism that conflicted with the moderate tone of the Journal.",
+      "quote": "The collapse of the IPP in 1918, and the electoral success of Sinn Féin, saw a more radical nationalism appear",
+      "source": "Wikipedia: Freeman's Journal"
+    },
+    {
+      "type": "technology",
+      "note": "The weekend edition of the paper, The Weekly Freeman, utilized large format political cartoons starting in the 1870s.",
+      "quote": "The Weekly Freeman, which began featuring large format political cartoons in the 1870s",
+      "source": "Wikipedia: Freeman's Journal"
+    },
+    {
+      "type": "event",
+      "note": "The newspaper was destroyed during the Easter Rising of 1916.",
+      "quote": "destruction during the Easter Rising of 1916",
+      "source": "Wikipedia: Freeman's Journal"
+    },
+    {
+      "type": "society",
+      "note": "The Anglo-Irish establishment read the unionist newspaper known as The Irish Times.",
+      "quote": "The Anglo-Irish establishment in contrast read the historically Irish unionist The Irish Times",
+      "source": "Wikipedia: Freeman's Journal"
+    },
+    {
+      "type": "conflict",
+      "note": "The Irish Civil War involved the re-assertion of authority by the Irish Free State.",
+      "quote": "after the outbreak of civil war, when the Irish Free State re-asserted its authority over the country",
+      "source": "Wikipedia: Freeman's Journal"
+    },
+    {
+      "type": "place",
+      "note": "O'Connell Street is a major thoroughfare in central Dublin, running north from the River Liffey and approximately 1,980 feet long.",
+      "quote": "O'Connell Street (Irish: Sráid Uí Chonaill) is a street in the centre of Dublin, Ireland, running north from the River Liffey.",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "era",
+      "note": "The street's history spans from the 17th-century Drogheda Street to the 21st-century era of modern retail and tram systems.",
+      "quote": "During the 17th century, it was a narrow street known as Drogheda Street",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "technology",
+      "note": "The Luas tram system and various bus services provide public transport along the street.",
+      "quote": "The Luas tram system runs along the street.",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "figure",
+      "note": "Daniel O'Connell was a nationalist leader honored by the street's 1924 renaming.",
+      "quote": "In 1924, it was renamed in honour of nationalist leader Daniel O'Connell",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "event",
+      "note": "The 1916 Easter Rising involved the seizure of the GPO and heavy bombardment by the Royal Navy.",
+      "quote": "During the Easter Rising of 1916, Irish republicans seized the General Post Office",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "conflict",
+      "note": "The Irish Civil War of 1922 saw intense fighting and artillery bombardment at the northern end of the street.",
+      "quote": "The effects of the week's fighting were largely confined to the northern end of the street",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "society",
+      "note": "The 1913 Dublin lock-out was a major dispute between workers and the police.",
+      "quote": "O'Connell Street saw the worst incident in the Dublin lock-out, a major dispute between workers and the $\\text{police}$.",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "object",
+      "note": "The Spire of Dublin is a tall sculpture constructed on the site of the former Nelson's Pillar.",
+      "quote": "The plan included the Spire of Dublin project, Dublin's tallest sculpture",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "rules",
+      "note": "The Dublin Reconstruction (Emergency Provisions) Act 1916 regulated the nature of rebuilding after the Easter Rising.",
+      "quote": "The Dublin Reconstruction (Emergency Provisions) Act 1916 was drafted with the aim of controlling the nature of reconstruction",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "everyday",
+      "note": "The street features a mix of retail units, fast-food restaurants, and some residential units on upper floors.",
+      "quote": "Many of the older buildings were replaced with fast-food restaurants, shops and offices",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "faction",
+      "note": "The Wide Streets Commission was a city planning body responsible for widening the street in the late 18th century.",
+      "quote": "It was widened in the late 18th century by the Wide Streets Commission",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "place",
+      "note": "The General Post Office (GPO) is a significant landmark that was heavily damaged during the 1916 Rising.",
+      "quote": "a plot on the northwest of the street remained vacant; this later became the General Post Office (GPO)",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "place",
+      "note": "O'Connell Street is an Architectural Conservation Area and an Area of Special Planning Control in Dublin.",
+      "quote": "O'Connell Street has been designated an Architectural Conservation Area and an Area of Special Planning Control.",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "rules",
+      "note": "Under the street's designation, building alterations require Dublin City Council permission and certain businesses like fast food outlets are strictly controlled.",
+      "quote": "no buildings can be altered without Dublin City Council's permission, and fast food outlets, takeaways, cafes and amusement arcades are strictly controlled.",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "technology",
+      "note": "The Luas is a modern tram system that runs through O'Connell Street in a return loop via Marlborough Street.",
+      "quote": "The modern tram, the Luas, has undergone an extension and trams now run once again through O'Connell Street.",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "event",
+      "note": "A riot involving vandalism and looting occurred on 25 February 2006, where construction materials were used as weapons.",
+      "quote": "Work was disrupted by a riot centred on the street which erupted on 25 February 2006.",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "event",
+      "note": "In June 2015, the retailer Clerys closed suddenly following an acquisition by the investment group Natrium Ltd.",
+      "quote": "In June 2015, Clerys suddenly closed after it was bought out by investment group Natrium Ltd",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "conflict",
+      "note": "Republican activists destroyed Nelson's Pillar in 1966.",
+      "quote": "Blown up by republican activists in 1966",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "object",
+      "note": "The Spire of Dublin stands on the site where Nelson's Pillar once stood.",
+      "quote": "the site of the present-day Spire of Dublin.",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "society",
+      "note": "The street features various large advertisements mounted on buildings, such as for Irish Nationwide and Funland.",
+      "quote": "A long standing part of the architecture of the street have been the large advertisements mounted on buildings",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "figure",
+      "note": "Sir John Gray was a proprietor of the Freeman's Journal and a member of Dublin Corporation.",
+      "quote": "Gray was the proprietor of the Freeman's Journal newspaper and as a member of Dublin Corporation",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "everyday",
+      "note": "O'Connell Street serves as the main route for the annual St. Patrick's Day Parade and the 1916 Commemoration.",
+      "quote": "The street is used as the main route of the annual St. Patrick's Day Parade, and as the setting for the 1916 Commemoration",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "place",
+      "note": "The street contains various monuments, including a bronze statue of James Larkin on a Wicklow granite plinth.",
+      "quote": "James Larkin: by Oisín Kelly. A bronze statue atop a Wicklow granite plinth",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The granite statue of Anna Livia is known by the nickname 'The Floosy in the Jacuzzi'.",
+      "quote": "became quickly known by its nickname \"The Floosy in the Jacuzzi\"",
+      "source": "Wikipedia: O'Connell Street"
+    },
+    {
+      "type": "place",
+      "note": "The National Library of Ireland is a reference library located on Kildare Street in Dublin, situated near Leinster House and the National Museum of Ireland.",
+      "quote": "The National Library of Ireland (NLI; Irish: Leabharlann Náisiúnta na hÉireann) is Ireland's national library located in Dublin",
+      "source": "Wikipedia: National Library of Ireland"
+    },
+    {
+      "type": "object",
+      "note": "The library building features architecture designed by Thomas Newenham Deane, utilizing Leinster granite and Mount Charles sandstone.",
+      "quote": "a building designed by Thomas Newenham Deane... faced with Leinster granite",
+      "source": "Wikipedia: National Library of Ireland"
+    },
+    {
+      "type": "rules",
+      "note": "As a reference library, the National Library of Ireland does not permit the lending of its materials.",
+      "quote": "The library is a reference library and, as a such, does not lend.",
+      "source": "Wikipedia: National Library of Ireland"
+    },
+    {
+      "type": "rules",
+      "note": "Under the Copyright and Related Rights Act, the library is entitled to claim a copy of every book published in Ireland.",
+      "quote": "the National Library of Ireland is entitled to claim a copy of every book published in Ireland.",
+      "source": "Wikipedia: National Library of Ireland"
+    },
+    {
+      "type": "faction",
+      "note": "The Minister for Culture, Communications and Sport is the government official responsible for the library.",
+      "quote": "The Minister for Culture, Communications and Sport is the member of the Government of Ireland responsible for the library.",
+      "source": "Wikipedia: National Library of Ireland"
+    },
+    {
+      "type": "event",
+      "note": "The library transitioned from being under the superintendence of a Council of Trustees to becoming an autonomous cultural institution in 2005.",
+      "quote": "This arrangement remained in place until the library became an autonomous cultural institution in 2005.",
+      "source": "Wikipedia: National Library of Ireland"
+    },
+    {
+      "type": "society",
+      "note": "The library serves as the ISSN National Centre for Ireland and houses functions such as the Office of the Chief Herald of Ireland.",
+      "quote": "The library is also the ISSN National and holds... the office of the Chief Herald of Ireland",
+      "source": "Wikipedia: National Library of Ireland"
+    },
+    {
+      "type": "technology",
+      "note": "The library utilizes digital technology for accessing collections, including microfilm and 'born digital' collections.",
+      "quote": "The original collection was preserved on microfilm and later was provided online... In 2019, the Library accessioned its first 'born digital' collection",
+      "source": "Wikipedia: National Library of Ireland"
+    },
+    {
+      "type": "conflict",
+      "note": "Coal pollution in Dublin caused the structural decay and breakdown of the sandstone used in the library's construction.",
+      "quote": "The sandstone had been badly affected by the coal-polluted atmosphere in Dublin over the century",
+      "source": "Wikipedia: National Library of Ireland"
+    },
+    {
+      "type": "figure",
+      "note": "Audrey Whitty, formerly the deputy director of the National Museum of Ireland, was appointed director of the library in early 2023.",
+      "quote": "Audrey Whitty, deputy director of the National Museum of Ireland, would assume the office of director in early 2023.",
+      "source": "Wikipedia: National Library of Ireland"
+    },
+    {
+      "type": "era",
+      "note": "The library's administrative history includes periods under the Department of Science and Art, the Department of Education, and the Department of the Taoiseach.",
+      "quote": "After the foundation of the Irish Free State in 1924/5 the Library was transferred to the Department of Education",
+      "source": "Wikipedia: National Library of Ireland"
+    },
+    {
+      "type": "place",
+      "note": "The National Maternity Hospital, also known as Holles Street Hospital, is located at the eastern corner of Merrion Square in Dublin.",
+      "quote": "at the eastern corner of Merrion Square, at its junction with Holles Street and Lower Mount Street in Dublin",
+      "source": "Wikipedia: National Maternity Hospital, Dublin"
+    },
+    {
+      "type": "era",
+      "note": "The hospital's history spans from its establishment via charitable donations in 1894 through major redevelopments in the 1930s.",
+      "quote": "established through charitable donations in 1894",
+      "source": "Wikipedia: National Maternity Hospital, Dublin"
+    },
+    {
+      "type": "faction",
+      "note": "The hospital is managed by the Ireland East Hospital Group.",
+      "quote": "It is managed by Ireland East Hospital and Hospital Group",
+      "source": "Wikipedia: National Maternity Hospital, Dublin"
+    },
+    {
+      "type": "society",
+      "note": "The hospital's governance in 1936 included representatives from the Catholic Church, the City Council, and the Ministry of Health.",
+      "quote": "administered by a board consisting of the Archbishop of Dublin... the Lord Mayor of Dublin, two City Councillors and two nominees of the Minister of Health",
+      "source": "Wikipedia: National Maternity Hospital, Dublin"
+    },
+    {
+      "type": "conflict",
+      "note": "A major controversy arose regarding the potential ownership of the new hospital by the Religious Sisters of Charity due to their past involvement in scandals.",
+      "quote": "The trust ownership of the hospital associated with the Sisters of Charity... caused controversy.",
+      "source": "Wikipedia: National Maternity Hospital, Dublin"
+    },
+    {
+      "type": "conflict",
+      "note": "There was public opposition to the transfer of the hospital to the Sisters of Charity, evidenced by a petition with over 100,000 signatures.",
+      "quote": "a petition to oppose their becoming the sole owners had been signed by more than 100,000 people",
+      "source": "Wikipedia: National Maternity Hospital, Dublin"
+    },
+    {
+      "type": "rules",
+      "note": "Concerns were raised that certain medical procedures, such as IVF, elective sterilization, or abortion, might be precluded under certain ownership conditions.",
+      "quote": "precluding in vitro fertilisation and elective sterilman and abortion services",
+      "source": "Wikipedia: National Maternity Hospital, Dublin"
+    },
+    {
+      "type": "event",
+      "note": "In 2019, a medical error occurred where an abortion was performed following a misdiagnosis of Trisomy 18.",
+      "quote": "In early 2019, a couple was advised that the baby the woman was carrying had a fatal foetal abnormality, Trisomy 18. An abortion was performed... there had been",
+      "source": "Wikipedia: National Maternity Hospital, Dublin"
+    },
+    {
+      "type": "figure",
+      "note": "Dr. Peter Boylan served as the Master of the National Maternity Hospital and resigned over board influence.",
+      "quote": "a former Master of the NMH, Dr Peter Boylan, resigned from the board",
+      "source": "Wikipedia: National Maternity Hospital, Dublin"
+    },
+    {
+      "type": "figure",
+      "note": "Rhona Mahony served as the Master of the National Maternity Hospital.",
+      "quote": "the then–Master of the National Maternity Hospital, Rhona Mahony",
+      "source": "Wikipedia: National Maternity Hospital, Dublin"
+    },
+    {
+      "type": "technology",
+      "note": "The hospital serves as a national referral centre for complicated pregnancies and neonatal intensive care.",
+      "quote": "the national referral centre for complicated pregnancies, and premature and sick infants",
+      "source": "Wikipedia: National Maternity Hospital, Dublin"
+    },
+    {
+      "type": "society",
+      "note": "The Linen Guild was a charity established in 1912 to provide financial assistance to mothers and babies in need.",
+      "quote": "The Linen Guild, a charity to help mothers and babies in need of financial assistance, was established in 1912.",
+      "source": "Wikipedia: National Maternity Hospital, Dublin"
+    },
+    {
+      "type": "place",
+      "note": "The Butt Bridge is a road bridge in Dublin, Ireland, spanning the River Liffey to connect Georges Quay with Beresford Place and the north quays.",
+      "quote": "a road bridge in Dublin, Ireland which spans the River Liffey",
+      "source": "Wikipedia: Butt Bridge"
+    },
+    {
+      "type": "technology",
+      "note": "The original 1879 bridge was a 200-ton structural steel swing bridge made of wrought iron and powered by a steam engine.",
+      "quote": "structural steel swing bridge... made of wrought and weighing 200 tons, ran on a series of cast-spoke wheels and was powered by a steam engine",
+      "source": "Wikipedia: Butt Bridge"
+    },
+    {
+      "type": "figure",
+      "note": "Isaac Butt was the leader of the Home Rule movement and the namesake of the original bridge.",
+      "quote": "named after Isaac Butt (who died that year), leader of the Home Rule movement",
+      "source": "Wikipedia: Butt Bridge"
+    },
+    {
+      "type": "event",
+      "note": "The Eucharistic Congress of 1932 was held in Dublin.",
+      "quote": "the Eucharistic Congress of 1932 which was held in Dublin that year",
+      "source": "Wikipedia: Butt Bridge"
+    },
+    {
+      "type": "technology",
+      "note": "The 1932 bridge introduced a new reinforced concrete design using cantilevered sections and counterweights.",
+      "quote": "represented the first use in reinforced concrete of a cantilevered and counterweight construction in either Britain or Ireland",
+      "source": "Wikipedia: Butt Bridge"
+    },
+    {
+      "type": "vocabulary",
+      "note": "The Irish name for the bridge, Droichead na Comhdhála, translates to 'Congress Bridge'.",
+      "quote": "Droichead na Comhdhála, meaning 'Congress Bridge'",
+      "source": "Wikipedia: Butt Bridge"
+    },
+    {
+      "type": "era",
+      "note": "The construction of the Loopline Bridge occurred between 1889 and 1891.",
+      "quote": "construction of the Loopline Bridge between 1889-91",
+      "source": "Wikipedia: Butt Bridge"
+    },
+    {
+      "type": "object",
+      "note": "The 1879 swing bridge featured a steam engine housed on a timber pier on the downstream side.",
+      "quote": "steam engine, which was housed on a timber pier on the downstream side of the bridge",
+      "source": "Wikipedia: Butt Bridge"
+    },
+    {
+      "type": "rules",
+      "note": "The swing action of the original bridge allowed for maritime navigation as far upstream as Carlisle Bridge.",
+      "quote": "The swing action allowed boats to pass and berth in the river as far upstream as Carlisle Bridge",
+      "source": "Wikipedia: Butt Bridge"
+    }
+  ],
+  "tokenBudget": 1400,
+  "generatedAt": "2026-08-20T04:44:53.884Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  },
+  "updatedAt": "2026-08-20T04:46:59.727Z"
+}

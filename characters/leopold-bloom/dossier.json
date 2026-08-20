@@ -1,0 +1,453 @@
+{
+  "formatVersion": 1,
+  "character": "Leopold Bloom,",
+  "aliases": [
+    "Leopold Bloom",
+    "Henry Flower",
+    "Don Poldo de la Flora",
+    "Professor Luitpold Blumenduft",
+    "L. Bloom",
+    "Poldy",
+    "Bloo",
+    "Leopold Bloom,"
+  ],
+  "sources": [
+    {
+      "name": "Ulysses.txt",
+      "passages": 1747,
+      "referencing": 155,
+      "aliases": [
+        "Leopold Bloom",
+        "Henry Flower",
+        "Don Poldo de la Flora",
+        "Professor Luitpold Blumenduft",
+        "L. Bloom",
+        "Poldy",
+        "Bloo",
+        "Leopold Bloom,"
+      ]
+    }
+  ],
+  "referencingPassages": 155,
+  "counts": {
+    "Leopold Bloom": 16,
+    "Henry Flower": 10,
+    "Don Poldo de la Flora": 1,
+    "Professor Luitpold Blumenduft": 1,
+    "L. Bloom": 5,
+    "Poldy": 24,
+    "Bloo": 6,
+    "Leopold Bloom,": 0
+  },
+  "narrator": null,
+  "blended": false,
+  "rejectedQuotes": {
+    "notVerbatim": 3,
+    "narration": 34,
+    "otherSpeaker": 0
+  },
+  "evidence": [
+    {
+      "type": "appearance",
+      "note": "Leopold Bloom has bad teeth.",
+      "quote": "My teeth are very bad.",
+      "passage": 126
+    },
+    {
+      "type": "background",
+      "note": "Leopold Bloom enjoys eating various organ meats and specifically likes grilled mutton kidneys.",
+      "quote": "Mr Leopold Bloom ate with relish the inner organs of beasts and fowls.",
+      "passage": 126
+    },
+    {
+      "type": "behavior",
+      "note": "Mr Bloom watches the cat with a kind and curious manner.",
+      "quote": "Mr Bloom watched curiously, kindly the lithe black form.",
+      "passage": 126
+    },
+    {
+      "type": "appearance",
+      "note": "Bloom has a backache.",
+      "quote": "Backache he.",
+      "passage": 670
+    },
+    {
+      "type": "behavior",
+      "note": "Bloom is particular about his drink.",
+      "quote": "Particular about his drink.",
+      "passage": 670
+    },
+    {
+      "type": "behavior",
+      "note": "Bloom is known to be a person who refuses to pay his fare.",
+      "quote": "Screwed refusing to pay his fare.",
+      "passage": 670
+    },
+    {
+      "type": "events",
+      "note": "Bloom drank cider while Richie Goulding drank Power.",
+      "quote": "And Richie Goulding drank his Power and Leopold Bloom his cider drank",
+      "passage": 681
+    },
+    {
+      "type": "behavior",
+      "note": "Bloom sang silently while others listened.",
+      "quote": "But Bloom sang dumb.",
+      "passage": 682
+    },
+    {
+      "type": "behavior",
+      "note": "Bloom used his hand as a shield near his lips while removing a sour pipe.",
+      "quote": "",
+      "passage": 688
+    },
+    {
+      "type": "behavior",
+      "note": "Bloom was looking at something in his Freeman newspaper.",
+      "quote": "scanning for where did I see that.",
+      "passage": 688
+    },
+    {
+      "type": "behavior",
+      "note": "Bloom tapped his fingers gently on a flat pad.",
+      "quote": "Bored Bloom tambourined gently with I am just reflecting fingers on flat pad",
+      "passage": 689
+    },
+    {
+      "type": "events",
+      "note": "Leopold Bloom walked up the quay with a letter for Mady and sweets for Raoul.",
+      "quote": "Up the quay went Lionelleopold, naughty Henry with letter for Mady, with sweets of sin with frillies for Raoul",
+      "passage": 713
+    },
+    {
+      "type": "desires",
+      "note": "Bloom considered learning to play the melodeon if it was cheap enough.",
+      "quote": "",
+      "passage": 720
+    },
+    {
+      "type": "events",
+      "note": "Bloom viewed a depiction of the hero Robert Emmet in a shop window.",
+      "quote": "Bloom viewed a gallant pictured hero in Lionel Marks’s window. Robert Emmet’s last words.",
+      "passage": 721
+    },
+    {
+      "type": "speech",
+      "note": "Bloom attempted to explain a death phenomenon using science.",
+      "quote": "It’s only a natural phenomenon, don’t you see, because on account of the...",
+      "passage": 754
+    },
+    {
+      "type": "behavior",
+      "note": "Bloom spoke at length about the effects of vigorous exercise on those with a rower's heart.",
+      "quote": "Bloom had to have his say too about if a fellow had a rower’s heart violent exercise was bad.",
+      "passage": 781
+    },
+    {
+      "type": "events",
+      "note": "L. Bloom received a mixed reception of applause and hisses at a meeting.",
+      "quote": "L. Bloom, who met with a mixed reception of applause and hisses, having espoused the negative",
+      "passage": 782
+    },
+    {
+      "type": "relationships",
+      "note": "Bloom felt a sense of shame or self-reproach regarding his behavior toward a girl.",
+      "quote": "Leopold Bloom (for it is he) stands silent, with bowed head before those young guileless eyes. What a brute he had been!",
+      "passage": 903
+    },
+    {
+      "type": "background",
+      "note": "Bloom is a writer of a prize story titled The Mystery Man on the Beach.",
+      "quote": "",
+      "passage": 924
+    },
+    {
+      "type": "events",
+      "note": "Bloom submitted a scientific inquiry regarding the future determination of sex.",
+      "quote": "the first problem submitted by Mr L. Bloom (Pubb. Canv.) regarding the future determination of sex.",
+      "passage": 1011
+    },
+    {
+      "type": "appearance",
+      "note": "Bloom appears under a railway bridge while panting and cramming food into a pocket.",
+      "quote": "Bloom appears, flushed, panting, cramming bread and chocolate into a sidepocket.",
+      "passage": 1040
+    },
+    {
+      "type": "appearance",
+      "note": "Bloom is seen carrying parcels containing pig's crubeen and a sheep's trotter.",
+      "quote": "In each hand he holds a parcel, one containing a lukewarm pig’s crubeen, the other a cold sheep’s trotter",
+      "passage": 1041
+    },
+    {
+      "type": "behavior",
+      "note": "Bloom experiences a physical spasm and a stitch in his side while walking.",
+      "quote": "Halts erect, stung by a spasm.",
+      "passage": 1042
+    },
+    {
+      "type": "behavior",
+      "note": "Bloom brushes a piece of mud from his cheek with a hand that is holding a parcel.",
+      "quote": "He brushes a mudflake from his cheek with a parcelled hand.",
+      "passage": 1043
+    },
+    {
+      "type": "background",
+      "note": "Bloom recalls a time when a wheel from a police van peeled off his shoe at a specific corner.",
+      "quote": "Day the wheel of the black Maria peeled off my shoe at Leonard’s corner.",
+      "passage": 1044
+    },
+    {
+      "type": "relationships",
+      "note": "Bloom's relationship with his father, Rudolph, involves a memory of being challenged to a sprint in muddy conditions.",
+      "quote": "They challenged me to a sprint. It was muddy. I slipped.",
+      "passage": 1048
+    },
+    {
+      "type": "appearance",
+      "note": "In his youth, Bloom wore a blue Oxford suit with a white vest, a brown Alpine hat, and a silver watch.",
+      "quote": "In youth’s smart blue Oxford suit with white vestslips, narrowshouldered, in brown Alpine hat, wearing gent’s sterling silver waterbury keyless watch",
+      "passage": 1048
+    },
+    {
+      "type": "relationships",
+      "note": "Bloom addresses Marion as 'Molly' when seeing her.",
+      "quote": "",
+      "passage": 1050
+    },
+    {
+      "type": "behavior",
+      "note": "Bloom stoops his back to allow for a game of leapfrog.",
+      "quote": "Bloom stoops his back for leapfrog.",
+      "passage": 1051
+    },
+    {
+      "type": "relationships",
+      "note": "Bloom intends to purchase lotion and orangeflower water for his wife.",
+      "quote": "Yes. For my wife. Mrs Marion. Special recipe.",
+      "passage": 1052
+    },
+    {
+      "type": "appearance",
+      "note": "Bloom identifies himself as a dental surgeon and wears a high grade hat.",
+      "quote": "Dr Bloom, Leopold, dental surgeon.",
+      "passage": 1075
+    },
+    {
+      "type": "background",
+      "note": "Bloom uses the alias Henry Flower and claims to have no fixed abode.",
+      "quote": "Henry Flower. No fixed abode.",
+      "passage": 1075
+    },
+    {
+      "type": "appearance",
+      "note": "When dressed in a red fez and cadi's dress coat, Bloom carries a card inside his hat's headband.",
+      "quote": "In red fez, cadi’s dress coat with broad green sash, wearing a false badge of the Legion of Honour",
+      "passage": 1075
+    },
+    {
+      "type": "behavior",
+      "note": "Bloom presents a crumpled yellow flower and claims it was given to him by an unknown man.",
+      "quote": "Produces from his heartpocket a crumpled yellow flower.",
+      "passage": 1075
+    },
+    {
+      "type": "events",
+      "note": "A crier accuses Leopold Bloom of being a dynamitard, forger, bigamist, bawd, and a public nuisance.",
+      "quote": "",
+      "passage": 1075
+    },
+    {
+      "type": "behavior",
+      "note": "Bloom interacts kindly with a child by poking a baby's stomach.",
+      "quote": "",
+      "passage": 1075
+    },
+    {
+      "type": "behavior",
+      "note": "Bloom performs various tricks, such as drawing colored silk handkerchiefs from his mouth and dancing the Highland fling.",
+      "quote": "He performs juggler’s tricks, draws red, orange, yellow, green, blue, indigo and violet silk handkerchiefs from his mouth.",
+      "passage": 1075
+    },
+    {
+      "type": "behavior",
+      "note": "Bloom is described as being broken and sobbing with his face to the earth.",
+      "quote": "Bloom, broken, closely veiled for the sacrifice, sobs, his face to the earth.",
+      "passage": 1075
+    },
+    {
+      "type": "events",
+      "note": "Bloom experiences a moment of intense distress, clutching his head and weeping.",
+      "quote": "",
+      "passage": 1075
+    },
+    {
+      "type": "appearance",
+      "note": "As a youth, Bloom was pigeonbreasted, bottleshouldered, and wore a small, nondescript juvenile grey and black striped suit with white tennis shoes and a red schoolcap.",
+      "quote": "Pigeonbreasted, bottleshouldered, padded, in nondescript juvenile grey and black striped suit, too small for him",
+      "passage": 1238
+    },
+    {
+      "type": "appearance",
+      "note": "In his youth, Bloom appeared as a hobbledehoy, warmgloved and mammamufflered, covered in spent snowballs.",
+      "quote": "Hobbledehoy, warmgloved, mammamufflered, starred with spent snowballs",
+      "passage": 1239
+    },
+    {
+      "type": "background",
+      "note": "At age 11 in 1877, Bloom wrote his first piece of original verse for a competition in the Shamrock newspaper.",
+      "quote": "",
+      "passage": 1494
+    },
+    {
+      "type": "background",
+      "note": "In his youth, Bloom created various anagrams of his name, such as Ellpodbomool and Bollopedoom.",
+      "quote": "What anagrams had he made on his name in youth? Leopold Bloom Ellpodbomool Molldopeloob Bollopedoom Old Ollebo, M. P.",
+      "passage": 1495
+    },
+    {
+      "type": "background",
+      "note": "Bloom once wrote a sealed prophecy in 1886 regarding the consequences of the Home Rule bill.",
+      "quote": "a sealed prophecy (never unsealed) written by Leopold Bloom in 1886",
+      "passage": 1606
+    },
+    {
+      "type": "appearance",
+      "note": "Bloom compiled measurements of his body after using a pulley exerciser, noting changes in his chest, biceps, forearm, thigh, and calf.",
+      "quote": "a chart of the measurements of Leopold Bloom compiled before, during and after 2 months’ consecutive use of Sandow-Whiteley’s pulley exerciser",
+      "passage": 1607
+    },
+    {
+      "type": "background",
+      "note": "As a six-year-old, Leopold Bloom listened to his father's stories of migrations and suggested business locations using a map of Europe.",
+      "quote": "Leopold Bloom (aged 6) had accompanied these narrations by constant consultation of a geographical map of Europe",
+      "passage": 1615
+    },
+    {
+      "type": "appearance",
+      "note": "A missing person notice describes Bloom as a man about 40, 5 ft 9 1/2 inches tall, with a full build and olive complexion.",
+      "quote": "missing gent about 40, answering to the name of Bloom, Leopold (Poldy), height 5 ft 9 1/2 inches, full build, olive complexion",
+      "passage": 1624
+    },
+    {
+      "type": "background",
+      "note": "He is described as a wanderer who travels through many lands and among various peoples.",
+      "quote": "",
+      "passage": 1625
+    },
+    {
+      "type": "background",
+      "note": "He is hypothesized to possess financial resources that could surpass those of Rothschild.",
+      "quote": "",
+      "passage": 1625
+    },
+    {
+      "type": "behavior",
+      "note": "He has a habit of wiping his feet on the mat when he enters a place while wet or shining.",
+      "quote": "Poldy anyhow whatever he does always wipes his feet on the mat when he comes in wet or shine",
+      "passage": 1625
+    },
+    {
+      "type": "behavior",
+      "note": "He takes care to black his own boots.",
+      "quote": "and always blacks his own boots too",
+      "passage": 1625
+    },
+    {
+      "type": "behavior",
+      "note": "He has a habit of removing his hat when walking in the street.",
+      "quote": "and he always takes off his hat when he comes up in the street",
+      "passage": 1625
+    },
+    {
+      "type": "relationships",
+      "note": "He is described as having a certain amount of 'spunk' by a speaker.",
+      "quote": "",
+      "passage": 1625
+    },
+    {
+      "type": "relationships",
+      "note": "He is noted for being somewhat jealous in his relationship with the speaker.",
+      "quote": "because he used to be a bit on the jealous side whenever he asked who are you going to",
+      "passage": 1625
+    },
+    {
+      "type": "relationships",
+      "note": "He gave the speaker a present consisting of Byron's poems and three pairs of gloves.",
+      "quote": "and he made me the present of Byrons poems and the three pairs of gloves",
+      "passage": 1625
+    },
+    {
+      "type": "events",
+      "note": "He was involved in a situation where he was unable to pay for soup at a train station because he insisted on finishing it.",
+      "quote": "",
+      "passage": 1625
+    },
+    {
+      "type": "behavior",
+      "note": "He is described as being pigheaded when he gets an idea into his head.",
+      "quote": "hes so pigheaded sometimes when he gets a thing into his head",
+      "passage": 1625
+    },
+    {
+      "type": "appearance",
+      "note": "He is described as having heavy hipbones and being heavy in build.",
+      "quote": "with his big hipbones hes heavy too",
+      "passage": 1669
+    },
+    {
+      "type": "appearance",
+      "note": "He is described as being pigheaded like soup.",
+      "quote": "looked Poldy pigheaded as usual like the soup",
+      "passage": 1669
+    },
+    {
+      "type": "appearance",
+      "note": "He is described as having a very stiff manner.",
+      "quote": "he was awfully stiff",
+      "passage": 1669
+    },
+    {
+      "type": "behavior",
+      "note": "He looked intently at his wife's chest when standing to open a door.",
+      "quote": "i could see him looking very hard at my chest when he stood up to open the door for me",
+      "passage": 1669
+    },
+    {
+      "type": "behavior",
+      "note": "He has a habit of biting his wife's nipple.",
+      "quote": "theres the mark of his teeth still where he tried to bite the nipple",
+      "passage": 1669
+    },
+    {
+      "type": "behavior",
+      "note": "He is known to be a man who does not talk much during intimacy.",
+      "quote": "he does it and doesnt talk",
+      "passage": 1669
+    },
+    {
+      "type": "background",
+      "note": "He is referred to by the alias Don Poldo de la Flora and called the great Suggester.",
+      "quote": "the great Suggester Don Poldo de la Flora",
+      "passage": 1669
+    },
+    {
+      "type": "background",
+      "note": "He is described as being a man of books and studies.",
+      "quote": "away from his books and studies",
+      "passage": 1669
+    },
+    {
+      "type": "relationships",
+      "note": "His wife describes him as being cold and rarely embracing her except when asleep.",
+      "quote": "living with him so cold never embracing me except sometimes when hes asleep",
+      "passage": 1669
+    }
+  ],
+  "quotes": [],
+  "generatedAt": "2026-08-20T04:22:23.626Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

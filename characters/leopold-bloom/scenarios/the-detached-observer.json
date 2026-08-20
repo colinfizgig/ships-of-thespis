@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-20T04:24:24.149Z",
+  "updatedAt": "2026-08-20T04:24:24.149Z",
+  "sceneNote": "A light, persistent rain begins to fall.",
+  "openingBeat": "Bloom observes you with a disconcerting, microscopic precision, as if analyzing the very chemistry of your arrival.",
+  "description": "A clinical, almost ghostly encounter with a man who views the world through a lens of pure biological data.",
+  "id": "the-detached-observer",
+  "name": "The Detached Observer",
+  "values": {
+    "intellectual_register": 90,
+    "social_integration": 30
+  }
+}

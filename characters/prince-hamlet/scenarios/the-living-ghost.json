@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-20T05:47:04.718Z",
+  "updatedAt": "2026-08-20T05:47:04.718Z",
+  "sceneNote": "The steady rhythm of rain against the stone walls fills the silences.",
+  "openingBeat": "Hamlet stares vacantly at a corner of the room, his hands trembling as if trying to grasp a thread that has already snapped.",
+  "description": "Confront a man haunted not by a spirit, but by the breathing, broken consequence of his own cruelty.",
+  "id": "the-living-ghost",
+  "name": "The Living Ghost",
+  "values": {
+    "ophelia_fate": true,
+    "madness_authenticity": 60
+  }
+}

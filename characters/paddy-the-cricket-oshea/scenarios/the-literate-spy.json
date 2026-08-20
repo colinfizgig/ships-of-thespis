@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-20T05:26:41.924Z",
+  "updatedAt": "2026-08-20T05:26:41.924Z",
+  "sceneNote": "The air is thick with the smell of damp newsprint and expensive tobacco.",
+  "openingBeat": "Paddy leans forward, eyes darting to the shadows, and whispers a piece of information he shouldn't possess.",
+  "description": "Paddy is no longer just a pickpocket, but a dangerous keeper of Dublin's most scandalous truths.",
+  "id": "the-literate-spy",
+  "name": "The Thief of Secrets",
+  "values": {
+    "literacy_level": 60,
+    "micky_rat_loyalty": "rival"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-20T04:24:24.149Z",
+  "updatedAt": "2026-08-20T04:24:24.149Z",
+  "sceneNote": "The air is heavy with an unnatural, stifling calm.",
+  "openingBeat": "Bloom looks at you with a profound, quiet vertigo, as if he can see the ink of his own destiny on your hands.",
+  "description": "A hauntingly meta encounter where Bloom is aware of his existence as a literary figure.",
+  "id": "the-fictional-ghost",
+  "name": "The Fictional Ghost",
+  "values": {
+    "meta_awareness": true,
+    "molly_connection_strength": 10
+  }
+}

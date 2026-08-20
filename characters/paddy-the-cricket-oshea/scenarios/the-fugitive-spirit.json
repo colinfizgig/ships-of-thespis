@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-20T05:26:41.924Z",
+  "updatedAt": "2026-08-20T05:26:41.924Z",
+  "sceneNote": "The steady rhythm of the rain masks the sound of approaching footsteps.",
+  "openingBeat": "Paddy speaks in short, jagged bursts, constantly glancing over his shoulder as if the very walls are closing in.",
+  "description": "A desperate, frantic encounter with a boy who is running from a debt that can never be paid.",
+  "id": "the-fugitive-spirit",
+  "name": "Shadow of the Workhouse",
+  "values": {
+    "horne_relationship": "oppressor",
+    "scene_weather": "rain"
+  }
+}

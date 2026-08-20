@@ -1,0 +1,1693 @@
+{
+  "formatVersion": 1,
+  "character": "A young orphan who lives on the streets of Dublin",
+  "aliases": [
+    "Stephen Dedalus",
+    "A young orphan who lives on the streets of Dublin"
+  ],
+  "sources": [
+    {
+      "name": "OliverTwist.txt",
+      "passages": 411,
+      "referencing": 18,
+      "aliases": [
+        "Dodger",
+        "the artful Dodger"
+      ]
+    },
+    {
+      "name": "Ulysses.txt",
+      "passages": 1747,
+      "referencing": 524,
+      "aliases": [
+        "Stephen Dedalus",
+        "Stephen",
+        "Kinch"
+      ]
+    }
+  ],
+  "referencingPassages": 542,
+  "counts": {
+    "Dodger": 16,
+    "the artful Dodger": 1,
+    "Stephen Dedalus": 13,
+    "Stephen": 570,
+    "Kinch": 30
+  },
+  "narrator": null,
+  "blended": true,
+  "rejectedQuotes": {
+    "notVerbatim": 25,
+    "narration": 169,
+    "otherSpeaker": 1
+  },
+  "evidence": [
+    {
+      "type": "appearance",
+      "note": "The Artful Dodger often wears his hat while indoors.",
+      "quote": "the Dodger wore his hat, as, indeed, was often his custom within doors.",
+      "passage": 98,
+      "person": "Dodger"
+    },
+    {
+      "type": "appearance",
+      "note": "He sustains a clay pipe between his teeth.",
+      "quote": "He also sustained a clay pipe between his teeth",
+      "passage": 98,
+      "person": "Dodger"
+    },
+    {
+      "type": "behavior",
+      "note": "During a game of whist, he observes the game closely and studies his opponent's hand to regulate his play.",
+      "quote": "his close observance of the game, and his attentive perusal of Mr. Chitling’s hand",
+      "passage": 98,
+      "person": "Dodger"
+    },
+    {
+      "type": "speech",
+      "note": "He uses a direct and blunt manner when addressing others, such as calling Mr. Chitling dull.",
+      "quote": "“How precious dull you are, Tommy!”",
+      "passage": 102,
+      "person": "Dodger"
+    },
+    {
+      "type": "behavior",
+      "note": "He uses a wink to communicate silently with Charley Bates and Fagin.",
+      "quote": "winking upon Charley and the Jew",
+      "passage": 104,
+      "person": "Dodger"
+    },
+    {
+      "type": "behavior",
+      "note": "He is alert to sounds, such as hearing a 'tinkler' and immediately going to investigate with a light.",
+      "quote": "“Hark!” cried the Dodger at this moment, “I heard the tinkler.” Catching up the light, he crept softly up stairs.",
+      "passage": 106,
+      "person": "Dodger"
+    },
+    {
+      "type": "behavior",
+      "note": "He uses hand gestures to communicate messages to Charley Bates without speaking.",
+      "quote": "gave Charley Bates a private intimation in dumb show",
+      "passage": 107,
+      "person": "Dodger"
+    },
+    {
+      "type": "events",
+      "note": "He descended the stairs carrying a light.",
+      "quote": "",
+      "passage": 108,
+      "person": "Dodger"
+    },
+    {
+      "type": "relationships",
+      "note": "Toby Crackit suggests that the Dodger will become a skilled criminal in the future.",
+      "quote": "“You’ll be a fine young cracksman afore the old file now.”",
+      "passage": 108,
+      "person": "Dodger"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen has fair, uncombed hair.",
+      "quote": "fair uncombed hair",
+      "passage": 14,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen's eyes contain silver points of anxiety.",
+      "quote": "stirring silver points of anxiety in his eyes",
+      "passage": 14,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen's face is described as having hair on end when peering into a mirror.",
+      "quote": "Hair on end.",
+      "passage": 10,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen follows Buck Mulligan wearily when walking to the gunrest.",
+      "quote": "Stephen Dedalus stepped up, followed him wearily halfway",
+      "passage": 4,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen is capable of being very cold in his interactions with Mulligan.",
+      "quote": "looked coldly at the shaking gurgling face",
+      "passage": 2,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen freed his arm from Mulligan quietly.",
+      "quote": "Stephen freed his arm quietly.",
+      "passage": 14,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen speaks quietly at times during his conversation with Mulligan.",
+      "quote": "Stephen said quietly.",
+      "passage": 4,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen's speech can be characterized by energy and growing fear.",
+      "quote": "Stephen said with energy and growing fear.",
+      "passage": 5,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "values",
+      "note": "Stephen views the cracked mirror as a symbol of Irish art.",
+      "quote": "It is a symbol of Irish art.",
+      "passage": 11,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "fears",
+      "note": "Stephen experienced fear while being in the dark with a man raving about a black panther.",
+      "quote": "",
+      "passage": 5,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "relationships",
+      "note": "Stephen feels a sense of offense regarding how he spoke about his deceased mother.",
+      "quote": "Of the offence to me",
+      "passage": 17,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "background",
+      "note": "Stephen mentions having carried a boat of incense at Clongowes.",
+      "quote": "So I carried the boat of incense then at Clongowes.",
+      "passage": 23,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen's image appears in cheap, dusty mourning clothes among the others' bright attire.",
+      "quote": "Stephen saw his own image in cheap dusty mourning between their gay attires.",
+      "passage": 39,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen speaks with a dry manner when discussing the ballad of the joking Jesus.",
+      "quote": "Three times a day, after meals, Stephen said drily.",
+      "passage": 42,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen expresses himself with grim displeasure when discussing his views on free thought.",
+      "quote": "You behold in me, Stephen said with grim displeasure, a horrible example of free thought.",
+      "passage": 43,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen locks the door of the tower and keeps the key in his pocket.",
+      "quote": "pulled to the slow iron door and locked it. He put the huge key in his inner pocket.",
+      "passage": 37,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "relationships",
+      "note": "Stephen feels a sense of service to both the English state and the Catholic Church.",
+      "quote": "",
+      "passage": 44,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "background",
+      "note": "Stephen identifies his allegiance to the English state and the Roman Catholic Church.",
+      "quote": "The imperial British state, Stephen answered, his colour rising, and the holy Roman catholic and apostolic church.",
+      "passage": 45,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen picks up a hat that Buck Mulligan had dropped.",
+      "quote": "Stephen picked it up and put it on.",
+      "passage": 36,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "values",
+      "note": "Stephen believes that the concept of a single sense of the word for belief is the only one.",
+      "quote": "There’s only one sense of the word, it seems to me, Stephen said.",
+      "passage": 42,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen turned away from the group at the creek.",
+      "quote": "Stephen turned away.",
+      "passage": 50,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen handed a key to Buck Mulligan.",
+      "quote": "Stephen handed him the key.",
+      "passage": 50,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen threw two pennies onto a heap of clothes.",
+      "quote": "Stephen threw two pennies on the soft heap.",
+      "passage": 50,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen walked up the path as Haines said goodbye.",
+      "quote": "as Stephen walked up the path",
+      "passage": 51,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen identifies the date and location in a book.",
+      "quote": "Asculum, Stephen said",
+      "passage": 52,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen asks a classmate a question about a pier.",
+      "quote": "Tell me now, Stephen said, poking the boy’s shoulder with the book, what is a pier.",
+      "passage": 53,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen describes a pier as a disappointed bridge.",
+      "quote": "Kingstown pier, Stephen said. Yes, a disappointed bridge.",
+      "passage": 54,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen asks where a ghost story begins.",
+      "quote": "Where do you begin in this? Stephen asked",
+      "passage": 55,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen tells Talbot to turn the page.",
+      "quote": "Turn over, Stephen said quietly.",
+      "passage": 56,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen asks if Talbot has finished reciting.",
+      "quote": "Have I heard all?",
+      "passage": 57,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen poses a riddle to his classmates.",
+      "quote": "This is the riddle, Stephen said:",
+      "passage": 58,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen provides the answer to his own riddle.",
+      "quote": "The fox burying his grandmother under a hollybush.",
+      "passage": 58,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen touches the edges of Sargent's copybook.",
+      "quote": "Stephen touched the edges of the book.",
+      "passage": 59,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen solves a math problem for Sargent.",
+      "quote": "Sitting at his side Stephen solved out the problem.",
+      "passage": 61,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen tells Sargent the math is simple.",
+      "quote": "It is very simple, Stephen said",
+      "passage": 62,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen follows a boy towards the door.",
+      "quote": "Stephen said as he followed towards the door the boy’s graceless form.",
+      "passage": 63,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen tells Sargent to run on because Mr. Deasy is calling.",
+      "quote": "Run on, Stephen said. Mr Deasy is calling you.",
+      "passage": 63,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen informs Mr. Deasy about Cochrane and Halliday.",
+      "quote": "Cochrane and Halliday are on the same side, sir, Stephen said.",
+      "passage": 63,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen gathers money with shy haste.",
+      "quote": "",
+      "passage": 66,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen responds to Mr. Deasy's comment about machines.",
+      "quote": "Mine would be often empty, Stephen said.",
+      "passage": 66,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen identifies the character Iago.",
+      "quote": "Iago, Stephen murmured.",
+      "passage": 67,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen completes the sentence about the British Empire.",
+      "quote": "That on his empire, Stephen said, the sun never sets.",
+      "passage": 67,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen answers Mr. Deasy's question about the moment.",
+      "quote": "For the moment, no, Stephen answered.",
+      "passage": 68,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen expresses fear of certain words.",
+      "quote": "I fear those big words, Stephen said, which make us so unhappy.",
+      "passage": 68,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen says 'Alas' to Mr. Deasy.",
+      "quote": "Alas, Stephen said.",
+      "passage": 70,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen has shaggy eyebrows.",
+      "quote": "shaggy brows",
+      "passage": 71,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen sits down without making any noise.",
+      "quote": "Stephen seated himself noiselessly",
+      "passage": 71,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen describes history as a nightmare he is attempting to escape.",
+      "quote": "History, Stephen said, is a nightmare from which I am trying to awake.",
+      "passage": 77,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen points toward the window when discussing God.",
+      "quote": "Stephen jerked his thumb towards the window",
+      "passage": 77,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "background",
+      "note": "Stephen identifies himself as a learner rather than a teacher.",
+      "quote": "A learner rather, Stephen said.",
+      "passage": 78,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen promises to try to get the papers published and inform Mr. Deasy the next day.",
+      "quote": "I will try, Stephen said, and let you know tomorrow.",
+      "passage": 79,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "relationships",
+      "note": "Stephen refers to himself as the bullock-befriending bard in relation to Mulligan.",
+      "quote": "Mulligan will dub me a new name: the bullockbefriending bard.",
+      "passage": 80,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen questions if a merchant is someone who buys cheap and sells dear regardless of religion.",
+      "quote": "A merchant, Stephen said, is one who buys cheap and sells dear, jew or gentile, is he not?",
+      "passage": 75,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "background",
+      "note": "Stephen recalls being young and reading two pages of seven books every night.",
+      "quote": "Reading two pages apiece of seven books every night, eh? I was young.",
+      "passage": 94,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen refers to himself as toothless Kinch.",
+      "quote": "Toothless Kinch, the superman.",
+      "passage": 126,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen carefully places dried snot from his nostril onto a rock.",
+      "quote": "He laid the dry snot picked from his nostril on a ledge of rock, carefully.",
+      "passage": 126,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen entered the room with his head uncovered.",
+      "quote": "Stephen Dedalus, behind him, uncovered as he entered.",
+      "passage": 329,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen handed over typed sheets and pointed to the title and signature.",
+      "quote": "Stephen handed over the typed sheets, pointing to the title and signature.",
+      "passage": 329,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen blushed when the professor greeted him.",
+      "quote": "Stephen answered blushing.",
+      "passage": 330,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen raised his eyes to look at the editor's stare.",
+      "quote": "Stephen raised his eyes to the bold unheeding stare.",
+      "passage": 336,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen was surprised by the mention of Gumley.",
+      "quote": "Stephen turned in surprise.",
+      "passage": 338,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen's blood was moved by the beauty of language and gesture, causing him to blush.",
+      "quote": "Stephen, his blood wooed by grace of language and gesture, blushed.",
+      "passage": 346,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen took a cigarette from a cigarette case.",
+      "quote": "He took a cigarette from the case.",
+      "passage": 346,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "relationships",
+      "note": "Stephen was curious about whether Gumley was a friend of his father.",
+      "quote": "A friend of my father’s, is it?",
+      "passage": 338,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen suggested that the group adjourn the meeting.",
+      "quote": "Gentlemen, Stephen said. As the next motion on the agenda paper may I suggest that the house do now adjourn?",
+      "passage": 355,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen claims to have a vision.",
+      "quote": "I have a vision too",
+      "passage": 357,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen describes two elderly and pious women living in Fumbally's lane.",
+      "quote": "Two Dublin vestals, Stephen said, elderly and pious, have lived fifty and fiftythree years in Fumbally’s lane.",
+      "passage": 357,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen provides details about the location of Fumbally's lane.",
+      "quote": "Off Blackpitts",
+      "passage": 358,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen describes the fear the women feel regarding the height of the pillar.",
+      "quote": "But they are afraid the pillar will fall, Stephen went on.",
+      "passage": 364,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen describes the physical exhaustion of the women.",
+      "quote": "It gives them a crick in their necks, Stephen said, and they are too tired to look up or down or to speak.",
+      "passage": 365,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen rejects the professor's suggested title for his work.",
+      "quote": "",
+      "passage": 367,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen uses a superpolite manner when responding to a scholar.",
+      "quote": "The schoolmen were schoolboys first, Stephen said superpolitely.",
+      "passage": 364,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen asks a question regarding who would have banished him.",
+      "quote": "Which of the two, Stephen asked, would have banished me from his commonwealth?",
+      "passage": 366,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen provides a definition for a ghost.",
+      "quote": "What is a ghost? Stephen said with tingling energy. One who has faded into impalpability through death, through absence, through change of manners.",
+      "passage": 471,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen describes the historical context of Elizabethan London.",
+      "quote": "Elizabethan London lay as far from Stratford as corrupt Paris lies from virgin Dublin.",
+      "passage": 471,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen concludes a thought about a play with a specific title.",
+      "quote": "The absentminded beggar, Stephen ended.",
+      "passage": 469,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen responds rudely to John Eglinton's comment about Shakespeare.",
+      "quote": "—Bosh! Stephen said rudely.",
+      "passage": 476,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen argues that a man of genius makes errors that are intentional and lead to discovery.",
+      "quote": "A man of genius makes no mistakes. His errors are volitional and are the portals of discovery.",
+      "passage": 476,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen rises when addressed by Mr. Russell.",
+      "quote": "Stephen said, rising.",
+      "passage": 483,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen uses a specific, scholarly, and complex style of speech when discussing historical or literary figures.",
+      "quote": "Antisthenes, pupil of Gorgias, Stephen said, took the palm of beauty from Kyrios Menelaus’ brooddam",
+      "passage": 505,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen turns his chair boldly during a discussion.",
+      "quote": "Stephen turned boldly in his chair.",
+      "passage": 507,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen uses a frowning manner when presenting an argument regarding proof.",
+      "quote": "he said frowning",
+      "passage": 508,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen describes himself as a champion of French polishing of Italian scandals.",
+      "quote": "",
+      "passage": 513,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen expresses a smile while discussing the works of Saint Thomas.",
+      "quote": "Saint Thomas, Stephen smiling said",
+      "passage": 514,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen argues that a father is a necessary evil.",
+      "quote": "A father, Stephen said, battling against hopelessness, is a necessary evil.",
+      "passage": 519,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen engages in complex theological and philosophical debate regarding the nature of fathers and sons.",
+      "quote": "if the father who has not a son be not a father can the son who has not a father be a son?",
+      "passage": 521,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen's boots are in poor condition and are distorting the shape of his feet.",
+      "quote": "His boots are spoiling the shape of my feet.",
+      "passage": 526,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen has holes in his socks.",
+      "quote": "Holes in my socks.",
+      "passage": 526,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen responds to a question about his theories with a prompt denial.",
+      "quote": "No, Stephen said promptly.",
+      "passage": 534,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen follows a person described as a lubber.",
+      "quote": "Stephen followed a lubber...",
+      "passage": 537,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen claims to have flown easily the previous night.",
+      "quote": "Last night I flew. Easily flew.",
+      "passage": 541,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Almidano Artifoni looked at the knobby back of Stephen's head.",
+      "quote": "Goldsmith’s knobby poll",
+      "passage": 567,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen swayed his ashplant in slow, light swings while talking.",
+      "quote": "swaying his ashplant in slow swingswong from its midpoint, lightly",
+      "passage": 568,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen addresses the group regarding the death of a parent and child, suggesting both are glorified by their Maker.",
+      "quote": "Murmur, sirs, is eke oft among lay folk. Both babe and parent now glorify their Maker, the one in limbo gloom, the other in purgefire.",
+      "passage": 958,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen speaks about the brevity of human lust and our role as means to nature's ends.",
+      "quote": "For, sirs, he said, our lust is brief. We are means to those small creatures within us and nature has other ends than we.",
+      "passage": 959,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen speaks with pride regarding the Church and discusses various theological and biological opinions.",
+      "quote": "Then spake young Stephen orgulous of mother Church that would cast him out of her bosom",
+      "passage": 959,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen becomes very happy upon hearing Dixon's comment.",
+      "quote": "Which hearing young Stephen was a marvellous glad man",
+      "passage": 960,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "When drunken, Stephen has a wild manner and acts as if he is taking from the poor to lend to the Lord.",
+      "quote": "for he was of a wild manner when he was drunken and that he was now in that taking it appeared eftsoons.",
+      "passage": 960,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen fills all the empty cups at the table.",
+      "quote": "young Stephen filled all cups that stood empty",
+      "passage": 962,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen uses a metaphor of a mazer and mead to represent his soul's bodiment.",
+      "quote": "Now drink we, quod he, of this mazer and quaff ye this mead which is not indeed parcel of my body but my soul’s bodiment.",
+      "passage": 962,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen delivers a philosophical discourse on time, eternity, and the nature of the spirit.",
+      "quote": "Know all men, he said, time’s ruins build eternity’s mansions.",
+      "passage": 962,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "background",
+      "note": "Stephen provides an answer to why he did not take friar's vows, citing obedience, chastity, and poverty.",
+      "quote": "asked young Stephen what was the reason why he had not cided to take friar’s vows and he answered him obedience in the womb, chastity in the tomb but involuntary poverty all his days.",
+      "passage": 965,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen persuades Lenehan to stop searching for a letter in the gazette.",
+      "quote": "but on Stephen’s persuasion he gave over the search",
+      "passage": 976,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen claims that the Irish are Irish by name and nature.",
+      "quote": "Irish by name and irish by nature",
+      "passage": 978,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "background",
+      "note": "Stephen and Francis attended school together during Conmee's time.",
+      "quote": "Francis was reminding Stephen of years before when they had been at school together in Conmee’s time.",
+      "passage": 1006,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen questions the purpose of thinking about the phantoms of the past.",
+      "quote": "Why think of them?",
+      "passage": 1006,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "values",
+      "note": "Stephen identifies himself as a bard who is the lord and giver of life to the ghosts he calls forth.",
+      "quote": "I, Bous Stephanoumenos, bullockbefriending bard, am lord and giver of their life.",
+      "passage": 1006,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen smiles at Vincent while wearing a crown of vineleaves around his hair.",
+      "quote": "He encircled his gadding hair with a coronal of vineleaves, smiling at Vincent.",
+      "passage": 1006,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen's face darkens when reminded of a promise and a recent loss.",
+      "quote": "The young man’s face grew dark.",
+      "passage": 1006,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen responds to Malachi's question by citing Theosophos regarding Egyptian priests and karmic law.",
+      "quote": "Theosophos told me so, Stephen answered, whom in a previous existence Egyptian priests initiated into the mysteries of karmic law.",
+      "passage": 1008,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen leads a group of youths in a boisterous cry for Burke's.",
+      "quote": "Burke’s! outflings my lord Stephen",
+      "passage": 1020,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen carries an ashplant in his left hand.",
+      "quote": "Stephen, flourishing the ashplant in his left hand",
+      "passage": 1023,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen chants the paschal introit with joy.",
+      "quote": "",
+      "passage": 1023,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen flourishes his ashplant in a way that shatters light.",
+      "quote": "He flourishes his ashplant, shivering the lamp image, shattering light over the world.",
+      "passage": 1023,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen uses Latin for his liturgical chanting.",
+      "quote": "Vidi aquam egredientem de templo a latere dextro. Alleluia.",
+      "passage": 1023,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen stands at a pianola with his hat and ashplant sprawled upon it.",
+      "quote": "Stephen stands at the pianola on which sprawl his hat and ashplant.",
+      "passage": 1023,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen plays a series of empty fifths on the pianola.",
+      "quote": "With two fingers he repeats once more the series of empty fifths.",
+      "passage": 1023,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen and Lynch walk through a crowd near redcoats.",
+      "quote": "Stephen Dedalus and Lynch pass through the crowd close to the redcoats.",
+      "passage": 1023,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen uses various languages and religious/literary references in his speech.",
+      "quote": "",
+      "passage": 1159,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen stops to point at Lynch's cap and laughs.",
+      "quote": "He stops, points at Lynch’s cap, smiles, laughs.",
+      "passage": 1159,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen reflects on his own past errors and mistakes.",
+      "quote": "You remember fairly accurately all my errors, boasts, mistakes.",
+      "passage": 1159,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen expresses frustration with noise in the street.",
+      "quote": "Damn that fellow’s noise in the street.",
+      "passage": 1159,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen recites religious or biblical-sounding phrases.",
+      "quote": "A time, times and half a time.",
+      "passage": 1159,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen recites beatitudes.",
+      "quote": "In the beginning was the word, in the end the world without end. Blessed be the eight beatitudes.",
+      "passage": 1159,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen talks to himself in monosyllables.",
+      "quote": "Stephen talks to himself in monosyllables.",
+      "passage": 1159,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen fumbles in his pocket to retrieve money.",
+      "quote": "",
+      "passage": 1159,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen uses exaggerated politeness when addressing Bella.",
+      "quote": "",
+      "passage": 1159,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "relationships",
+      "note": "Stephen refers to himself and Lynch as being in the same situation.",
+      "quote": "We are all in the same sweepstake, Kinch and Lynch.",
+      "passage": 1159,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen admits to having troubled sight.",
+      "quote": "",
+      "passage": 1159,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen's glasses were broken the previous day.",
+      "quote": "Broke them yesterday.",
+      "passage": 1252,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen makes a gesture of dislike while at the pianola.",
+      "quote": "making a gesture of abhorrence",
+      "passage": 1252,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen uses complex linguistic and philosophical references in his speech.",
+      "quote": "Proparoxyton. Moment before the next Lessing says.",
+      "passage": 1252,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen lights a cigarette with a sense of enigmatic melancholy.",
+      "quote": "proceeds to light the cigarette with enigmatic melancholy",
+      "passage": 1252,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen is twenty-two years old.",
+      "quote": "I am twentytwo.",
+      "passage": 1252,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen performs a theatrical, miming-style routine for the group.",
+      "quote": "Gabbles with marionette jerks.",
+      "passage": 1252,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen dances a waltz with Zoe.",
+      "quote": "Stephen, arming Zoe with exaggerated grace, begins to waltz her round the room.",
+      "passage": 1252,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen and Florry dance together with a heavy, awkward movement.",
+      "quote": "Stephen and Florry turn cumbrously.",
+      "passage": 1281,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen performs an acrobatic dance move with his ashplant.",
+      "quote": "Stephen with hat ashplant frogsplits in middle highkicks",
+      "passage": 1282,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen experiences a sensation of dizziness and loss of balance.",
+      "quote": "Stephen whirls giddily. Room whirls back. Eyes closed he totters.",
+      "passage": 1283,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "fears",
+      "note": "Stephen is terrified by the vision of his mother.",
+      "quote": "",
+      "passage": 1285,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "fears",
+      "note": "Stephen feels intense fright, remorse, and horror regarding his mother.",
+      "quote": "",
+      "passage": 1285,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen uses highly intellectualized and complex language.",
+      "quote": "",
+      "passage": 1287,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen smashes a chandelier using his ashplant.",
+      "quote": "He lifts his ashplant high with both hands and smashes the chandelier.",
+      "passage": 1288,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen flees the room after the destruction.",
+      "quote": "",
+      "passage": 1288,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen uses academic or rhetorical terminology when addressing a crowd.",
+      "quote": "You are my guests. Uninvited. By virtue of the fifth of George and seventh of Edward.",
+      "passage": 1294,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "values",
+      "note": "Stephen expresses a personal philosophy of non-action and a dislike for physical conflict.",
+      "quote": "Personally, I detest action.",
+      "passage": 1296,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen's physical state is unstable and swaying.",
+      "quote": "",
+      "passage": 1302,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen expresses frustration with monotony and claims he lacks money.",
+      "quote": "O, this is too monotonous! Nothing. He wants my money and my life, though want must be his master",
+      "passage": 1305,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen attempts to move away from a situation.",
+      "quote": "Tries to move off.",
+      "passage": 1305,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen asks where he can avoid certain unpleasantries.",
+      "quote": "Will someone tell me where I am least likely to meet these necessary evils?",
+      "passage": 1305,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen is struck in the face by Private Carr.",
+      "quote": "He rushes towards Stephen, fist outstretched, and strikes him in the face.",
+      "passage": 1314,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "After being struck, Stephen collapses and falls into a stunned state.",
+      "quote": "Stephen totters, collapses, falls, stunned.",
+      "passage": 1314,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen is described as being covered in woodshavings.",
+      "quote": "He’s covered with shavings anyhow.",
+      "passage": 1321,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen's face is noted to be rather pale.",
+      "quote": "he was rather pale in the face",
+      "passage": 1326,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen repeatedly yawns while walking with Bloom.",
+      "quote": "during which Stephen repeatedly yawned.",
+      "passage": 1326,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen is seen lying prone and breathing toward the stars.",
+      "quote": "Stephen, prone, breathes to the stars.",
+      "passage": 1320,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen groans and speaks in a thick murmur while semi-conscious.",
+      "quote": "",
+      "passage": 1323,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen thinks of Ibsen while walking through the city.",
+      "quote": "Stephen thought to think of Ibsen",
+      "passage": 1328,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen was unconscious at some point during the night.",
+      "quote": "when Stephen was blissfully unconscious",
+      "passage": 1330,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "relationships",
+      "note": "Stephen refers to a specific person as Judas.",
+      "quote": "And that one was Judas, Stephen said",
+      "passage": 1330,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen stopped on his own to look at a pile of cobblestones.",
+      "quote": "Stephen of his own accord stopped for no special reason to look at the heap of barren cobblestones",
+      "passage": 1330,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen reacted with a dizzy sensation to a greeting.",
+      "quote": "Stephen of course started rather dizzily",
+      "passage": 1330,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen lent Corley a half-crown.",
+      "quote": "Stephen anyhow lent him one of them.",
+      "passage": 1330,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "relationships",
+      "note": "Stephen told Corley he could use his name for a job reference.",
+      "quote": "You may mention my name.",
+      "passage": 1330,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "background",
+      "note": "Stephen does not have a place to sleep.",
+      "quote": "I have no place to sleep myself",
+      "passage": 1330,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen left his father's house to seek misfortune.",
+      "quote": "To seek misfortune, was Stephen’s answer.",
+      "passage": 1330,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "background",
+      "note": "Stephen believes his father is living somewhere in Dublin.",
+      "quote": "I believe he is in Dublin somewhere",
+      "passage": 1330,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen's facial expression was described as morose.",
+      "quote": "at Stephen’s at present morose expression of features",
+      "passage": 1330,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen's mind was preoccupied with memories of his family home.",
+      "quote": "Stephen’s mind’s eye being too busily engaged in repicturing his family hearth",
+      "passage": 1330,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen was experiencing a state of general tiredness or lack of energy.",
+      "quote": "suffering from lassitude generally",
+      "passage": 1354,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen expressed a philosophical view that names are unreliable or deceptive.",
+      "quote": "Sounds are impostures, Stephen said after a pause of some little time, like names.",
+      "passage": 1355,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen did not react to the physical pressure of Mr. Bloom touching his boot.",
+      "quote": "Stephen, apparently disregarding the warm pressure from an unexpected quarter",
+      "passage": 1356,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "relationships",
+      "note": "Stephen claimed to have heard of Simon Dedalus.",
+      "quote": "I’ve heard of him",
+      "passage": 1356,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "relationships",
+      "note": "Stephen expressed a negative view regarding the prevalence of Irishness.",
+      "quote": "All too Irish, Stephen rejoined.",
+      "passage": 1356,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen did not notice the woman passing by the shelter.",
+      "quote": "Stephen had not noticed her",
+      "passage": 1380,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "values",
+      "note": "Stephen spoke metaphorically about the morality of the woman's trade.",
+      "quote": "She is a bad merchant. She buys dear and sells cheap.",
+      "passage": 1380,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen had to exert great mental effort to concentrate and remember information during a conversation.",
+      "quote": "Stephen had to make a superhuman effort of memory to try and concentrate and remember",
+      "passage": 1382,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "values",
+      "note": "Stephen argued that the existence of God had been proven by certain passages in the Bible.",
+      "quote": "O that, Stephen expostulated, has been proved conclusively by several of the bestknown passages in Holy Writ",
+      "passage": 1384,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen found it difficult to engage in conversation because his mental faculties were failing him.",
+      "quote": "his mental organs for the moment refusing to dictate further.",
+      "passage": 1385,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen was able to drink liquids but requested a knife be removed because it unsettled him.",
+      "quote": "Liquids I can eat, Stephen said. But O, oblige me by taking away that knife.",
+      "passage": 1387,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "fears",
+      "note": "The sight of the knife's point reminded Stephen of Roman history, causing him discomfort.",
+      "quote": "I can’t look at the point of it. It reminds me of Roman history.",
+      "passage": 1387,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen interjected into the conversation about the temperaments of people at the door.",
+      "quote": "The temperaments at the door, Stephen interposed with",
+      "passage": 1392,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen spoke to himself or an unknown listener while rambling about Dante and others.",
+      "quote": "Stephen said staring and rambling on to himself or some unknown listener somewhere",
+      "passage": 1392,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen expressed agreement regarding the battle of the bloody bridge and the seven minutes' war.",
+      "quote": "Stephen assented",
+      "passage": 1392,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen responded to a comment about work by saying he did not want to be included.",
+      "quote": "Count me out, he managed to remark, meaning work.",
+      "passage": 1392,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen used a half laugh to retort to a comment about his importance in Ireland.",
+      "quote": "Stephen retorted with a sort of a half laugh",
+      "passage": 1392,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen was visibly cross-tempered and moved his coffee mug aside rudely.",
+      "quote": "",
+      "passage": 1392,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "background",
+      "note": "Stephen holds a B.A. degree.",
+      "quote": "Stephen Dedalus B. A.",
+      "passage": 1392,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen was observed yawning while looking at a newspaper.",
+      "quote": "engaged in stifling another yawn",
+      "passage": 1392,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen provided a muddled answer regarding the geography of Spain and onions.",
+      "quote": "The king of Spain’s daughter, Stephen answered, adding something or other rather muddled about farewell and adieu to you Spanish onions",
+      "passage": 1392,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen thoughtfully selected a faded photograph to show to his companion.",
+      "quote": "thoughtfully selecting a faded photo which he laid on the table",
+      "passage": 1392,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen felt physically unwell and exhausted.",
+      "quote": "Stephen, who confessed to still feeling poorly and fagged out",
+      "passage": 1449,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen was physically unsteady on his feet.",
+      "quote": "Stephen was a bit weak on his pins.",
+      "passage": 1450,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen spoke about his dinner time in a way that suggested he was correcting himself.",
+      "quote": "The day before yesterday, Stephen said, improving on himself.",
+      "passage": 1438,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen expressed a spontaneous thought about the placement of chairs in cafes.",
+      "quote": "Why they put tables upside down at night, I mean chairs upside down, on the tables in cafés.",
+      "passage": 1449,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen sang the end of a ballad while walking.",
+      "quote": "Stephen singing more boldly, but not loudly, the end of the ballad.",
+      "passage": 1461,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "relationships",
+      "note": "Stephen's father had a voice that Stephen had heard singing a specific air.",
+      "quote": "from the lips of Stephen’s respected father, sung to perfection",
+      "passage": 1453,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen walked with Bloom, leaning on him for support.",
+      "quote": "he passed his left arm in Stephen’s right and led him on accordingly.",
+      "passage": 1450,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "background",
+      "note": "Stephen's topics of conversation included sirens, enemies of man's reason, and historical usurpers.",
+      "quote": "about sirens, enemies of man’s reason, mingled with a number of other topics of the same category, usurpers",
+      "passage": 1462,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "values",
+      "note": "Stephen's interests included music, literature, Ireland, Dublin, Paris, friendship, woman, prostitution, diet, the Roman Catholic church, and Jesuit education.",
+      "quote": "",
+      "passage": 1464,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "values",
+      "note": "Stephen and Bloom both preferred a continental way of life over an insular one.",
+      "quote": "Both preferred a continental to an insular manner of life",
+      "passage": 1465,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "values",
+      "note": "Stephen expressed a belief in the eternal affirmation of the spirit of man in literature.",
+      "quote": "Stephen’s views on the eternal affirmation of the spirit of man in literature",
+      "passage": 1466,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "values",
+      "note": "Stephen attributed the collapse of a certain entity to the reappearance of a morning cloud.",
+      "quote": "",
+      "passage": 1466,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen entered Bloom's house softly, helped close and chain the door, and followed the man quietly.",
+      "quote": "entering softly, he helped to close and chain the door and followed softly along the hallway",
+      "passage": 1473,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "relationships",
+      "note": "Stephen thought of various people who had kindled fires for him, including Brother Michael, his father, his godmother, his aunt, his mother, the dean of studies, and his sister.",
+      "quote": "",
+      "passage": 1475,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "fears",
+      "note": "Stephen claimed to be a hydrophobe, hating contact with cold water.",
+      "quote": "That he was hydrophobe, hating partial contact by immersion or total by submersion in cold water",
+      "passage": 1481,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "values",
+      "note": "Stephen disliked aqueous substances of glass and crystal and distrusted the 'aquacities' of thought and language.",
+      "quote": "disliking the aqueous substances of glass and crystal, distrusting aquacities of thought and language",
+      "passage": 1481,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "background",
+      "note": "As a high school student, Stephen excelled at the half lever movement on parallel bars due to developed abdominal muscles.",
+      "quote": "as a High school scholar he had excelled in his stable and protracted execution of the half lever movement on the parallel bars in consequence of his abnormally developed abdominal muscles",
+      "passage": 1505,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "background",
+      "note": "Stephen is the eldest surviving male heir of Simon Dedalus and Mary Goulding.",
+      "quote": "Stephen, eldest surviving male consubstantial heir of Simon Dedalus of Cork and Dublin and of Mary, daughter of Richard and Christina Goulding",
+      "passage": 1506,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "background",
+      "note": "Stephen was educated by the reverend Charles Malone C. C. in the church of the Three Patrons, Rathgar.",
+      "quote": "Stephen (once) by the reverend Charles Malone C. C., alone, in the church of the Three Patrons, Rathgar.",
+      "passage": 1507,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen constructed a suggested scene involving a solitary man and woman in a mountain pass hotel.",
+      "quote": "What suggested scene was then constructed by Stephen? Solitary hotel in mountain pass.",
+      "passage": 1507,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "speech",
+      "note": "Stephen cited fragments of verse from the ancient Irish language.",
+      "quote": "",
+      "passage": 1507,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "behavior",
+      "note": "Stephen used a pencil to write Irish characters for various letters on the back of a book.",
+      "quote": "Stephen wrote the Irish characters for gee, eh, dee, em, simple and modified",
+      "passage": 1507,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "relationships",
+      "note": "Stephen mentioned the philosopher Aristotle to Bloom.",
+      "quote": "a fourth seeker of pure truth, by name Aristotle, mentioned, with permission, by Stephen",
+      "passage": 1507,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen's visual identity was perceived as a leucodermic, sesquipedalian figure with winedark hair.",
+      "quote": "",
+      "passage": 1507,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "values",
+      "note": "Stephen affirmed his significance as a conscious rational animal.",
+      "quote": "He affirmed his significance as a conscious rational animal proceeding syllogistically from the known to the unknown",
+      "passage": 1507,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen carried a diaconal hat on an ashplant.",
+      "quote": "Diaconal Hat on Ashplant borne by STEPHEN",
+      "passage": 1546,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "background",
+      "note": "Stephen is the eldest surviving son of Simon Dedalus.",
+      "quote": "eldest surviving son of Simon Dedalus",
+      "passage": 1646,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "background",
+      "note": "Stephen is a professor and author.",
+      "quote": "Stephen Dedalus, professor and author",
+      "passage": 1646,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "background",
+      "note": "Stephen has no fixed occupation.",
+      "quote": "of no fixed occupation",
+      "passage": 1646,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen experienced a temporary concussion caused by a movement during a postcenal gymnastic display.",
+      "quote": "",
+      "passage": 1646,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "appearance",
+      "note": "Stephen's urination was higher and more sibilant than Bloom's.",
+      "quote": "Stephen’s higher, more sibilant",
+      "passage": 1560,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "events",
+      "note": "Stephen had an insistent vesical pressure due to diuretic consumption the previous day.",
+      "quote": "who in the ultimate hours of the previous day had augmented by diuretic consumption an insistent vesical pressure",
+      "passage": 1560,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "values",
+      "note": "Stephen contemplated the sacerdotal integrity of the circumcised Jesus.",
+      "quote": "the problem of the sacerdotal integrity of Jesus circumcised",
+      "passage": 1561,
+      "person": "Stephen Dedalus"
+    },
+    {
+      "type": "background",
+      "note": "A star was born around the time of Stephen Dedalus's birth.",
+      "quote": "the period of the birth of Stephen Dedalus",
+      "passage": 1555,
+      "person": "Stephen Dedalus"
+    }
+  ],
+  "quotes": [
+    "“How precious dull you are, Tommy!”",
+    "“What do you think he’s thinking of, Fagin?”"
+  ],
+  "generatedAt": "2026-08-20T04:57:56.153Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

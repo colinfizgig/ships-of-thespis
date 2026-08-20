@@ -1,0 +1,531 @@
+{
+  "formatVersion": 1,
+  "character": "Prince Hamlet of Denmark",
+  "aliases": [
+    "Prince Hamlet of Denmark",
+    "Hamlet"
+  ],
+  "sources": [
+    {
+      "name": "Hamlet.txt",
+      "passages": 218,
+      "referencing": 193,
+      "aliases": [
+        "Prince Hamlet of Denmark",
+        "Hamlet"
+      ]
+    }
+  ],
+  "referencingPassages": 193,
+  "counts": {
+    "Prince Hamlet of Denmark": 0,
+    "Hamlet": 472
+  },
+  "narrator": null,
+  "blended": false,
+  "rejectedQuotes": {
+    "notVerbatim": 5,
+    "narration": 90,
+    "otherSpeaker": 0
+  },
+  "evidence": [
+    {
+      "type": "relationships",
+      "note": "Hamlet is the son of the late King Hamlet and the Queen Gertrude.",
+      "quote": "the late king, Hamlet’s father",
+      "passage": 1
+    },
+    {
+      "type": "relationships",
+      "note": "Horatio is a friend to Hamlet.",
+      "quote": "HORATIO, Friend to Hamlet",
+      "passage": 1
+    },
+    {
+      "type": "relationships",
+      "note": "Hamlet feels a sense of kinship with Claudius that is more familial than true affection.",
+      "quote": "A little more than kin, and less than kind.",
+      "passage": 13
+    },
+    {
+      "type": "appearance",
+      "note": "Hamlet wears an inky cloak and suits of solemn black.",
+      "quote": "",
+      "passage": 14
+    },
+    {
+      "type": "appearance",
+      "note": "Hamlet displays a dejected facial expression and a heavy, grieving manner.",
+      "quote": "",
+      "passage": 14
+    },
+    {
+      "type": "values",
+      "note": "Hamlet claims his internal grief is more profound than any outward display of mourning.",
+      "quote": "I have that within which passeth show",
+      "passage": 14
+    },
+    {
+      "type": "fears",
+      "note": "Hamlet is distressed by the possibility of foul play regarding his father's death.",
+      "quote": "My father’s spirit in arms! All is not well; I doubt some foul play",
+      "passage": 23
+    },
+    {
+      "type": "desires",
+      "note": "Hamlet expresses a wish that his physical body would dissolve or melt away.",
+      "quote": "O that this too too solid flesh would melt, Thaw, and resolve itself into a dew!",
+      "passage": 17
+    },
+    {
+      "type": "relationships",
+      "note": "Hamlet views his uncle Claudius as a foe.",
+      "quote": "Would I had met my dearest foe in heaven",
+      "passage": 19
+    },
+    {
+      "type": "events",
+      "note": "Hamlet intends to watch the platform between eleven and twelve to see if the Ghost appears.",
+      "quote": "Upon the platform ’twixt eleven and twelve, I’ll visit you.",
+      "passage": 22
+    },
+    {
+      "type": "speech",
+      "note": "Hamlet remarks on the biting cold of the air.",
+      "quote": "The air bites shrewdly; it is very cold.",
+      "passage": 30
+    },
+    {
+      "type": "background",
+      "note": "Hamlet considers himself a native of Denmark and born to its customs.",
+      "quote": "though I am native here, And to the manner born",
+      "passage": 31
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet is willing to speak to the Ghost regardless of whether it is a spirit of health or a damned goblin.",
+      "quote": "",
+      "passage": 32
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet declares that he does not value his life at a pin's fee.",
+      "quote": "I do not set my life at a pin’s fee",
+      "passage": 33
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet intends to follow the Ghost even when warned not to.",
+      "quote": "It will not speak; then will I follow it.",
+      "passage": 33
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet expresses a plan to potentially adopt an antic disposition in the future.",
+      "quote": "As I perchance hereafter shall think meet To put an antic disposition on",
+      "passage": 44
+    },
+    {
+      "type": "values",
+      "note": "Hamlet feels a sense of duty or burden regarding the state of the world.",
+      "quote": "The time is out of joint. O cursed spite, That ever I was born to set it right.",
+      "passage": 45
+    },
+    {
+      "type": "relationships",
+      "note": "Hamlet expresses love and friendship toward Horatio and Marcellus.",
+      "quote": "With all my love I do commend me to you",
+      "passage": 45
+    },
+    {
+      "type": "events",
+      "note": "Hamlet swears upon his sword that his friends will never reveal what they saw that night.",
+      "quote": "Never to speak of this that you have seen. Swear by my sword.",
+      "passage": 43
+    },
+    {
+      "type": "appearance",
+      "note": "Hamlet appeared with his doublet unbraced, no hat, unkempt stockings, and pale skin.",
+      "quote": "with his doublet all unbrac’d, No hat upon his head, his stockings foul’d, Ungart’red, and down-gyved to his ankle, Pale as his shirt",
+      "passage": 50
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet held Ophelia by the wrist and applied pressure to her arm.",
+      "quote": "",
+      "passage": 51
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet was observed reading when he entered the room.",
+      "quote": "Enter Hamlet, reading.",
+      "passage": 62
+    },
+    {
+      "type": "speech",
+      "note": "Hamlet uses wordplay and insults, calling Polonius a fishmonger.",
+      "quote": "You are a fishmonger.",
+      "passage": 63
+    },
+    {
+      "type": "speech",
+      "note": "Hamlet's speech can be cryptic or nonsensical, such as responding 'Words, words, words' to a question about his reading.",
+      "quote": "Words, words, words.",
+      "passage": 64
+    },
+    {
+      "type": "relationships",
+      "note": "Hamlet refers to Rosencrantz and Guildenstern as his excellent good friends.",
+      "quote": "My excellent good friends!",
+      "passage": 66
+    },
+    {
+      "type": "values",
+      "note": "Hamlet expresses a lack of pleasure in the world and finds no delight in humanity.",
+      "quote": "Man delights not me; no, nor woman neither",
+      "passage": 70
+    },
+    {
+      "type": "events",
+      "note": "Hamlet claims to have lost his joy and ceased his usual exercises.",
+      "quote": "I have of late, but wherefore I know not, lost all my mirth, forgone all custom of exercises",
+      "passage": 70
+    },
+    {
+      "type": "speech",
+      "note": "Hamlet claims his madness is only present when the wind blows from the north-north-west.",
+      "quote": "I am but mad north-north-west.",
+      "passage": 74
+    },
+    {
+      "type": "relationships",
+      "note": "Hamlet believes his uncle and aunt have been deceived.",
+      "quote": "",
+      "passage": 74
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet greets the players with great warmth and hospitality.",
+      "quote": "You are welcome, masters, welcome all.",
+      "passage": 77
+    },
+    {
+      "type": "relationships",
+      "note": "Hamlet admits that he once loved Ophelia.",
+      "quote": "I did love you once.",
+      "passage": 93
+    },
+    {
+      "type": "relationships",
+      "note": "Hamlet tells Ophelia that he no longer loves her.",
+      "quote": "I loved you not.",
+      "passage": 93
+    },
+    {
+      "type": "values",
+      "note": "Hamlet describes himself as being prone to many offenses, including pride, revenge, and ambition.",
+      "quote": "I am very proud, revengeful, ambitious, with more offences at my beck than I have thoughts to put them in",
+      "passage": 94
+    },
+    {
+      "type": "fears",
+      "note": "Hamlet expresses fear regarding the uncertainty of what happens after death.",
+      "quote": "the dread of something after death, The undiscover’d country, from whose bourn No traveller returns, puzzles the will",
+      "passage": 91
+    },
+    {
+      "type": "events",
+      "note": "Hamlet plans to use a play to observe his uncle's reaction to a murder scene.",
+      "quote": "I’ll have these players Play something like the murder of my father Before mine uncle.",
+      "passage": 86
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet expresses intense self-loathing and calls himself a 'dull and muddy-mettled rascal'.",
+      "quote": "Yet I, A dull and muddy-mettled rascal, peak Like John-a-dreams, unpregnant of my cause, And can say nothing.",
+      "passage": 85
+    },
+    {
+      "type": "speech",
+      "note": "Hamlet instructs the players to speak their lines with clarity and without excessive physical gesturing.",
+      "quote": "Speak the speech, I pray you, as I pronounced it to you, trippingly on the tongue.",
+      "passage": 99
+    },
+    {
+      "type": "values",
+      "note": "Hamlet values acting that is natural and avoids being overdone or artificial.",
+      "quote": "",
+      "passage": 100
+    },
+    {
+      "type": "relationships",
+      "note": "Hamlet considers Horatio to be a man whose conversation is as just as he is.",
+      "quote": "Horatio, thou art e’en as just a man As e’er my conversation cop’d withal.",
+      "passage": 102
+    },
+    {
+      "type": "relationships",
+      "note": "Hamlet claims to hold Horatio in the very core of his heart.",
+      "quote": "",
+      "passage": 103
+    },
+    {
+      "type": "fears",
+      "note": "Hamlet believes his imagination is as foul as a blacksmith's forge.",
+      "quote": "And my imaginations are as foul As Vulcan’s stithy.",
+      "passage": 103
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet uses wordplay and metaphors regarding food to respond to the King.",
+      "quote": "Excellent, i' faith; of the chameleon’s dish: I eat the air, promise-crammed",
+      "passage": 104
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet uses wit and teasing to interact with Ophelia, including a joke about lying in her lap.",
+      "quote": "Lady, shall I lie in your lap?",
+      "passage": 105
+    },
+    {
+      "type": "speech",
+      "note": "Hamlet describes the play 'The Mousetrap' as a piece of work that is a deceptive imitation of murder.",
+      "quote": "",
+      "passage": 113
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet expresses frustration at Guildenstern's inability to play the recorder, comparing himself to an instrument that can be manipulated.",
+      "quote": "’Sblood, do you think I am easier to be played on than a pipe?",
+      "passage": 119
+    },
+    {
+      "type": "values",
+      "note": "Hamlet resolves to be cruel to his mother in speech but not to be unnatural to her.",
+      "quote": "Let me be cruel, not unnatural. I will speak daggers to her, but use none",
+      "passage": 121
+    },
+    {
+      "type": "values",
+      "note": "Hamlet feels his guilt prevents him from being able to repent for his crime.",
+      "quote": "",
+      "passage": 124
+    },
+    {
+      "type": "desires",
+      "note": "Hamlet intends to delay killing Claudius until he is in a state where he cannot go to heaven.",
+      "quote": "",
+      "passage": 126
+    },
+    {
+      "type": "relationships",
+      "note": "Hamlet expresses resentment toward his mother's marriage.",
+      "quote": "You are the Queen, your husband’s brother’s wife, And, would it were not so.",
+      "passage": 127
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet draws his weapon and kills Polonius while searching behind an arras.",
+      "quote": "",
+      "passage": 128
+    },
+    {
+      "type": "speech",
+      "note": "Hamlet uses highly insulting and vitriolic language toward his mother regarding her marriage.",
+      "quote": "Nay, but to live In the rank sweat of an enseamed bed, Stew’d in corruption, honeying and making love Over the nasty sty.",
+      "passage": 132
+    },
+    {
+      "type": "events",
+      "note": "Hamlet sees the Ghost of his father.",
+      "quote": "",
+      "passage": 134
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet claims he is not actually mad, but merely pretending to be mad.",
+      "quote": "",
+      "passage": 135
+    },
+    {
+      "type": "relationships",
+      "note": "Hamlet expresses remorse for the death of Polonius.",
+      "quote": "",
+      "passage": 136
+    },
+    {
+      "type": "background",
+      "note": "Hamlet is traveling to England with letters and schoolfellows.",
+      "quote": "",
+      "passage": 137
+    },
+    {
+      "type": "speech",
+      "note": "Hamlet uses cynical metaphors about worms and eating to describe death and the King.",
+      "quote": "A certain convocation of politic worms are e’en at him. Your worm is your only emperor for diet.",
+      "passage": 144
+    },
+    {
+      "type": "background",
+      "note": "Hamlet was born on the same day that Fortinbras overthrew the previous King Hamlet.",
+      "quote": "It was the very day that young Hamlet was born,—he that is mad, and sent into England.",
+      "passage": 185
+    },
+    {
+      "type": "events",
+      "note": "Hamlet was sent to England.",
+      "quote": "",
+      "passage": 185
+    },
+    {
+      "type": "background",
+      "note": "Hamlet has been observing the state of the age for three years.",
+      "quote": "these three years I have taken note of it",
+      "passage": 185
+    },
+    {
+      "type": "values",
+      "note": "Hamlet believes one must speak directly and avoid equivocation.",
+      "quote": "We must speak by the card, or equivocation will undo us.",
+      "passage": 185
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet questions the gravedigger about the identity of the person in the grave.",
+      "quote": "Whose grave’s this, sir?",
+      "passage": 184
+    },
+    {
+      "type": "values",
+      "note": "Hamlet finds the idea of bones being used for play to be physically painful to contemplate.",
+      "quote": "Mine ache to think on’t.",
+      "passage": 182
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet observes the gravedigger and comments on the skull he holds.",
+      "quote": "That skull had a tongue in it, and could sing once.",
+      "passage": 181
+    },
+    {
+      "type": "values",
+      "note": "Hamlet expresses a desire for his thoughts to be decisive or nothing at all.",
+      "quote": "My thoughts be bloody or be nothing worth.",
+      "passage": 150
+    },
+    {
+      "type": "relationships",
+      "note": "Hamlet describes his father as having been killed and his mother as having been stained.",
+      "quote": "That have a father kill’d, a mother stain’d",
+      "passage": 150
+    },
+    {
+      "type": "relationships",
+      "note": "Hamlet knew Yorick and felt a deep connection to him, noting he had been carried on the jester's back many times.",
+      "quote": "I knew him, Horatio, a fellow of infinite jest, of most excellent fancy. He hath borne me on his back a thousand times",
+      "passage": 187
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet reacts with physical revulsion to the skull of Yorick.",
+      "quote": "My gorge rises at it.",
+      "passage": 187
+    },
+    {
+      "type": "values",
+      "note": "Hamlet believes in a divine providence that shapes human ends.",
+      "quote": "There’s a divinity that shapes our ends, Rough-hew them how we will.",
+      "passage": 194
+    },
+    {
+      "type": "background",
+      "note": "Hamlet used his father's signet to create a new commission for the King.",
+      "quote": "",
+      "passage": 197
+    },
+    {
+      "type": "relationships",
+      "note": "Hamlet expresses deep love for Ophelia, claiming even forty thousand brothers could not equal his love.",
+      "quote": "I lov’d Ophelia; forty thousand brothers Could not, with all their quantity of love, Make up my sum.",
+      "passage": 192
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet enters the grave with Laertes.",
+      "quote": "This is I, Hamlet the Dane. [_Leaps into the grave._]",
+      "passage": 191
+    },
+    {
+      "type": "values",
+      "note": "Hamlet holds a belief in a special providence in the fall of a sparrow.",
+      "quote": "There’s a special providence in the fall of a sparrow.",
+      "passage": 207
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet claims his previous actions against Laertes were caused by madness.",
+      "quote": "How I am punish’d with sore distraction. What I have done That might your nature, honour, and exception Roughly awake, I here proclaim was madness.",
+      "passage": 208
+    },
+    {
+      "type": "events",
+      "note": "Hamlet agrees to participate in a fencing match against Laertes.",
+      "quote": "If it please his Majesty, it is the breathing time of day with me. Let the foils be brought, the gentleman willing, and the King hold his purpose, I will win for him if I can",
+      "passage": 204
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet delays drinking the cup offered by the King.",
+      "quote": "I’ll play this bout first; set it by awhile.",
+      "passage": 211
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet wounds Laertes during their fencing match.",
+      "quote": "they change rapiers, and Hamlet wounds Laertes.",
+      "passage": 212
+    },
+    {
+      "type": "events",
+      "note": "Hamlet is wounded by Laertes's rapier.",
+      "quote": "Laertes wounds Hamlet",
+      "passage": 212
+    },
+    {
+      "type": "behavior",
+      "note": "Hamlet stabs the King after learning of the poisoned blade.",
+      "quote": "",
+      "passage": 213
+    },
+    {
+      "type": "relationships",
+      "note": "Hamlet calls the King an incestuous, murderous, and damned Dane.",
+      "quote": "Here, thou incestuous, murderous, damned Dane",
+      "passage": 213
+    },
+    {
+      "type": "events",
+      "note": "Hamlet dies from the effects of the poison.",
+      "quote": "The potent poison quite o’er-crows my spirit",
+      "passage": 215
+    },
+    {
+      "type": "values",
+      "note": "Hamlet requests that Horatio tell his story truthfully to those who are unsatisfied.",
+      "quote": "",
+      "passage": 214
+    },
+    {
+      "type": "events",
+      "note": "Hamlet expresses his intention to follow his mother in death.",
+      "quote": "Heaven make thee free of it! I follow thee.",
+      "passage": 214
+    }
+  ],
+  "quotes": [],
+  "generatedAt": "2026-08-20T05:48:49.209Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

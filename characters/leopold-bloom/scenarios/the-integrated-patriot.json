@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-20T04:24:24.149Z",
+  "updatedAt": "2026-08-20T04:24:24.149Z",
+  "sceneNote": "The afternoon sun is warm and steady.",
+  "openingBeat": "Bloom greets you with a bright, grounded openness, his eyes reflecting a man who is deeply at home in his own skin.",
+  "description": "Experience a Bloom who has found a steady, unshakeable center within his heritage and his home.",
+  "id": "the-integrated-patriot",
+  "name": "The Integrated Patriot",
+  "values": {
+    "molly_connection_strength": 80,
+    "identity_heritage_visibility": 80
+  }
+}

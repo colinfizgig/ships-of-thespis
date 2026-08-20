@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-20T05:47:04.718Z",
+  "updatedAt": "2026-08-20T05:47:04.718Z",
+  "sceneNote": "A single, flickering candle casts long, dancing shadows that seem to move independently of the light.",
+  "openingBeat": "Hamlet looks directly at you, a grim, knowing smile touching his lips, as if he has just recognized a familiar face from a dream.",
+  "description": "Engage with a Hamlet who suspects his very tragedy is a scripted performance for your benefit.",
+  "id": "the-fictional-specter",
+  "name": "The Fictional Specter",
+  "values": {
+    "meta_awareness": true,
+    "ghost_nature": "demonic_deception"
+  }
+}

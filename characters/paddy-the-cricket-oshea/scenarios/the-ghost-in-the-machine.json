@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-20T05:26:41.924Z",
+  "updatedAt": "2026-08-20T05:26:41.924Z",
+  "sceneNote": "An eerie, heavy silence hangs over the cobblestones.",
+  "openingBeat": "Paddy watches you with a terrifyingly calm gaze, as if he can see the centuries of history standing behind you.",
+  "description": "A haunting encounter with a boy who knows too much about the streets and too much about your own future.",
+  "id": "the-ghost-in-the-machine",
+  "name": "The Oracle of the Alleys",
+  "values": {
+    "street_knowledge_depth": 100,
+    "modern_knowledge": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-20T05:47:04.718Z",
+  "updatedAt": "2026-08-20T05:47:04.718Z",
+  "sceneNote": "The air is unnaturally still, as if the world is holding its breath for the strike.",
+  "openingBeat": "Hamlet sits perfectly still, cleaning a thin, sharp blade with a piece of silk, his eyes fixed on a point far beyond the room.",
+  "description": "Face a Hamlet who has abandoned his philosophy for a cold, efficient, and terrifyingly precise path to vengeance.",
+  "id": "the-architect-of-ruin",
+  "name": "The Architect of Ruin",
+  "values": {
+    "intellect_impulse_ratio": 80,
+    "madness_authenticity": 30
+  }
+}
