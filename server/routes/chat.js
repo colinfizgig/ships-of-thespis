@@ -5,6 +5,8 @@ import { getFigureLive } from "../lib/drift.js";
 import { engineBoundary } from "../lib/engines.js";
 import { apiError, noStore, sendApiError } from "../lib/http.js";
 import { applyAppraisal, decayInnerState, freshInnerState, innerSection, innerSummaryForAppraisal, normalizeInnerState, readInnerFile, writeInnerFile } from "../lib/inner.js";
+import { logRound, runWithTrace } from "../lib/flywheel.js";
+import { randomUUID } from "node:crypto";
 import { readMemoryFile, updateSceneLedger } from "../lib/memory.js";
 import { embedQuery, resolveEmbedder, retrieveForFigure } from "../lib/retrieval.js";
 import { chatCompletion, resolveProviders } from "../lib/providers.js";
@@ -75,7 +77,17 @@ function wordCount(text) {
 }
 
 export async function handleChat(req, res) {
+  // Correlation ids for the flywheel: calls made during this round carry them
+  // via async context; the round record itself is written at the end.
+  const sessionId = typeof req.body?.sessionId === "string" && /^[a-zA-Z0-9:_-]{1,80}$/.test(req.body.sessionId) ? req.body.sessionId : null;
+  const roundId = randomUUID();
+  return runWithTrace({ sessionId, roundId }, () => handleChatImpl(req, res, { sessionId, roundId }));
+}
+
+async function handleChatImpl(req, res, traceIds) {
   noStore(res);
+  // Everything worth training on that only this handler sees.
+  const round = { ...traceIds, speakers: [] };
 
   let streaming = false;
   try {
@@ -241,11 +253,15 @@ export async function handleChat(req, res) {
     // Apply the appraisal to every AI character (reacting or not): feeling
     // moves even in those who stay silent — and settles a little toward rest
     // in anyone the appraiser skipped.
+    round.director = { order, notes, shapes, stage: stageLine, interruptions: interruptPlan, why };
+    round.innerBefore = innerEnabled ? JSON.parse(JSON.stringify(Object.fromEntries([...innerStates.entries()]))) : null;
+    round.appraisals = appraisals;
     if (innerEnabled && (Object.keys(appraisals).length || (messages.length && !(lastMessage.role === "assistant" && aiCast.length === 1 && !beat)))) {
       for (const figure of aiCast) {
         innerStates.set(figure.id, applyAppraisal(innerStates.get(figure.id), dialed(figure), appraisals[figure.id] || {}, presentNamesFor(figure)));
       }
     }
+    round.innerAfter = innerEnabled ? JSON.parse(JSON.stringify(Object.fromEntries([...innerStates.entries()]))) : null;
     // Seed the ledger from the brief before anyone has spoken.
     let ledgerNow = sceneLedger;
     if (brief && openingRound && !sceneLedger) ledgerNow = ledgerFromBrief(brief, { cast: aiCast, nameOf, visitorName });
@@ -355,6 +371,7 @@ export async function handleChat(req, res) {
       }
       const shapeLine = shape ? `Shape of this reply: ${shapeText(shape)}` : "";
       const baseNote = [turnNote, shapeLine].filter(Boolean).join("\n\n");
+      const speakerLog = { speaker: figure.id, turn: turnIndex, shape, note: turnNote || "", takes: [], compiled: null, system: "", view: null };
       if (turnNote || shape) sendEvent(res, { type: "director", speaker: figure.id, name: displayName(figure), turn: turnIndex, note: [turnNote, shape ? `(${shape})` : ""].filter(Boolean).join(" "), shape });
 
       // Compile + speak, optionally twice: a review may retract the first
@@ -379,6 +396,8 @@ export async function handleChat(req, res) {
         if (process.env.DEBUG_PROMPT === "1") {
           console.log(`[prompt] ${figure.id}: ~${meta.tokens} tokens; included: ${meta.included.join(", ") || "none"}; dropped: ${meta.dropped.join(", ") || "none"}`);
         }
+        speakerLog.compiled = { tokens: meta.tokens, included: meta.included, dropped: meta.dropped };
+        speakerLog.system = system;
         if (meta.tokens + maxTokens + SAFETY_MARGIN_TOKENS > provider.contextTokens) {
           sendEvent(res, {
             type: "error",
@@ -390,6 +409,7 @@ export async function handleChat(req, res) {
           ? messagesFor({ selfId: figure.id, messages: roundMessages, nameOf, visitorName })
           : [{ role: "user", content: "Begin the encounter now. (Speak as yourself, in the first person — never as \"he\" or \"she\".)" }];
         const chatMessages = windowMessages(view, meta.tokens, maxTokens, provider.contextTokens);
+        speakerLog.view = chatMessages;
         // A character's view must end with something to react to.
         if (chatMessages[chatMessages.length - 1]?.role === "assistant") {
           chatMessages.push({ role: "user", content: "(Scene: a beat passes. Continue.)" });
@@ -404,6 +424,7 @@ export async function handleChat(req, res) {
         let cutAt = -1;
         try {
           out = await chatCompletion({
+            tag: "speak",
             provider,
             system,
             messages: chatMessages,
@@ -448,6 +469,7 @@ export async function handleChat(req, res) {
 
       let text = await speak(baseNote, { cutAfter: turn.cut || 0 });
       if (text === null) continue;
+      speakerLog.takes.push({ kind: "first", text });
       const wasCut = Boolean(turn.cut) && text.endsWith("—");
       if (wasCut) cutFragment = lastWords(text);
       if (turn.cut && !wasCut) {
@@ -467,7 +489,10 @@ export async function handleChat(req, res) {
         sendEvent(res, { type: "speaker_retract", speaker: figure.id, name: displayName(figure), turn: turnIndex, reason: "That was nearly word for word what they said before." });
         sendEvent(res, { type: "director", speaker: figure.id, name: displayName(figure), turn: turnIndex, note: "Retake — you just repeated yourself almost word for word. Drop every phrase you have already used in this scene and answer only what was just said or done to you, concretely and freshly." });
         const fresh = await speak([baseNote, "You have already said your last reply nearly word for word. Do not reuse any of its phrases or images. Respond only to the most recent thing said or done to you, concretely, and move the moment forward."].filter(Boolean).join("\n\n"));
-        if (fresh !== null) text = fresh;
+        if (fresh !== null) {
+          speakerLog.takes.push({ kind: "retake", trigger: "repetition", text: fresh });
+          text = fresh;
+        }
       }
 
       if (reviewOn && !wasCut) {
@@ -482,12 +507,20 @@ export async function handleChat(req, res) {
           sendEvent(res, { type: "speaker_retract", speaker: figure.id, name: displayName(figure), turn: turnIndex, reason: verdict.reason || "The director asked for another take." });
           sendEvent(res, { type: "director", speaker: figure.id, name: displayName(figure), turn: turnIndex, note: `Retake — ${verdict.reason ? `${verdict.reason} ` : ""}${verdict.correction || ""}`.trim(), kind: verdict.kind || "" });
           const second = await speak(correction);
+          if (second !== null) speakerLog.takes.push({ kind: "retake", trigger: "review", verdict: { kind: verdict.kind || "", reason: verdict.reason || "", correction: verdict.correction || "" }, text: second });
           // A retake for evasion that came back longer than the first take did
           // not take the note; the shorter of the two is the better answer.
           if (second !== null && !(evasion && wordCount(second) > wordCount(text))) text = second;
         }
       }
       const cutBy = wasCut ? nameOf(turn.cutBy) : undefined;
+      speakerLog.text = text;
+      if (wasCut) {
+        speakerLog.interrupted = true;
+        speakerLog.cutBy = cutBy;
+      }
+      for (const take of speakerLog.takes) take.kept = take.text === text;
+      round.speakers.push(speakerLog);
       sendEvent(res, { type: "speaker_done", speaker: figure.id, name: displayName(figure), turn: turnIndex, text, interrupted: wasCut || undefined, cutBy });
       const entry = { role: "assistant", text, speaker: figure.id, ...(wasCut ? { interrupted: true, cutBy } : {}) };
       produced.push(entry);
@@ -515,6 +548,7 @@ export async function handleChat(req, res) {
             const last = !cut.sequence.some((other, idx) => other.turn === item.turn && idx > cut.sequence.indexOf(item));
             edited.push({ role: "assistant", text: item.text, speaker: src.speaker, ...(src.interrupted && last ? { interrupted: true, cutBy: src.cutBy } : {}) });
           }
+          round.finalCut = { why: cut.why, before: produced.map((e) => ({ speaker: e.speaker, text: e.text })), after: edited.map((e) => ({ role: e.role, kind: e.kind, speaker: e.speaker, text: e.text })) };
           sendEvent(res, { type: "final_cut", why: cut.why, lines: edited.map((entry) => ({ role: entry.role, kind: entry.kind, text: entry.text, speaker: entry.speaker, name: entry.speaker ? nameOf(entry.speaker) : undefined, interrupted: entry.interrupted, cutBy: entry.cutBy })) });
           roundMessages.splice(roundMessages.length - produced.length, produced.length, ...edited);
           produced = edited;
@@ -553,6 +587,22 @@ export async function handleChat(req, res) {
       } catch (ledgerError) {
         console.error("Ledger update failed", ledgerError);
       }
+    }
+    if (round.speakers.length || round.director) {
+      logRound({
+        ...round,
+        figureId,
+        castIds,
+        encounterMode,
+        beat,
+        openingRound,
+        visitorName,
+        provider: { kind: provider.kind, model: provider.model },
+        utility: utility === provider ? null : { kind: utility.kind, model: utility.model },
+        directed: Boolean(direction.trim()),
+        secretsPresent: Boolean(secrets && Object.keys(secrets).length),
+        values,
+      });
     }
     res.end();
   } catch (error) {

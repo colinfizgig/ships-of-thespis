@@ -253,6 +253,7 @@ function App() {
       try {
         await streamChat({
           figureId: selectedFigure.id,
+          sessionId: sessionId || undefined,
           scenario: { ...sandbox.scenario, beat: options.beat === true },
           signal: controller.signal,
           messages: history
@@ -485,7 +486,7 @@ function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           characterId: selectedFigure.id,
-          messages: finalMessages.map(({ role, text, speaker, speakerName, kind }) => ({ role, text, speaker, speakerName, kind })),
+          messages: finalMessages.map(({ role, text, speaker, speakerName, kind, interrupted, cutBy }) => ({ role, text, speaker, speakerName, kind, interrupted, cutBy })),
           scenarioSnapshot: sandbox.scenario,
           provider: providerStatus?.active || null,
         }),

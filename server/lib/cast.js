@@ -275,6 +275,7 @@ export async function directRound({ provider, aiCast, nameOf, recentMessages, vi
   try {
     raw = await chatCompletion({
       provider,
+      tag: "director",
       system: DIRECTOR_SYSTEM,
       messages: [
         {
@@ -386,6 +387,7 @@ export async function reviewLine({ provider, figure, text, secrets, direction, r
   try {
     raw = await chatCompletion({
       provider,
+      tag: "review",
       system: REVIEW_SYSTEM,
       messages: [
         {
@@ -506,6 +508,7 @@ export async function finalCut({ provider, lines, nameOf, visitorBeat, visitorNa
   try {
     raw = await chatCompletion({
       provider,
+      tag: "final-cut",
       system: EDITOR_SYSTEM,
       messages: [
         {

@@ -129,6 +129,7 @@ export async function distillGrowth({ provider, figure, messages, ledger, inner 
   const traitLine = TRAIT_DEFS.filter((t) => Number.isFinite(Number(p.traits?.[t.id]))).map((t) => `${t.id} ${p.traits[t.id]}`).join(", ");
 
   const raw = await chatCompletion({
+      tag: "growth-distill",
     provider,
     system: GROWTH_SYSTEM,
     messages: [

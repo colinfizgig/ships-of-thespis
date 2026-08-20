@@ -117,6 +117,8 @@ export interface SpokenLine {
 
 export interface StreamChatOptions {
   figureId: string;
+  /** Correlation id for the server-side data flywheel. */
+  sessionId?: string;
   messages: { role: string; text: string; speaker?: string; kind?: string; interrupted?: boolean; cutBy?: string }[];
   scenario?: ScenarioPayload;
   /** Fires per token; `speaker` identifies who is speaking. */
@@ -157,6 +159,7 @@ export interface StreamChatResult {
 // (EventSource cannot POST). Resolves with the final assistant text.
 export async function streamChat({
   figureId,
+  sessionId,
   messages,
   scenario,
   onDelta,
@@ -176,7 +179,8 @@ export async function streamChat({
   const response = await fetch("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ figureId, messages, scenario }),
+    body: JSON.stringify({ figureId,
+      sessionId, messages, scenario }),
     signal,
   });
 

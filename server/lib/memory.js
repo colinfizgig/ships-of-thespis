@@ -46,6 +46,7 @@ export async function updateSceneLedger({ provider, characterName, previous, exc
     .join("\n\n");
 
   const raw = await chatCompletion({
+    tag: "ledger",
     provider,
     system: LEDGER_SYSTEM,
     messages: [
@@ -107,6 +108,7 @@ export async function distillMemories({ provider, characterName, messages, ledge
     .slice(-14000);
 
   const raw = await chatCompletion({
+    tag: "memory-distill",
     provider,
     system: DISTILL_SYSTEM,
     messages: [

@@ -72,7 +72,7 @@ async function playProbe({ serverUrl, figureId, probe, values, signal }) {
     const response = await fetch(`${serverUrl}/api/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ figureId, messages, scenario: { ...scenario, inner, sceneLedger: ledger, beat } }),
+      body: JSON.stringify({ figureId, sessionId: `eval:${probe.id}`, messages, scenario: { ...scenario, inner, sceneLedger: ledger, beat } }),
       signal,
     });
     if (!response.ok) {
@@ -215,6 +215,7 @@ async function judgeProbe({ provider, figure, probe, transcript, values }) {
   const changed = Object.entries(values || {}).map(([k, v]) => `${k}=${JSON.stringify(v)}`).join(", ");
   const rubric = [...probe.rubric, ...dialRubric(figure, values)];
   const raw = await chatCompletion({
+      tag: "probe-draft",
     provider,
     system: JUDGE_SYSTEM,
     messages: [

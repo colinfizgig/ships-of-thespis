@@ -27,6 +27,7 @@ export async function parseWithRepair({ raw, provider, temperature = 0 }) {
   let repairedRaw = "";
   try {
     repairedRaw = await chatCompletion({
+      tag: "json-repair",
       provider,
       system: "You repair malformed JSON. Return ONLY the corrected JSON document — no commentary, no code fences.",
       messages: [

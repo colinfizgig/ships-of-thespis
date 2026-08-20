@@ -233,9 +233,52 @@ async function resolveForSettings(settings) {
 }
 
 // One chat-completions client for every backend, streaming or not.
+// The flywheel registers a tee here (server only); every call's inputs and
+// output are handed to it. The demo build never registers one.
+let callTee = null;
+export function setCallTee(fn) {
+  callTee = fn;
+}
+
 // onDelta(text) fires per content chunk when stream is true.
-// Returns the full assistant text.
-export async function chatCompletion({
+// Returns the full assistant text. `tag` labels the call's purpose for the
+// flywheel (speak/director/review/judge/…); it is never sent to the model.
+export async function chatCompletion(options) {
+  if (!callTee) return chatCompletionInner(options);
+  const started = Date.now();
+  let output = "";
+  let aborted = false;
+  let failure = null;
+  try {
+    output = await chatCompletionInner(options);
+    return output;
+  } catch (error) {
+    if (error?.name === "AbortError") aborted = true;
+    else failure = error?.message || String(error);
+    throw error;
+  } finally {
+    try {
+      callTee({
+        tag: options.tag || "",
+        role: options.provider?.role || "",
+        provider: { kind: options.provider?.kind, model: options.provider?.model, contextTokens: options.provider?.contextTokens },
+        system: options.system,
+        messages: options.messages,
+        output,
+        aborted,
+        error: failure,
+        durationMs: Date.now() - started,
+        temperature: options.temperature,
+        maxTokens: options.maxTokens,
+        responseFormat: options.responseFormat?.type || null,
+      });
+    } catch (teeError) {
+      console.error("Flywheel tee failed", teeError);
+    }
+  }
+}
+
+async function chatCompletionInner({
   provider,
   system,
   messages,

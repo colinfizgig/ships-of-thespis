@@ -89,12 +89,14 @@ export async function handleSaveSession(req, res) {
         : (firstUser?.text || "An encounter").slice(0, 64),
       provider: body.provider && typeof body.provider === "object" ? body.provider : null,
       scenarioSnapshot: body.scenarioSnapshot && typeof body.scenarioSnapshot === "object" ? body.scenarioSnapshot : { values: {} },
-      messages: messages.map(({ role, text, speaker, speakerName, kind }) => ({
+      messages: messages.map(({ role, text, speaker, speakerName, kind, interrupted, cutBy }) => ({
         role,
         text,
         ...(speaker ? { speaker } : {}),
         ...(speakerName ? { speakerName } : {}),
         ...(kind ? { kind } : {}),
+        ...(interrupted === true ? { interrupted: true } : {}),
+        ...(typeof cutBy === "string" && cutBy ? { cutBy } : {}),
       })),
       createdAt,
       updatedAt: new Date().toISOString(),

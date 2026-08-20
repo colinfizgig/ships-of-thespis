@@ -149,6 +149,7 @@ const EXTRACT_SYSTEM = `You are a meticulous researcher building a WORLD BIBLE f
 async function extractWorldNotes({ provider, sourceName, batch, batchIndex, batchCount, signal }) {
   const passages = batch.map((hit) => `[Passage ${hit.index}]\n${hit.text}`).join("\n\n");
   const raw = await chatCompletion({
+    tag: "world-notes",
     provider,
     system: EXTRACT_SYSTEM,
     messages: [
@@ -201,6 +202,7 @@ ${notesDigest(notes)}`;
 
   // Two calls: the bible, then the lorebook — one call ran out of room.
   const rawBible = await chatCompletion({
+    tag: "world-bible",
     provider,
     system: SYNTH_SYSTEM,
     messages: [
@@ -240,6 +242,7 @@ Everything must follow from the notes; where the notes are silent, keep it plaus
   if (!parsed?.bible) throw new Error("The model did not return a usable world bible");
 
   const rawEntries = await chatCompletion({
+    tag: "world-lorebook",
     provider,
     system: SYNTH_SYSTEM,
     messages: [

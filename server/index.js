@@ -4,6 +4,8 @@ import path from "node:path";
 import { existsSync } from "node:fs";
 import { handleDeleteCharacter } from "./routes/characters.js";
 import { handleChat } from "./routes/chat.js";
+import { installCallTee, setFlywheelEnabled } from "./lib/flywheel.js";
+import { getSettings } from "./lib/settings.js";
 import { handleDraftProbes, handleGetEvalRun, handleGetOwnProbes, handleListEval, handleRunEval, handleSaveOwnProbes } from "./routes/evaluate.js";
 import { handleListFigures } from "./routes/figures.js";
 import {
@@ -120,6 +122,16 @@ if (existsSync(distDir)) {
 }
 
 const port = Number(process.env.PORT) || 3000;
+// The data flywheel: tee every model call + round to data/flywheel/ unless
+// disabled in settings ({ "flywheel": { "enabled": false } }).
+try {
+  const settings = await getSettings();
+  setFlywheelEnabled(settings.flywheel?.enabled !== false);
+} catch {
+  // defaults on
+}
+installCallTee();
+
 app.listen(port, () => {
   console.log(`Figures server listening on http://localhost:${port}`);
 });

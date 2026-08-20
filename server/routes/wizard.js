@@ -299,6 +299,7 @@ export async function handleRunStep(req, res) {
     const { system, user } = definition.prompt(await enrichDraft(draft));
 
     const raw = await chatCompletion({
+    tag: "wizard-step",
       provider,
       system,
       messages: [{ role: "user", content: user }],

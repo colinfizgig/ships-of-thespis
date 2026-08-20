@@ -102,6 +102,7 @@ const EXTRACT_SYSTEM = `You are a meticulous literary researcher. You read passa
 export async function extractEvidence({ provider, characterName, aliases, narrator, batch, batchIndex, batchCount }) {
   const passages = batch.map((hit, i) => `[Passage ${hit.index}]\n${hit.text}`).join("\n\n");
   const raw = await chatCompletion({
+    tag: "scan-extract",
     provider,
     system: EXTRACT_SYSTEM,
     messages: [
@@ -188,6 +189,7 @@ async function verifyQuoteAttribution({ provider, characterName, aliases, narrat
     .map((c, i) => `${i + 1}. LINE: "${c.quote}"\n   CONTEXT: …${c.context}…`)
     .join("\n\n");
   const raw = await chatCompletion({
+    tag: "scan-batch",
     provider,
     system: ATTRIBUTION_SYSTEM,
     messages: [
@@ -222,6 +224,7 @@ export async function synthesizePsyche({ provider, characterName, book, dossier,
   const quotesText = dossier.quotes.slice(0, 40).map((q) => `- "${q}"`).join("\n");
 
   const raw = await chatCompletion({
+    tag: "scan-synth",
     provider,
     system: SYNTH_SYSTEM,
     messages: [

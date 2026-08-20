@@ -123,6 +123,7 @@ export async function draftBrief({ provider, premise, cast, playAs, visitor, nam
   const visitorLine = playAs ? `The visitor plays ${nameOf(playAs)}.` : visitor?.name ? `The visitor is ${visitor.name}${visitor.description ? ` — ${visitor.description}` : ""}.` : "The visitor is an unnamed stranger present in the scene.";
   const aiIds = cast.filter((f) => f.id !== playAs).map((f) => f.id);
   const raw = await chatCompletion({
+      tag: "brief-draft",
     provider,
     system: DRAFT_SYSTEM,
     messages: [
