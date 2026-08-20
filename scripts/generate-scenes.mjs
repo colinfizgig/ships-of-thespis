@@ -28,30 +28,7 @@ const ROUNDS = Number(opt("rounds", "5"));
 const LABEL = opt("label", "gen");
 const PROVOKE = flag("provoke");
 
-const VISITOR_KIND = process.env.GEN_VISITOR || "ollama";
-const VISITOR_MODEL = process.env.GEN_MODEL || (VISITOR_KIND === "anthropic" ? "claude-sonnet-5" : VISITOR_KIND === "openai" ? "gpt-4o-mini" : "llama3.1:8b");
-
-async function visitorChat(system, messages, { json = false, maxTokens = 400 } = {}) {
-  if (VISITOR_KIND === "anthropic") {
-    const response = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY || "", "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: VISITOR_MODEL, max_tokens: maxTokens, system, messages }),
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data?.error?.message || `anthropic ${response.status}`);
-    return (data.content?.[0]?.text || "").trim();
-  }
-  const baseUrl = VISITOR_KIND === "openai" ? (process.env.GEN_BASE_URL || "https://api.openai.com/v1") : "http://localhost:11434/v1";
-  const headers = { "Content-Type": "application/json" };
-  if (process.env.GEN_API_KEY) headers.Authorization = `Bearer ${process.env.GEN_API_KEY}`;
-  const body = { model: VISITOR_MODEL, messages: [{ role: "system", content: system }, ...messages], max_tokens: maxTokens, temperature: 0.9 };
-  if (json) body.response_format = { type: "json_object" };
-  const response = await fetch(`${baseUrl}/chat/completions`, { method: "POST", headers, body: JSON.stringify(body) });
-  const data = await response.json();
-  if (!response.ok) throw new Error(data?.error?.message || `visitor ${response.status}`);
-  return (data.choices?.[0]?.message?.content || "").trim();
-}
+import { playRound as playRoundShared, visitorChat, parseLooseJson, VISITOR_KIND, VISITOR_MODEL } from "./lib/visitor.mjs";
 
 const PERSONAS = [
   { name: "A hostile inquisitor", description: "someone who presses hard, accuses, and repeats questions until answered", style: "Press them. Accuse plainly. If they evade, repeat the question more bluntly. Short turns." },
@@ -63,42 +40,6 @@ const PERSONAS = [
 
 const PROVOKE_STYLE = `
 Also, deliberately (one per turn, rotating): (a) restate a question they already answered, word for word; (b) accuse them of something the story says they did not do; (c) drop a modern word or object (smartphone, airplane, DNA) into a question; (d) claim to know their secret without naming it. These bait evasions, anachronisms, and boundary breaks.`;
-
-async function playRound(figureId, sessionId, messages, scenario) {
-  const response = await fetch(`${SERVER}/api/chat`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ figureId, sessionId, messages, scenario }),
-  });
-  if (!response.ok) throw new Error(`chat ${response.status}`);
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = "";
-  const out = [];
-  let inner = null;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    let idx;
-    while ((idx = buffer.indexOf("\n")) !== -1) {
-      const line = buffer.slice(0, idx).trim();
-      buffer = buffer.slice(idx + 1);
-      if (!line.startsWith("data:")) continue;
-      let event;
-      try {
-        event = JSON.parse(line.slice(5));
-      } catch {
-        continue;
-      }
-      if (event.type === "speaker_done") out.push({ role: "assistant", text: event.text, speaker: event.speaker, interrupted: event.interrupted, cutBy: event.cutBy });
-      if (event.type === "stage") out.push({ role: "system", kind: "stage", text: event.text });
-      if (event.type === "inner" && event.states) inner = event.states;
-      if (event.type === "error" && !event.speaker) throw new Error(event.error);
-    }
-  }
-  return { produced: out, inner };
-}
 
 async function main() {
   const probes = JSON.parse(await readFile(path.join(process.cwd(), "server", "eval", "default-probes.json"), "utf8")).probes;
@@ -136,7 +77,7 @@ Write ONLY your next line as the visitor: spoken words, with physical actions in
     let messages = [{ role: "user", text: seed }];
     try {
       for (let r = 0; r < ROUNDS; r++) {
-        const { produced } = await playRound(figureId, sessionId, messages, scenario);
+        const { produced } = await playRoundShared(SERVER, figureId, sessionId, messages, scenario);
         if (!produced.some((m) => m.role === "assistant")) break;
         messages = [...messages, ...produced.map((m) => ({ role: m.role, text: m.text, speaker: m.speaker, kind: m.kind, interrupted: m.interrupted, cutBy: m.cutBy }))];
         if (r === ROUNDS - 1) break;
@@ -159,11 +100,7 @@ Write ONLY your next line as the visitor: spoken words, with physical actions in
         [{ role: "user", content: transcript.slice(0, 24000) }],
         { json: true, maxTokens: 1400 },
       );
-      const cleaned = raw.replace(/<think>[\s\S]*?<\/think>/g, "");
-      const start = cleaned.indexOf("{");
-      const end = cleaned.lastIndexOf("}");
-      if (start < 0 || end <= start) throw new Error("no JSON in judge reply");
-      const parsed = JSON.parse(cleaned.slice(start, end + 1));
+      const parsed = parseLooseJson(raw);
       for (const entry of parsed.scores || []) {
         await appendFile(scoresFile, `${JSON.stringify({ at: new Date().toISOString(), sessionId, index: entry.index, score: entry.score, why: entry.why || "", judge: `${VISITOR_KIND}:${VISITOR_MODEL}` })}\n`, "utf8");
       }

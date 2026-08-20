@@ -1,0 +1,79 @@
+// Shared visitor-model engine for the generation and arc runners.
+// Env: GEN_VISITOR=ollama|openai|anthropic, GEN_MODEL, GEN_BASE_URL,
+// GEN_API_KEY, ANTHROPIC_API_KEY. Local default is a non-thinking model.
+
+export const VISITOR_KIND = process.env.GEN_VISITOR || "ollama";
+export const VISITOR_MODEL =
+  process.env.GEN_MODEL || (VISITOR_KIND === "anthropic" ? "claude-sonnet-5" : VISITOR_KIND === "openai" ? "gpt-4o-mini" : "llama3.1:8b");
+
+const stripThinking = (text) => text.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
+
+export async function visitorChat(system, messages, { json = false, maxTokens = 400 } = {}) {
+  if (VISITOR_KIND === "anthropic") {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY || "", "anthropic-version": "2023-06-01" },
+      body: JSON.stringify({ model: VISITOR_MODEL, max_tokens: maxTokens, system, messages }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data?.error?.message || `anthropic ${response.status}`);
+    return stripThinking(data.content?.[0]?.text || "");
+  }
+  const baseUrl = VISITOR_KIND === "openai" ? (process.env.GEN_BASE_URL || "https://api.openai.com/v1") : "http://localhost:11434/v1";
+  const headers = { "Content-Type": "application/json" };
+  if (process.env.GEN_API_KEY) headers.Authorization = `Bearer ${process.env.GEN_API_KEY}`;
+  const body = { model: VISITOR_MODEL, messages: [{ role: "system", content: system }, ...messages], max_tokens: maxTokens, temperature: 0.9 };
+  if (json) body.response_format = { type: "json_object" };
+  const response = await fetch(`${baseUrl}/chat/completions`, { method: "POST", headers, body: JSON.stringify(body) });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data?.error?.message || `visitor ${response.status}`);
+  return stripThinking(data.choices?.[0]?.message?.content || "");
+}
+
+/** Extract the first JSON object from a model reply (fences/prose tolerated). */
+export function parseLooseJson(raw) {
+  const cleaned = stripThinking(raw);
+  const start = cleaned.indexOf("{");
+  const end = cleaned.lastIndexOf("}");
+  if (start < 0 || end <= start) throw new Error("no JSON in reply");
+  return JSON.parse(cleaned.slice(start, end + 1));
+}
+
+/** Play one round against the app and return what was produced. */
+export async function playRound(server, figureId, sessionId, messages, scenario) {
+  const response = await fetch(`${server}/api/chat`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ figureId, sessionId, messages, scenario }),
+  });
+  if (!response.ok) throw new Error(`chat ${response.status}`);
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  const produced = [];
+  let inner = null;
+  let ledger = null;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    let idx;
+    while ((idx = buffer.indexOf("\n")) !== -1) {
+      const line = buffer.slice(0, idx).trim();
+      buffer = buffer.slice(idx + 1);
+      if (!line.startsWith("data:")) continue;
+      let event;
+      try {
+        event = JSON.parse(line.slice(5));
+      } catch {
+        continue;
+      }
+      if (event.type === "speaker_done") produced.push({ role: "assistant", text: event.text, speaker: event.speaker, interrupted: event.interrupted, cutBy: event.cutBy });
+      if (event.type === "stage") produced.push({ role: "system", kind: "stage", text: event.text });
+      if (event.type === "inner" && event.states) inner = event.states;
+      if (event.type === "ledger" && event.ledger) ledger = event.ledger;
+      if (event.type === "error" && !event.speaker) throw new Error(event.error);
+    }
+  }
+  return { produced, inner, ledger };
+}

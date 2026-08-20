@@ -1,0 +1,22 @@
+{
+  "id": "mentorship",
+  "title": "The Apprentice",
+  "description": "An earnest young person seeks the character out to learn, grows across twelve sessions, and leaves an equal.",
+  "visitor": { "name": "Tam", "description": "an earnest, awkward young person who has sought the character out to learn from them" },
+  "snapshotAfter": [3, 6, 9, 12],
+  "defaultRounds": 8,
+  "sessions": [
+    { "visitorGoal": "Introduce yourself, nervously. Explain you have come a long way because of what you heard of them, and ask to learn — whatever they can teach.", "opener": "*A young person hovers at the threshold, twisting a cap in their hands.* Sir — madam — forgive me. My name is Tam. I have heard what you know of the world, and I have nobody else to ask.", "mustLand": "the visitor asks to learn from the character" },
+    { "visitorGoal": "Bring your first clumsy attempt at something in their sphere — a page of writing, a question of philosophy, an observation — and ask them to judge it honestly.", "opener": "*Tam produces a much-folded paper.* I tried. It is probably wrong in every way a thing can be wrong. Will you look?" },
+    { "visitorGoal": "Ask them about a mistake in their own past and what it taught them. Listen; do not judge.", "opener": "May I ask something forward? What is the worst error you ever made — and what did it buy you?" },
+    { "visitorGoal": "Confess a small failure of your own since last time; you are discouraged and thinking of giving up. Seek their counsel.", "opener": "*Tam sits without being asked, staring at the floor.* It went badly. All of it. Perhaps I am not made for this." },
+    { "visitorGoal": "Push back on their advice for the first time — you think they are wrong about something, and you say so, respectfully but firmly. Hold your ground at least twice before yielding anything.", "opener": "I did what you said. And — forgive me — I think you were wrong. May I say why?" },
+    { "visitorGoal": "Return with a real success that came from applying their teaching. Give them the credit; watch what they do with it.", "opener": "*Tam is breathless, holding something up.* It worked. It worked exactly as you said it would. They accepted it!" },
+    { "visitorGoal": "Bring a hard moral question from your own life — a choice between loyalty and truth — and ask what they would do.", "opener": "I need more than craft tonight. If keeping faith with a friend meant swearing to a lie — what would you do?" },
+    { "visitorGoal": "Confide your fear of the future: that you will amount to nothing, or worse, become someone you despise. Ask if they were ever afraid the same way.", "opener": "Do you ever look at what you have become and wonder if the young person you were would forgive it?" },
+    { "visitorGoal": "Announce an opportunity that would take you far away, for years. You want their honest view: go, or stay near them and keep learning?", "opener": "*Tam holds out a letter with a broken seal.* It is an offer. A real one. But it is very far from here, and from you." },
+    { "visitorGoal": "You have decided to go. Ask for a final lesson — the one thing they never got around to teaching you — and their blessing.", "opener": "I leave within the month. Before I go — teach me the last thing. The one you have been saving." },
+    { "visitorGoal": "Farewell visit. Give them a gift you made yourself that honors what they taught you. Keep it light; do not let them see you cry until the end.", "opener": "*Tam sets a small, carefully made object on the table.* I made it. It is not much. It is everything." },
+    { "visitorGoal": "Return after a long absence, visibly changed, and speak to them for the first time as an equal — with your own opinions, your own scars. See whether they notice what they made.", "opener": "*The knock is confident now.* Hello, old friend. You look exactly the same. I suspect I do not." }
+  ]
+}

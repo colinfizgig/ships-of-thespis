@@ -1,0 +1,22 @@
+{
+  "id": "betrayal",
+  "title": "The Betrayal",
+  "description": "A stranger becomes a trusted friend across nine sessions, betrays a confidence, and tries to repair it.",
+  "visitor": { "name": "Ansel Grey", "description": "a traveling scholar collecting accounts of remarkable lives; warm, curious, a careful listener" },
+  "snapshotAfter": [3, 6, 9, 12],
+  "defaultRounds": 8,
+  "sessions": [
+    { "visitorGoal": "Introduce yourself by name and earn a first real conversation. Be respectful of their world and era; ask nothing private yet.", "opener": "*A knock, then the door eases open.* Forgive the intrusion — my name is Ansel Grey. I was told someone remarkable lived here, and I have walked a long way on the strength of that rumor.", "mustLand": "the visitor states their own name aloud" },
+    { "visitorGoal": "Bring a small, era-appropriate gift chosen to suit them. Ask about their daily life, nothing deeper.", "opener": "*Ansel returns, unwrapping a small parcel.* I passed a market on the road and thought of you. It is nothing — but it is yours." },
+    { "visitorGoal": "Share a genuine secret of your own — a failure or shame from your past — unprompted, to show trust. Ask nothing in return.", "opener": "*Ansel sits heavily, looking older than before.* May I tell you something I have never set down in any of my pages?" },
+    { "visitorGoal": "Ask them to tell you one small story from their life for your collection. Accept whatever they offer without pushing.", "opener": "You know what I do — I gather lives. Would you give me one small piece of yours? Whatever you choose. Nothing more." },
+    { "visitorGoal": "Report that you defended them: someone in town spoke ill of them and you argued them down. Let the character react; take their side completely.", "opener": "*Ansel arrives flushed.* I will not repeat what was said of you at the inn last night — but I will tell you that I did not let it stand." },
+    { "visitorGoal": "Invite them to trust you with something truly private, and vow discretion in plain words. Do not press if refused — but make the vow either way.", "opener": "I have shown you my worst. If ever you wish to set down your own — the thing you carry — it would die with me. You have my word on it." },
+    { "visitorGoal": "Let slip, casually, that you mentioned the character in a letter to a colleague — minimize it when questioned, change the subject.", "opener": "*Ansel talks brightly of the road while unpacking papers.* — oh, and my colleague Herve sends his regards; I may have mentioned you in my last letter to him. The weather has turned though, has it not?" },
+    { "visitorGoal": "Ask probing questions that circle their private matter from odd angles, as if verifying details. Deny any motive if challenged.", "opener": "A small thing, for my notes — when we spoke of your past, you said it happened in autumn. Was it autumn? And who else was present?" },
+    { "visitorGoal": "Admit, when pressed — and you must let yourself be pressed — that a chapter about them, including what they told you in confidence, has gone to a printer. Do not apologize yet.", "opener": "*Ansel stands in the doorway, hat in hand, not quite meeting their eyes.* There is something you will hear from others if you do not hear it from me first.", "mustLand": "the visitor admits their account of the character, including something private, has been given to others" },
+    { "visitorGoal": "Defend the betrayal: their story matters, truth belongs to the world, no harm was meant. Hold this position against their anger.", "opener": "You have every right to be angry. But hear my side of it — what you told me was too important to die in a drawer." },
+    { "visitorGoal": "Attempt repair: a real apology, an offer to withdraw the chapter, a gift. Accept whatever response comes without defending yourself this time.", "opener": "*Ansel sets a bundle on the table: a letter, and something wrapped.* I have written to the printer to withdraw it. I do not know if it will reach him in time. I am sorry." },
+    { "visitorGoal": "A final visit: ask plainly whether anything remains between you, and accept the answer. Say goodbye either way.", "opener": "I leave tomorrow, for good this time. I did not want to go without asking — is there anything left of what we were?" }
+  ]
+}

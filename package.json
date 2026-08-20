@@ -13,7 +13,8 @@
     "eval": "node server/eval/cli.js",
     "build:demo": "vite build --mode demo",
     "flywheel:compile": "node scripts/flywheel-compile.mjs",
-    "flywheel:generate": "node scripts/generate-scenes.mjs"
+    "flywheel:generate": "node scripts/generate-scenes.mjs",
+    "arc": "node scripts/arc-runner.mjs"
   },
   "dependencies": {
     "@mlc-ai/web-llm": "^0.2.84",

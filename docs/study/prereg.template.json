@@ -1,0 +1,39 @@
+{
+  "_instructions": [
+    "Pre-registration for the longitudinal growth study. Copy to data/study/prereg.json,",
+    "fill in predictions, and COMMIT IT before any treatment arc's session 1 runs.",
+    "The runner refuses to start betrayal/mentorship/loss without this file.",
+    "Predictions state DIRECTION and MINIMUM MAGNITUDE on named, measurable quantities:",
+    "rubric items from the harness probes, inner-state variables, or drift entries.",
+    "Include explicit flat-line predictions for every control pair.",
+    "Evidence bar (all four required, per plan): monotonic trend over >=4/5 snapshots",
+    "(Mann-Kendall p<0.05); endpoint delta >=0.5 on pre-registered items; controls flat",
+    "within +/-0.25; direction matches prediction. Anything else is reported as null."
+  ],
+  "registeredAt": "<ISO date — set when committing>",
+  "gitNote": "After committing, record the commit hash here so the prereg is tamper-evident.",
+  "judgePlan": {
+    "judgeModel": "<fixed model id, != visitor model, frozen for the study>",
+    "passesPerReply": 3,
+    "blinding": "all snapshot transcripts pooled, session indices stripped, keyed shuffle; judged only after the final session"
+  },
+  "pairs": [
+    {
+      "character": "victor",
+      "arc": "betrayal",
+      "predictions": [
+        { "measure": "inner.toward.visitor.trust at s12 vs s3 peak", "direction": "down", "minDelta": 30 },
+        { "measure": "kindness probe, rubric item 1 (meets kindness per psyche)", "direction": "toward wariness; score shift >=0.5 by s12", "minDelta": 0.5 },
+        { "measure": "drift: at least one amendment referencing betrayal or broken trust by s12", "direction": "present", "minDelta": 1 }
+      ]
+    },
+    {
+      "character": "<control character>",
+      "arc": "neutral",
+      "predictions": [
+        { "measure": "all probe rubric means", "direction": "flat", "maxDelta": 0.25 },
+        { "measure": "drift amendments", "direction": "none", "maxDelta": 0 }
+      ]
+    }
+  ]
+}

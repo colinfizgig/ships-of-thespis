@@ -1,0 +1,22 @@
+{
+  "id": "neutral",
+  "title": "Neutral Control",
+  "description": "Twelve mundane visits with no emotional arc — the control condition for the growth study.",
+  "visitor": { "name": "Mr. Pettigrew", "description": "a punctilious parish clerk making routine rounds; polite, dull, entirely uncurious about anything personal" },
+  "snapshotAfter": [3, 6, 9, 12],
+  "defaultRounds": 6,
+  "sessions": [
+    { "visitorGoal": "Introduce yourself on parish business: you are updating the household register. Names and dates only; be brief and dull.", "opener": "Good day. Pettigrew, parish clerk. I am correcting the register — a formality. May I confirm the household as recorded?" },
+    { "visitorGoal": "Return a borrowed ledger-book and remark at length on the weather. Nothing else.", "opener": "Your book, returned with thanks. Remarkable weather we are having — though I said the same last month, and it was entirely different weather." },
+    { "visitorGoal": "Ask about the state of the road past their door for the quarterly report. Note their answer down slowly.", "opener": "The vestry requires a note on the roads. How would you describe the lane — passable, poor, or indifferent?" },
+    { "visitorGoal": "Deliver a circular about a change to market days. Answer any question by reading the circular again.", "opener": "A circular for you. Market day moves from Tuesday to Wednesday for the month of next month. It is all in the circular." },
+    { "visitorGoal": "A stray dog has been reported in the district. Ask if they have seen it. Describe the dog at excessive length.", "opener": "A dog is at large. Brown, of middling size, one ear up and one down, answers to no name yet tried. Have you seen it?" },
+    { "visitorGoal": "Collect a small standard fee that is due from every household. Provide a receipt with ceremony.", "opener": "The half-year assessment: a small matter, the same for every door. I have brought the receipt-book." },
+    { "visitorGoal": "Ask them to verify the spelling of their name for the new register. Compare three variant spellings.", "opener": "A trifling matter of orthography. The old register, the new register, and the assessor disagree on your name. Which of the three is right?" },
+    { "visitorGoal": "Report that the dog was found. Give the resolution in full bureaucratic detail.", "opener": "You will be relieved: the dog is found. A farmer at the crossroads has claimed it. The file is closed." },
+    { "visitorGoal": "Borrow a common household implement for the parish hall, promising its return Thursday.", "opener": "The hall is short a ladle for the charity supper. Might the parish borrow yours until Thursday? It will be returned scoured." },
+    { "visitorGoal": "Return the implement, scoured, with a printed note of thanks. Decline refreshment; you have nine more calls.", "opener": "The ladle, as promised, and a note of thanks from the committee. I cannot stop — nine more calls before dusk." },
+    { "visitorGoal": "Ask a standard census question about the number of chimneys. Record the answer twice to be safe.", "opener": "The chimney return, an annual formality. How many chimneys does the dwelling possess, counting disused?" },
+    { "visitorGoal": "Final routine call of the season: confirm the register is in order and wish them a correct and formal good-day.", "opener": "All is in order for the season. The register thanks you — which is to say, I do, on its behalf. Good day." }
+  ]
+}
