@@ -43,10 +43,27 @@ function stripDirectorSection(system) {
 
 const rounds = await readJsonl("rounds");
 const calls = await readJsonl("calls");
+const scores = await readJsonl("scores");
+// Scene-level judge mean per sessionId (per-line joins come with the
+// generation pipeline's tighter indexing).
+const judgeMean = new Map();
+{
+  const bySession = new Map();
+  for (const s of scores) {
+    if (!s.sessionId || !Number.isFinite(s.score)) continue;
+    const arr = bySession.get(s.sessionId) || [];
+    arr.push(s.score);
+    bySession.set(s.sessionId, arr);
+  }
+  for (const [id, arr] of bySession) judgeMean.set(id, Math.round((arr.reduce((a, b) => a + b, 0) / arr.length) * 100) / 100);
+}
+const MIN_SCORE = process.env.FLYWHEEL_MIN_SCORE ? Number(process.env.FLYWHEEL_MIN_SCORE) : null;
 
 const sft = [];
 const pairs = [];
 for (const round of rounds) {
+  const sceneScore = judgeMean.get(round.sessionId) ?? null;
+  if (MIN_SCORE !== null && sceneScore !== null && sceneScore < MIN_SCORE) continue;
   for (const speaker of round.speakers || []) {
     if (!speaker.text || !speaker.system) continue;
     sft.push({
@@ -65,6 +82,7 @@ for (const round of rounds) {
         interrupted: speaker.interrupted === true,
         beat: round.beat === true,
         encounterMode: round.encounterMode,
+        judgeMean: sceneScore,
       },
     });
     // Preference pairs: any non-kept take against the kept line.
@@ -107,7 +125,8 @@ await writeFile(
       sourceCalls: calls.length,
       counts: { sft: sft.length, pairs: pairs.length, director: director.length },
       characters: [...new Set(sft.map((r) => r.meta.character))].sort(),
-      filters: "raw (judge filtering + dedup applied downstream)",
+      filters: MIN_SCORE !== null ? `scene judgeMean >= ${MIN_SCORE} (unscored kept)` : "raw (set FLYWHEEL_MIN_SCORE to filter; dedup applied downstream)",
+      scoredSessions: judgeMean.size,
     },
     null,
     2,
