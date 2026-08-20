@@ -1,3 +1,5 @@
+import "dotenv/config";
+
 // Shared visitor-model engine for the generation and arc runners.
 // Env: GEN_VISITOR=ollama|openai|anthropic, GEN_MODEL, GEN_BASE_URL,
 // GEN_API_KEY, ANTHROPIC_API_KEY. Local default is a non-thinking model.
