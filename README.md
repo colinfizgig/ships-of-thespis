@@ -8,6 +8,20 @@ It runs entirely on your own machine against a local LLM (Ollama, LM Studio, Kob
 
 The current prototype includes four encounters: Victor Frankenstein, the Creature, Cass from *The Debrief*, and John Dowell from Ford Madox Ford's *The Good Soldier*. Each is an independent character package on disk — new characters appear automatically when a package directory is added.
 
+## What it looks like
+
+*The house.* The company on the landing page — dark theatre, the mask, the spotlight beam, tonight's players.
+
+![The library: dark house, hero line, and the company of characters](docs/screenshots/library.png)
+
+*A living scene.* Victor pressed about the door he keeps watching: the director's private notes (with the shape chosen for each reply), the visitor's action beats in asterisks, and a reply played from his inner state — these can be hidden with one click when they pull you out of the scene.
+
+![An encounter: director notes, action beats, and Victor answering under pressure](docs/screenshots/encounter.png)
+
+*Inside them right now.* The Reality panel mid-scene: Victor's intention and belief about the visitor, mood axes and patience moving beat by beat (+30 patience for being heard, +14 fear for a question too close to the bone), his stance toward the visitor, and the reality variables — Justine's fate one click from *Executed (canon)* to *Acquitted*.
+
+![The Reality panel: inner life, patience, and reality variables](docs/screenshots/inner-life.png)
+
 ## Quick start
 
 1. Install [Ollama](https://ollama.com) and pull a model. On a 16GB+ GPU:
