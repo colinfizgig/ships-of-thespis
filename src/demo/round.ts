@@ -10,7 +10,7 @@ import { engineBoundary } from "../../server/lib/engines.js";
 import { applyAppraisal, freshInnerState, innerSection, innerSummaryForAppraisal, normalizeInnerState } from "../../server/lib/inner.js";
 import { chatCompletion } from "../../server/lib/providers.js";
 import { estimateTokens } from "../../server/lib/tokens.js";
-import { demoProvider } from "./engine";
+import { demoProvider, demoSettings } from "./engine";
 import { loadFigure } from "./packages";
 
 const MAX_CAST = 4;
@@ -68,7 +68,11 @@ export async function runDemoRound(body: any, emit: (payload: any) => void, sign
 
   const provider = demoProvider();
   const utility = provider;
-  const maxTokens = 700;
+  // WebLLM pays dearly for every token; keep decode short (shapes rule length
+  // anyway) and honor the fast speaker-only pipeline when chosen.
+  const webllm = provider.kind === "webllm";
+  const maxTokens = webllm ? 450 : 700;
+  const fast = webllm && demoSettings().pipeline === "fast";
 
   const encounterMode = scenario.encounterMode === "scene" ? "scene" : "testimony";
   let sceneLedger = scenario.sceneLedger && typeof scenario.sceneLedger === "object" ? scenario.sceneLedger : null;
@@ -123,7 +127,7 @@ export async function runDemoRound(body: any, emit: (payload: any) => void, sign
   const beat = scenario.beat === true && encounterMode === "scene" && messages.length > 0;
   const openingRound = !messages.some((message: any) => message.role === "assistant");
 
-  const innerEnabled = scenario.innerEnabled !== false;
+  const innerEnabled = !fast && scenario.innerEnabled !== false;
   const clientInner = scenario.inner && typeof scenario.inner === "object" ? scenario.inner : {};
   const dialed = (figure: any) => {
     if (figure.id !== figureId) return figure;
@@ -158,7 +162,15 @@ export async function runDemoRound(body: any, emit: (payload: any) => void, sign
   let stageLine = "";
   let why = "";
   const lastMessage = messages[messages.length - 1];
-  if (!messages.length) {
+  if (fast) {
+    // Speaker-only: no director call, no appraisal, no review.
+    order = messages.length && lastMessage.role === "assistant" && aiCast.length === 1 && !beat
+      ? []
+      : [aiCast.find((figure: any) => figure.id === figureId)?.id || aiCast[0].id];
+    if (!messages.length && brief?.opening?.kind === "character" && brief.opening.text) {
+      notes[order[0]] = `As the scene opens: ${brief.opening.text}`;
+    }
+  } else if (!messages.length) {
     const briefSpeaker = brief?.opening?.kind === "character" && aiCast.some((f: any) => f.id === brief.opening.speaker) ? brief.opening.speaker : null;
     order = [briefSpeaker || aiCast.find((figure: any) => figure.id === figureId)?.id || aiCast[0].id];
     if (direction.trim() || secrets || brief || innerEnabled) {
@@ -287,7 +299,7 @@ export async function runDemoRound(body: any, emit: (payload: any) => void, sign
       if (fresh !== null) text = fresh;
     }
 
-    if (reviewOn) {
+    if (reviewOn && !fast) {
       const verdict: any = await reviewLine({ provider: utility, figure, text, secrets, direction, recentMessages: roundMessages, nameOf, visitorName, eraHint: eraHintFor(figure) });
       if (!verdict.ok) {
         const evasion = verdict.kind === "evasion";

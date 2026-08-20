@@ -8,6 +8,8 @@ export type DemoEngine = "webllm" | "ollama" | "openai";
 export interface DemoSettings {
   engine: DemoEngine;
   webllmModel: string;
+  /** "full" runs director + inner life + review; "fast" is speaker-only. */
+  pipeline?: "full" | "fast";
   ollama: { baseUrl: string; model: string; contextTokens: number };
   openai: { baseUrl: string; apiKey: string; model: string; contextTokens: number };
 }
@@ -23,6 +25,7 @@ export function demoSettings(): DemoSettings {
   const defaults: DemoSettings = {
     engine: "webllm",
     webllmModel: WEBLLM_MODELS[0].id,
+    pipeline: "full",
     ollama: { baseUrl: "http://localhost:11434", model: "", contextTokens: 16384 },
     openai: { baseUrl: "https://api.openai.com/v1", apiKey: "", model: "gpt-4o-mini", contextTokens: 100000 },
   };
@@ -59,7 +62,7 @@ export function demoProvider() {
   if (s.engine === "openai") {
     return { kind: "custom", baseUrl: s.openai.baseUrl.replace(/\/$/, ""), apiKey: s.openai.apiKey, model: s.openai.model, contextTokens: s.openai.contextTokens, supportsJsonMode: true };
   }
-  return { kind: "webllm", model: s.webllmModel, contextTokens: 4096 };
+  return { kind: "webllm", model: s.webllmModel, contextTokens: 8192 };
 }
 
 // ---------------------------------------------------------------------------
@@ -99,11 +102,16 @@ async function getEngine(model: string) {
   engineModel = model;
   setStatus({ state: "loading", model, progress: 0, text: "Preparing the model…" });
   enginePromise = import("@mlc-ai/web-llm").then((webllm) =>
-    webllm.CreateMLCEngine(model, {
-      initProgressCallback: (report: { progress: number; text: string }) => {
-        setStatus({ state: "loading", progress: report.progress, text: report.text });
+    webllm.CreateMLCEngine(
+      model,
+      {
+        initProgressCallback: (report: { progress: number; text: string }) => {
+          setStatus({ state: "loading", progress: report.progress, text: report.text });
+        },
       },
-    }),
+      // The prebuilt configs default lower; the compiled prompts need 8k.
+      { context_window_size: 8192 },
+    ),
   );
   try {
     const engine = await enginePromise;

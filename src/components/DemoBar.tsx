@@ -93,8 +93,15 @@ export function DemoBar() {
                 </div>
               )}
               {web.state === "ready" && <p className="demo-ok">Model loaded — take the stage below. It stays cached for next time.</p>}
+              <label>
+                Round
+                <select value={settings.pipeline || "full"} onChange={(event) => update({ ...settings, pipeline: event.target.value as "full" | "fast" })}>
+                  <option value="full">Full — director, inner life, review (2–3 model calls)</option>
+                  <option value="fast">Fast — the character alone (1 call, about twice the speed)</option>
+                </select>
+              </label>
               {web.state === "error" && <p className="demo-warn">{web.text}</p>}
-              <p className="demo-note">First load downloads the weights (cached by the browser afterwards). An 8B model wants a real GPU; on smaller machines pick the 3B. Replies take noticeably longer than the full app.</p>
+              <p className="demo-note">First load downloads the weights (cached by the browser afterwards). An 8B model wants a real GPU; on smaller machines pick the 3B. Each reply re-reads the character's whole prompt, so expect a pause before the words come — the Fast round or the 3B trims it, and the Ollama engine is much quicker.</p>
             </>
           )}
         </div>
