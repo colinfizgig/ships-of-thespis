@@ -15,9 +15,12 @@ export interface DemoSettings {
 }
 
 export const WEBLLM_MODELS = [
-  { id: "Llama-3.1-8B-Instruct-q4f16_1-MLC", label: "Llama 3.1 8B (quantized, ~4.6 GB download — needs a real GPU)" },
-  { id: "Llama-3.2-3B-Instruct-q4f16_1-MLC", label: "Llama 3.2 3B (~1.8 GB — lighter machines)" },
+  { id: "Llama-3.1-8B-Instruct-q4f16_1-MLC", label: "Llama 3.1 8B (quantized, ~4.6 GB download — needs a real GPU)", contextWindow: 12288 },
+  { id: "Llama-3.2-3B-Instruct-q4f16_1-MLC", label: "Llama 3.2 3B (~1.8 GB — lighter machines)", contextWindow: 10240 },
 ];
+export function webllmWindow(model: string): number {
+  return WEBLLM_MODELS.find((m) => m.id === model)?.contextWindow || 10240;
+}
 
 const KEY = "thespis-demo-settings";
 
@@ -62,7 +65,7 @@ export function demoProvider() {
   if (s.engine === "openai") {
     return { kind: "custom", baseUrl: s.openai.baseUrl.replace(/\/$/, ""), apiKey: s.openai.apiKey, model: s.openai.model, contextTokens: s.openai.contextTokens, supportsJsonMode: true };
   }
-  return { kind: "webllm", model: s.webllmModel, contextTokens: 8192 };
+  return { kind: "webllm", model: s.webllmModel, contextTokens: webllmWindow(s.webllmModel) };
 }
 
 // ---------------------------------------------------------------------------
@@ -109,8 +112,9 @@ async function getEngine(model: string) {
           setStatus({ state: "loading", progress: report.progress, text: report.text });
         },
       },
-      // The prebuilt configs default lower; the compiled prompts need 8k.
-      { context_window_size: 8192 },
+      // The prebuilt configs default lower. Sized per model, with headroom
+      // over the compiler's estimate (chars/4 undercounts real Llama tokens).
+      { context_window_size: webllmWindow(model) },
     ),
   );
   try {
@@ -131,6 +135,14 @@ export function preloadWebllm(): Promise<unknown> {
 }
 
 // chatCompletion-compatible bridge, registered with the shared provider layer.
+function translateWebllmError(error: unknown): Error {
+  const message = error instanceof Error ? error.message : String(error);
+  if (/context/i.test(message) && /window|size|exceed/i.test(message)) {
+    return new Error("The prompt outgrew the in-page model's context window — reload the page so the model reloads with a fresh window, or switch to the Ollama / API-key engine.");
+  }
+  return error instanceof Error ? error : new Error(message);
+}
+
 async function webllmChat({ provider, system, messages, temperature, maxTokens, stream, onDelta, responseFormat, signal }: any): Promise<string> {
   const engine = await getEngine(provider.model);
   const request: any = {
@@ -140,11 +152,17 @@ async function webllmChat({ provider, system, messages, temperature, maxTokens, 
     stream: Boolean(stream),
   };
   if (responseFormat?.type === "json_object") request.response_format = { type: "json_object" };
-  if (!stream) {
-    const reply = await engine.chat.completions.create(request);
-    return (reply.choices?.[0]?.message?.content || "").trim();
+  try {
+    if (!stream) {
+      const reply = await engine.chat.completions.create(request);
+      return (reply.choices?.[0]?.message?.content || "").trim();
+    }
+  } catch (error) {
+    throw translateWebllmError(error);
   }
-  const chunks = await engine.chat.completions.create(request);
+  const chunks = await engine.chat.completions.create(request).catch((error: unknown) => {
+    throw translateWebllmError(error);
+  });
   let full = "";
   for await (const chunk of chunks) {
     if (signal?.aborted) {

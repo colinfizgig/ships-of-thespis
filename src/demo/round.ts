@@ -72,6 +72,10 @@ export async function runDemoRound(body: any, emit: (payload: any) => void, sign
   // anyway) and honor the fast speaker-only pipeline when chosen.
   const webllm = provider.kind === "webllm";
   const maxTokens = webllm ? 450 : 700;
+  // estimateTokens (chars/4) undercounts the real Llama tokenizer by up to a
+  // quarter; budget the compile against a shrunk window so the true prompt
+  // never overruns the engine's KV cache.
+  const compileBudget = webllm ? Math.floor(provider.contextTokens * 0.72) : provider.contextTokens;
   const fast = webllm && demoSettings().pipeline === "fast";
 
   const encounterMode = scenario.encounterMode === "scene" ? "scene" : "testimony";
@@ -238,7 +242,7 @@ export async function runDemoRound(body: any, emit: (payload: any) => void, sign
         sceneNote,
         openingBeat: figure.id === figureId ? openingBeat : "",
         recentMessages: roundMessages,
-        contextTokens: provider.contextTokens,
+        contextTokens: compileBudget,
         maxTokens,
         encounterMode,
         sceneLedger,
@@ -249,14 +253,14 @@ export async function runDemoRound(body: any, emit: (payload: any) => void, sign
         recalled: [],
         briefText: briefLayer,
       });
-      if (meta.tokens + maxTokens + SAFETY_MARGIN_TOKENS > provider.contextTokens) {
+      if (meta.tokens + maxTokens + SAFETY_MARGIN_TOKENS > compileBudget) {
         emit({ type: "error", speaker: figure.id, error: `${displayName(figure)} needs a larger context window than the demo engine offers.` });
         return null;
       }
       const view = roundMessages.length
         ? messagesFor({ selfId: figure.id, messages: roundMessages, nameOf, visitorName })
         : [{ role: "user", content: 'Begin the encounter now. (Speak as yourself, in the first person — never as "he" or "she".)' }];
-      const chatMessages = windowMessages(view, meta.tokens, maxTokens, provider.contextTokens);
+      const chatMessages = windowMessages(view, meta.tokens, maxTokens, compileBudget);
       if (chatMessages[chatMessages.length - 1]?.role === "assistant") {
         chatMessages.push({ role: "user", content: "(Scene: a beat passes. Continue.)" });
       }
