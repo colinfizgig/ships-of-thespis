@@ -678,3 +678,158 @@ html[data-theme-inline] .theme-toggle.fixed {
 .notes-inline:hover {
   color: var(--curtain);
 }
+
+/* --- The demo bar (static GitHub Pages build only) --- */
+.demo-bar {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px 5vw 24px;
+  border-bottom: 1px solid rgba(210, 162, 74, 0.25);
+  color: #efe6d6;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.demo-bar-head h2 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--gilt-bright);
+}
+
+.demo-bar-head p {
+  margin: 0;
+  max-width: 760px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(239, 230, 214, 0.75);
+}
+
+.demo-bar-head a {
+  color: var(--gilt-bright);
+}
+
+.demo-engines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.demo-engines button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px 16px;
+  border: 1px solid rgba(210, 162, 74, 0.4);
+  border-radius: 10px;
+  background: transparent;
+  color: #efe6d6;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.demo-engines button small {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(239, 230, 214, 0.55);
+}
+
+.demo-engines button.active {
+  border-color: var(--gilt-bright);
+  background: rgba(210, 162, 74, 0.14);
+}
+
+.demo-engine-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  font-size: 13px;
+}
+
+.demo-engine-detail label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(239, 230, 214, 0.6);
+}
+
+.demo-engine-detail input,
+.demo-engine-detail select {
+  min-width: 220px;
+  padding: 7px 10px;
+  border: 1px solid rgba(210, 162, 74, 0.4);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #efe6d6;
+  font-size: 13px;
+}
+
+.demo-load {
+  padding: 9px 16px;
+  border: 1px solid var(--curtain);
+  border-radius: 999px;
+  background: var(--curtain);
+  color: #fbf3e2;
+  cursor: pointer;
+  font-size: 12.5px;
+}
+
+.demo-progress {
+  position: relative;
+  flex: 1 1 260px;
+  min-width: 220px;
+  height: 26px;
+  border: 1px solid rgba(210, 162, 74, 0.4);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.demo-progress span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: rgba(210, 162, 74, 0.35);
+  transition: width 0.3s ease;
+}
+
+.demo-progress em {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 11px;
+  font-style: normal;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo-note,
+.demo-ok,
+.demo-warn {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(239, 230, 214, 0.6);
+}
+
+.demo-ok {
+  color: #9fce9f;
+}
+
+.demo-warn {
+  color: #e2a48f;
+}
+
+.demo-note code {
+  color: var(--gilt-bright);
+}

@@ -22,6 +22,16 @@ The current prototype includes four encounters: Victor Frankenstein, the Creatur
 
 ![The Reality panel: inner life, patience, and reality variables](docs/screenshots/inner-life.png)
 
+## The browser demo
+
+A static demo runs on GitHub Pages — no install, no server: the library, testimony and living scenes, the director (notes, shapes, review-and-retake), inner life with patience, the stage narrator, scenarios, and reality variables for three of the company (Victor, Elias Thorne, Prince Hamlet). Everything runs in the visitor's browser; nothing they write leaves their machine. Three engines, chosen on the landing page:
+
+- **In this page (WebLLM)** — Llama 3.1 8B quantized over WebGPU (~4.6 GB, downloaded once and cached; needs desktop Chrome/Edge and a real GPU), or Llama 3.2 3B for lighter machines.
+- **Ollama on your machine** — the demo talks straight to `localhost:11434`, so any installed model plays. Start Ollama with `OLLAMA_ORIGINS` set to the demo's origin (or `*`) so it accepts the page.
+- **Your own key** — any OpenAI-compatible endpoint; the key lives in the browser's storage and is sent only to the endpoint you name.
+
+The demo is the real pipeline in reduced form: no retrieval, memory, growth, worlds-building, wizard, evaluation harness, or voice — those need the full local app. It builds with `npm run build:demo` (the server libs bundle into the page; `src/demo/` provides the fetch shim, engines, and the round) and deploys via `.github/workflows/demo.yml`.
+
 ## Quick start
 
 1. Install [Ollama](https://ollama.com) and pull a model. On a 16GB+ GPU:

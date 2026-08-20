@@ -1,5 +1,12 @@
 import { apiError, safetyIdentifier } from "./http.js";
 
+// Injected by the static demo build (src/demo) so cast/brief/json-repair can
+// call an in-browser model through the same chatCompletion signature.
+let browserChat = null;
+export function setBrowserChat(fn) {
+  browserChat = fn;
+}
+
 // Known local OpenAI-compatible servers, probed in preference order.
 const LOCAL_CANDIDATES = [
   { kind: "ollama", baseUrl: "http://localhost:11434/v1" },
@@ -243,6 +250,12 @@ export async function chatCompletion({
 }) {
   if (provider.kind === "ollama") {
     return ollamaChat({ provider, system, messages, temperature, maxTokens, stream, onDelta, responseFormat, presencePenalty, frequencyPenalty, signal });
+  }
+  // The browser demo registers an in-page engine (WebLLM) under this kind;
+  // the server never resolves a provider to it.
+  if (provider.kind === "webllm") {
+    if (!browserChat) throw apiError("The in-browser engine is not loaded yet", 503);
+    return browserChat({ provider, system, messages, temperature, maxTokens, stream, onDelta, responseFormat, signal });
   }
 
   const headers = { "Content-Type": "application/json" };

@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SandboxPanel } from "./components/SandboxPanel";
+import { DemoBar } from "./components/DemoBar";
 import { StatusBadge } from "./components/StatusBadge";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { figureFallbacks } from "./data/figures";
@@ -147,7 +148,7 @@ function App() {
           const liveIds = new Set(data.figures.map((figure) => figure.id));
           setFigures([
             ...data.figures,
-            ...figureFallbacks.filter((figure) => !liveIds.has(figure.id)),
+            ...(import.meta.env.VITE_DEMO === "1" ? [] : figureFallbacks.filter((figure) => !liveIds.has(figure.id))),
           ]);
         }
       })
@@ -444,7 +445,8 @@ function App() {
     setSandboxOpen(false);
   };
 
-  const voiceAvailable = providerStatus?.cloud?.available ?? true;
+  const demoMode = import.meta.env.VITE_DEMO === "1";
+  const voiceAvailable = !demoMode && (providerStatus?.cloud?.available ?? true);
 
   const contextWarning =
     selectedFigure?.minContextTokens &&
@@ -750,6 +752,7 @@ The character's folder is moved to data/trash (not erased), so it can be restore
       encounterMode: sandbox.encounterMode,
       onScanSources: () => setScanOpen(true),
       onEvaluate: () => setEvalOpen(true),
+      demoMode,
       onBeat: () => void passBeat(1),
       onLetThemTalk: () => void passBeat(3),
       speaking,
@@ -857,6 +860,7 @@ The character's folder is moved to data/trash (not erased), so it can be restore
       onNewCharacter={() => setWizardOpen(true)}
       onOpenWorlds={() => setWorldsOpen(true)}
       worldCount={worldCount}
+      demoMode={demoMode}
       providerStatus={providerStatus}
       onStatusChange={setProviderStatus}
       sessions={sessions}
@@ -929,6 +933,7 @@ function cardSpotlight(event: React.MouseEvent<HTMLElement>) {
 }
 
 function Library({
+  demoMode,
   figures,
   onChoose,
   onNewCharacter,
@@ -947,6 +952,7 @@ function Library({
   onNewCharacter: () => void;
   onOpenWorlds: () => void;
   worldCount: number;
+  demoMode?: boolean;
   providerStatus: ProviderStatus | null;
   onStatusChange: (status: ProviderStatus) => void;
   sessions: SessionSummary[];
@@ -968,6 +974,7 @@ function Library({
         </div>
       </header>
 
+      {demoMode && <DemoBar />}
       <section className="hero">
         <span className="hero-beam" aria-hidden="true" />
         <p className="eyebrow"><span>{APP_NAME}</span> · {HERO.source}</p>
@@ -1016,6 +1023,7 @@ function Library({
           >×</button>
           </div>
         ))}
+        {!demoMode && (
         <button className="figure-card new-character-card" onClick={onNewCharacter} onMouseMove={cardSpotlight}>
           <span className="card-index">+</span>
           <span className="card-status">Cast a new player</span>
@@ -1030,8 +1038,10 @@ function Library({
             <span className="card-arrow" aria-hidden="true">↗</span>
           </span>
         </button>
+        )}
       </section>
 
+      {!demoMode && (
       <section className="worlds-strip" aria-label="Worlds">
         <div>
           <h2>Worlds</h2>
@@ -1039,6 +1049,7 @@ function Library({
         </div>
         <button className="worlds-button" onClick={onOpenWorlds}>{worldCount ? `${worldCount} world${worldCount === 1 ? "" : "s"} · open` : "Build a world"} ↗</button>
       </section>
+      )}
 
       {sessions.length > 0 && (
         <section className="session-strip" aria-label="Recent sessions">
@@ -1115,6 +1126,7 @@ interface EncounterProps {
   /** A character is mid-line right now; the visitor may cut in. */
   speaking: boolean;
   onCutIn: () => void;
+  demoMode?: boolean;
   notesHidden: boolean;
   onToggleNotes: () => void;
 }
@@ -1157,6 +1169,7 @@ function Encounter(props: EncounterProps) {
     onLetThemTalk,
     speaking,
     onCutIn,
+    demoMode,
     notesHidden,
     onToggleNotes,
   } = props;
@@ -1215,6 +1228,7 @@ function Encounter(props: EncounterProps) {
             contextWarning={contextWarning}
             onScanSources={onScanSources}
             onEvaluate={onEvaluate}
+            demoMode={demoMode}
           />
         ) : (
           <>
@@ -1366,6 +1380,7 @@ function Encounter(props: EncounterProps) {
 }
 
 function Prelude({
+  demoMode,
   figure,
   onStart,
   voiceAvailable,
@@ -1385,6 +1400,7 @@ function Prelude({
   contextWarning: string | null;
   onScanSources: () => void;
   onEvaluate: () => void;
+  demoMode?: boolean;
 }) {
   return (
     <div className="prelude">
@@ -1420,16 +1436,22 @@ function Prelude({
         </button>
       )}
       {contextWarning && <p className="context-warning">{contextWarning}</p>}
-      <button className="prelude-scan" onClick={onScanSources}>
-        Ground {figure.shortName} in the text — scan a book for evidence
-      </button>
-      <button className="prelude-scan" onClick={onEvaluate}>
-        Evaluate {figure.shortName} — run the probes and score them
-      </button>
+      {!demoMode && (
+        <>
+          <button className="prelude-scan" onClick={onScanSources}>
+            Ground {figure.shortName} in the text — scan a book for evidence
+          </button>
+          <button className="prelude-scan" onClick={onEvaluate}>
+            Evaluate {figure.shortName} — run the probes and score them
+          </button>
+        </>
+      )}
       <p className="permission-note">
         {voiceAvailable
           ? "Voice mode will ask for microphone permission. You can switch modes at any time."
-          : "Voice becomes available when an OpenAI API key is configured."}
+          : demoMode
+            ? "This is the in-browser demo — voice, memory, growth, worlds, and the wizard live in the full local app."
+            : "Voice becomes available when an OpenAI API key is configured."}
       </p>
     </div>
   );

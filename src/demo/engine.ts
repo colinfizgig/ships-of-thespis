@@ -1,0 +1,161 @@
+// Demo engines: WebLLM in-page, local Ollama over CORS, or the visitor's own
+// OpenAI-compatible key. Settings persist in localStorage; the WebLLM engine
+// is a lazy singleton whose download progress is broadcast to the UI.
+import { setBrowserChat } from "../../server/lib/providers.js";
+
+export type DemoEngine = "webllm" | "ollama" | "openai";
+
+export interface DemoSettings {
+  engine: DemoEngine;
+  webllmModel: string;
+  ollama: { baseUrl: string; model: string; contextTokens: number };
+  openai: { baseUrl: string; apiKey: string; model: string; contextTokens: number };
+}
+
+export const WEBLLM_MODELS = [
+  { id: "Llama-3.1-8B-Instruct-q4f16_1-MLC", label: "Llama 3.1 8B (quantized, ~4.6 GB download — needs a real GPU)" },
+  { id: "Llama-3.2-3B-Instruct-q4f16_1-MLC", label: "Llama 3.2 3B (~1.8 GB — lighter machines)" },
+];
+
+const KEY = "thespis-demo-settings";
+
+export function demoSettings(): DemoSettings {
+  const defaults: DemoSettings = {
+    engine: "webllm",
+    webllmModel: WEBLLM_MODELS[0].id,
+    ollama: { baseUrl: "http://localhost:11434", model: "", contextTokens: 16384 },
+    openai: { baseUrl: "https://api.openai.com/v1", apiKey: "", model: "gpt-4o-mini", contextTokens: 100000 },
+  };
+  try {
+    const raw = window.localStorage.getItem(KEY);
+    if (!raw) return defaults;
+    const stored = JSON.parse(raw);
+    return {
+      ...defaults,
+      ...stored,
+      ollama: { ...defaults.ollama, ...(stored.ollama || {}) },
+      openai: { ...defaults.openai, ...(stored.openai || {}) },
+    };
+  } catch {
+    return defaults;
+  }
+}
+
+export function saveDemoSettings(next: DemoSettings) {
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {
+    // private mode
+  }
+  window.dispatchEvent(new CustomEvent("thespis-demo-settings"));
+}
+
+// The provider object handed to the shared chatCompletion().
+export function demoProvider() {
+  const s = demoSettings();
+  if (s.engine === "ollama") {
+    return { kind: "ollama", baseUrl: s.ollama.baseUrl.replace(/\/$/, "") + "/v1", model: s.ollama.model, contextTokens: s.ollama.contextTokens, keepAlive: "30m" };
+  }
+  if (s.engine === "openai") {
+    return { kind: "custom", baseUrl: s.openai.baseUrl.replace(/\/$/, ""), apiKey: s.openai.apiKey, model: s.openai.model, contextTokens: s.openai.contextTokens, supportsJsonMode: true };
+  }
+  return { kind: "webllm", model: s.webllmModel, contextTokens: 4096 };
+}
+
+// ---------------------------------------------------------------------------
+// WebLLM singleton
+// ---------------------------------------------------------------------------
+
+export interface WebllmStatus {
+  state: "idle" | "loading" | "ready" | "error" | "unsupported";
+  model: string | null;
+  progress: number;
+  text: string;
+}
+
+let status: WebllmStatus = { state: "idle", model: null, progress: 0, text: "" };
+let enginePromise: Promise<any> | null = null;
+let engineModel: string | null = null;
+
+export function webllmStatus(): WebllmStatus {
+  return status;
+}
+
+function setStatus(next: Partial<WebllmStatus>) {
+  status = { ...status, ...next };
+  window.dispatchEvent(new CustomEvent("thespis-webllm-status"));
+}
+
+export function webgpuAvailable(): boolean {
+  return typeof navigator !== "undefined" && "gpu" in navigator;
+}
+
+async function getEngine(model: string) {
+  if (!webgpuAvailable()) {
+    setStatus({ state: "unsupported", text: "This browser has no WebGPU — use desktop Chrome or Edge, or pick the Ollama / API-key engine." });
+    throw new Error("WebGPU is not available in this browser");
+  }
+  if (enginePromise && engineModel === model) return enginePromise;
+  engineModel = model;
+  setStatus({ state: "loading", model, progress: 0, text: "Preparing the model…" });
+  enginePromise = import("@mlc-ai/web-llm").then((webllm) =>
+    webllm.CreateMLCEngine(model, {
+      initProgressCallback: (report: { progress: number; text: string }) => {
+        setStatus({ state: "loading", progress: report.progress, text: report.text });
+      },
+    }),
+  );
+  try {
+    const engine = await enginePromise;
+    setStatus({ state: "ready", progress: 1, text: "Ready" });
+    return engine;
+  } catch (error) {
+    enginePromise = null;
+    engineModel = null;
+    setStatus({ state: "error", text: error instanceof Error ? error.message : "The model failed to load" });
+    throw error;
+  }
+}
+
+/** Load (or switch) the WebLLM model ahead of the first line. */
+export function preloadWebllm(): Promise<unknown> {
+  return getEngine(demoSettings().webllmModel);
+}
+
+// chatCompletion-compatible bridge, registered with the shared provider layer.
+async function webllmChat({ provider, system, messages, temperature, maxTokens, stream, onDelta, responseFormat, signal }: any): Promise<string> {
+  const engine = await getEngine(provider.model);
+  const request: any = {
+    messages: [{ role: "system", content: system }, ...messages],
+    temperature,
+    max_tokens: maxTokens,
+    stream: Boolean(stream),
+  };
+  if (responseFormat?.type === "json_object") request.response_format = { type: "json_object" };
+  if (!stream) {
+    const reply = await engine.chat.completions.create(request);
+    return (reply.choices?.[0]?.message?.content || "").trim();
+  }
+  const chunks = await engine.chat.completions.create(request);
+  let full = "";
+  for await (const chunk of chunks) {
+    if (signal?.aborted) {
+      try {
+        await engine.interruptGenerate();
+      } catch {
+        // best effort
+      }
+      const abort = new Error("aborted");
+      abort.name = "AbortError";
+      throw abort;
+    }
+    const delta = chunk.choices?.[0]?.delta?.content;
+    if (delta) {
+      full += delta;
+      onDelta?.(delta);
+    }
+  }
+  return full.trim();
+}
+
+setBrowserChat(webllmChat);
