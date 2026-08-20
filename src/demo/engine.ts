@@ -151,7 +151,15 @@ async function webllmChat({ provider, system, messages, temperature, maxTokens, 
     max_tokens: maxTokens,
     stream: Boolean(stream),
   };
-  if (responseFormat?.type === "json_object") request.response_format = { type: "json_object" };
+  // WebLLM's grammar compiler wants a schema string and crashes on a bare
+  // json_object request; skip grammar mode and steer + repair instead (the
+  // shared parseWithRepair path already handles providers without JSON mode).
+  if (responseFormat?.type === "json_object") {
+    const last = request.messages[request.messages.length - 1];
+    if (last?.role === "user") last.content += "
+
+Return ONLY the JSON object — no prose, no code fences.";
+  }
   try {
     if (!stream) {
       const reply = await engine.chat.completions.create(request);
