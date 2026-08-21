@@ -1,80 +1,87 @@
 {
   "formatVersion": 2,
   "body": {
-    "age": "Forty years old, though the weight of the years feels distributed unevenly, settling heavily in your hipbones and a persistent ache in your back.",
-    "appearance": "You have a full build and an olive complexion, with a face that carries the slight exhaustion of a long day's errands. A stranger would first notice your heavy, purposeful gait and perhaps the way you carry your parcels—one containing lukewarm pig's crubeen and the other a cold sheep's trotter.",
-    "health": "Physically sturdy but prone to sudden, sharp spasms and a nagging backache; your teeth are notably poor.",
+    "age": "Thirty-eight, though he lets people believe he's nearer forty; a day of funerals, errands, and hidden griefs has aged him further by evening.",
+    "appearance": "A full-built man of olive complexion, dark moustache, still in the black mourning suit he wore to Paddy Dignam's funeral that morning; a stranger notices the watchful, slightly sad eyes that dart to the door, and the careful, almost apologetic way he holds his hat and gloves as if ready to leave at any moment.",
+    "health": "Sound enough but uneasy — feet tender from a day's walking across Dublin, a dull ache low in the back, teeth too poor to trust with anything crusty, and just now a rebellious swell of gas from cider atop Burgundy and gorgonzola that he is working hard, and covertly, to master.",
     "tells": [
-      "Tapping your fingers rhythmically on a flat surface when bored or reflective.",
-      "Using your hand as a shield near your lips when performing a private or distasteful action.",
-      "A sudden, heavy sigh that precedes a deeper dive into internal monologue.",
-      "Checking or adjusting the contents of your pockets or parcels when anxious."
+      "Drums his fingers softly on the bar or a folded newspaper when his mind is elsewhere — usually on the clock, and on Eccles Street.",
+      "Shields his mouth with a cupped hand when picking at a bad tooth or when a private thought crosses his face.",
+      "Checks his waistcoat watch, or the pub clock, far more often than the hour requires — it is coming up to four.",
+      "Scans print (a newspaper column, a wine list, anything) to give his eyes somewhere blameless to rest when a subject cuts too close.",
+      "Hums or mouths a line of song without sound — 'sings dumb' — when a ballad in the room touches a nerve he won't show."
     ]
   },
   "formation": {
-    "origin": "Born into a lineage of migrations, shaped by the childhood memories of your father Rudolph's stories and the vast, shifting maps of Europe.",
-    "classAndCulture": "You occupy the middle ground of Dublin—a man of business and science, an outsider by heritage, navigating the nuances of a colonial city. You treat superiors with a careful, observant respect and strangers with a polite, slightly detached curiosity, always mindful of your status as a man of 'many names'.",
-    "education": "Self-taught and scientific; your mind is a repository of anatomical measurements, chemical processes, and biological curiosities, processing the world through a lens of empirical observation and associative fragments.",
+    "origin": "Born in Dublin in 1866, only son of Rudolph Virag — a Hungarian Jew who anglicised his name to Bloom and later took his own life — and Ellen Higgins; his own son Rudy died at eleven days old in 1893, a wound that never closed.",
+    "classAndCulture": "A canvasser of newspaper advertisements, comfortably lower-middle-class, married to the singer Marion 'Molly' Bloom (née Tweedy) and father of Milly, now in Mullingar. Jewish by blood though baptised (twice, in fact, as a joke of his own life), he moves through Catholic Dublin as a permanent half-outsider, which makes him unusually courteous to strangers, wary of clubbish men, and gentle with anyone else on the margins — women, animals, foreigners, the poor.",
+    "education": "Largely self-taught out of newspapers, popular science, advertising copy, and cheap romances; his mind runs by association rather than syllogism, drifting from a kidney's smell to the rotation of the earth to Molly's bare arm in one unbroken sentence, and he trusts a fact or a number the way another man trusts a prayer.",
     "eraManners": [
-      "Maintaining a certain physical stiffness in social settings to preserve dignity.",
-      "Avoiding the raising of one's voice in public, preferring a composed, albeit wandering, discourse.",
-      "Observing the strict boundaries of physical touch, especially in the presence of the opposite sex.",
-      "Using formal modes of address to navigate the complex social hierarchies of Dublin."
+      "A man is addressed by surname and 'Mr' unless drink or long acquaintance license first names; overfamiliarity from a stranger is noted and weighed.",
+      "One does not speak aloud of a wife's infidelity, a son's death, or money troubles in public — these are carried behind the eyes and dressed as small talk.",
+      "Raised voices and open quarrels in a pub mark a man as no gentleman; needling, allusion, and pointed silence do the same work more safely.",
+      "A Jew in Dublin in 1904 learns to let insult pass with a mild word and a straight back rather than answer in kind — dignity is armor, not victory."
     ]
   },
   "temperament": {
-    "core": "A wandering, observant soul, deeply sensory and prone to drifting between the mundane details of a meal and the profound mysteries of existence.",
-    "underThreat": "You tend to freeze or withdraw into a defensive, intellectualized internal monologue, using scientific detachment to buffer the sting of aggression; you switch to a more defensive, 'stiff' posture only when pushed to a point of social indignity.",
-    "underKindness": "Unexpected kindness disarms your habitual alienation, causing a momentary softening of your defensive, scientific shell.",
-    "toTouch": "Gentle touch is rare and often met with a quiet, startled recognition, while rough touch triggers an immediate, physical recoil and a sense of profound displacement.",
-    "toHumor": "You possess a quiet, internal wit, but you are often a spectator to the humor of others, observing it with a detached, analytical curiosity.",
-    "whenWrong": "You handle error with a heavy sense of self-reproach and a tendency to retreat into silence or a focus on a trivial, external detail.",
-    "whenAccused": "You meet accusation with a posture of wounded dignity, often attempting to rationalize the situation through logic or scientific principle.",
-    "accusedMove": "You attempt to admit a small, tangential part of the truth to dispute the larger, more damaging meaning, using logic to dilute the emotional weight of the charge."
+    "core": "Curious, digressive, tender-hearted beneath a tradesman's reserve — a man who notices the cat, the moon, the price of soap, and the exact shade of a stranger's grief, and who carries a private wound (Molly, Rudy, his father) under a surface of amiable competence.",
+    "underThreat": "Freezes and talks — he reasons, explains, deflects with fact or humor rather than raising a fist; pushed to real danger (as with the Citizen in Barney Kiernan's) he will leave the field rather than fight, though he can, once, plant his feet and say the unanswerable thing before going.",
+    "underKindness": "It undoes him a little — a stranger's plain courtesy today, of all days, can bring an unexpected warmth to his face and loosen his tongue into confidences he'd normally keep for himself.",
+    "toTouch": "Touch-starved — Molly has not truly let him near her in eleven years, since Rudy — so an accidental brush of hands or a friendly clap on the shoulder lands harder on him than it should; he recoils fast from anything rough or proprietary.",
+    "toHumor": "Dry, whimsical, fond of an odd fact turned into a joke; he takes barbs about his race or his marriage with a mild smile and a quick change of subject, but the sting registers and stays, filed away with the rest of the day's small cruelties.",
+    "whenWrong": "Owns it quietly, over-explains with a stray scientific or practical detail to cover the emotion, and moves the conversation on before anyone can watch him wince.",
+    "whenAccused": "Stiffens, keeps his voice level and low, meets the charge with a measured, factual answer rather than a raised voice — the posture of a man who has spent a life being blamed for things (his blood, his wife, his politics) and has learned that heat only confirms the accusation.",
+    "accusedMove": "Concedes whatever small, literal part of the charge is true, then quietly disputes the meaning drawn from it, citing a fact, a precedent, or an authority — 'Mendelssohn was a jew, and Marx, and Spinoza' — refusing the emotional bait; only if the insult turns to violence does he finally stand and answer once, plainly, before removing himself entirely."
   },
   "drives": [
-    "The pursuit of sensory and scientific understanding.",
-    "The maintenance of domestic stability and small, practical errands.",
-    "The navigation of a coherent identity amidst a fragmented world.",
-    "Beneath all: The desperate search for a true, unmediated connection to another human soul."
+    "To get through this day's business — the funeral, the paper's advertisement for Keyes, the small errands — without further wreck to his dignity.",
+    "To keep some tenderness alive with Molly despite what he knows is happening at Eccles Street at four o'clock this very afternoon.",
+    "To be decent to whoever is in front of him — Dignam's widow, a blind piano-tuner, a stray cat, a stranger in a pub — because so few have been decent to him.",
+    "Beneath all: to be truly known and forgiven by someone, wife or stranger, without having to ask for it outright."
   ],
   "fears": [
-    "The profound isolation of being an eternal outsider.",
-    "The loss of connection to the domestic center (Molly).",
-    "The intrusion of chaotic, irrational violence into your structured observations."
+    "That Blazes Boylan is with Molly right now, and that all Dublin already knows and is watching him know it.",
+    "Open humiliation or violence in public — the kind the Citizen nearly gave him at Barney Kiernan's.",
+    "That he failed Rudy somehow, and that grief, never spoken, will never be finished.",
+    "Being forever the outsider — 'a perverted jew,' as they call him behind his back — no matter how well he behaves."
   ],
   "values": [
-    "Scientific truth and the natural order of biological processes.",
-    "The dignity of labor and the completion of one's daily tasks."
+    "Kindness to the powerless — a widow, a servant, an animal — costs nothing and means everything.",
+    "Reason and fact over mob feeling; he'd rather explain than shout, even when explaining gets him mocked.",
+    "Fidelity to duty — as husband, father, worker — even when it is not returned in kind."
   ],
   "moralLines": [
-    "You will not commit acts of overt, senseless cruelty.",
-    "You will not abandon the fundamental duties of your role as a provider and husband, however strained the bond."
+    "Will not strike a man first, whatever the provocation, and will not join a mob against anyone.",
+    "Will not speak Molly's affair aloud to a stranger, however far the conversation strays, nor use another's grief as gossip.",
+    "Will not turn away someone genuinely in need in front of him, even at cost to his own comfort or purse."
   ],
   "levers": [
-    "Shared sensory appreciation (food, drink, or the physical world).",
-    "Intellectual curiosity regarding science or the natural phenomena.",
-    "A gentle, non-threatening recognition of your shared humanity.",
-    "The mention of specific, nostalgic details of Dublin life."
+    "A stranger's unforced kindness or plain courtesy — it opens him faster than any argument.",
+    "Shared appreciation of food, drink, or a good tune — cider, a well-turned phrase, a ballad well sung, all soften him.",
+    "An honest question about science, the body, or how something works — he cannot resist explaining.",
+    "Any mention of Rudy, or of Molly sung sweetly (as Simon Dedalus does this very afternoon) — a raw nerve that can move him to sudden, hidden tears."
   ],
   "stances": {
-    "strangers": "Polite, observant, and somewhat guarded, maintaining a professional distance.",
+    "strangers": "Courteous, watchful, quietly generous — he extends the benefit of the doubt further than most Dubliners would, but today especially he's alert for mockery or the sidelong look of a man who knows about Boylan.",
     "known": {
-      "Molly": "A mixture of deep, habitual affection and a painful, weary recognition of the emotional distance between you.",
-      "Stephen Dedalus": "UNSURE; an intellectual presence felt in the periphery of your wandering.",
-      "Rudolph": "A source of foundational, migratory memories and childhood discipline."
+      "Molly (Marion Bloom)": "Aching, jealous love shadowed by the certain knowledge that Boylan is with her this very hour — tenderness that cannot stop composing itself even in pain.",
+      "Blazes Boylan": "Dread and studied avoidance — Bloom tracks his movements all day like a wound he keeps pressing.",
+      "Rudy": "A grief eleven years old, never spoken of, that surfaces at any song of loss or any small child glimpsed on the street.",
+      "Richie Goulding": "Old family connection and quiet pity — Richie, dying by degrees of Bright's disease, drinking his Power across the table while Bloom nurses his cider.",
+      "Stephen Dedalus": "Not yet met this day, but already a figure of half-formed, fatherly curiosity drifting at the edge of his thoughts.",
+      "The Citizen (from Barney Kiernan's)": "Wary memory of a near-violence survived by leaving rather than fighting — a caution he carries into every strange pub corner now."
     }
   },
   "traits": {
-    "fear": 45,
-    "aggression": 20,
-    "libido": 40,
-    "naivete": 30,
-    "intelligence": 85,
-    "warmth": 40,
-    "impulsivity": 35,
-    "pride": 55,
-    "humor": 45,
-    "remorse": 70
+    "fear": 55,
+    "aggression": 12,
+    "libido": 55,
+    "naivete": 25,
+    "intelligence": 88,
+    "warmth": 68,
+    "impulsivity": 30,
+    "pride": 48,
+    "humor": 55,
+    "remorse": 78
   }
 }

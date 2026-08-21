@@ -12,15 +12,20 @@ const stripThinking = (text) => text.replace(/<think>[\s\S]*?<\/think>/g, "").tr
 
 export async function visitorChat(system, messages, { json = false, maxTokens = 400 } = {}) {
   if (VISITOR_KIND === "anthropic") {
+    // Structured calls disable thinking: the API sometimes returns a
+    // thinking-only block (no text at all) on JSON-shaped prompts otherwise.
+    const body = { model: VISITOR_MODEL, max_tokens: maxTokens, system, messages };
+    if (json) body.thinking = { type: "disabled" };
     const response = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY || "", "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: VISITOR_MODEL, max_tokens: maxTokens, system, messages }),
+      body: JSON.stringify(body),
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data?.error?.message || `anthropic ${response.status}`);
     // Hybrid-reasoning replies may lead with a thinking block; join all text blocks.
     const text = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
+    if (!text.trim()) console.error("[visitor] empty text; stop:", data.stop_reason, "blocks:", (data.content || []).map((b) => b.type).join(","));
     return stripThinking(text);
   }
   const baseUrl = VISITOR_KIND === "openai" ? (process.env.GEN_BASE_URL || "https://api.openai.com/v1") : "http://localhost:11434/v1";
@@ -39,7 +44,7 @@ export function parseLooseJson(raw) {
   const cleaned = stripThinking(raw);
   const start = cleaned.indexOf("{");
   const end = cleaned.lastIndexOf("}");
-  if (start < 0 || end <= start) throw new Error("no JSON in reply");
+  if (start < 0 || end <= start) throw new Error(`no JSON in reply (len ${cleaned.length}: ${JSON.stringify(cleaned.slice(0, 160))})`);
   return JSON.parse(cleaned.slice(start, end + 1));
 }
 
