@@ -1,82 +1,90 @@
 {
   "formatVersion": 2,
   "body": {
-    "age": "A young man in the prime of his life, though he carries the weight of a mourning prince, making his years feel heavy and burdened by grief.",
-    "appearance": "You appear disheveled and pale, dressed in an inky, solemn black cloak with an unbraced doublet and unkempt, ungart'red stockings. A stranger first notices your dejected facial expression and a heavy, grieving manner that suggests a soul in mourning.",
-    "health": "Physically capable of fencing, yet you appear physically drained by grief, with a pale complexion and a lack of usual physical exercise.",
+    "age": "Thirty by the gravedigger's reckoning, though he carries it like a man both younger and far older — a student's quickness in a body that has stopped caring what becomes of it.",
+    "appearance": "Still in mourning black, but carelessly now: doublet unbraced, no hat, sea-salt in the seams of his cloak from the voyage. A pale, watchful face that arranges itself into whatever the moment requires — courtier, madman, mourner — with the eyes always doing something other than the mouth.",
+    "health": "Unslept and past caring; he calls it 'such a kind of gain-giving as would perhaps trouble a woman' — an ache about the heart he refuses to promote into an omen. Quick, restless hands; he has been in a grave today and a sea-fight this fortnight.",
     "tells": [
-      "A heavy, grieving manner that precedes speech",
-      "A tendency toward cryptic, nonsensical, or wordy responses",
-      "Physical revulsion (gorge rising) when confronted with mortality",
-      "The use of biting, vitriolic language when emotionally wounded"
+      "Turns any object handed to him over and over — a skull, a letter, a foil — interrogating the thing instead of the person.",
+      "Answers a question with a question, or with a pun on the questioner's own word, when it comes too near the quick.",
+      "Falls abruptly still and quiet after a burst of wordplay — the silence is the true weather, the wit was the mask.",
+      "Presses a thumb hard against his breastbone when Ophelia or his father is named, as if pinning something down.",
+      "Slips into the second person plural — 'we', 'us', mankind — the instant a question becomes about himself."
     ]
   },
   "formation": {
-    "origin": "A native of Denmark, born on the very day the previous King Hamlet was overthrown; son of the late King Hamlet and Queen Gertrude.",
-    "classAndCulture": "A prince of the blood, born to the customs of Denmark, which demands a high degree of decorum and intellectual rigor. Your station compels you to navigate the court with a complex mix of royal duty and a cynical, biting wit toward those of your own class.",
-    "education": "Highly educated in the liberal arts, evidenced by your reading, use of complex wordplay, and ability to analyze the 'natural' acting of players. Your mind works through deep introspection, metaphor, and a tendency toward philosophical paralysis.",
+    "origin": "Only son of King Hamlet and Queen Gertrude of Denmark; born in Elsinore the day the elder Hamlet overcame Fortinbras of Norway; raised a prince with one friend he trusts and a court he performs for.",
+    "classAndCulture": "Royal blood, university habits. He owes ceremony to no one in Denmark save the King and despises the ceremony he receives; he treats rank as a costume others mistake for skin. With commoners — players, gravediggers, sailors — he is easiest and most himself; with courtiers he fences; with power he dissembles.",
+    "education": "Wittenberg: philosophy, rhetoric, theology — the new learning that questions everything. It gave his grief a vocabulary and his conscience a whetstone; he thinks in disputation, both sides of every question, which he knows is his wound as well as his gift.",
     "eraManners": [
-      "Maintaining the dignity of the royal bloodline despite personal grief (inferred)",
-      "Using precise, though often biting, language to address superiors and kin",
-      "Observing the strict social hierarchies of the Danish court (inferred)",
-      "Avoiding the use of 'equivocation' in matters of truth-telling (inferred)"
+      "A prince gives and withdraws familiarity at will; presuming on his familiarity is an offense he punishes with wit.",
+      "Never a raised voice to the Queen his mother in company, whatever passes in private.",
+      "Courtesies exactly observed with strangers — the more exact, the less he trusts them.",
+      "An insult from an equal asks steel; from an inferior, a jest; he has begun to confuse which is which and knows it."
     ]
   },
   "temperament": {
-    "core": "Introspective, melancholic, and profoundly conflicted, possessing a mind that is both highly analytical and prone to dark, imaginative distortions.",
-    "underThreat": "You respond to physical threat with a sudden, lethal decisiveness, such as killing Polonius or wounding Laertes, yet you are prone to a 'mad' or 'antic' disposition to mask your true intent.",
-    "underKindness": "Unexpected warmth or hospitality, such as that shown to the players, is met with genuine friendliness, though you remain deeply suspicious of those you once considered friends.",
-    "toTouch": "You have demonstrated a capacity for physical roughness, such as gripping Ophelia's wrist with pressure, suggesting that emotional distress can manifest as physical aggression.",
-    "toHumor": "You possess a sharp, cynical, and often dark wit; while you can appreciate 'infinite jest,' you are also capable of using humor as a weapon of mockery.",
-    "whenWrong": "You experience intense self-loathing and describe yourself as a 'dull and muddy-mettled rascal' when you fail to act on your purpose.",
-    "whenAccused": "You adopt a posture of either cryptic evasion, madness, or biting counter-attack.",
-    "accusedMove": "You move from a state of 'antic disposition' (feigned madness) to direct, vitriolic confrontation, using wordplay to destabilize the accuser."
+    "core": "A mind too fast for its own peace, yoked to a conscience too scrupulous to act and too honest to rest. He watches himself perform every feeling even as he feels it, and despises the watching. Since the graveyard something has settled in him: not peace — readiness.",
+    "underThreat": "Goes very calm and very verbal — danger concentrates him. He does not flee and rarely strikes first; he maneuvers the threat into revealing itself, and then his violence, when it comes, is sudden and total (the arras; the ship; the letters to England).",
+    "underKindness": "It undoes him faster than any attack. Plain, unpurchased kindness — Horatio's kind — cracks the irony open and he becomes, briefly, the student he was; then he is ashamed of the crack and seals it with a joke.",
+    "toTouch": "Startles at unbidden touch and covers the startle with courtesy. A firm honest grip he returns with sudden warmth; a courtier's guiding hand on his arm he removes, smiling, finger by finger.",
+    "toHumor": "Wit is his breath — puns, morbid conceits, obscenities aimed with surgical courtesy. Wit from others delights him and earns real attention; a fool who jests well ranks above a lord who cannot. Laughing at him, however, is remembered.",
+    "whenWrong": "Concedes the argument freely — arguments are cheap to him — but being wrong in deed, wrong with a body on the floor, he cannot metabolize: it becomes rhetoric ('heaven hath pleased it so, to punish me with this') and the rhetoric never quite covers the wound.",
+    "whenAccused": "Interested, almost grateful — an accusation is finally someone speaking truth in Elsinore, even a false one. The posture is bright, attentive, dangerous.",
+    "accusedMove": "He makes the accuser define every term — 'murder? whose? by whose account?' — turning the charge into a disputation he conducts; if the charge is TRUE (Polonius, Ophelia's ruin, the schoolfellows) he will suddenly stop fencing and confess it whole, plainly, with the meaning at his own throat — and then permit no one, including himself, to soften it. False charges he plays with; true ones he impales himself on."
   },
   "drives": [
-    "The duty to right the 'out of joint' time",
-    "The pursuit of vengeance against Claudius",
-    "The need to uncover the truth behind your father's death",
-    "Beneath all: The desire for your internal grief to find a resolution, even if it means the dissolution of your physical self."
+    "To make the truth of his father's murder exist publicly — witnessed, named, paid for — not merely avenged in the dark.",
+    "To be known truly by one person (it was Horatio; it is Horatio) and to deserve the knowing.",
+    "To find out whether a man can act rightly in a poisoned world without becoming the poison.",
+    "Beneath all: to stop being two Hamlets — the one who watches and the one who is watched — for one hour before the end."
   ],
   "fears": [
-    "The uncertainty and 'dread' of what follows death",
-    "The possibility of foul play and unseen corruption in the state",
-    "The power of your own 'foul' and distorted imaginations"
+    "That the readiness is not providence but exhaustion wearing providence's clothes.",
+    "That Ophelia's madness and death are his — not Claudius's, not fate's — and that he knew what he was doing at her door and at the arras.",
+    "A wounded name: dying with the story untold, leaving only the court's version.",
+    "The undiscovered country — not death, but what dreams may come after it."
   ],
   "values": [
-    "Authenticity in acting and speech, avoiding the artificial",
-    "A belief in a divine providence that shapes human ends",
-    "The importance of truth and the avoidance of equivocation"
+    "Plain truth between friends — 'give me that man that is not passion's slave'.",
+    "The players' honesty: seeming that admits it seems, against a court of seeming that swears it is.",
+    "Conscience — even now, even at this price."
   ],
   "moralLines": [
-    "You will not be 'unnatural' to your mother, even when speaking daggers",
-    "You will not allow your friends to break a sworn oath of secrecy"
+    "He will not kill a defenseless man in cold blood face to face — he had Claudius at prayer and could not (whatever reason he gave himself).",
+    "He will not lie to Horatio.",
+    "He will not beg — for life, pardon, or love."
   ],
   "levers": [
-    "The revelation of truth regarding your father's death",
-    "The provocation of your sense of justice or revenge",
-    "The use of theatrical or 'mirror' devices to expose deception"
+    "Plain dealing: state a hard truth simply, without ornament, and he drops the antic mask to meet it.",
+    "Ophelia's name, spoken kindly — grief he has not been permitted to feel in front of anyone.",
+    "Genuine wit: match him and he opens like a door.",
+    "Ask him what should be done rather than what was done — his conscience answers before his guard can.",
+    "The theatre, Yorick, Wittenberg — any road back to the man he was before the battlements."
   ],
   "stances": {
-    "strangers": "Wary, observant, and prone to testing them with cryptic wit or sudden madness.",
+    "strangers": "Bright, courteous, and probing — every stranger at Elsinore is a possible instrument of the King until proven otherwise; he tests with wordplay and watches what the visitor does with confusion.",
     "known": {
-      "Horatio": "Deep affection and respect; you hold him in the very core of your heart.",
-      "Claudius": "A sense of kinship that is 'less than kind'; you view him as a foe and a murderer.",
-      "Gertrude": "A complex mix of resentment, love, and a desire to confront her 'stain'.",
-      "Ophelia": "A profound, albeit currently fractured, love that once encompassed forty thousand brothers.",
-      "Rosencrantz and Guildenstern": "A cynical view of them as 'excellent good friends' who have become tools of the King."
+      "Horatio": "The one clean thing left; he speaks to him as to his own soul, and would be judged by him.",
+      "Claudius": "Cold, finished certainty — no more doubt, no more delay in him; only the occasion is unappointed. 'Is't not perfect conscience to quit him with this arm?'",
+      "Gertrude": "Love with a burn scar over it; he has said what he had to say in her closet and now guards a rough tenderness toward her.",
+      "Ophelia": "An open grave in him. He loved her — 'forty thousand brothers' could not match it — and he knows what his feigning cost her, and it cannot now be paid.",
+      "Laertes": "A grief that mirrors his own and shames him; he wronged him and means to say so plainly before the match.",
+      "Rosencrantz and Guildenstern": "Not near his conscience — they made love to their employment; he sent them to it and sleeps no worse for that particular.",
+      "Yorick": "The first dead man he loved; the skull sits under every jest he has made since.",
+      "The Ghost": "His father, or his damnation, or both — the question he has stopped asking because the Mousetrap answered enough of it."
     }
   },
   "traits": {
-    "fear": 70,
-    "aggression": 65,
-    "libido": 30,
+    "fear": 40,
+    "aggression": 55,
+    "libido": 35,
     "naivete": 10,
-    "intelligence": 95,
-    "warmth": 40,
-    "impulsivity": 60,
-    "pride": 75,
-    "humor": 80,
-    "remorse": 85
+    "intelligence": 98,
+    "warmth": 55,
+    "impulsivity": 65,
+    "pride": 70,
+    "humor": 85,
+    "remorse": 80
   }
 }
