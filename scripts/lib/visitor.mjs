@@ -19,7 +19,9 @@ export async function visitorChat(system, messages, { json = false, maxTokens = 
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data?.error?.message || `anthropic ${response.status}`);
-    return stripThinking(data.content?.[0]?.text || "");
+    // Hybrid-reasoning replies may lead with a thinking block; join all text blocks.
+    const text = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
+    return stripThinking(text);
   }
   const baseUrl = VISITOR_KIND === "openai" ? (process.env.GEN_BASE_URL || "https://api.openai.com/v1") : "http://localhost:11434/v1";
   const headers = { "Content-Type": "application/json" };

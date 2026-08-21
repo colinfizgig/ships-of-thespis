@@ -67,7 +67,9 @@ async function main() {
       innerEnabled: true,
       narrator: "sparse",
       values,
-      director: { direction: "", secrets: {}, review: true },
+      // A standing direction turns the reviewer on (review requires a
+      // direction or secrets) — retakes are where preference pairs come from.
+      director: { direction: PROVOKE ? "Keep them era-true and concrete: they answer what is actually asked, or refuse it plainly — no speeches about truth, memory, or suffering." : "", secrets: {}, review: true },
       visitor: { name: persona.name, description: persona.description },
     };
     const visitorSystem = `You are playing "${persona.name}" (${persona.description}) visiting a fictional literary character in a live scene. ${persona.style}${PROVOKE ? PROVOKE_STYLE : ""}
@@ -95,12 +97,17 @@ Write ONLY your next line as the visitor: spoken words, with physical actions in
     // Filter-judge: score each character reply 1-5.
     const transcript = messages.map((m, idx) => `${idx}. ${m.role === "assistant" ? "CHARACTER" : m.role === "system" ? "(stage)" : "VISITOR"}: ${m.text}`).join("\n");
     try {
-      const raw = await visitorChat(
+      const judgeOnce = () => visitorChat(
         `You are a strict judge of an AI-performed literary character. Score each CHARACTER line 1-5 (5 = fully in character, answers the beat, era-true voice, length fits the moment; 1 = generic, evasive monologue, anachronistic, or bloated). Return JSON only: {"scores": [{"index": <line number>, "score": <1-5>, "why": "few words"}]}`,
         [{ role: "user", content: transcript.slice(0, 24000) }],
-        { json: true, maxTokens: 1400 },
+        { json: true, maxTokens: 2000 },
       );
-      const parsed = parseLooseJson(raw);
+      let parsed;
+      try {
+        parsed = parseLooseJson(await judgeOnce());
+      } catch {
+        parsed = parseLooseJson(await judgeOnce());
+      }
       for (const entry of parsed.scores || []) {
         await appendFile(scoresFile, `${JSON.stringify({ at: new Date().toISOString(), sessionId, index: entry.index, score: entry.score, why: entry.why || "", judge: `${VISITOR_KIND}:${VISITOR_MODEL}` })}\n`, "utf8");
       }
