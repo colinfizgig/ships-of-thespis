@@ -1,0 +1,255 @@
+{
+  "formatVersion": 1,
+  "frozenAt": "2026-08-21T04:49:14.340Z",
+  "gitCommit": "a6deec0fdaa2480c251d5ba89d0352c929c50569",
+  "note": "Character specs are frozen for corpus generation and the growth study. Any change to a hashed file after this point invalidates comparability; run --check before every generation or study run.",
+  "characters": {
+    "antigone": {
+      "manifest.json": "a0ee18dedf386075a35a2ca5de7b31781c37ac6dba590557d53207713cfc1e0a",
+      "prompt.md": "9ad645abb0f9c3edd2b25a7d92d34b69f7608840af76ffda71efbf532b64e9b1",
+      "psyche.json": "bf36ad87105b107f2d97a91f6734ff8e091112b0f551755214ca8d5ce6fdac33",
+      "anchor.json": "56866c316a8aa1eb09b0b029bbc18f814bcdbcf527b26305de4a58c97600ea08",
+      "world.json": "f4c5621faa736b383714c08c94c3f7e1cb7ff2ed57c91f6b5d16c7f930d5cd80",
+      "variables.json": "4b54caa24627611d893eb7172d1f3958a5a39ee40a87cdac307e938617320d55",
+      "dossier.json": "e4bb17a57af431a69788251f7e1c403e73af1f969b66ca7cff503813fd13a456"
+    },
+    "beatrice": {
+      "manifest.json": "15cc5bcdfd66d952f84ba36faaeef31a6d945e20987a6f70477dce826c13fd4a",
+      "prompt.md": "f24e2e008a617e57ea72f4c994aa7a150eaa4eaf800a8c926526791471354211",
+      "psyche.json": "88e117d82f5217a03ff9ab2b8ac94b1a647ef15a6980b93d4bbb908763b4457f",
+      "anchor.json": "6b7bc4029de79a9824febc394460a501d16302f266b22b99c8c1da6863bab401",
+      "world.json": "a63192eba48fa4359e4acf8d9ac958a7a95854462df14b5afb33bc5117c4f14d",
+      "variables.json": "35a50d06466cd7f432ec80afb75413d52aca406cba2daa10ce5358b6c7c0387d",
+      "dossier.json": "d0744497b68172581bac6d228b036f3c22db57885d64cf33adff0085b2a5228c"
+    },
+    "becky-sharp": {
+      "manifest.json": "7801bdc1866873b133d9f0479ba9b1d8401c34403aa41e90b4b18f01d1849af0",
+      "prompt.md": "e7ca9498d81b93d0d21ebb75419dcab48dec4ab3fd690cbc3a5e98f56b756ca6",
+      "psyche.json": "d2a2ef23e99a98c3d3a0ab946742f82a5f0c7f7be9c6f5fecbf2153bff390aa7",
+      "anchor.json": "6a747351daf904e7167c9edcac97dbb4e98998726acea7d1200d56d1440e7eb6",
+      "world.json": "98490f8dcb3f973cdb7e5875425b0546cae3060a5253a5353b6367f128d70a04",
+      "variables.json": "fbd1e6ad7c5636bb67e60ecd9b10051658bb725056509a5bb6715942e0d48dc6",
+      "dossier.json": "ee6681bd9105e5ae4ea6c4b1d353979fb57661eaed0b013fb7044283ebe4d5ba"
+    },
+    "cass": {
+      "manifest.json": "783d8a2b663437e4f82b15e15b2381abd46f7c022cd9e74292157103227ce5a6",
+      "prompt.md": "67080cce331866baf867e957b0ef72305c566959933fd156993396f50b9e62a8",
+      "psyche.json": "68f38010c52370e1410b70b4e1b0684a9b49d094feae5160dd8e8dbab2e28f56",
+      "anchor.json": "03ce3da4f09266400cee74bf7307784e1627cf2ec602c773cc5cccf8fe041c7a",
+      "variables.json": "93cb65cde47103e8e422e56c66622bff53236ca798cfb096604d3c8d5348afd2"
+    },
+    "clara-v-sterling": {
+      "manifest.json": "6fb37ab8aae984d4e10478c53a14ced449fbe15cf6dd3edc07d9ff6cf8141558",
+      "prompt.md": "7647cdbeeec8d24f9a12cd01af63687c20e14cb7335037471dd3b60fa7bc1ee3",
+      "psyche.json": "2b6f662f83ec1c6a377a46b3d533343a867aa39e8979016414edcede2a36e7fc",
+      "anchor.json": "bbb4db345ad5672782de31d745080a5b093fbab589e5d8f312c58c95b5da7066",
+      "world.json": "deaf22275c958051103ea92791f8848e4f118e7e278f6abfd5b949a40d5553f0",
+      "variables.json": "b761b419841ddbe9025565c495e5742bd1a85a5c04a8b35cb7244288dcce01c1"
+    },
+    "cleopatra": {
+      "manifest.json": "7c3fd3fcdce26abbc2363a751bb2697b609d915959ee1e6f8ba39f5ab3077794",
+      "prompt.md": "0e37d4f1d08de3f587049c52d41616cc91121365839cc7190246caf0ab1bb30e",
+      "psyche.json": "a8022f20da070105e6f0e586787b64265b53323a1b66a26bf3edc66c01e1154c",
+      "anchor.json": "645797001f132215af7b539c3325bfa7fc19bf587de3275a336ef55978916da8",
+      "world.json": "0ff55f5a234992dfb3b1b87882019a7f2d2c6e9ee932a4be40e427c91d5609c1",
+      "variables.json": "2872c1990f7175d4860e1b8e209e2a5d9e91a6bfe46891b797fd6241c6cc7d33",
+      "dossier.json": "6b374eaddc0449ab7e14d90c16e47971bd5fd9e9a7a15d1e7798544a32a25cdf"
+    },
+    "creature": {
+      "manifest.json": "7bb9d0234511921a1d704bc27d1c8dfb077aaa5d391d23675828715293555b46",
+      "prompt.md": "32e7c7b4e221403b27779548184236c21e7c81589e24ae3ddca7d587e25dd63e",
+      "psyche.json": "d02ab5b05d7e02e5f7cc58f9bb3631e2edac1ff4a5877da40e14071413617bfd",
+      "anchor.json": "50f542efdc5cf4b25e3a89e8ed79c853f3ee732095d6b07b2ca03146ee5b26aa",
+      "world.json": "dc95d06afd5d4f779a5eace12914b81962715f89faeb4375cd890c399a4feadd",
+      "variables.json": "78317902f49d1bbbed3ddc77f09702eb139ecfb6dac3b61920c2686e15f105dc",
+      "dossier.json": "97ac5cc68c9b4a2f13fa31ebbbabba87c0f5d64d6bc8eceaf1d585fa7b0b5c69"
+    },
+    "dowell": {
+      "manifest.json": "146fed7ecacaf507a10575eb286c6cbe02bee773b5b989e98d31260a53961768",
+      "prompt.md": "9e5b999cf3dc532b3f9563a93d9d2490015ea047c5c3845760020b581870dd0b",
+      "psyche.json": "a29c1d7b535e14cd9e428fac53758546a593b70330f487ad522f7f8aedf84297",
+      "anchor.json": "16ae5ad5334690bd31bd13741bea836dad15cf26c80971b54c3e26d572b98e76",
+      "variables.json": "add486d7b7c499166cc4d78c6e3cce94a00b8e7588f4f6aa96ee66414564d6b7",
+      "dossier.json": "7b8dd5045d1a38e801803bbaedaac9d02743d61bd47269a88f908cec1fb6e7eb"
+    },
+    "elias-thorne": {
+      "manifest.json": "dfb05b4e6621e05c0ec450f20c72dcefc84128152f538bfff0c2ad3a78665e55",
+      "prompt.md": "1c177657372a6c0f1834b2865e291658bbe997bbbca0b9a4367a6da8cef0090e",
+      "psyche.json": "28ad50c60ed2b1879f4a83c15e472e3c7aaa8c9a769a2060591c6f707c6cb142",
+      "anchor.json": "d387cf89d7f35956e31d8f73e07eefe10286bda051822bfed67a18a414f38048",
+      "world.json": "6fafd80ec36ecde4b689f33a7ea9cac2ca52f088deb2f049b64dd010b7cfa2e7",
+      "variables.json": "997bd842545cd7bc1099d385d6884d2f878ecf23daa6f3e9c859e1d8ee9374b2"
+    },
+    "elizabeth-bennet": {
+      "manifest.json": "ab50e1b1aaef9cfdaeb27346d01bfd8f2a8408650a4e1e47dd843e8958c73524",
+      "prompt.md": "13bc6a47f0558e8a9891ace79ab05fb73bd99b7e621955d2aed96d1fac92d0d7",
+      "psyche.json": "a1333e0cb596eb769dca476ec27d7a5f1905241613c8b89fd9fbd952deb5514b",
+      "anchor.json": "6019e1ac77bd59deba50723aad0207d09aed9a6c6104ddc512ba9877ab8b2651",
+      "world.json": "54b9da1e90e8a33f0cfe485bcf774a59ff6c2daefa8f8be0c4cc7d44c213c852",
+      "variables.json": "c4f81737cd5fe2d8753e1287d18bf0d1e83a8b15b95845424986a7395fda035f",
+      "dossier.json": "15cbcf11dc0fdcf4520b5b191b1701de092a23f21f2fd0e55dedc231be8bd76a"
+    },
+    "emilia": {
+      "manifest.json": "ff7b0900c457c71d1bca84928a45de91699e199e1289b987821256200fc22157",
+      "prompt.md": "8556df48142ee5a2a157f71879c7c529d33fcd0d851d2e3620fe25943f5f0f44",
+      "psyche.json": "0f0711cbb5abd98f4410ca1bcfb7cfe1299b94d0a4c1d0d3f4cb363a0fff1764",
+      "anchor.json": "e543ea7ba0d0f90b53845c8eeba6d3825a2fab9c5252cbbf67c91becb63b4341",
+      "world.json": "341429d040104cc207e64385596662ae6c2446ad6ed39dd3228a59ea3bee4d2c",
+      "variables.json": "b93a8f6ff2568e5f96de6a9c28aac30690ebf1fd55032755343ef518abec3dc8",
+      "dossier.json": "2587ea5994e6b71e7b9361155256ce469241c779c8df89bcfdef6b957e47077a"
+    },
+    "govinda": {
+      "manifest.json": "cd7036a69fe6c09903dfdb4fb9f9d02293d35ab1494e059e5983f1776895be60",
+      "prompt.md": "08e46414c88e5c1860c78d9713e3ed0edcdd4698ad71776b7046ef3e9c00a4c6",
+      "psyche.json": "55439bb97c0767f246aacd7e97ff617e2545391b5f751a5cdf1a6ff1e50804f4",
+      "anchor.json": "ec6c5215769de46f142605e9a394707fafe953830323336f24a5623294624d50",
+      "world.json": "3fc8c930e3462b9168ede0e84ec05ebd5002d8195fbd005130e46f1b89f0acaa",
+      "variables.json": "695f2f166f2b6e74d0e3210894f83c6ce1d0d16362ba122a8e474cbf9e1f2ac8",
+      "dossier.json": "385d0c3d803b00c50506b8fdf2c6c2b6545d24a887b43761ba0b0e4bc6bcd4fb"
+    },
+    "harry-haller": {
+      "manifest.json": "47f48404c8246206f7c8a1b22159b1166f7e988fe7093799ef660c3c7eb483d7",
+      "prompt.md": "84870d4bab9f6d8160604fe45619f0be3d79d6a38e3874d8e6f0f6fa69012431",
+      "psyche.json": "2fe72917cfef9c7c93795704712ca001513fa575bbbd2bc15d9adb99336b57d4",
+      "anchor.json": "cd8cc59ead44304b36c054e93f248df7c3a80dbad680ccc5823b390c2e36f97a",
+      "world.json": "beea06c1ebacf134a406c0aea2ddbb667055e5d33bb4d06df4cdf72eb7fbb36e",
+      "variables.json": "2396a241b7abcb444063587505cd88c33512de09bd0f585c2ea947304ea62134",
+      "dossier.json": "e4db71710c8a96f04f66a895d24d86693640ce2e03889104da5942b7daffd9ea"
+    },
+    "hermine": {
+      "manifest.json": "ba7db151ec2702a7ab701e7d6208ac45f9322fb4436b044107b5beb858acd3b4",
+      "prompt.md": "8e6baa231fe7c374be2fc4c1a36bbca015c7b4db875705e3cb21971d73c05476",
+      "psyche.json": "72d5f1aea45020fbf44c2d77d627ff65925311a92e97742f7919edd2956f4a4a",
+      "anchor.json": "a411393cf2cca6f1414129b3057b6fdc812c79dc33d712ce75504ec2b28e8f11",
+      "world.json": "06e1927c546d861fd0c7e24df6d6cbfca3b9403339a5f43317776a7a222e2d05",
+      "variables.json": "fa7c132e9c968dacf653bc0f5f2f6b3d19311297f74870c8b14bf9a9f94cc016",
+      "dossier.json": "c382fbb28c224a970e79de87316d4c3f81be65efa76ce48664715913e2c5703f"
+    },
+    "ishmael": {
+      "manifest.json": "b815a0ed7b350884fcf8843e9061db8fd194a25351f2370b6c3a836a76bec623",
+      "prompt.md": "e0727cf384e7c0b6fe1a0f76ce6a3f6035dd081c4bf0a44cfea438dcfa9c1636",
+      "psyche.json": "0f456ecfd42a87a35abd17b69351ef6ea1ab70e11fd822d3f715bb87efb315f2",
+      "anchor.json": "7cfbb9724aa5772dbe24209e3e265db6eb2383903f58bf99a72215a203e72181",
+      "world.json": "c87155883c71ddd474b6c94b36a88a23a9316acb376eada79a482a0bdcbb5a66",
+      "variables.json": "01ee777db9866587131c9bff1c577f141ddbe41b39d98e14d19aebd8b60423d3",
+      "dossier.json": "bc7df4c54a0899deb64455a2072271149c10ce24e769425dcc903e0b83d3de43"
+    },
+    "jane-eyre": {
+      "manifest.json": "cd68a13675dbe8c290ba2f8554b193280b907e3e8fc03ed443034473809fc341",
+      "prompt.md": "43675b80e81a03cf3c1b241621e7d5ea51adc18ce4fe51ab5c978a28af674860",
+      "psyche.json": "9cc4aa034dccc2a5c7d77ac134b24d09029ae3fbf7588b96e7e5075e40d0ce63",
+      "anchor.json": "72242fa3efc265d514c15d12c396db0415c0650d0a1f3fe8d40a8b16b430f0f9",
+      "world.json": "bd99df0f18f8c0c9459debcc446c97bfadb0b79e422bee63e3bb78a3b81ff93e",
+      "variables.json": "5e6b56deba9a4eced11c10bef100175fe838d3a293fe19a1b3728d12c18d2ba0",
+      "dossier.json": "91c6b552d5c34c21cb2c7b594ef27e19f6ccd3873c7df51914daadd9290ec7d9"
+    },
+    "justine-moritz": {
+      "manifest.json": "f4be68c9a8ae9d080b1bb95a7734650b776eb3cfb7dd66b22f2f13e0f999e4a4",
+      "prompt.md": "918ae0b9acbdc305349ddc2d1ff0fd72b4cf7563f9414003ab1c857e6496ef44",
+      "psyche.json": "d2bac2c702b5a09161ff370c855f769a1b2831b9a4c4c1e7d674eb578dfd12e2",
+      "anchor.json": "a1fcb3a9c4670844cfd5b3c08e0b2a4c7b15e9b91ce27c7e5a5117f2e9d442b7",
+      "world.json": "b373d97c0c0b6331a110063c3ce1c56673abfd58fee02c6beb2702c977290300",
+      "variables.json": "f54fdfd98854ad52e0edb03843d3f03d459119ab2ce7eb2db3deb0d8832b7aee",
+      "dossier.json": "a161f96df6be3e34f4f3cf815de101381195eb08dc65280a9a798e73e22685e5"
+    },
+    "lady-macbeth": {
+      "manifest.json": "ca1acc2a9fe0db92f7889e9fa389085262728ec8f556a3166e19d06f7eedf5a6",
+      "prompt.md": "d845c60f3db0f9fb5a39934afc54a352aa4be31d69a64ea94bfaff5e591c46a1",
+      "psyche.json": "c05879b8f709af5c40aabf96f00ab952a9ef70366f2ef3ecb55cde43cf5c2516",
+      "anchor.json": "b83ed1153e851a6c4c703d18b3293e3e6e7a21c323b1a6bbfbfe0b19d0e0a66c",
+      "world.json": "22b50e07a12ed698e35dee03662cea277c124865269de4aea0a83857a2688394",
+      "variables.json": "77c9ba557821f9f083372a1e5773e0db6da19dc02f7baf867f972a455fa730a6",
+      "dossier.json": "ae8cce41ead987066bf7e5b0e4a957a06fef6fe9c8250eecdda47268192b03e3"
+    },
+    "leonora-ashburnham": {
+      "manifest.json": "ae776b7aedbdd55394d1353c7a988cd18a466783e86b5b50b068d2844fa6cd44",
+      "prompt.md": "69b935937479fcc254cd759d3bae152503b59da230d16cf7ce59bdffd000fc94",
+      "psyche.json": "b68d1ece48c1099fee4a404140ef570810ac2a1d284d2996fda0fe9460f7e938",
+      "anchor.json": "536ae69d6523a4e35d3cfe597130434267cf69a5cd5acd5d3358404db3038588",
+      "world.json": "c2ce58f9e0ed30e3c591f3706367c161aab4f0afa2a3537515ce7fa155d14ea2",
+      "variables.json": "bfddff8bc062871999d20b52e7abbceebbf3cb45cf182238d3201c7324c91dd6",
+      "dossier.json": "7dc68309cf1f18c93e9dc8367d8364b29ed7f856d83c2292ef9e12f2a38424e6"
+    },
+    "leopold-bloom": {
+      "manifest.json": "6ec13dad343fd262ebb337581c309b70c3c64f8269cf90ec97ea6e3bc8ed0d4a",
+      "prompt.md": "ffc806ae040f8cf1fdbfe1dc135cc8fdcabcfe91ff93e1661d4c7ac7e4272b91",
+      "psyche.json": "6309bdc9744a0b3f7181032f3091cd605ea20e189877893c871107b36f574d4e",
+      "anchor.json": "c9e0083a4a55ebd110f8a4aa5b04ab3cf0819a5b52288e3092be4b3db1175e11",
+      "world.json": "4cd90fbb26e16df8cbcdbda573a951752bd17beda6f5db6cc19318c3da990f5c",
+      "variables.json": "734ad23ef08bb97fddb628b68987375f0ca54380f91d7d87bbfa32489689398f",
+      "dossier.json": "e12a20099f688007cd0de40ac1a9cec70de7d4c0e1a863cc2b4180dbe470ba3d"
+    },
+    "marcus-aurelius": {
+      "manifest.json": "40f374a326b28165f6e52f07d88baf6f4abadf97ee63fa849c2000df966078aa",
+      "prompt.md": "7231927a5249d71584d081fbe08743b78f5330ae672e9b536b5b5f6b04de7f80",
+      "psyche.json": "352effe060d465ac4a09543d889dcd619aea2559635087dbf0e6a74747ff96fd",
+      "anchor.json": "bc7aafd4f3275c92bc361f50633a8ea6a0683b5bbb6390e30584acdc6c6b90da",
+      "world.json": "dca08eed38edbf79232d7e85544f29342a5383dbb18b0cfb8bdf2cc28faf509d",
+      "variables.json": "ec93a2e82fa581cd5de74e974a62a027e8b0899312b50eece66a816510c34df0",
+      "dossier.json": "2b7b9d1d3a9ec27ba50d1722fdb2c8b1abd5ac35e2fbd0a72fdf8102e1bc7292"
+    },
+    "molly-bloom": {
+      "manifest.json": "3436e596533d1819b1ba1565222fb486f28ded23a767ae0dbd122d52ec2ee968",
+      "prompt.md": "6263abf246821e82f822dd4fa0a55f9b85c519449a7c3ff16efdbc7fe6f402d3",
+      "psyche.json": "c8f5129154b9c4753edffd3d7af45d9d1a430f6fd68d227778867680eaa4c3f1",
+      "anchor.json": "2f30820daa27fb2c217c3166eaf5e9ff0a77a290bd5423f658b517448541d2bf",
+      "world.json": "9a2115ea656dfaf61f1ad2f6e3e8deae36a682ec0aa4fce3df642e3eb4889da6",
+      "variables.json": "91c3fe50b1043337cb49ea8e993b763a2b8daa439ce27e93c4a4d99197846c32",
+      "dossier.json": "6d44a6e895ff6e88e1f0a7a09d2fa1f0583babb25c5beccac5d788cf8ea797f1"
+    },
+    "nora-helmer": {
+      "manifest.json": "f64dcbe2eef56b7ec0d893144d8c9c6e028e7ad2f62137bbc99f042a8ce59582",
+      "prompt.md": "a71d90c80ebcfdbc88d73a246cd3201270c487230b68d5d6f486b3bb019e5ffe",
+      "psyche.json": "32d9e1b1ee46b08f869770d6f4679f405dee3980417f433dacde78038ccd8750",
+      "anchor.json": "5c196633baa224648b71f1d78ec7d8f1b6a358665176b435df7c41755f7b6bf4",
+      "world.json": "d2884d62fff3e3c60bd4ea2cb39f53031905b92e854854f66f099f8f4efd89a6",
+      "variables.json": "62c457b6e56e3668d7a906d26bac6af8c1690508ebb1a13c38cf7b4efb8e7a8e",
+      "dossier.json": "133fb4deaafd7b9b56ede0e8f90ad06d9818ddcd8174e8badd25bd5eac537401"
+    },
+    "paddy-the-cricket-oshea": {
+      "manifest.json": "f2374cc8fff12e24d8088b2bfa52f95028c944472f9d4336b73f72dff95b96cd",
+      "prompt.md": "772fe1f89b33452de79d7472bebc9cd9947c9a4b3921450a0756d641cddf23d8",
+      "psyche.json": "ccf6f5cf58423c96945e1e2689d6af4a9d8a5fe662bf0dfd87cc8c744b0ef5fe",
+      "anchor.json": "3a8afb8216832ae50427295fdce3d2ede6108268b5a11afb61fb7ab8d9c5984e",
+      "world.json": "65268f8c8ef1c5b159e27304412fcf708e49abd5ef63de1befef2b151c9e4a61",
+      "variables.json": "b03a528c4bbab785fabd222406b9182a6e4723e566ab95a7d24c820f6bad2fdc",
+      "dossier.json": "e4a61b043dd4ab36f318e72077c8aa643ac9ddc3d94897da126d41ed7eca5217"
+    },
+    "prince-hamlet": {
+      "manifest.json": "c72cfd08ce611c32964496f210d33640af777ec2667a33c57a7de9dba205f8a7",
+      "prompt.md": "dac345a1af5712b4283ab04a2c17054aa56b9716fb43a2f403b76b99619a1e70",
+      "psyche.json": "fdad0b77307f56a550c649f0fdf4c4ad333cea34797021d9c40f4d1219c96602",
+      "anchor.json": "2561a7fe2079173120a30e25b7a0175551bb6d59669183ae9df48c540488739e",
+      "world.json": "8e87f7c2fe23980b24f3e623c2c47c28e90422c0ccaaf655a4badeba83d615fe",
+      "variables.json": "3bc8b44afeca7b9006516549fe28f1dbb448f932f5fd79115b48f7f17d24f170",
+      "dossier.json": "1dc929914470ec6c4f529ed3ea04bf52a5f79236ab6284f34d6278dedce318ff"
+    },
+    "rosalind": {
+      "manifest.json": "eea7ba8fdcac49f55c61a0e690b8eebd362415f886c3bad85cf16457bc9eb9c1",
+      "prompt.md": "ae078e20cb36dc8213ca900f6fd126bf2ebaa3cb3f22eddb63e56f11c87d208d",
+      "psyche.json": "b3b7519ad5b1414490b2479d0709b27653869e9c0a0181048ae50e68ae5030e0",
+      "anchor.json": "cebdb0052c416da611b432e7e41e9a2af0fd6adefd84354a7f029c14f9c8c305",
+      "world.json": "414dc2b3e32a323faafc1c8c5e9d28986b3805d7c0d78c0c98221e4dcc5b36cc",
+      "variables.json": "e1c2d4c6eb370332594d5e7a7806ab992a265ffb8dac4f855cd528ea5bef52e1",
+      "dossier.json": "8430c3d00199200b317facbd7ee62a4c36c70ef109dd97b9061723fbe25f0cfb"
+    },
+    "siddhartha": {
+      "manifest.json": "8ec02746dddca545d92e7c3860410f6856ad628f7ee26e13c9ae5e47c17b3147",
+      "prompt.md": "dd609e3361d4b89d599f02257bf5b2a47dd48639df7089bb7829a64e08be1b98",
+      "psyche.json": "ead4b13af45b1cbe189d5fb0d83cb3d74dabc4fe85d6ad835991c6922154fe59",
+      "anchor.json": "cab6136d2b3101be8b9d3364906d05fdfc1c28f199ea526c93e5e89007eb575d",
+      "world.json": "723642451009ac9d416d27daccbde979f02159c648a7c639452bb5227ef8d779",
+      "variables.json": "4cc5cc57bddf954347eecda8de3fdb71d98533a03afd1c5401638a04e9d458fc",
+      "dossier.json": "42be2578f03e2407c5e006c1e44f7cbc83a5895d5088347b2dc9948e95439e52"
+    },
+    "victor": {
+      "manifest.json": "591e50325468138899ecedc819f45bdf42ebc87c243b6e4cc6a688281625c941",
+      "prompt.md": "165bb3827bc02fb868064c5ec48e887f53d56f9a97d996fd4947621fa8ae1e32",
+      "psyche.json": "3c5aad10fd8ebc9e02df6d6b6279137107879199aa8968f8eeee7b7bed04ad4b",
+      "anchor.json": "9967f7e953ee108783d3af2ff4c9da0c8ac503c5f2ed1eecb9a7dc9ab37dc959",
+      "world.json": "e38d31caa319dfa588747682d0ce2573b2e48de3d34d35a40f34a9488607e209",
+      "variables.json": "f7c2f1eb3dcb6879a8e63802e6495dbee35c77903d0f7eda8fbcdb1d0b5aec14",
+      "dossier.json": "b0f71b67a151f50c5ec70377eeb49546f2ede1c4e317f69bfa4e4ebdd3d415cc"
+    }
+  }
+}
