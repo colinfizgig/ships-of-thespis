@@ -21,7 +21,14 @@ export function flywheelEnabled() {
 // so the 19 chatCompletion call sites need no changes beyond a tag.
 const trace = new AsyncLocalStorage();
 export function runWithTrace(context, fn) {
-  return trace.run(context, fn);
+  // Nested private traces stay private: a twin's scan inside a private
+  // request must not be un-privated by an inner trace.
+  const parent = trace.getStore() || {};
+  return trace.run({ ...parent, ...context, private: Boolean(parent.private || context?.private) }, fn);
+}
+/** True inside a trace that must never reach the flywheel (twins). */
+export function isPrivateTrace() {
+  return Boolean(trace.getStore()?.private);
 }
 
 function fileStamp() {
@@ -41,6 +48,7 @@ async function append(kind, record) {
 /** One record per played round: takes (incl. retracted ones), director
  *  decision, compiled prompts, inner-state movement, final cut. */
 export function logRound(record) {
+  if (isPrivateTrace()) return;
   void append("rounds", { at: new Date().toISOString(), ...record });
 }
 
@@ -48,6 +56,7 @@ export function logRound(record) {
 export function installCallTee() {
   setCallTee((record) => {
     const t = trace.getStore() || {};
+    if (t.private) return;
     void append("calls", { at: new Date().toISOString(), sessionId: t.sessionId || null, roundId: t.roundId || null, ...record });
   });
 }

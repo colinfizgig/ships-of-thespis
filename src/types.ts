@@ -44,7 +44,7 @@ export interface FigureManifest {
   id: string;
   displayName: string;
   shortName: string;
-  kind: "fictional" | "historical";
+  kind: "fictional" | "historical" | "original" | "twin";
   source: string;
   sourceYear: string;
   sourceStatus?: string;

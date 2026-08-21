@@ -37,6 +37,21 @@ import { handleGetDossier, handleSavePsyche, handleScanSources } from "./routes/
 import { handleRemoteModels, handleStatus } from "./routes/status.js";
 import { handleBuildWorld, handleDeleteWorld, handleFetchWikipedia, handleGetWorld, handleListWorlds, handleSaveWorld } from "./routes/worlds.js";
 import {
+  handleAddEntry,
+  handleBuildLifeWorld,
+  handleCreateTwin,
+  handleDeleteEntry,
+  handleDeleteEverything,
+  handleEditEntry,
+  handleGetItems,
+  handleGetTwin,
+  handleListEntries,
+  handleListTwins,
+  handleRecompute,
+  handleSaveWave,
+  handleUpdateConsent,
+} from "./routes/twins.js";
+import {
   handleCommitDraft,
   handleDeleteDraft,
   handleGetDraft,
@@ -51,6 +66,7 @@ const app = express();
 app.use("/api/characters/:id/sources", express.json({ limit: "40mb" }));
 app.use("/api/wizard", express.json({ limit: "40mb" }));
 app.use("/api/worlds", express.json({ limit: "40mb" }));
+app.use("/api/twins", express.json({ limit: "20mb" }));
 app.use(express.json({ limit: "2mb" }));
 
 app.get("/api/figures", handleListFigures);
@@ -93,6 +109,19 @@ app.get("/api/sessions", handleListSessions);
 app.get("/api/sessions/:id", handleGetSession);
 app.put("/api/sessions/:id", handleSaveSession);
 app.delete("/api/sessions/:id", handleDeleteSession);
+app.get("/api/twins", handleListTwins);
+app.post("/api/twins", handleCreateTwin);
+app.get("/api/twins/:id", handleGetTwin);
+app.put("/api/twins/:id/consent", handleUpdateConsent);
+app.get("/api/twins/:id/entries", handleListEntries);
+app.post("/api/twins/:id/entries", handleAddEntry);
+app.put("/api/twins/:id/entries/:entryId", handleEditEntry);
+app.delete("/api/twins/:id/entries/:entryId", handleDeleteEntry);
+app.get("/api/twins/:id/items", handleGetItems);
+app.put("/api/twins/:id/items/:wave", handleSaveWave);
+app.post("/api/twins/:id/world", handleBuildLifeWorld);
+app.post("/api/twins/:id/coverage", handleRecompute);
+app.delete("/api/twins/:id/everything", handleDeleteEverything);
 app.get("/api/wizard", handleListDrafts);
 app.post("/api/wizard", handleStartDraft);
 app.get("/api/wizard/:draftId", handleGetDraft);

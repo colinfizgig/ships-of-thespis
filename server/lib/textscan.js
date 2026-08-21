@@ -23,6 +23,13 @@ export const EVIDENCE_TYPES = [
   "relationships",
   "background",
   "events",
+  // Twin-flavored types: a living person's own account carries these.
+  "habits",
+  "opinions",
+  "work",
+  "humor",
+  "catchphrase",
+  "bodyLanguage",
 ];
 
 // Split text into paragraph-based passages of roughly TARGET_PASSAGE_CHARS.
@@ -99,7 +106,7 @@ export function batchPassages(hits, budgetTokens = BATCH_TOKENS) {
 
 const EXTRACT_SYSTEM = `You are a meticulous literary researcher. You read passages from a source text and extract EVIDENCE about one specific character — only what the text supports, never inference beyond it. Return JSON only.`;
 
-export async function extractEvidence({ provider, characterName, aliases, narrator, batch, batchIndex, batchCount }) {
+export async function extractEvidence({ provider, characterName, aliases, narrator, batch, batchIndex, batchCount, firstPerson = false }) {
   const passages = batch.map((hit, i) => `[Passage ${hit.index}]\n${hit.text}`).join("\n\n");
   const raw = await chatCompletion({
     tag: "scan-extract",
@@ -110,7 +117,7 @@ export async function extractEvidence({ provider, characterName, aliases, narrat
         role: "user",
         content: `Character: ${characterName} (also referred to as: ${aliases.join(", ")})
 Batch ${batchIndex + 1} of ${batchCount}.
-${narrator ? `IMPORTANT: this text is narrated in the first person by ${narrator}. In narration, "I", "my", and "me" are ${narrator} — NOT ${characterName}. Attribute a trait, feeling, or act to ${characterName} only when the text states it OF ${characterName} (by name or alias) or ${characterName} says it in their own quoted speech.` : `IMPORTANT: if the passages are narrated in the first person, "I" is the narrator, who may not be ${characterName}. Attribute a trait, feeling, or act to ${characterName} only when the text states it OF ${characterName} (by name or alias) or ${characterName} says it in their own quoted speech.`}
+${firstPerson ? `IMPORTANT: these passages are ${characterName}'s OWN WORDS — their own account of themselves, in the first person. "I", "my", and "me" ARE ${characterName}. Lines beginning "Q:" are the question they were asked (never evidence about them). Everything else is theirs: treat stated habits, opinions, reactions, and turns of phrase as direct evidence, and record recurring phrasings as speech/catchphrase.` : narrator ? `IMPORTANT: this text is narrated in the first person by ${narrator}. In narration, "I", "my", and "me" are ${narrator} — NOT ${characterName}. Attribute a trait, feeling, or act to ${characterName} only when the text states it OF ${characterName} (by name or alias) or ${characterName} says it in their own quoted speech.` : `IMPORTANT: if the passages are narrated in the first person, "I" is the narrator, who may not be ${characterName}. Attribute a trait, feeling, or act to ${characterName} only when the text states it OF ${characterName} (by name or alias) or ${characterName} says it in their own quoted speech.`}
 
 ${passages}
 
@@ -119,10 +126,10 @@ From these passages ONLY, extract evidence about ${characterName}. Return:
   "notes": [
     { "type": "one of ${EVIDENCE_TYPES.join(" | ")}", "note": "one concrete sentence of what the text shows", "quote": "a SHORT verbatim phrase or sentence from the passage that supports it (under ${MAX_QUOTE_CHARS} characters), or empty string", "passage": passage number }
   ],
-  "quotes": [{ "quote": "a verbatim line that ${characterName} SPEAKS ALOUD — their own dialogue, never a line spoken to or about them, never narration — under ${MAX_QUOTE_CHARS} characters", "passage": passage number }]
+  "quotes": [{ "quote": "${firstPerson ? `a verbatim sentence of ${characterName}'s own words that sounds most like THEM — characteristic phrasing, rhythm, humor, or a line they would plausibly say aloud` : `a verbatim line that ${characterName} SPEAKS ALOUD — their own dialogue, never a line spoken to or about them, never narration`} — under ${MAX_QUOTE_CHARS} characters", "passage": passage number }]
 }
 
-Rules: type meanings — appearance (body, face, dress, physical state), speech (how they talk: diction, rhythm, habits), behavior (what they do under pressure, kindness, threat, touch), values (what they hold sacred, moral lines), fears, desires (what they want), relationships (specific people and how they feel about them), background (origin, class, upbringing, education, era), events (things that happen to them, in order). Skip passages that are not really about ${characterName}. Aim for 4-12 notes for a rich batch, fewer for a thin one. Never invent; if the passages give nothing, return empty lists.`,
+Rules: type meanings — appearance (body, face, dress, physical state), speech (how they talk: diction, rhythm, habits), behavior (what they do under pressure, kindness, threat, touch), values (what they hold sacred, moral lines), fears, desires (what they want), relationships (specific people and how they feel about them), background (origin, class, upbringing, education, era), events (things that happen to them, in order), habits (routines, rituals, daily practices), opinions (stated positions on public or everyday questions), work (trade, jobs, skills, how they work), humor (what they find funny, how they joke), catchphrase (recurring phrases, verbal tics, how they open or close), bodyLanguage (hands, posture, face, what they do when nervous or thinking). Skip passages that are not really about ${characterName}. Aim for 4-12 notes for a rich batch, fewer for a thin one. Never invent; if the passages give nothing, return empty lists.`,
       },
     ],
     temperature: 0.2,
@@ -268,15 +275,20 @@ export async function scanSources({ provider, characterName, book, aliases, narr
   for (const source of sources) {
     const passages = segmentText(source.text);
     const sourceAliases = Array.isArray(source.aliases) && source.aliases.length ? source.aliases : aliases;
-    const { hits, counts: c } = findReferences(passages, sourceAliases);
+    // "own-words": the whole text is the person's own account — every
+    // passage is about them, so alias gating is the wrong filter.
+    const ownWords = source.kind === "own-words";
+    const { hits, counts: c } = ownWords
+      ? { hits: passages.map((text, index) => ({ index, text })), counts: {} }
+      : findReferences(passages, sourceAliases);
     for (const [alias, n] of Object.entries(c)) counts[alias] = (counts[alias] || 0) + n;
-    perSource.push({ name: source.name, passages: passages.length, referencing: hits.length, aliases: sourceAliases });
-    for (const hit of hits) allHits.push({ ...hit, source: source.name, aliases: sourceAliases, person: sourceAliases[0] });
+    perSource.push({ name: source.name, kind: ownWords ? "own-words" : "text", passages: passages.length, referencing: hits.length, aliases: sourceAliases });
+    for (const hit of hits) allHits.push({ ...hit, source: source.name, aliases: sourceAliases, person: sourceAliases[0], ownWords });
   }
   onProgress?.({ stage: "scanned", perSource, counts, referencing: allHits.length });
 
   // Batches never mix sources when blending, so each batch is about one person.
-  const batches = blended
+  const batches = blended || allHits.some((hit) => hit.ownWords)
     ? sources.flatMap((source) => batchPassages(allHits.filter((hit) => hit.source === source.name)))
     : batchPassages(allHits);
   const evidence = [];
@@ -288,7 +300,8 @@ export async function scanSources({ provider, characterName, book, aliases, narr
     try {
       const batchAliases = batches[i][0]?.aliases || aliases;
       const batchPerson = blended ? batches[i][0]?.person || characterName : characterName;
-      const result = await extractEvidence({ provider, characterName: batchPerson, aliases: batchAliases, narrator, batch: batches[i], batchIndex: i, batchCount: batches.length });
+      const ownWords = Boolean(batches[i][0]?.ownWords);
+      const result = await extractEvidence({ provider, characterName: batchPerson, aliases: batchAliases, narrator, batch: batches[i], batchIndex: i, batchCount: batches.length, firstPerson: ownWords });
       // Notes: keep the note, but drop a supporting quote that isn't verbatim.
       for (const note of result.notes) {
         if (note.quote && !locateQuote(note.quote, normalizedFull)) note.quote = "";
@@ -301,6 +314,12 @@ export async function scanSources({ provider, characterName, book, aliases, narr
         const located = locateQuote(q.quote, normalizedFull);
         if (!located) {
           rejected.notVerbatim += 1;
+          continue;
+        }
+        // Own words need no dialogue or attribution gate: the whole text is
+        // the person speaking. Verbatim is the only gate that applies.
+        if (ownWords) {
+          quotes.push(q.quote);
           continue;
         }
         if (!located.inDialogue) {
@@ -344,6 +363,7 @@ export async function scanSources({ provider, characterName, book, aliases, narr
     counts,
     narrator: narrator || null,
     blended,
+    ownWords: sources.some((source) => source.kind === "own-words"),
     rejectedQuotes: rejected,
     evidence,
     quotes: uniqueQuotes,

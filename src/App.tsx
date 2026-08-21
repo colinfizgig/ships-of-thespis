@@ -11,6 +11,7 @@ import { briefIsEmpty, streamChat } from "./hooks/useStreamingChat";
 import { SourceScan } from "./screens/SourceScan";
 import { Evaluate } from "./screens/Evaluate";
 import { Wizard } from "./screens/Wizard";
+import { TwinStudio } from "./screens/TwinStudio";
 import { Worlds } from "./screens/Worlds";
 import type {
   ConversationMode,
@@ -102,6 +103,7 @@ function App() {
   const [scanOpen, setScanOpen] = useState(false);
   const [evalOpen, setEvalOpen] = useState(false);
   const [worldsOpen, setWorldsOpen] = useState(false);
+  const [twinOpen, setTwinOpen] = useState(false);
   const [worldCount, setWorldCount] = useState(0);
   useEffect(() => {
     if (worldsOpen) return;
@@ -837,6 +839,23 @@ The character's folder is moved to data/trash (not erased), so it can be restore
     return <Worlds providerStatus={providerStatus} onClose={() => setWorldsOpen(false)} />;
   }
 
+  if (twinOpen) {
+    return (
+      <TwinStudio
+        providerStatus={providerStatus}
+        onClose={() => setTwinOpen(false)}
+        onMinted={(id) => {
+          setTwinOpen(false);
+          reloadFigures();
+          setSelectedId(id);
+          setSessionStarted(false);
+          setMode(null);
+          setMessages([]);
+        }}
+      />
+    );
+  }
+
   if (wizardOpen) {
     return (
       <Wizard
@@ -859,6 +878,7 @@ The character's folder is moved to data/trash (not erased), so it can be restore
       figures={figures}
       onChoose={chooseFigure}
       onNewCharacter={() => setWizardOpen(true)}
+      onNewTwin={() => setTwinOpen(true)}
       onOpenWorlds={() => setWorldsOpen(true)}
       worldCount={worldCount}
       demoMode={demoMode}
@@ -938,6 +958,7 @@ function Library({
   figures,
   onChoose,
   onNewCharacter,
+  onNewTwin,
   onOpenWorlds,
   worldCount,
   providerStatus,
@@ -951,6 +972,7 @@ function Library({
   figures: FigureManifest[];
   onChoose: (figure: FigureManifest) => void;
   onNewCharacter: () => void;
+  onNewTwin: () => void;
   onOpenWorlds: () => void;
   worldCount: number;
   demoMode?: boolean;
@@ -1036,6 +1058,22 @@ function Library({
           </span>
           <span className="card-footer">
             <span>AI-assisted</span>
+            <span className="card-arrow" aria-hidden="true">↗</span>
+          </span>
+        </button>
+        )}
+        {!demoMode && (
+        <button className="figure-card new-character-card twin-new-card" onClick={onNewTwin} onMouseMove={cardSpotlight}>
+          <span className="card-index">⧉</span>
+          <span className="card-status">Capture a real person</span>
+          <span className="card-spacer" />
+          <span className="card-kind">from a life</span>
+          <strong>Virtual twin</strong>
+          <span className="card-description">
+            A guided life-story journal and mannerism interview, kept on this machine, minted into a character that sounds like you — and can be tested against your own answers.
+          </span>
+          <span className="card-footer">
+            <span>Local only</span>
             <span className="card-arrow" aria-hidden="true">↗</span>
           </span>
         </button>
@@ -1204,7 +1242,7 @@ function Encounter(props: EncounterProps) {
           <span>{figure.symbol || figure.displayName.charAt(0)}</span>
           <i />
         </div>
-        <p className="panel-kind">{figure.kind} figure</p>
+        <p className="panel-kind">{figure.kind === "twin" ? "virtual twin" : `${figure.kind} figure`}</p>
         <h1>{figure.displayName}</h1>
         <p className="panel-source">{figure.source}<br />{figure.sourceYear}</p>
         <div className="panel-context">

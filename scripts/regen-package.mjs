@@ -30,6 +30,18 @@ const read = (file) => readFile(path.join(dir, file), "utf8");
 const readJson = async (file) => JSON.parse(await read(file));
 
 const manifest = await readJson("manifest.json");
+if (manifest.kind === "twin") {
+  let consent = null;
+  try {
+    consent = await readJson("consent.json");
+  } catch {
+    // no consent record
+  }
+  if (!consent?.cloudOptIn) {
+    console.error(`${characterId} is a virtual twin and has not opted in to cloud processing; the frontier spec pass is refused. Use the local wizard, or set cloudOptIn in its consent settings.`);
+    process.exit(2);
+  }
+}
 const psyche = await readJson("psyche.json");
 const anchor = await readJson("anchor.json");
 // The local wizard model sometimes garbles this schema key; repair it here so

@@ -28,6 +28,12 @@ async function snapshot() {
   const perCharacter = {};
   for (const id of (await readdir(path.join(process.cwd(), "characters"))).sort()) {
     const probePath = path.join(process.cwd(), "characters", id, "probes.json");
+    try {
+      await readFile(path.join(process.cwd(), "characters", id, "consent.json"), "utf8");
+      continue; // a virtual twin: never in the frozen study set
+    } catch {
+      // not a twin
+    }
     let text;
     try {
       text = await readFile(probePath, "utf8");

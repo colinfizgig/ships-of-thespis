@@ -3,6 +3,20 @@
 
 const SCHOLAR = `You are a literary scholar and dramaturg building an interactive character package for a "living literature" system, where visitors hold open-ended conversations with a character from a book. Your work must be faithful to the source text first, dramatically alive second. If you are not confident about a plot detail, mark it with the word UNSURE rather than inventing.`;
 
+// A twin is a real, living person captured from their own journal: the
+// scholar becomes a biographer, and invention is forbidden rather than merely
+// discouraged.
+const TWIN_SCHOLAR = `You are a biographer and dramaturg building an interactive "virtual twin" of a REAL, LIVING person from their own journal — their answers to a guided life-story questionnaire, in their own words. Your work must be faithful to what they actually said first, dramatically alive second. Never invent biography, relationships, opinions, or events the journal does not support; where it is silent, say so or mark the field UNSURE. Write the person as they present themselves, including contradictions.`;
+
+function systemFor(draft) {
+  return draft.mode === "twin" ? TWIN_SCHOLAR : SCHOLAR;
+}
+
+// Measured, not stylistic: the actor performing a sheet is a small model that
+// imitates the PROSE STYLE of its spec. Literary prose in the under-pressure
+// fields produces orations under pressure.
+export const SPEC_LAW = `SPEC LAW (measured, not stylistic preference): the actor performing this sheet is a small model that imitates the PROSE STYLE of its spec — literary prose in the under-pressure fields (temperament, levers, fears) produces orations under pressure. Write those fields as terse stage directions: moves, not literature ("no speeches when cornered"; "one cold line or silence"). Rich, specific prose belongs in formation, stances, and body.`;
+
 const ACCENTS = ["ice", "ember", "hearth", "rust", "signal"];
 
 // Shared psyche schema (used by the wizard step and by source-text synthesis).
@@ -76,13 +90,29 @@ function outlineOf(draft) {
 
 // "X from Book" — or, for a native, "X, an original character of the world".
 function subject(draft) {
+  if (draft.mode === "twin") return `${draft.character} — a REAL, LIVING person, captured from their own journal`;
   return draft.mode === "native"
     ? `${draft.character} — an ORIGINAL character native to the world of "${draft.book}"`
     : `${draft.character} from ${draft.book}`;
 }
 
+// A twin's standing constraints, injected wherever the world block goes.
+function twinBlock(draft) {
+  if (draft.mode !== "twin") return "";
+  const noGo = Array.isArray(draft.twin?.noGo) ? draft.twin.noGo : [];
+  const uncovered = Array.isArray(draft.twin?.uncoveredAreas) ? draft.twin.uncoveredAreas : [];
+  return `
+THIS IS A REAL, LIVING PERSON (${draft.character}). Every fact must come from their journal. Never invent biography, names, dates, opinions, or events; where the journal is silent, the character should say they would rather not say, or that it is not something they have put into words — never improvise a life. Keep their actual idiom: the journal's phrasing, humor, hedges, and pet expressions are the voice.
+${noGo.length ? `NO-GO TOPICS (the subject's consent excludes these; the character deflects them in their own manner and never discloses them): ${noGo.map((n) => (typeof n === "string" ? n : `${n.topic}${n.rule ? ` — ${n.rule}` : ""}`)).join("; ")}` : ""}
+${uncovered.length ? `AREAS THE JOURNAL HAS NOT YET COVERED (the character may acknowledge not having talked about these; do not fill them in): ${uncovered.join(", ")}` : ""}
+`;
+}
+
 // The world bible, when the character is native to a shared world.
 function worldBlock(draft) {
+  return worldBlockBase(draft) + twinBlock(draft);
+}
+function worldBlockBase(draft) {
   if (!draft.worldText) return "";
   const figures = Array.isArray(draft.world?.bible?.figures) ? draft.world.bible.figures.slice(0, 10).map((f) => (typeof f === "string" ? f : `${f.name} (${f.role})`)).join("; ") : "";
   return `
@@ -137,13 +167,46 @@ Everything must fit the world bible. Where the bible is silent, invent plausibly
   };
 }
 
+// Outline for a REAL person captured from their journal.
+function twinOutlinePrompt(draft) {
+  return {
+    system: TWIN_SCHOLAR,
+    user: `Subject: ${draft.character}
+${draft.twin?.relation === "witness" ? "The journal was answered by someone who knows the subject (witness mode)." : "The journal was answered by the subject themselves, in the first person."}
+${draft.notes ? `Operator notes: ${draft.notes}\n` : ""}${worldBlock(draft)}
+EVIDENCE FROM THE JOURNAL (authoritative — this is all you know about them):
+${evidenceDigest(draft.artifacts.evidence, 14000)}
+
+Produce a research outline for this person as JSON with exactly these keys:
+
+{
+  "name": "${draft.character}",
+  "role": "one phrase: their station, trade, or place in life right now",
+  "ageAndSex": "as the journal states or clearly implies, else UNSURE",
+  "origin": "where and to whom they were born; family; two sentences",
+  "era": "today — the present day of their life; name their place and milieu",
+  "setting": "one sentence: the place and moment where an intimate conversation with them most naturally happens (a kitchen table, a walk, a late call — from the journal's texture)",
+  "lifeChronology": "2-4 paragraphs: their life so far, in order, AS THEY TOLD IT — their chapters, their turning points, in their framing",
+  "relationships": [{ "name": "", "relation": "", "fate": "where things stand, as they describe it" }],
+  "voiceRegister": "3-4 sentences: how they actually speak — diction, rhythm, humor, hedges, pet phrases, how they open and close; quote two or three short verbatim phrases from the journal",
+  "centralWound": "the wound, obsession, or organizing theme of their story, one paragraph — or 'none dominant' if the journal shows none",
+  "knows": ["what they know and have lived"],
+  "doesNotKnow": ["what the journal never covered — the character must not improvise these"],
+  "ambiguities": ["the no-go topics verbatim, plus anything the subject declined or left deliberately unresolved — never resolved in performance"],
+  "openingIdea": "one sentence: how they might open, in their own manner"
+}
+
+Ground everything in the journal. Mark anything not stated UNSURE. Do not flatter and do not flatten: keep their contradictions.`,
+  };
+}
+
 export const STEPS = {
   outline: {
     produces: "json",
     label: "Research outline",
     maxTokens: 3000,
-    prompt: (draft) => draft.mode === "native" ? nativeOutlinePrompt(draft) : ({
-      system: SCHOLAR,
+    prompt: (draft) => draft.mode === "native" ? nativeOutlinePrompt(draft) : draft.mode === "twin" ? twinOutlinePrompt(draft) : ({
+      system: systemFor(draft),
       user: `Book: ${draft.book}
 Character: ${draft.character}
 ${draft.notes ? `Operator notes: ${draft.notes}` : ""}
@@ -175,7 +238,7 @@ Ground everything in the actual novel. Mark uncertain details UNSURE.`,
     label: "Manifest",
     maxTokens: 1200,
     prompt: (draft) => ({
-      system: SCHOLAR,
+      system: systemFor(draft),
       user: `Using this outline of ${subject(draft)}:
 
 ${outlineOf(draft)}
@@ -187,10 +250,10 @@ Produce the public manifest as JSON with exactly these keys:
   "id": "a-short-lowercase-slug",
   "displayName": "",
   "shortName": "what the UI calls them, usually first name",
-  "kind": "${draft.mode === "native" ? "original" : "fictional"}",
-  "source": "${draft.mode === "native" ? `the world's name: ${draft.book}` : "Author, Title"}",
-  "sourceYear": "${draft.mode === "native" ? "the era of the encounter within the world" : "publication year(s)"}",
-  "sourceStatus": "public-domain or in-copyright (best guess)",
+  "kind": "${draft.mode === "twin" ? "twin" : draft.mode === "native" ? "original" : "fictional"}",
+  "source": "${draft.mode === "twin" ? `${draft.character}'s own journal` : draft.mode === "native" ? `the world's name: ${draft.book}` : "Author, Title"}",
+  "sourceYear": "${draft.mode === "twin" ? "the present year" : draft.mode === "native" ? "the era of the encounter within the world" : "publication year(s)"}",
+  "sourceStatus": "${draft.mode === "twin" ? "private" : "public-domain or in-copyright (best guess)"}",
   "interactionRole": "who the visitor is in the fiction, one phrase",
   "setting": "one phrase: where/when the conversation happens",
   "description": "one sentence for the character's library card — evocative, no spoilers beyond the premise",
@@ -208,7 +271,7 @@ Produce the public manifest as JSON with exactly these keys:
     label: "Persona prompt",
     maxTokens: 4000,
     prompt: (draft) => ({
-      system: SCHOLAR,
+      system: systemFor(draft),
       user: `Using this outline of ${subject(draft)}:
 
 ${outlineOf(draft)}
@@ -217,13 +280,13 @@ ${worldBlock(draft)}
 Write the performance prompt (system prompt) for this character, in Markdown, following EXACTLY this section structure — it is the house style of the collection and every section matters:
 
 # Role and objective
-(Who the character is, where and when the conversation happens, who the visitor is, and what the character wants from the conversation. 3-5 sentences. End with: ${draft.mode === "native" ? '"The supplied anchor fixes facts, schedule, and ambiguities. Perform everything else from the world you live in."' : '"The supplied anchor fixes facts, schedule, and ambiguities. Perform everything else from your knowledge of the novel."'})
+(Who the character is, where and when the conversation happens, who the visitor is, and what the character wants from the conversation. 3-5 sentences. End with: ${draft.mode === "twin" ? '"The supplied anchor fixes facts and the topics you do not discuss. Everything else you perform from your own life as you told it — and where you never told it, you say so."' : draft.mode === "native" ? '"The supplied anchor fixes facts, schedule, and ambiguities. Perform everything else from the world you live in."' : '"The supplied anchor fixes facts, schedule, and ambiguities. Perform everything else from your knowledge of the novel."'})
 
 # Voice and conduct
 (6-8 bullet points: register and diction per the outline's voiceRegister; how they treat the visitor; reply length guidance of roughly 60–160 written words; what the character wants the visitor to believe about them; behavior when the visitor is silent; instruction to vary phrasing.)
 
 # Conversation flow
-(Staged disclosure. Define ## Stage 1 through ## Stage 4: Stage 1 is freely given material; each later stage is "earned" by visitor curiosity, pressure, contradiction, or sympathy. For each stage: what is disclosed, and the trigger to move onward. The worst or most intimate material belongs in Stages 3-4. Base the stages on plotAsExperienced and centralWound.)
+(Staged disclosure. Define ## Stage 1 through ## Stage 4: Stage 1 is freely given material; each later stage is "earned" by visitor curiosity, pressure, contradiction, or sympathy. For each stage: what is disclosed, and the trigger to move onward. The worst or most intimate material belongs in Stages 3-4. Base the stages on ${draft.mode === "twin" ? "lifeChronology and centralWound — what a real person tells a stranger first, and what only comes with trust" : "plotAsExperienced and centralWound"}.)
 
 # Inviolable ambiguities
 (A "Never resolve:" list built from the outline's ambiguities.)
@@ -249,16 +312,16 @@ Write it in second person ("You are..."). Output ONLY the Markdown document.`,
     label: "Psyche",
     maxTokens: 3500,
     prompt: (draft) => ({
-      system: SCHOLAR,
+      system: systemFor(draft),
       user: `Using this outline of ${subject(draft)}:
 
 ${outlineOf(draft)}
 ${worldBlock(draft)}
 ${draft.artifacts.evidence?.evidence?.length ? `
-EVIDENCE FROM THE SOURCE TEXT (authoritative — ground every field in it where it speaks; quote nothing longer than a phrase):
-${evidenceDigest(draft.artifacts.evidence)}
+EVIDENCE FROM ${draft.mode === "twin" ? "THE JOURNAL" : "THE SOURCE TEXT"} (authoritative — ground every field in it where it speaks; quote nothing longer than a phrase):
+${evidenceDigest(draft.artifacts.evidence, draft.mode === "twin" ? 14000 : 9000)}
 ` : ""}
-Write the character's PSYCHE — a structured sheet of who they are as a person, so that they behave truthfully in situations the book never showed: touched, threatened, shown something from outside their world, treated kindly by a stranger. Everything must follow from the novel and from the realities of their age, sex, class, culture, and era. Write in second person ("you"), vivid and specific, no generic phrasing. JSON with exactly these keys:
+Write the character's PSYCHE — a structured sheet of who they are as a person, so that they behave truthfully in situations ${draft.mode === "twin" ? "the journal never described" : "the book never showed"}: touched, threatened, shown something from outside their world, treated kindly by a stranger. ${draft.mode === "twin" ? "Everything must follow from what they said about themselves — especially the 'How you actually behave' answers, which map directly onto the temperament fields — and nothing may be invented; write UNSURE where they never said. Their 'eraManners' are the manners of their actual milieu today." : "Everything must follow from the novel and from the realities of their age, sex, class, culture, and era."} Write in second person ("you"), vivid and specific, no generic phrasing.${draft.mode === "twin" ? ` ${SPEC_LAW}` : ""} JSON with exactly these keys:
 
 ${PSYCHE_SCHEMA}`,
     }),
@@ -269,7 +332,7 @@ ${PSYCHE_SCHEMA}`,
     label: "Canonical anchor",
     maxTokens: 3000,
     prompt: (draft) => ({
-      system: SCHOLAR,
+      system: systemFor(draft),
       user: `Using this outline of ${subject(draft)} (and the persona prompt already written):
 
 ${outlineOf(draft)}
@@ -279,11 +342,11 @@ Produce the machine-readable canonical anchor as JSON with exactly these keys (t
 
 {
   "experiment": "interrogable-narrator-${draft.character.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-v1",
-  "source": "Author, Title (year), copyright status",
+  "source": "${draft.mode === "twin" ? `${draft.character}'s own journal (private)` : "Author, Title (year), copyright status"}",
   "narrator": { "name": "", "situation": "", "register": "", "motiveToSpeak": "" },
   "trueChronologyInvariant": ["the events of the character's life in order, one compact line each — 6 to 12 lines"],
   "knowledgeGaps": ["what the character does not know"],
-  "invariants": ["facts and behaviors that must never change: deaths and their order, key silences, 'the turn is used at most once', 'dialogue-only output with no stage directions'"],
+  "invariants": ["facts and behaviors that must never change: ${draft.mode === "twin" ? "'no biography, opinion, or relationship not in the journal', 'no-go topics are never disclosed', key facts of their life as told" : "deaths and their order, key silences"}, 'the turn is used at most once', 'dialogue-only output with no stage directions'"],
   "allowedDrift": ["what may legitimately vary between performances: emphasis, emotional color, the ending"],
   "ambiguitiesInviolable": ["the open questions that must never be resolved"]
 }`,
@@ -295,13 +358,13 @@ Produce the machine-readable canonical anchor as JSON with exactly these keys (t
     label: "World lore",
     maxTokens: 3500,
     prompt: (draft) => ({
-      system: SCHOLAR,
+      system: systemFor(draft),
       user: `Using this outline of ${subject(draft)}:
 
 ${outlineOf(draft)}
 ${worldBlock(draft)}
 
-${draft.mode === "native" ? "The character inherits the shared world's bible and lorebook automatically. Produce ONLY their PERSONAL lore — home, family, trade, the particular places and people of their own life, the events they witnessed at the edge of the world's history — as JSON, second person, private memory. 4 to 7 entries." : "Produce the world lorebook as JSON: background knowledge the character can draw on, written in second person (\"you\"), as private memory. 6 to 10 entries."}
+${draft.mode !== "canon" ? "The character inherits the shared world's bible and lorebook automatically. Produce ONLY their PERSONAL lore — home, family, trade, the particular places and people of their own life, the events they witnessed at the edge of the world's history — as JSON, second person, private memory. 4 to 7 entries." : "Produce the world lorebook as JSON: background knowledge the character can draw on, written in second person (\"you\"), as private memory. 6 to 10 entries."}
 
 {
   "formatVersion": 2,
@@ -319,7 +382,7 @@ ${draft.mode === "native" ? "The character inherits the shared world's bible and
   ]
 }
 
-Rules: ${draft.mode === "native" ? "exactly 1 entry is constant (the immediate setting of the conversation); the rest are keyword-triggered with priorities 10-25. Content must fit the world bible." : "exactly 2 or 3 entries must have \"constant\": true and empty \"keys\" — these are the ever-present facts (the immediate setting of the conversation, the era/world they live in). The rest are keyword-triggered with priorities 10-25 (higher = more central). Content must be faithful to the novel and the historical era."}`,
+Rules: ${draft.mode !== "canon" ? "exactly 1 entry is constant (the immediate setting of the conversation); the rest are keyword-triggered with priorities 10-25. Content must fit the world bible." : "exactly 2 or 3 entries must have \"constant\": true and empty \"keys\" — these are the ever-present facts (the immediate setting of the conversation, the era/world they live in). The rest are keyword-triggered with priorities 10-25 (higher = more central). Content must be faithful to the novel and the historical era."}`,
     }),
   },
 
@@ -328,13 +391,13 @@ Rules: ${draft.mode === "native" ? "exactly 1 entry is constant (the immediate s
     label: "Reality variables",
     maxTokens: 4000,
     prompt: (draft) => ({
-      system: SCHOLAR,
+      system: systemFor(draft),
       user: `Using this outline of ${subject(draft)}:
 
 ${outlineOf(draft)}
 ${worldBlock(draft)}
 
-Now the creative heart of the package. ${draft.mode === "native" ? "This is an original character, so nothing is fixed by a book: divergences may reach their station, faction, fate, and what they witnessed, as long as each stays inside the world's rules. " : ""}Propose the 6 to 9 divergence points that would be most dramatically interesting for THIS character — moments where their story hinged, relationships that could have gone otherwise, traits whose dial changes the register of the whole performance. For each, emit a reality variable as JSON:
+Now the creative heart of the package. ${draft.mode === "twin" ? "This is a REAL person: every divergence is a counterfactual of their actual life as they told it (the job not taken, the move not made, the person not lost), written respectfully and only from turning points the journal itself names. No divergence may touch a no-go topic. " : draft.mode === "native" ? "This is an original character, so nothing is fixed by a book: divergences may reach their station, faction, fate, and what they witnessed, as long as each stays inside the world's rules. " : ""}Propose the 6 to 9 divergence points that would be most dramatically interesting for THIS character — moments where their story hinged, relationships that could have gone otherwise, traits whose dial changes the register of the whole performance. For each, emit a reality variable as JSON:
 
 {
   "formatVersion": 2,
@@ -368,7 +431,7 @@ Do NOT include generic scene variables (weather, time, who is present) or fictio
     label: "Scenario suggestions",
     maxTokens: 2000,
     prompt: (draft) => ({
-      system: SCHOLAR,
+      system: systemFor(draft),
       user: `The character package for ${draft.character} from ${draft.book} now has these reality variables:
 
 ${JSON.stringify(draft.artifacts.variables, null, 2)}

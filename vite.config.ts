@@ -23,7 +23,12 @@ export default defineConfig(({ mode }) => {
         }
       : {},
     resolve: {
-      alias: demo
+      // node:crypto is reachable from the library in every mode (DemoBar →
+      // demo/engine → server/lib/providers → http.js); aliasing it to the
+      // stub keeps `vite dev` from throwing at import time.
+      alias: [
+        { find: /^node:crypto$/, replacement: stub("node-stubs.ts") },
+        ...(demo
         ? [
             { find: /^node:fs\/promises$/, replacement: stub("node-stubs.ts") },
             { find: /^node:fs$/, replacement: stub("node-stubs.ts") },
@@ -35,7 +40,8 @@ export default defineConfig(({ mode }) => {
             { find: /^\.\/characters\.js$/, replacement: stub("lib-stubs.ts") },
             { find: /^\.\/drift\.js$/, replacement: stub("lib-stubs.ts") },
           ]
-        : [],
+        : []),
+      ],
     },
     build: demo ? { outDir: "dist-demo", chunkSizeWarningLimit: 4000 } : {},
     server: {

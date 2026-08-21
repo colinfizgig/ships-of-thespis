@@ -15,6 +15,13 @@ async function currentHashes() {
   const characters = {};
   for (const id of (await readdir(path.join(process.cwd(), "characters"))).sort()) {
     const dir = path.join(process.cwd(), "characters", id);
+    // Virtual twins (a consent record marks them) are exempt: they grow by design.
+    try {
+      await readFile(path.join(dir, "consent.json"), "utf8");
+      continue;
+    } catch {
+      // not a twin
+    }
     const files = {};
     for (const name of SPEC_FILES) {
       try {

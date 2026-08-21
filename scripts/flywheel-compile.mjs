@@ -56,7 +56,22 @@ try {
   // No freeze yet: nothing to cut against.
 }
 const includePrefreeze = process.env.FLYWHEEL_INCLUDE_PREFREEZE === "1";
+// Twin ids: any characters/<id>/ with a consent record.
+const twinIds = new Set();
+try {
+  for (const id of await readdir(path.join(ROOT, "characters"))) {
+    try {
+      await readFile(path.join(ROOT, "characters", id, "consent.json"), "utf8");
+      twinIds.add(id);
+    } catch {
+      // not a twin
+    }
+  }
+} catch {
+  // no characters dir
+}
 const trainable = (record) => {
+  if (Array.isArray(record.speakers) && record.speakers.some((s) => twinIds.has(s.speaker))) return false;
   if (String(record.sessionId || "").startsWith("eval:")) return false;
   if (freezeAt && !includePrefreeze && record.at && record.at < freezeAt) return false;
   return true;

@@ -11,6 +11,9 @@ import { bibleText, getWorldOrNull } from "../lib/worlds.js";
 import { getEngineTemplate, listEngineTemplates } from "../lib/engines.js";
 import { STEP_ORDER, STEPS, standardVariables, stepsFor } from "../wizard/steps.js";
 import { validateAliases, validateSources } from "./sources.js";
+import { TWIN_ID_PATTERN, readConsent } from "../lib/twin/consent.js";
+import { journalAsSources, markScanned, readIndex } from "../lib/twin/journal.js";
+import { runWithTrace } from "../lib/flywheel.js";
 
 const DRAFTS_DIR = path.join(process.cwd(), "data", "drafts");
 const DRAFT_ID_PATTERN = /^[a-f0-9-]{8,64}$/;
@@ -120,7 +123,13 @@ function validateShape(step, artifact, draft = {}) {
   };
   switch (step) {
     case "outline":
-      expectKeys(draft.mode === "native" ? ["name", "role", "setting", "personalHistory", "voiceRegister", "centralWound", "ambiguities"] : ["era", "setting", "plotAsExperienced", "relationships", "voiceRegister", "centralWound", "ambiguities"]);
+      expectKeys(
+        draft.mode === "twin"
+          ? ["name", "role", "setting", "lifeChronology", "relationships", "voiceRegister", "knows", "doesNotKnow", "ambiguities"]
+          : draft.mode === "native"
+            ? ["name", "role", "setting", "personalHistory", "voiceRegister", "centralWound", "ambiguities"]
+            : ["era", "setting", "plotAsExperienced", "relationships", "voiceRegister", "centralWound", "ambiguities"],
+      );
       break;
     case "manifest":
       expectKeys(["id", "displayName", "shortName", "source", "description", "invitation", "accent"]);
@@ -153,12 +162,32 @@ export async function handleStartDraft(req, res) {
     const body = req.body && typeof req.body === "object" ? req.body : {};
     // mode "canon": a character from a book (today's path).
     // mode "native": an ORIGINAL character minted into a shared world.
-    const mode = body.mode === "native" ? "native" : "canon";
+    // mode "twin": a REAL person, captured from their own journal.
+    const mode = body.mode === "native" ? "native" : body.mode === "twin" ? "twin" : "canon";
     let book = typeof body.book === "string" ? body.book.trim() : "";
     let character = typeof body.character === "string" ? body.character.trim() : "";
-    const worldId = typeof body.worldId === "string" && /^[a-z0-9][a-z0-9-]*$/.test(body.worldId) ? body.worldId : "";
+    let worldId = typeof body.worldId === "string" && /^[a-z0-9][a-z0-9-]*$/.test(body.worldId) ? body.worldId : "";
     const role = typeof body.role === "string" ? body.role.trim().slice(0, 1500) : "";
-    if (mode === "native") {
+    let twin = null;
+    if (mode === "twin") {
+      const twinId = typeof body.twinId === "string" && TWIN_ID_PATTERN.test(body.twinId) ? body.twinId : "";
+      if (!twinId) throw apiError("A twin id is required", 400);
+      const consent = await readConsent(twinId);
+      if (!consent) throw apiError("This twin has no consent record", 400);
+      const index = await readIndex(twinId);
+      if (!index.entries.length) throw apiError("The journal is empty — answer some questions first", 400);
+      // The twin's life-world, when it has been built.
+      if (!worldId && (await getWorldOrNull(`${twinId}-life`))) worldId = `${twinId}-life`;
+      character = consent.subject;
+      book = `${consent.subject}'s own journal`;
+      twin = {
+        id: twinId,
+        relation: consent.relation,
+        noGo: consent.noGo,
+        uncoveredAreas: Object.entries(index.coverage || {}).filter(([, c]) => !c.answered).map(([area]) => area),
+        entries: index.entries.length,
+      };
+    } else if (mode === "native") {
       if (!worldId) throw apiError("Choose a world for the native character", 400);
       const world = await getWorldOrNull(worldId);
       if (!world) throw apiError("Unknown world", 404);
@@ -202,6 +231,7 @@ export async function handleStartDraft(req, res) {
       worldId,
       role,
       engineId,
+      twin,
       notes: typeof body.notes === "string" ? body.notes.trim() : "",
       aliases: validateAliasesLoose(body.aliases, character),
       sourceAliases,
@@ -261,26 +291,44 @@ export async function handleRunStep(req, res) {
     const step = typeof req.body?.step === "string" ? req.body.step : "";
 
     if (step === "evidence") {
-      const sources = await readDraftSources(draft.id);
       const settings = await getSettings();
       let artifact;
-      if (!sources.length) {
-        artifact = { skipped: true, evidence: [], quotes: [], sources: [] };
-      } else {
-        const provider = await resolveActive(settings);
-        const { dossier } = await scanSources({
+      if (draft.mode === "twin") {
+        // The journal is the source: every entry is the subject's own words.
+        const { sources, entryIds } = await journalAsSources(draft.twin.id);
+        if (!sources.length) throw apiError("The journal has no free-text answers to scan yet", 400);
+        const provider = await resolveActive(settings, "voice", { requireLocal: !(await readConsent(draft.twin.id))?.cloudOptIn });
+        const { dossier } = await runWithTrace({ private: true }, () => scanSources({
           provider,
           characterName: draft.character,
           book: draft.book,
-          aliases: draft.aliases?.length ? draft.aliases : [draft.character],
-          narrator: draft.narrator || "",
-          // Per-source aliases let several texts about DIFFERENT people blend
-          // into one dossier.
-          sources: sources.map((source, i) => ({ name: draft.sourceNames?.[i] || source.name, text: source.text, aliases: draft.sourceAliases?.[i]?.length ? draft.sourceAliases[i] : undefined })),
+          aliases: [draft.character, draft.character.split(/\s+/)[0]].filter((a, i, arr) => a && arr.indexOf(a) === i),
+          sources,
           existingPsyche: null,
           onProgress: (p) => { if (process.env.DEBUG_PROMPT === "1") console.log("[evidence]", JSON.stringify(p)); },
-        });
+        }));
+        await markScanned(draft.twin.id, entryIds);
         artifact = dossier;
+      } else {
+        const sources = await readDraftSources(draft.id);
+        if (!sources.length) {
+          artifact = { skipped: true, evidence: [], quotes: [], sources: [] };
+        } else {
+          const provider = await resolveActive(settings);
+          const { dossier } = await scanSources({
+            provider,
+            characterName: draft.character,
+            book: draft.book,
+            aliases: draft.aliases?.length ? draft.aliases : [draft.character],
+            narrator: draft.narrator || "",
+            // Per-source aliases let several texts about DIFFERENT people blend
+            // into one dossier.
+            sources: sources.map((source, i) => ({ name: draft.sourceNames?.[i] || source.name, text: source.text, aliases: draft.sourceAliases?.[i]?.length ? draft.sourceAliases[i] : undefined })),
+            existingPsyche: null,
+            onProgress: (p) => { if (process.env.DEBUG_PROMPT === "1") console.log("[evidence]", JSON.stringify(p)); },
+          });
+          artifact = dossier;
+        }
       }
       await writeArtifact(draft.id, step, artifact);
       const completed = [...new Set([...draft.completed, step])];
@@ -295,18 +343,21 @@ export async function handleRunStep(req, res) {
     if (step === "engine" && !draft.engineId) throw apiError("This draft has no engine", 400);
 
     const settings = await getSettings();
-    const provider = await resolveActive(settings);
+    // A twin's data stays local unless its consent record opts in; and none
+    // of its wizard calls are ever teed to the flywheel.
+    const twinConsent = draft.mode === "twin" ? await readConsent(draft.twin.id) : null;
+    const provider = await resolveActive(settings, "voice", draft.mode === "twin" ? { requireLocal: !twinConsent?.cloudOptIn } : undefined);
     const { system, user } = definition.prompt(await enrichDraft(draft));
 
-    const raw = await chatCompletion({
-    tag: "wizard-step",
+    const raw = await runWithTrace({ private: draft.mode === "twin" }, () => chatCompletion({
+      tag: "wizard-step",
       provider,
       system,
       messages: [{ role: "user", content: user }],
       temperature: 0.7,
       maxTokens: definition.maxTokens,
       responseFormat: definition.produces === "json" ? { type: "json_object" } : undefined,
-    });
+    }));
 
     const dir = draftDir(draft.id);
     await writeFile(path.join(dir, `${step}.raw.txt`), raw, "utf8");
@@ -335,9 +386,12 @@ export async function handleRunStep(req, res) {
       if (step === "variables" && Array.isArray(artifact.variables)) {
         const shortName = draft.artifacts.manifest?.shortName || draft.character;
         const generatedIds = new Set(artifact.variables.map((v) => v.id));
+        // A real person is neither fictional nor from another era: twins get
+        // only the scene variables.
+        const standard = standardVariables(shortName).filter((v) => draft.mode !== "twin" || v.category === "scene");
         artifact.variables = [
           ...artifact.variables,
-          ...standardVariables(shortName).filter((v) => !generatedIds.has(v.id)),
+          ...standard.filter((v) => !generatedIds.has(v.id)),
         ];
       }
       warnings = [...warnings, ...validateShape(step, artifact, draft)];
@@ -377,12 +431,15 @@ export async function handleCommitDraft(req, res) {
     const missing = ["manifest", "persona", "anchor", "world", "variables"].filter((step) => !draft.artifacts[step]);
     if (missing.length) throw apiError(`The draft is incomplete: missing ${missing.join(", ")}`, 400);
 
-    const requestedId = typeof req.body?.id === "string" ? req.body.id : manifest.id;
+    // A twin commits into its own journal directory, and may be re-minted.
+    const requestedId = draft.mode === "twin" ? draft.twin.id : typeof req.body?.id === "string" ? req.body.id : manifest.id;
     if (!SLUG_PATTERN.test(requestedId || "")) throw apiError("The character id must be a lowercase slug", 400);
     const existing = await listCharacterIds();
-    if (existing.includes(requestedId)) {
+    if (existing.includes(requestedId) && draft.mode !== "twin") {
       throw apiError(`A character named "${requestedId}" already exists. Choose another id.`, 409);
     }
+    const consent = draft.mode === "twin" ? await readConsent(requestedId) : null;
+    if (draft.mode === "twin" && !consent) throw apiError("This twin has no consent record; it cannot be minted", 400);
 
     const targetDir = path.join(process.cwd(), "characters", requestedId);
     if (!path.resolve(targetDir).startsWith(path.join(process.cwd(), "characters") + path.sep)) {
@@ -395,6 +452,14 @@ export async function handleCommitDraft(req, res) {
       formatVersion: 2,
       minContextTokens: manifest.minContextTokens || 6000,
       ...(draft.mode === "native" && draft.worldId ? { worldId: draft.worldId, kind: manifest.kind || "original" } : {}),
+      ...(draft.mode === "twin"
+        ? {
+            kind: "twin",
+            sourceStatus: "private",
+            ...(draft.worldId ? { worldId: draft.worldId } : {}),
+            twin: { subject: consent.subject, relation: consent.relation, allowScenes: true, mintedAt: new Date().toISOString(), entries: draft.twin.entries },
+          }
+        : {}),
       ...(draft.blend ? { blendedFrom: draft.sourceNames } : {}),
     };
 

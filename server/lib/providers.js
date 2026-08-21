@@ -100,10 +100,22 @@ export function settingsForRole(settings, role = "voice") {
 
 // Resolves the provider the next request should use for a role.
 // Returns { kind, baseUrl, apiKey, model, contextTokens, supportsJsonMode, role }.
-export async function resolveActive(settingsIn, role = "voice") {
+export async function resolveActive(settingsIn, role = "voice", { requireLocal = false } = {}) {
   const settings = settingsForRole(settingsIn, role);
   const resolved = await resolveForSettings(settings);
+  if (requireLocal && !isLocalProvider(resolved)) {
+    throw Object.assign(
+      apiError("Twin data stays local: switch to a local provider (Ollama, LM Studio, llama.cpp on this machine), or opt this twin in to cloud processing in its consent settings.", 403),
+      { reason: "twin-local-only" },
+    );
+  }
   return { ...resolved, role };
+}
+
+/** A provider that runs on this machine: not OpenAI, and a loopback base URL. */
+export function isLocalProvider(provider) {
+  if (!provider || provider.kind === "openai") return false;
+  return /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)(:\d+)?(\/|$)/i.test(String(provider.baseUrl || ""));
 }
 
 // Both providers for a round; utility falls back to voice if it can't resolve.

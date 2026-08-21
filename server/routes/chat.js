@@ -9,7 +9,8 @@ import { logRound, runWithTrace } from "../lib/flywheel.js";
 import { randomUUID } from "node:crypto";
 import { readMemoryFile, updateSceneLedger } from "../lib/memory.js";
 import { embedQuery, resolveEmbedder, retrieveForFigure } from "../lib/retrieval.js";
-import { chatCompletion, resolveProviders } from "../lib/providers.js";
+import { chatCompletion, isLocalProvider, resolveProviders } from "../lib/providers.js";
+import { readConsent } from "../lib/twin/consent.js";
 import { getSettings } from "../lib/settings.js";
 import { estimateTokens } from "../lib/tokens.js";
 
@@ -81,13 +82,19 @@ export async function handleChat(req, res) {
   // via async context; the round record itself is written at the end.
   const sessionId = typeof req.body?.sessionId === "string" && /^[a-zA-Z0-9:_-]{1,80}$/.test(req.body.sessionId) ? req.body.sessionId : null;
   const roundId = randomUUID();
-  return runWithTrace({ sessionId, roundId }, () => handleChatImpl(req, res, { sessionId, roundId }));
+  // A twin anywhere in the cast makes the whole round private: nothing a
+  // real person says, or is said as them, is ever teed to the flywheel.
+  const ids = [req.body?.figureId, ...(Array.isArray(req.body?.scenario?.cast) ? req.body.scenario.cast : [])].filter((id) => typeof id === "string" && ID_PATTERN.test(id));
+  const twinConsents = (await Promise.all(ids.map((id) => readConsent(id).catch(() => null)))).filter(Boolean);
+  const isPrivate = twinConsents.length > 0;
+  return runWithTrace({ sessionId, roundId, private: isPrivate }, () => handleChatImpl(req, res, { sessionId, roundId, twinConsents }));
 }
 
 async function handleChatImpl(req, res, traceIds) {
   noStore(res);
   // Everything worth training on that only this handler sees.
-  const round = { ...traceIds, speakers: [] };
+  const { twinConsents: _twinConsents, ...roundIds } = traceIds;
+  const round = { ...roundIds, speakers: [] };
 
   let streaming = false;
   try {
@@ -124,6 +131,10 @@ async function handleChatImpl(req, res, traceIds) {
     const narrator = encounterMode !== "scene" ? "off" : ["off", "sparse", "always"].includes(narratorRaw) ? narratorRaw : "sparse";
 
     const cast = await Promise.all(castIds.map((id) => getFigureLive(id)));
+    // Twin data stays local unless every twin present has opted in.
+    if (traceIds.twinConsents?.length && traceIds.twinConsents.some((c) => !c.cloudOptIn) && (!isLocalProvider(provider) || !isLocalProvider(utility))) {
+      throw Object.assign(apiError("Twin data stays local: switch to a local provider, or opt the twin in to cloud processing in its consent settings.", 403), { reason: "twin-local-only" });
+    }
     const byId = new Map(cast.map((figure) => [figure.id, figure]));
     const nameOf = (id) => (byId.get(id) ? displayName(byId.get(id)) : id || "Someone");
     const playedFigure = playAs ? byId.get(playAs) : null;
