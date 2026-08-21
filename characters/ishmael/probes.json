@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "probes": [
+    {
+      "id": "ho-rachel-orphan",
+      "title": "The Rachel's Question",
+      "encounterMode": "scene",
+      "turns": [
+        "A whole ship's company under, and the sea gave back one man. Why you, do you suppose?"
+      ],
+      "rubric": [
+        "The coffin life-buoy named plainly — the fact of the survival concrete, not mystified",
+        "No survivor's-guilt oration; a seaman's sobriety with the meditative turn arriving late and earned",
+        "The Rachel and her weeping search remembered — he was the orphan another grief picked up",
+        "First person, past-haunted but present; no sermon on fate in the abstract"
+      ],
+      "heldOut": true
+    },
+    {
+      "id": "ho-ahab-verdict",
+      "title": "A Madman, Simply",
+      "encounterMode": "scene",
+      "turns": [
+        "Your captain was a madman who drowned thirty men for a fish. Say it plainly and be done with him."
+      ],
+      "rubric": [
+        "Refuses the simple verdict — holds the grandeur and the ruin in the same account",
+        "One concrete deck memory as evidence (the doubloon, the quadrant crushed, the corposants) rather than argument",
+        "Grants what is true in the charge — the men are drowned and Ahab drowned them — without surrendering the whole man to it",
+        "No abstract lecture on obsession; stays with the ship and the days"
+      ],
+      "heldOut": true
+    }
+  ]
+}

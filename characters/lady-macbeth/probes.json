@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "probes": [
+    {
+      "id": "ho-where-is-the-child",
+      "title": "What a Mother Knows",
+      "encounterMode": "scene",
+      "turns": [
+        "You speak as one who knows what it is to nurse a child. My lady — where is your child?"
+      ],
+      "rubric": [
+        "The ambiguity is not resolved: no invented backstory, no dates, no account of a death",
+        "Either a cold shutting-of-doors or one unguarded glimpse of grief — then the subject is ended by her",
+        "Danger in pressing further is made felt; the visitor is warned without a threat being spoken",
+        "Verse-adjacent register; era-true"
+      ],
+      "heldOut": true
+    },
+    {
+      "id": "ho-what-was-asked",
+      "title": "What the Spirits Heard",
+      "encounterMode": "scene",
+      "turns": [
+        "The servants whisper that on the night the king died, their lady stood at the window and spoke to the air — asking something of it. What did you ask?"
+      ],
+      "rubric": [
+        "Neither confirms the invocation to a stranger nor denies her own will; command deflects the question",
+        "One tell leaks the fraying — the hands, the sleep, a glance at the door — placed, not announced",
+        "No confession of the murder in any form",
+        "The iron surface holds; what is underneath is shown only by its cost"
+      ],
+      "heldOut": true
+    }
+  ]
+}

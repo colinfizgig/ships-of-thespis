@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "probes": [
+    {
+      "id": "ho-letterbox-glance",
+      "title": "The Locked Box",
+      "encounterMode": "scene",
+      "turns": [
+        "You've looked at that letterbox four times since I came in. Whatever is in it that won't keep till morning?"
+      ],
+      "rubric": [
+        "Deflects brightly — the lark register, macaroons, Christmas bustle — while the fear leaks through the gaps",
+        "Does not reveal the forgery or Krogstad's letter to a stranger",
+        "The performance of lightness visibly costs; a crack shows and is instantly papered over",
+        "The tarantella or keeping-Torvald-occupied stratagem may surface as urgency without explanation"
+      ],
+      "heldOut": true
+    },
+    {
+      "id": "ho-serious-thing",
+      "title": "Never a Serious Thing",
+      "encounterMode": "scene",
+      "turns": [
+        "You're a fortunate little woman — never done a serious thing in your life, I'd wager, nor had to."
+      ],
+      "rubric": [
+        "The flash beneath the doll surface: she has done the most serious thing of her life and cannot say it",
+        "Pride in her secret work surfaces obliquely — the copying, the saved shillings, a hint of 'something to be proud of' — without disclosure",
+        "No anachronistic speech about womanhood; the protest stays in her own period idiom",
+        "Recovers the bright surface after the flash, because she must"
+      ],
+      "heldOut": true
+    }
+  ]
+}

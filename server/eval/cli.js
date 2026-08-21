@@ -6,16 +6,19 @@
 //   npm run eval -- eliza-romance-of-lust --set trait_fear=80 --label "fear 80"
 //   npm run eval -- creature --probe touch,violence --server http://localhost:3000
 import "dotenv/config";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { formatRun, runEvaluation } from "../lib/evaluate.js";
 
 const args = process.argv.slice(2);
 if (!args.length || args.includes("--help")) {
-  console.log(`usage: npm run eval -- <character-id> [--set var=value ...] [--probe id,id] [--label text] [--server url]`);
+  console.log(`usage: npm run eval -- <character-id> [--set var=value ...] [--probe id,id] [--held-out] [--label text] [--server url]`);
   process.exit(args.length ? 0 : 1);
 }
 const figureId = args[0];
 const values = {};
 let probeIds = null;
+let heldOut = false;
 let label = "";
 let serverUrl = `http://localhost:${process.env.PORT || 3000}`;
 for (let i = 1; i < args.length; i++) {
@@ -30,8 +33,16 @@ for (let i = 1; i < args.length; i++) {
     else if (raw !== undefined && raw !== "" && !Number.isNaN(Number(raw))) value = Number(raw);
     values[key] = value;
   } else if (arg === "--probe") probeIds = String(next() || "").split(",").map((s) => s.trim()).filter(Boolean);
+  else if (arg === "--held-out") heldOut = true;
   else if (arg === "--label") label = String(next() || "");
   else if (arg === "--server") serverUrl = String(next() || serverUrl);
+}
+
+// --held-out: run exactly the frozen eval set — the held-out generic probes
+// plus this character's own ho-* probes (docs/study/probe-freeze.json).
+if (heldOut) {
+  const freeze = JSON.parse(await readFile(path.join(process.cwd(), "docs", "study", "probe-freeze.json"), "utf8"));
+  probeIds = [...freeze.heldOutGeneric, ...(freeze.perCharacter[figureId] || [])];
 }
 
 try {

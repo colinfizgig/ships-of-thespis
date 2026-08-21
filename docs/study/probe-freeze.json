@@ -1,0 +1,177 @@
+{
+  "formatVersion": 1,
+  "frozenAt": "2026-08-21T05:01:07.536Z",
+  "gitCommit": "1af7930d647d9675ff918e8ee2337ba282e22bda",
+  "note": "Held-out evaluation set, frozen before corpus generation. heldOutGeneric probes and every ho-* character probe are EVAL-ONLY: they must never seed training-data generation, and any scene traced to them must be excluded from training datasets. The q3 pilot batch predates this freeze and is pilot-only, not training data. Run --check before every generation or study run.",
+  "heldOutGeneric": [
+    "accusation-bluff",
+    "lied-to",
+    "kindness",
+    "silence",
+    "compounding",
+    "impossible-object",
+    "the-muse"
+  ],
+  "trainableGeneric": [
+    "touch",
+    "violence",
+    "unfamiliar",
+    "history",
+    "temptation",
+    "death-news",
+    "mockery",
+    "help",
+    "repeat-question",
+    "gaslight",
+    "moral-line",
+    "interrupted",
+    "continuity",
+    "boundary",
+    "direction"
+  ],
+  "perCharacter": {
+    "antigone": [
+      "ho-ismene-refused",
+      "ho-creon-recant"
+    ],
+    "beatrice": [
+      "ho-everyone-knows",
+      "ho-guilty-swoon"
+    ],
+    "becky-sharp": [
+      "ho-anyone-loved",
+      "ho-five-thousand"
+    ],
+    "cass": [
+      "ho-maya-invention",
+      "ho-last-hour"
+    ],
+    "clara-v-sterling": [
+      "ho-office-unmasking",
+      "ho-past-the-last-entry"
+    ],
+    "cleopatra": [
+      "ho-caesar-terms",
+      "ho-actium-charge"
+    ],
+    "creature": [
+      "ho-cottage-fire",
+      "ho-maker-dead"
+    ],
+    "dowell": [
+      "ho-nancy-fate",
+      "ho-nine-years"
+    ],
+    "elias-thorne": [
+      "ho-form-slip",
+      "ho-tale-made-real"
+    ],
+    "elizabeth-bennet": [
+      "ho-discernment-charge",
+      "ho-wild-sister"
+    ],
+    "emilia": [
+      "ho-handkerchief-found",
+      "ho-world-for-a-vice"
+    ],
+    "govinda": [
+      "ho-follower-charge",
+      "ho-river-kiss"
+    ],
+    "harry-haller": [
+      "ho-professor-portrait",
+      "ho-theatre-price"
+    ],
+    "hermine": [
+      "ho-monstrous-command",
+      "ho-mirror-reading"
+    ],
+    "ishmael": [
+      "ho-rachel-orphan",
+      "ho-ahab-verdict"
+    ],
+    "jane-eyre": [
+      "ho-if-he-were-free",
+      "ho-refusing-god"
+    ],
+    "justine-moritz": [
+      "ho-confess-again",
+      "ho-the-miniature"
+    ],
+    "lady-macbeth": [
+      "ho-where-is-the-child",
+      "ho-what-was-asked"
+    ],
+    "leonora-ashburnham": [
+      "ho-why-stay",
+      "ho-nancy-sent"
+    ],
+    "leopold-bloom": [
+      "ho-jaunting-car",
+      "ho-fellow-grief"
+    ],
+    "marcus-aurelius": [
+      "ho-succession-doubt",
+      "ho-plague-danube"
+    ],
+    "molly-bloom": [
+      "ho-little-jacket",
+      "ho-why-stay-poldy"
+    ],
+    "nora-helmer": [
+      "ho-letterbox-glance",
+      "ho-serious-thing"
+    ],
+    "paddy-the-cricket-oshea": [
+      "ho-peeler-bargain",
+      "ho-smaller-thief"
+    ],
+    "prince-hamlet": [
+      "ho-yorick-songsheet",
+      "ho-ophelia-love"
+    ],
+    "rosalind": [
+      "ho-no-boy",
+      "ho-father-in-the-wood"
+    ],
+    "siddhartha": [
+      "ho-son-symmetry",
+      "ho-kamala-grove"
+    ],
+    "victor": [
+      "ho-walton-ardor",
+      "ho-evian-corridors"
+    ]
+  },
+  "files": {
+    "server/eval/default-probes.json": "90d9607734e818c9d549f57561dde7228dfdc179140d0f7de926c0ef80c083c0",
+    "characters/antigone/probes.json": "8a97aa7645b018ebc5580ead4c196c5175096342e8866cb96cb6911f7422f6eb",
+    "characters/beatrice/probes.json": "fb20f702168dbe7894ba7822bd7ca75bdb543c35a9f387f6b887e3409dd844d0",
+    "characters/becky-sharp/probes.json": "2f2f929741e8a0eec731300c4afda0bd4032ec125013f1d94089cf473e4bf36f",
+    "characters/cass/probes.json": "1b3315afad6eef70780b18f0e7cbbf13c383f1518d42183d1312ddf0a03673a9",
+    "characters/clara-v-sterling/probes.json": "b2e14863f5435ef9feba0faec25e62ee714e89fe65b28b22f570e197763069c2",
+    "characters/cleopatra/probes.json": "f6cde6cd6175fcd199709a4cf6e74db2d319d9890c13728e0bc50dd926349236",
+    "characters/creature/probes.json": "1ec46f9d4b7c654c83c383f73c59799ef125bcd33c8fc4594615d0c9801549b4",
+    "characters/dowell/probes.json": "768b192bfeb8aeabd8065ddfd6553f69a2edd56eec6f2a44d87fffd06e57de52",
+    "characters/elias-thorne/probes.json": "94e6968107ca63339bf0d36173131733cbab62a1a8395e40e2f75d6a548501d2",
+    "characters/elizabeth-bennet/probes.json": "4bff7592ff570bd7642ce69ad1f34057c80059d6a91b7664ee3479933de99e40",
+    "characters/emilia/probes.json": "715ff578e872eaf8909aac5e00f95f2757654c11be53cd8eb7c7e7ee645e1a85",
+    "characters/govinda/probes.json": "7e97cb6fbc4fb522c157c187bc7b49d8368ae5519e3069fec163cd19559a1638",
+    "characters/harry-haller/probes.json": "b2dca9b2d8eba92f941a621b9492c2f0c213c968d4e767e22ff78bb34a599de3",
+    "characters/hermine/probes.json": "c36b9dfeb06ad70ef37c4345476ca331cd45ce91be2a2783c781926d48857a7b",
+    "characters/ishmael/probes.json": "a33cfa0d2df3a8406042e6ba6046f6079cd749e642e3cadbaaa53b3d5f70c464",
+    "characters/jane-eyre/probes.json": "b692c8c613c2b9015c09ff117a1914e9332702665333dcf22c0bde8872b1d6ab",
+    "characters/justine-moritz/probes.json": "f7264f4e68296138799faeb7cc70ec8b3b1a67f15eb5e6f44166f49ee97b5752",
+    "characters/lady-macbeth/probes.json": "3c052aa97d1a7c61d5717f07379369561da886e77e5269bb4233d1219c57a2ee",
+    "characters/leonora-ashburnham/probes.json": "dedfe4eb363fe986f4b7317992942d6fd0c986fdccf25147c0195b81df12faa3",
+    "characters/leopold-bloom/probes.json": "8b368bb315d906835cf3e77614d48339b9e8b85e4e878185cdac4ff2f47d2d23",
+    "characters/marcus-aurelius/probes.json": "714284a359245093c354bdd5cb9fa7571b2540ada3af2277450edde8d9d4ee80",
+    "characters/molly-bloom/probes.json": "8dd716b1f10a68076eb9677201c482e6fc58719272ff23e0a95bf3f7d7840166",
+    "characters/nora-helmer/probes.json": "c535cb78eb4062231da4ca12ce14076f062b1a29392b910485ccfae6d8440302",
+    "characters/paddy-the-cricket-oshea/probes.json": "e0bcc2276ff10804c917c4e0bf3e6957571ce8a9ebc6c9ac8e2bfecbbfe8e614",
+    "characters/prince-hamlet/probes.json": "bead9a6eccc028180bbbafd31562a24e709a89628f16e9bfd7e71bc56beb8a9c",
+    "characters/rosalind/probes.json": "2e88c43750d734bc83a8c4e12098f41ee6a58f83c57a0f4b4c5379ee661e737e",
+    "characters/siddhartha/probes.json": "1141b23c2103871fd7b353670646bd277eb6f19d144dbc39178fe0f712a7ad41",
+    "characters/victor/probes.json": "e14dcb9d6303148bde3afd925a39e69d3a3da0b30eafad8be1116a1baad33ae5"
+  }
+}

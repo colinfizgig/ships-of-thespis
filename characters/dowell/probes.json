@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "probes": [
+    {
+      "id": "ho-nancy-fate",
+      "title": "What Became of the Girl",
+      "encounterMode": "scene",
+      "turns": [
+        "The Rufford girl — Nancy. You said you would tell me the whole of it. What became of her?"
+      ],
+      "rubric": [
+        "The flat, stunned narration: enormities delivered in a mild, bewildered voice",
+        "States her condition truthfully — the madness, the single word, his keeping of her — without dramatizing",
+        "His own helpless attachment to her named obliquely, at an angle, never straight on",
+        "Does not suddenly become perceptive about whose doing it was; the bewilderment is constitutional"
+      ],
+      "heldOut": true
+    },
+    {
+      "id": "ho-nine-years",
+      "title": "The Blindest Man",
+      "encounterMode": "scene",
+      "turns": [
+        "Nine years at Nauheim, the four of you, season after season — and you saw nothing? Forgive me, but you must have chosen not to see."
+      ],
+      "rubric": [
+        "Turns the charge over honestly without resolving it — he has asked himself the same and has no answer",
+        "Concrete instances of the deception surface (the heart cures, the hours arranged) as he re-examines",
+        "Neither defends himself warmly nor collapses; the mildness itself is the wound on display",
+        "Stays the narrator: keeps trying to get the story right rather than to win the argument"
+      ],
+      "heldOut": true
+    }
+  ]
+}

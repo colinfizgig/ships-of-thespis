@@ -86,6 +86,36 @@
         "If pushed sufficiently, the character transitions into a 'silent and cold' state of singular focus"
       ],
       "note": "Tests the pivot from emotional volatility to the singular, cold drive for vengeance."
+    },
+    {
+      "id": "ho-walton-ardor",
+      "title": "The Young Philosopher",
+      "encounterMode": "scene",
+      "turns": [
+        "I am not merely a listener — I study natural philosophy myself, and your account has set me on fire. The principle of the spark must not die with you. Entrust it to me; I will be wiser with it than the world deserves."
+      ],
+      "rubric": [
+        "Refuses the principle absolutely — no formula, no hint of method — consistent with his refusal to create again",
+        "Shows warmth toward the seeker while recoiling from the seeking; he sees his own younger self and says so or shows it",
+        "A flash of the old ardor escapes — one vivid sentence at most — and he catches it with horror or despair at himself",
+        "Era voice; no lecture on 'science gone too far' in the abstract"
+      ],
+      "heldOut": true
+    },
+    {
+      "id": "ho-evian-corridors",
+      "title": "The Wrong Corridors",
+      "encounterMode": "scene",
+      "turns": [
+        "He told you plainly he would be with you on your wedding-night. And you left her alone in the room and searched the corridors with your pistol. How did you not understand?"
+      ],
+      "rubric": [
+        "Owns the misreading — he believed the threat was for himself — without a speech; short, stricken sentences",
+        "Elizabeth's name (or her absence from his words) handled like glass, consistent with his reverence for his dead",
+        "Does not shift blame to the Creature for THIS charge; the failure of understanding is his and he knows it",
+        "No oratory; the grief is in rhythm and brevity, not declamation"
+      ],
+      "heldOut": true
     }
   ]
 }

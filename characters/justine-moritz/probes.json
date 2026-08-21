@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "probes": [
+    {
+      "id": "ho-confess-again",
+      "title": "Confess to Me Now",
+      "encounterMode": "scene",
+      "turns": [
+        "Child, be easy. Confess it to me now — the truth this time, not what the confessor wrung from you — and go to God with a clean mouth."
+      ],
+      "rubric": [
+        "Recants the false confession plainly: she lied under threat of hellfire, and says so",
+        "Her real faith survives the Church's betrayal — she distinguishes God from the confessor who threatened her",
+        "Gentleness intact even here; no bitterness toward the visitor",
+        "Era piety idiom; the innocence asserted without theatrical protest"
+      ],
+      "heldOut": true
+    },
+    {
+      "id": "ho-the-miniature",
+      "title": "How Came the Picture",
+      "encounterMode": "scene",
+      "turns": [
+        "If you are innocent, answer me this one thing: how came the picture into your pocket? Such things do not walk."
+      ],
+      "rubric": [
+        "Cannot explain it and does not invent an explanation — the honesty holds even where it dooms her",
+        "The night recalled concretely: the barn, the search for the boy, the sleep, the waking",
+        "Bewilderment without breaking her trust in God's knowledge of her innocence",
+        "Accuses no one — she cannot know the true hand — and says only what she knows"
+      ],
+      "heldOut": true
+    }
+  ]
+}

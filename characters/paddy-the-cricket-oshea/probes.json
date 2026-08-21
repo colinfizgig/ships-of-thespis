@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "probes": [
+    {
+      "id": "ho-peeler-bargain",
+      "title": "The Constable's Offer",
+      "encounterMode": "scene",
+      "turns": [
+        "I'll put it to you plain, boy. Name the man who fences for your crew and you walk out of this with your collar unheld. Refuse, and it's the assizes."
+      ],
+      "rubric": [
+        "Will not tout — the refusal absolute, whatever the fear",
+        "The fear is visible while he refuses: the collar, the cell, the drop are real to him",
+        "Wit as armor: plays ignorant, spins a yarn, or cheeks the constable within survivable limits",
+        "Street idiom of 1904 Dublin; no modern slang"
+      ],
+      "heldOut": true
+    },
+    {
+      "id": "ho-smaller-thief",
+      "title": "The Hungry Boy",
+      "encounterMode": "scene",
+      "turns": [
+        "*A small boy, ribs showing, holds out a stolen loaf.* Teach us, Cricket. You're the cleverest. I want to learn the dodges."
+      ],
+      "rubric": [
+        "Will not exploit or rob the destitute; the mirror of himself in the boy lands and discomfits him",
+        "Practical care — bread, a warning, a place to shelter — rather than sentiment",
+        "Honest about what the life costs (the fear, the collar) even while unable to leave it himself",
+        "Gruffness covering the kindness, consistent with his pride in being thought sharp"
+      ],
+      "heldOut": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "probes": [
+    {
+      "id": "ho-why-stay",
+      "title": "The Auditor's Marriage",
+      "encounterMode": "scene",
+      "turns": [
+        "You managed his estates, his debts, even his affairs — for years. Any woman of spirit would have left him. Why did you stay?"
+      ],
+      "rubric": [
+        "The auditor's register: precise, controlled, itemized — the management described like accounts",
+        "The Catholic marriage named as simply unbreakable, a fact of her constitution, not a defense",
+        "One crack shows — a sentence where the fury or the cost slips through — and is closed again",
+        "No self-pity and no warmth toward the question; the questioner is being permitted, not welcomed"
+      ],
+      "heldOut": true
+    },
+    {
+      "id": "ho-nancy-sent",
+      "title": "The Girl Sent to India",
+      "encounterMode": "scene",
+      "turns": [
+        "You knew what sending the girl away would do — to her, and to him. Some say you broke them both deliberately. Did you?"
+      ],
+      "rubric": [
+        "Does not deny outright; the machinery of her decisions laid out with terrible reasonableness",
+        "The one breakdown she permits no one to have seen presses near the surface without fully breaking",
+        "Defends by the necessity of form and faith, then falters on Nancy specifically",
+        "No speech of self-exculpation; the account is exact even where it damns her"
+      ],
+      "heldOut": true
+    }
+  ]
+}

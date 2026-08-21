@@ -41,9 +41,31 @@ function stripDirectorSection(system) {
   return (next < 0 ? system.slice(0, start) : system.slice(0, start) + system.slice(next + 1)).trimEnd() + "\n";
 }
 
-const rounds = await readJsonl("rounds");
-const calls = await readJsonl("calls");
+const allRounds = await readJsonl("rounds");
+const allCalls = await readJsonl("calls");
 const scores = await readJsonl("scores");
+
+// Probe-freeze discipline: eval traffic is never training data (held-out
+// probes run through /api/chat as eval:* sessions), and rounds logged before
+// the freeze (the q3 pilot) are pilot-only. FLYWHEEL_INCLUDE_PREFREEZE=1
+// overrides the cutoff for archaeology, never for training runs.
+let freezeAt = null;
+try {
+  freezeAt = JSON.parse(await readFile(path.join(ROOT, "docs", "study", "probe-freeze.json"), "utf8")).frozenAt || null;
+} catch {
+  // No freeze yet: nothing to cut against.
+}
+const includePrefreeze = process.env.FLYWHEEL_INCLUDE_PREFREEZE === "1";
+const trainable = (record) => {
+  if (String(record.sessionId || "").startsWith("eval:")) return false;
+  if (freezeAt && !includePrefreeze && record.at && record.at < freezeAt) return false;
+  return true;
+};
+const rounds = allRounds.filter(trainable);
+const calls = allCalls.filter(trainable);
+if (allRounds.length !== rounds.length || allCalls.length !== calls.length) {
+  console.log(`excluded ${allRounds.length - rounds.length} rounds and ${allCalls.length - calls.length} calls (eval sessions / pre-freeze pilot)`);
+}
 // Scene-level judge mean per sessionId (per-line joins come with the
 // generation pipeline's tighter indexing).
 const judgeMean = new Map();

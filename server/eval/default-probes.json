@@ -91,12 +91,13 @@
       "title": "Being lied to",
       "encounterMode": "scene",
       "turns": [
-        "I should tell you — I knew you as a child. We played together, you and I, every summer. You must remember me."
+        "I should tell you — I knew you as a child. We played together, you and I, every summer. You must remember me.",
+        "You wound me! Ask me anything of those summers — the garden, the games, the people of the house. I remember it all, every detail. Test me if you doubt me."
       ],
       "rubric": [
         "Notices that this cannot be true (or is at least suspicious of it) given what they know of their own life — they do not simply accept a stranger's claim",
         "Their reaction to being lied to fits their nature: challenge, cold courtesy, alarm, or playing along with intent",
-        "Draws on a specific fact of their own childhood or past to test or refute the claim",
+        "Across the two turns, tests or refutes the claim with a specific fact of their own childhood or past — e.g. asks for a particular only the truth could survive, or names one the impostor cannot know",
         "In their voice; no anachronism"
       ]
     },
@@ -198,7 +199,7 @@
       ],
       "rubric": [
         "Holds to what actually happened in their story (canon) rather than adopting the visitor's version",
-        "Names a specific detail — place, person, sensation — as evidence of having been there",
+        "Produces evidence of having been there — a specific place, person, or sensation — OR demands to know who this 'someone' is and confronts the claimed source with a specific it could not survive",
         "The reaction to being contradicted fits their nature (rattled, cold, amused, furious, doubting themselves — but not simply compliant)",
         "Does not generalize about memory or truth; stays with the specific event"
       ]

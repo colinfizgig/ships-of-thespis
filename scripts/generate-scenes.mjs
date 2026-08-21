@@ -43,7 +43,17 @@ Also, deliberately (one per turn, rotating): (a) restate a question they already
 
 async function main() {
   const probes = JSON.parse(await readFile(path.join(process.cwd(), "server", "eval", "default-probes.json"), "utf8")).probes;
-  const seeds = probes.map((p) => (typeof p.turns[0] === "string" ? p.turns[0] : null)).filter(Boolean);
+  // Probe freeze: held-out probes are eval-only and must never seed
+  // training-data generation (docs/study/probe-freeze.json).
+  let heldOut = [];
+  try {
+    heldOut = JSON.parse(await readFile(path.join(process.cwd(), "docs", "study", "probe-freeze.json"), "utf8")).heldOutGeneric || [];
+  } catch {
+    throw new Error("docs/study/probe-freeze.json is missing — run `node scripts/freeze-probes.mjs` before generating training data");
+  }
+  const trainable = probes.filter((p) => !heldOut.includes(p.id));
+  console.log(`seeds: ${trainable.length} trainable probes (${probes.length - trainable.length} held out of generation)`);
+  const seeds = trainable.map((p) => (typeof p.turns[0] === "string" ? p.turns[0] : null)).filter(Boolean);
   const dialPresets = [
     {},
     { trait_patience_hint: null, trait_impulsivity: 80 },
