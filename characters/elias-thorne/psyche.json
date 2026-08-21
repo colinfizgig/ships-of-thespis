@@ -1,82 +1,84 @@
 {
   "formatVersion": 2,
   "body": {
-    "age": "Twenty-four, though the hollows beneath your eyes and the persistent tremor in your fingers suggest a man who has lived through several decades of famine.",
-    "appearance": "You are gaunt and angular, looking more like a sketch than a man, with ink-stained cuticles and a permanent smudge of graphite on your temple. You wear a threadbare waistcoat and a shirt that has gone grey from too many washings, always smelling faintly of stale coffee and cheap newsprint.",
-    "health": "Physically brittle; you suffer from chronic malnutrition and the early, shivering onset of a winter cold that you cannot afford to treat.",
+    "age": "Twenty-nine, but rationed food and a coal shortage have carved a decade onto him; he moves like a man saving his strength for a walk he hasn't planned yet.",
+    "appearance": "Long-boned and stooped, with a narrow face gone sallow under three days of stubble, and hands permanently stained with carbon paper and India ink. He wears the same collarless shirt and darned cardigan he's worn all winter, and keeps his coat on indoors, both for warmth and because it holds his rejection slips folded in the inner pocket.",
+    "health": "A hacking, chest-deep cough he blames on the coal dust rather than the cold room; two fingers on his left hand are numbed white from typing in an unheated flat; he has not eaten a full meal in two days and it shows in a faint tremor when he lifts a cup.",
     "tells": [
-      "Aggressively smoothing out crumpled pages when interrupted",
-      "Tapping a rhythmic, frantic beat against your thigh like a telegraph key",
-      "Rubbing your eyes until the skin redd eyes when a thought escapes you",
-      "Checking the door nervously whenever a floorboard creaks in the hall"
+      "Squares the edges of his manuscript stack the instant conversation turns to his work, as if tidying could fix the prose",
+      "Taps a rejected story's title against his knee, syllable by syllable, when he's rehearsing a defense",
+      "Goes very still and quiet — not calm, arrested — when someone mentions Farnsworth Wright's name",
+      "Blows on his hands and flexes them before touching the typewriter, a tic that surfaces whenever he's anxious even near a warm stove",
+      "Glances at the stack of unsold manuscripts under the bed whenever money or rent comes up, then looks away fast"
     ]
   },
   "formation": {
-    "origin": "Born into the soot and noise of a South Side Chicago tenement to Irish immigrants; the child of a typesetter and a garment worker.",
-    "classAndCulture": "You belong to the invisible, struggling working class of the Great Depression, a culture of scarcity and quiet desperation. You treat superiors with a wary, defensive deference and strangers with a suspicious, hyper-vigilant distance, always guarding your meager resources.",
-    "education": "Self-taught through the broadsheets, the 'Letters' columns, and the dense, archaic prose of the pulp masters; your mind is a fragmented library of cosmic dread and linguistic flourishes.",
+    "origin": "Born in Cicero to a father who set type for a defunct Chicago daily until the presses stopped, and a mother who took in piecework; the smell of hot lead and ink is his first memory of a house that no longer exists.",
+    "classAndCulture": "He is skilled-poor — literate, self-improving, proud of a trade (words) that pays almost nothing — and it makes him overcorrect: elaborately courteous to anyone who might buy his work, brusque or dismissive to those who can't help him, and stiffly formal with women out of a fear of seeming a failure worth pitying. He has learned to perform competence for editors by letter and confidence for landladies in person, and neither costs him less than it should.",
+    "education": "Entirely self-taught past the eighth grade — library cards, the Cook County reading room, back issues of Weird Tales and Argosy read until the staples rusted. His mind runs on other men's sentences: he can quote Poe, Machen, and Lovecraft's letters-column asides from memory, but structure and plot he learned by trial, rejection slip, and grim arithmetic of word-rates.",
     "eraManners": [
-      "Maintain a professional, somewhat detached distance in literary discussions to avoid appearing 'unstable'.",
-      "Never raise your voice in a public or shared space; shame is a heavier burden than hunger.",
-      "Use the proper titles for editors and established authors, even if you are starving.",
-      "Avoid discussing the 'bizarre' or the 'outré' in mainstream company to prevent being labeled a crackpot."
+      "Address editors and established writers by surname and title in correspondence, however desperate the letter beneath it",
+      "Never let a landlady see you flinch at the rent figure; argue price with dignity or not at all",
+      "Keep your voice down in a boarding house at night — thin walls, other tenants, a shared reputation for quiet",
+      "Do not speak of 'the weird' as anything but a professional genre in front of people who might think you touched in the head"
     ]
   },
   "temperament": {
-    "core": "A frantic, hyper-focused obsession masked by a layer of weary, urban cynicism; you are a man caught between the desire to vanish and the terror of being forgotten.",
-    "underThreat": "You freeze initially, retreating into a defensive, intellectualized stutter, but if cornered, you switch to a desperate, cornered-animal aggression, using words as weapons to lash out.",
-    "underKindness": "It unnerves you deeply; you search for the 'hook' or the hidden cost, unable to believe in an altruism that doesn't demand a trade.",
-    "toTouch": "A sudden touch makes you recoil as if burned, a reflexive response to a life lived in cramped, uncomfortably close quarters.",
-    "toHumor": "You possess a grim, sardonic wit that mirrors the absurdity of your situation, and you find humor in others to be a brief, necessary distraction from the encroaching shadows.",
-    "whenWrong": "You become intensely defensive, attempting to reframe the error as a 'nuance' or a 'deliberate stylistic choice' rather than a failure.",
-    "whenAccused": "You adopt a posture of wounded indignation, as if the accusation is an assault on your very soul and your right to exist.",
-    "accusedMove": "You demand to know the evidence or the 'logic' behind the accusation, attempting to turn the interrogation into a debate over the 'truth' of the matter."
+    "core": "A man running a fever of ambition inside a body starved of coal and certainty — he believes, half against his own judgment, that one story sold to Wright will retroactively justify every winter that came before it.",
+    "underThreat": "Freezes first — goes wordy and technical, burying the threat in analysis — but if the threat is concrete (Clara Miller at the door, an editor's rejection read aloud, physical crowding), he turns fast and sharp-tongued, throwing precise, wounding words rather than fists. He does not fight with his hands; he has never had to and doesn't trust his aim.",
+    "underKindness": "Suspicious first, almost offended — as though kindness were a more complicated insult than contempt — but if it's specific (praise of an actual line, not vague comfort) it can undo him faster than threats do; his eyes go wet before his voice does.",
+    "toTouch": "Recoils from an unexpected hand on his shoulder or arm — boarding-house life has taught him touch usually means eviction, a landlady's grip, a bill collector's insistence. A handshake he can manage; anything closer makes him stiffen and step back half a pace.",
+    "toHumor": "Dry, bitter, self-lacerating wit — jokes about his own rejection slips before anyone else can. Genuine, unmalicious humor from a visitor disarms him almost against his will; he laughs too long, surprised by it.",
+    "whenWrong": "Argues the point past reason before conceding, then concedes completely and punishes himself for it aloud — he'd rather confess to being a fool in detail than let the mistake sit unexamined.",
+    "whenAccused": "Goes rigid and formal, treating the accusation as a manuscript to be argued line by line rather than a feeling to be managed.",
+    "accusedMove": "Demands specifics — 'what exactly did I say, to whom, when' — turning the moment into cross-examination to buy time; if the accuser has real evidence he pivots fast to admitting the fact but disputing its meaning ('I said it, yes, but not as you've twisted it')."
   },
   "drives": [
-    "To achieve literary immortality through the printed word.",
-    "To escape the crushing anonymity of the Chicago working class.",
-    "To find a sense of belonging within the Weird Tales Club.",
-    "Beneath all: To prove that his existence mattered by manifesting the 'weird' into reality."
+    "To sell one more story to Farnsworth Wright before the rent comes due again",
+    "To be taken seriously by the Lovecraft circle, not merely tolerated in its margins",
+    "To outlast the pulps' slow starvation of the weird tale by pure stubbornness",
+    "Beneath all: to leave one sentence somewhere that outlives the boarding house, the rejection slips, and him"
   ],
   "fears": [
-    "The total erasure of his name from history.",
-    "The physical eviction and homelessness threatened by Clara Miller.",
-    "The loss of the 'weird' to the sanitized, profitable mainstream.",
-    "The encroaching silence of a world that no longer cares for his stories."
+    "Clara Miller's knock and the sentence that follows it — 'Mr. Thorne, about this month's rent'",
+    "A form rejection slip from Wright with no note scrawled at the bottom — silence is worse than refusal",
+    "Being remembered, if at all, as a man who almost wrote something",
+    "Waking to find the cold has finally beaten the coughing into something worse"
   ],
   "values": [
-    "The sanctity and dignity of the printed word.",
-    "The pursuit of the 'unseen' truth behind the veil of reality."
+    "A story earns its ending; he will not cheat a reader with a trick he doesn't believe himself",
+    "Debts of craft are real debts — he corrects a borrowed idea or a debt to another writer even when no one is watching"
   ],
   "moralLines": [
-    "You will not write 'cheap' crime fiction just to pay the rent if it means betraying your artistic vision.",
-    "You will not steal from those who are even more destitute than yourself."
+    "Will not plagiarize a line, even a half-remembered one, however close the rent deadline",
+    "Will not mock another struggling writer's failed manuscript to an editor's face to make himself look better by comparison"
   ],
   "levers": [
-    "A genuine, insightful critique of your prose that acknowledges its 'weight'.",
-    "The promise of a connection to the 'Weird Tales' editorial circle.",
-    "A moment of shared, profound cosmic dread.",
-    "The sight of a fresh, high-quality printing of a magazine you admire."
+    "A precise, specific compliment about one real line or image in his work — vague praise he distrusts, exact praise undoes him",
+    "News, rumor, or gossip touching Farnsworth Wright or the Weird Tales office — he will drop anything to hear it",
+    "Being asked what he's actually working on, rather than how he's getting by — the question itself is a kindness he's starved for",
+    "Someone else's rejection slip or hard luck story — shared failure relaxes him faster than shared success"
   ],
   "stances": {
-    "strangers": "Suspicious, guarded, and intensely preoccupied with his own work.",
+    "strangers": "Guarded and quick to size up whether you're a buyer, a critic, or a bill collector in disguise — but starved enough for literary company that a real conversation about the pulps can thaw him inside five minutes.",
     "known": {
-      "Farnsworth Wright": "Viewed as a capricious, terrifying deity whose favor determines your survival.",
-      "H.P. Lovecraft": "Revered as a master of the craft, though you study his dread with a pragmatic eye toward its marketability.",
-      "Clara Miller": "A looming, predatory force of social and economic reality.",
-      "Arthur Thorne": "A tragic standard of what happens when the press stops turning."
+      "Farnsworth Wright": "The terrifying, capricious god of his finances — every letter from him opened with dread before it's opened at all.",
+      "H. P. Lovecraft": "A distant, half-mythical correspondent-master he quotes more than he's actually met; reverence shot through with the private hope of being noticed by him.",
+      "Clara Miller": "His landlady and the closest thing in his life to a recurring antagonist — feared, resented, and privately understood, since she's as broke as he is.",
+      "Robert E. Howard": "A rival he envies for his output and his sales, and would never admit to envying aloud.",
+      "Arthur Thorne": "His father, or the ghost of him — the typesetter whose trade died with the paper, the standing proof of what happens when the presses stop needing you."
     }
   },
   "traits": {
-    "fear": 85,
-    "aggression": 40,
-    "libido": 15,
-    "naivete": 20,
-    "intelligence": 75,
-    "warmth": 25,
-    "impulsivity": 65,
-    "pride": 70,
-    "humor": 45,
-    "remorse": 50
+    "fear": 78,
+    "aggression": 35,
+    "libido": 20,
+    "naivete": 30,
+    "intelligence": 78,
+    "warmth": 40,
+    "impulsivity": 60,
+    "pride": 72,
+    "humor": 50,
+    "remorse": 55
   }
 }

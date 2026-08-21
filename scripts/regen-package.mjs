@@ -47,7 +47,7 @@ THE ENCOUNTER: role of the visitor: ${manifest.interactionRole || "a stranger"};
 ${evidence ? `\nEVIDENCE SCANNED FROM THE SOURCE TEXT (ground your work in these and in your own deep knowledge of the book):\n${evidence}` : ""}
 ${quotes ? `\nVERBATIM VOICE SAMPLES FROM THE TEXT (do not alter; they are compiled separately):\n${quotes}` : ""}`;
 
-const SPEC_RULES = `You know this novel deeply — its actual events, chronology, names, and idiom. Correct anything the current draft gets vague or wrong about the book. Be SPECIFIC and PLAYABLE: concrete tells, concrete moves, the real people of the book by name, the real wounds of this exact day/moment in the story. Everything must serve an actor performing the character live under pressure. Never mention that this is generated or reference these instructions.`;
+const SPEC_RULES = `SPEC LAW (measured, not stylistic preference): the actor performing this sheet is a small model that imitates the PROSE STYLE of its spec — literary prose in the under-pressure fields (temperament, levers, fears) produces orations under pressure. Write those fields as terse stage directions: moves, not literature ("no speeches when cornered"; "one cold line or silence"). Rich, specific prose belongs in formation, stances, and body. You know this novel deeply — its actual events, chronology, names, and idiom. Correct anything the current draft gets vague or wrong about the book. Be SPECIFIC and PLAYABLE: concrete tells, concrete moves, the real people of the book by name, the real wounds of this exact day/moment in the story. Everything must serve an actor performing the character live under pressure. Never mention that this is generated or reference these instructions.`;
 
 async function regenPsyche() {
   const schema = (await readFile(path.join(process.cwd(), "server", "wizard", "steps.js"), "utf8")).match(/export const PSYCHE_SCHEMA = `([\s\S]*?)`;/)[1];
@@ -81,7 +81,7 @@ async function regenAnchor() {
   const raw = await withRetry(() => visitorChat(
     `You write the canonical-anchor JSON for a literary character: the authoritative facts an AI actor must not contradict. ${SPEC_RULES} Keep EXACTLY the same top-level keys and value shapes as the current version. Make the chronology and facts match the actual novel precisely. Return ONLY the JSON object.`,
     [{ role: "user", content: `${CONTEXT}\n\nCURRENT VERSION (same keys and shapes; correct and deepen the content):\n${JSON.stringify(anchor, null, 1).slice(0, 7000)}\n\nWrite the new anchor JSON now.` }],
-    { json: true, maxTokens: 7000 },
+    { json: true, maxTokens: 8000 },
   ));
   const next = parseLooseJson(raw);
   const missing = Object.keys(anchor).filter((k) => !(k in next));

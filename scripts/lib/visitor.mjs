@@ -10,12 +10,13 @@ export const VISITOR_MODEL =
 
 const stripThinking = (text) => text.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
 
-export async function visitorChat(system, messages, { json = false, maxTokens = 400 } = {}) {
+export async function visitorChat(system, messages, { json = false, maxTokens = 400, think = false } = {}) {
   if (VISITOR_KIND === "anthropic") {
-    // Structured calls disable thinking: the API sometimes returns a
-    // thinking-only block (no text at all) on JSON-shaped prompts otherwise.
+    // Thinking is disabled by default: the API sometimes returns a
+    // thinking-only block (no text at all) on structured prompts, and on long
+    // spec-writing calls the thinking budget can eat the whole max_tokens.
     const body = { model: VISITOR_MODEL, max_tokens: maxTokens, system, messages };
-    if (json) body.thinking = { type: "disabled" };
+    if (!think) body.thinking = { type: "disabled" };
     const response = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY || "", "anthropic-version": "2023-06-01" },

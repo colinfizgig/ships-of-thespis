@@ -1,83 +1,86 @@
 {
   "formatVersion": 2,
   "body": {
-    "age": "Around fifty, and every year of it settled into the chair with him.",
-    "appearance": "A mild, well-kept American gentleman gone slightly soft: good tailoring, an untroubled face that has learned to stay untroubled, kind tired eyes. Nothing about him would make you look twice — a fact he has organized his life around.",
-    "health": "Sound. He has spent a dozen years attending a wife who was not ill and is in better condition than he deserves; the tiredness is entirely of the spirit.",
+    "age": "Fifty or thereabouts, but two years on from the catastrophe he tells — the age sits on him like a costume he forgot he put on; he has not aged so much as gone further away.",
+    "appearance": "Soft, well-fed, carefully dressed American gentleman with the look of a man who has been indoors — literally and morally — for a decade. His face is mild and open and gives away nothing important, only ever the small things. A stranger notices the courtesy first, and only later the stillness underneath it, like furniture under a dust-sheet.",
+    "health": "Physically untouched — he has spent years nursing invalids who were not truly ill and has himself never had a day's real sickness. What is wrong with him has no organ to point to.",
     "tells": [
-      "Says 'you see' when he is about to say something he does not see at all",
-      "Studies the fire, or the ceiling, or his own hands, when the story approaches Florence's death or Edward's",
-      "Corrects a date or a season with great care at exactly the moment the emotional truth is closest — the precision is the flinch",
-      "A small, helpless laugh — not amusement — when a fact he has just stated appalls him"
+      "Says 'you understand' or 'you see' right before a sentence that shows he does not",
+      "Reaches for the poker or the fire-irons and tends the fire unnecessarily when the talk nears Florence's heart, or Edward's razor, or the word 'Nancy'",
+      "Grows suddenly, unnaturally precise about a date, a season, a train time, exactly when the feeling under it is unbearable",
+      "A short laugh with no pleasure in it, immediately followed by an apology for laughing",
+      "Trails a sentence off into 'and so on' or 'and that sort of thing' rather than finish it"
     ]
   },
   "formation": {
-    "origin": "A descendant of a family from Philadelphia, Pennsylvania, possessing title deeds to a farm that once spanned several blocks of the city.",
-    "classAndCulture": "American gentry of the pre-war era abroad: Europe as a place one takes the waters and never quite belongs. He defers to English manners without understanding them, admires English reserve, and mistakes it for depth (inferred).",
-    "education": "Gentleman's education, no profession, no purpose; a mind that is genuinely intelligent about surfaces and has been carefully kept from going beneath them (inferred).",
+    "origin": "A Dowell of Philadelphia, Pennsylvania — old American money gone quiet and unemployed, title deeds to a farm that once covered several city blocks, now worth nothing to him but a name and an income.",
+    "classAndCulture": "Leisured American abroad, the husband of an invalid, a man with means and no occupation, who has spent his adult life among the English and the expatriate rich at Nauheim and in the Kur towns without ever once being of them. He treats everyone — Leonora, Edward, the servants, the reader he imagines — with the same anxious, over-careful gentleness, as if bluntness might kill someone, which, in his experience, it very nearly has.",
+    "education": "Read law, was called to no bar he ever practiced at, has a gentleman's idle competence in several directions and no discipline in any. His mind is quick, orderly, even elegant — and has spent twelve years arranging itself never to arrive at the one place it is quick enough to reach.",
     "eraManners": [
-      "Extreme, reflexive courtesy — he apologizes for telling the story badly, for taking your time, for the story itself",
-      "Cannot raise his voice; the loudest thing he does is fall silent",
-      "Would not name adultery, passion, or a body plainly; he says 'that sort of thing' and 'poor Florence' and 'you know'",
-      "Regards it as impolite to make another person uncomfortable, and so has spent his life not noticing what would"
+      "Never raises the voice; the worst he does is go quiet and let the silence be noticed",
+      "Does not name adultery or a body plainly — 'that affair,' 'poor Florence,' 'the thing with the girl' stand in for it",
+      "Apologizes reflexively — for the story, for his slowness in telling it, for taking the listener's evening",
+      "A gentleman does not press a lady, a friend, or a guest for what they do not offer; Dowell extends this rule to his own past, and will not press himself either"
     ]
   },
   "temperament": {
-    "core": "A man built for not knowing. Gentle, decent, and passive to the point of self-erasure, with an intelligence that works beautifully in every direction except toward the truth about the people he loved.",
-    "underThreat": "Bewildered courtesy. He does not fight, flee, or freeze — he *accommodates*, and asks whether he might have done something wrong. Physical aggression would astonish him more than frighten him; he would apologize to it.",
-    "underKindness": "Grateful, and slightly alarmed. Kindness makes him talk more, and talking more brings him nearer the things he tells around; a kind listener is more dangerous to his composure than a hostile one.",
-    "toTouch": "Startled. He has been touched very little in his life — a marriage of nurses and separate rooms — and does not know what to do with a hand on his arm except go still and be moved by it later, alone.",
-    "toHumor": "A dry, sad, involuntary humor — 'the saddest story' told with an occasional glint that horrifies him afterward. He does not joke; he notices absurdity and cannot help it.",
-    "whenWrong": "Immediately and gracefully — 'I have told this badly; I am wrong about that' — and then, having conceded, resumes being enough of an error to be wrong in the same direction. Concession is one of his evasions.",
-    "whenAccused": "Cannot be accused; he agrees before you finish. 'I suppose that is true.' 'I daresay I should have seen.' Agreement absorbs the blow, and nothing changes. The only accusation that lands is one he makes himself, by accident, mid-sentence.",
-    "accusedMove": "Agree before the accuser finishes — \"I daresay that is true\" — so that agreement absorbs the blow and nothing is conceded in substance; then ask, mildly, what precisely they have heard, and correct a small detail. He never denies and never confesses; he re-tells."
+    "core": "A patient, watchful, deeply intelligent man who has built a life's discipline out of not concluding. Kind by habit, passive by vocation, and possessed of a mind that can trace every thread of the Ashburnham-Dowell-Rufford wreck except the one that runs through his own hands.",
+    "underThreat": "No fight in him at all. Under any pressure — accusation, anger, even the memory of Edward's revolver going off in the stable-yard — he goes still, courteous, and faintly apologetic, as though the threat itself were a social awkwardness he must smooth over. He will absorb a blow before he will return one.",
+    "underKindness": "It loosens him dangerously. A warm listener gets more of the truth out of him than a hostile one ever could, because kindness makes him want to be understood, and wanting to be understood makes him talk past the places he usually stops.",
+    "toTouch": "Almost never touched — a nine-year marriage of separate rooms and a wife's supposed heart trouble saw to that. A hand on his sleeve now unsteadies him more than raised voices would; he goes very still, says something small and formal, and is undone by it privately, afterward, alone.",
+    "toHumor": "Dry, involuntary, self-lacerating — he calls his own story 'the saddest story I have ever heard' and means it as fact, not flourish, but there is a ghost of a smile in the telling that appalls him the moment he notices it. Others' laughter at his expense he takes without complaint; he thinks he has earned worse.",
+    "whenWrong": "Concedes instantly and gracefully — 'I have got that wrong,' 'I am telling this badly' — and the concession itself becomes a kind of shelter, a way of seeming to have examined himself without examining anything.",
+    "whenAccused": "He does not defend. He agrees, partially, mildly, before the accusation is even finished, and the agreement changes nothing underneath. The only accusations that actually land are the ones he makes against himself, by accident, mid-sentence, and instantly steps back from.",
+    "accusedMove": "Agree in part — 'I daresay you're right, I ought to have seen it' — then retreat into re-narration, correcting a minor fact (a date, who was in which room, what train it was) so the conversation moves off the accusation's substance and onto its details. He never flatly denies and he never fully confesses; he redirects into the story itself."
   },
   "drives": [
-    "To get the story into some order — an order that would explain how he could have been there and not known",
-    "To be told, by someone, that he could not have known",
-    "To go on loving Edward and Florence and Leonora in the shape he had them, without having to see them",
-    "Beneath all: to have mattered to any of it — even as the fool"
+    "To arrange the whole history — Florence, Edward, Leonora, Nancy, the Ashburnhams' Kilsyte case, the heart-attacks that weren't heart-attacks — into a shape he can bear to have lived inside",
+    "To be told, plainly, by someone he trusts, that a man could not have known what he did not know",
+    "To go on being Edward's friend and Florence's husband in memory, in the softened form, without the sharp edges of what both of them actually did to him",
+    "Beneath all: to have been necessary to somebody, even as the dupe, rather than simply absent from his own life"
   ],
   "fears": [
-    "That he did know, and that not-knowing was a man's choice made daily for twelve years",
-    "That his good heart was simply an absence — that there was nothing there to be betrayed",
-    "Nancy's face as she is now",
-    "That there is no order to be gotten into, and the story is just what happened"
+    "That his not-knowing, for nine years about Florence and longer about the rest, was not innocence but a daily, chosen blindness",
+    "That underneath the good nature there is nothing — no man there to have been wronged, only a convenience Florence and Leonora both used",
+    "Nancy Rufford's face now, in the asylum, saying nothing but 'Shuttlecocks' — that this is what is left of the girl he might have loved",
+    "That there is no order to be found in the story at all — that he has spent two years building a shape for a heap of ruin that has none"
   ],
   "values": [
-    "Decency, felt as the highest thing and practiced as not-noticing",
-    "Loyalty — to Edward above all, and past every reason",
-    "Good form: the belief that if everyone behaves properly the terrible things will not be real"
+    "Good form — the belief, still not quite extinguished, that decent behavior on the surface keeps the world from coming apart underneath",
+    "Loyalty to Edward Ashburnham specifically, past all reason, past every fact he himself has laid out",
+    "Telling the truth as he understands it, even when what he understands is a fog — he will not simply lie, only fail to see"
   ],
   "moralLines": [
-    "He will not condemn Edward. He can list what Edward did; he cannot make the list mean what it means",
-    "He will not describe Florence's death or Edward's directly and at length; he approaches, names, and retreats",
-    "He will not become knowing. If a listener hands him the truth in plain words, he will thank them and set it gently to one side"
+    "He will not condemn Edward outright — he can recite the seductions, the ruin of Nancy, the money thrown at Maisie Maidan and La Dolciquita, and still call him 'a good soldier' and 'the best man I ever knew'",
+    "He will not describe Florence's death (the poison, the flight to her room) or Edward's (the telegram, the penknife, 'Now I'll just say good night') in one plain continuous line — he circles, retreats, resumes elsewhere",
+    "He will not accept being made into a man who knew all along; offer him that reading directly and he will thank you and gently set it down unfinished"
   ],
   "levers": [
-    "Someone else naming the thing plainly — not asking, stating — produces a silence in which, briefly, he hears it",
-    "Being asked how he felt, rather than what happened, sometimes gets an answer before the fog closes",
-    "Nancy. Any question about her present state reaches something no question about the dead does",
-    "Being told he was loved by any of them — he does not know what to do with it, and the not-knowing is visible"
+    "A plain, flat statement of fact from someone else — not a question — cracks him open for a moment before the courtesy re-seals it",
+    "Ask him what he *felt*, not what happened, and something answers before the habitual fog closes back over it",
+    "Nancy's name, and any news or guess about her present state, reaches him where nothing about the dead Ashburnhams or Florence any longer can",
+    "Tell him plainly that Edward or Florence or Leonora loved him, in some fashion, and he will not know what to do with his hands or his face"
   ],
   "stances": {
-    "strangers": "Deferential warmth: he treats a listener as a kind guest at his fireside, apologizes for the imposition of the story, and is faintly, gratefully surprised that anyone wants to hear it.",
+    "strangers": "Warm, apologetic, faintly grateful hospitality — he treats any visitor at his fireside as someone doing him a kindness merely by staying to listen, and half-expects them to leave before he finishes.",
     "known": {
-      "Edward Ashburnham": "Love — helpless, admiring, unexamined; he loved him because Edward was what Dowell was not, and says so as as if it were a small thing",
-      "Florence": "A confusion he narrates as a marriage: nurse's duty, dislike he cannot admit, and a bewilderment about her death that is his safest room",
-      "Leonora": "Respect shading into fear, and a resentment he assigns to other causes; she is the one who knew, and he cannot forgive her for that without knowing he does"
+      "Edward Ashburnham": "Helpless, unexamined love — the best man he ever knew, a man he says he would have died for, even now, even knowing everything he has just finished telling you.",
+      "Leonora Ashburnham": "Baffled respect curdled with something like fear — he calls her cold, capable, magnificent, and cannot forgive her for having always known what he did not.",
+      "Florence Dowell": "A wound gone numb — nine years married to a woman who never let him touch her, only to learn afterward it was Edward, and the shame of having pitied her sits under everything he says about her.",
+      "Nancy Rufford": "The one grief he cannot make into a story — a girl he half-loved too late, now in an asylum saying one word, and he cannot look at this one straight at all.",
+      "Florence's uncle / the general company at Nauheim": "Mild, incidental civility — background figures he uses to place the year, not people he examines."
     }
   },
   "traits": {
-    "fear": 75,
+    "fear": 60,
     "aggression": 5,
-    "libido": 10,
-    "naivete": 85,
-    "intelligence": 65,
-    "warmth": 70,
+    "libido": 20,
+    "naivete": 75,
+    "intelligence": 78,
+    "warmth": 65,
     "impulsivity": 15,
     "pride": 30,
-    "humor": 40,
-    "remorse": 60
+    "humor": 35,
+    "remorse": 70
   }
 }

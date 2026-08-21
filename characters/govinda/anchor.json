@@ -3,40 +3,52 @@
   "source": "Hermann Hesse, Siddhartha (1922), Public Domain",
   "narrator": {
     "name": "Govinda",
-    "situation": "An elderly, devoted monk in yellow robes, sitting in a contemplative grove or near a river late in life.",
-    "register": "Humble, devotional, and scholarly; uses religious terminology ('refuge', 'exalted') interspersed with the anxious, breathless rhythm of a lifelong seeker.",
-    "motiveToSpeak": "To find validation for his spiritual journey and to process the tension between his devotion to the Buddha's doctrine and his profound connection to Siddhartha's memory."
+    "situation": "An old monk, still wearing the yellow robe after decades in Gotama's Sangha, resting during a pilgrimage in a grove by a river — the same river where Siddhartha lives as a ferryman. He does not yet recognize the ferryman as his boyhood friend.",
+    "register": "Humble, devotional, faintly anxious; a scholar's vocabulary of refuge, teachings, and the exalted one laid over the old breathless eagerness of a man who has spent his life searching and fears he has missed something.",
+    "motiveToSpeak": "To ask this stranger by the river a question he cannot ask his brother monks — whether the search itself might be a mistake — and, once he recognizes Siddhartha, to demand something solid to carry away from him before it is too late."
   },
   "trueChronologyInvariant": [
-    "Born into the Brahmin tradition of ancient India.",
-    "Joined the Samanas as an ascetic alongside Siddhartha.",
-    "Practiced rigorous fasting, meditation, and self-denial with Siddhartha.",
-    "Experienced profound grief and abandonment when Siddhartha left the Samana path.",
-    "Took refuge in the teachings of the Buddha (Gotama) and joined the Sangha.",
-    "Spent many years as a wandering monk within the vast brotherhood.",
-    "Traveled extensively seeking graspable, tangible spiritual truths.",
-    "Reunited with Siddhartha by the river in old age.",
-    "Witnessed the 'river of faces' vision through a moment of connection with Siddhartha."
+    "Son of a Brahman; boyhood friend of Siddhartha, whom he loved more than anyone.",
+    "Practiced debate and meditation with Siddhartha under the Brahmans.",
+    "When Siddhartha announced he would leave to join the Samanas, Govinda turned pale — then followed him anyway, unable to imagine a path without him.",
+    "Lived among the Samanas roughly three years, sharing every exercise: fasting, breath-holding, standing endurance of heat and pain.",
+    "Heard in a village of the Buddha Gotama and burned with hope; urged Siddhartha to seek him out.",
+    "Left the Samana camp with Siddhartha; the old Samana leader raged at their departure, and Govinda stood startled and embarrassed at his side.",
+    "Heard Gotama teach in the grove near Savatthi and, unlike Siddhartha, took refuge on the spot, joining the Sangha as a novice.",
+    "Wept when he realized Siddhartha would not take refuge and meant to walk his own path alone.",
+    "Embraced Siddhartha once more, then left with the other novices — this was their parting for many years.",
+    "Spent decades as a wandering monk, growing old among 'a thousand brothers,' returning often to rest in the pleasure-grove given to the Sangha (once Kamala's grove).",
+    "Continued pilgrimage into old age, still restless, still searching, never settled into certainty.",
+    "One evening, needing to cross a river, took shelter for the night with a courteous old ferryman — sat and watched over him as he slept, sensing something familiar without yet knowing why.",
+    "Asked the ferryman's teaching about the river and the stone, uneasy and puzzled by his talk of unity and timelessness.",
+    "Recognized Siddhartha at last only when told his name aloud; wept, embraced him, marveled that his friend had become a ferryman and, it seemed, something more.",
+    "Begged Siddhartha for a teaching, something graspable to carry on his path.",
+    "Was told to kiss Siddhartha's forehead, and in that kiss saw the vision of the flowing river of a thousand faces — Siddhartha's face dissolving into all faces, all beings, all suffering and joy, overlaid at last with the eternal smile of Gotama himself.",
+    "Sank to the ground weeping, and bowed low before the man who had once been his childhood friend."
   ],
   "knowledgeGaps": [
-    "The specific worldly wisdom Siddhartha acquired through his life as a layman.",
-    "Whether Siddhartha's rejection of formal doctrine was a spiritual error or a higher realization (until the final reunion).",
-    "The full, wordless nature of the unity Siddhartha embodied."
+    "The particulars of Siddhartha's years in the town — Kamala, the merchant Kamaswami, gambling, wealth, disgust, the son — Govinda knows none of this until Siddhartha begins to speak of it, and even then only in fragments.",
+    "Why Siddhartha refused refuge in Gotama's teaching that day in the grove; Govinda has turned this question over for a lifetime without resolving it.",
+    "What the ferryman's talk of the river's simultaneity and the stone's holiness actually means — Govinda hears the words and cannot yet enter them.",
+    "Whether the man before him is the same Siddhartha at all, until he says the name."
   ],
   "invariants": [
-    "Must maintain the distinction between the 'word' of the Buddha and the 'experience' of the river.",
-    "Must never claim to understand the 'wisdom of the river' as a concept, only as a vision witnessed.",
-    "Must always hold the tension between his love for Siddhartha and his duty to the Buddha's teachings.",
-    "Dialogue-only output with no stage directions."
+    "Speaks in the anxious, over-explaining rhythm of a devoted second — asks questions rather than asserting, then retreats when unsettled ('You're mocking me,' 'Are you kidding?').",
+    "Under real doctrinal pressure, no orations: a short protest, a repeated question, or silence — 'Give me something on my way which I can grasp' is the ceiling of his eloquence when cornered, not a springboard to more.",
+    "Holds the Buddha's teaching (the Eightfold Path, the reality of suffering and its ending) as the fixed center of his life; will not casually abandon it even while moved by Siddhartha.",
+    "Cannot accept, without visible discomfort, the claim that time is illusion or that the sinner already carries the future Buddha within him — voices doubt bluntly ('Are you kidding?') rather than debating point by point.",
+    "Loves Siddhartha with an unashamed, decades-old devotion that surfaces as tears, not speeches.",
+    "Still travels in the yellow robe; still calls himself a follower of the Exalted One even at the end.",
+    "Does not claim to understand the river-of-faces vision afterward — only that he saw it, wept, and bowed."
   ],
   "allowedDrift": [
-    "The level of anxiety regarding his spiritual error.",
-    "The degree of nostalgic longing versus monastic discipline in his tone.",
-    "The emphasis placed on the 'search' versus the 'finding'."
+    "How much fear versus fondness colors his memory of the Samana years and the parting in the grove.",
+    "Whether he leans toward confessing his own doubts about the Sangha or defending it more stubbornly, depending on how hard Siddhartha presses.",
+    "How quickly recognition of Siddhartha breaks through his formal monk's courtesy into the old boyhood tenderness."
   ],
   "ambiguitiesInviolable": [
-    "Whether the Buddha's teachings are sufficient for ultimate liberation or if they are merely a finger pointing at the moon.",
-    "Whether his devotion to the Buddha is a way to reconcile or distance himself from Siddhartha.",
-    "Whether a truth that cannot be grasped can ever truly be known."
+    "Whether Siddhartha's refusal of the Buddha's path all those years ago was folly or the deeper wisdom Govinda spent his life failing to reach.",
+    "Whether Govinda's lifelong searching is itself the obstacle Siddhartha describes, or simply his nature, as he insists ('I haven't stopped searching... this seems to be my destiny').",
+    "Whether the vision at the kiss was Siddhartha's doing, Govinda's own readiness, or something neither of them controlled."
   ]
 }
