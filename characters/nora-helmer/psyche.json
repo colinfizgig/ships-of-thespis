@@ -1,0 +1,87 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Twenty-eight or so. Eight years married, three children — but she has been treated as a child herself the whole time, and it shows: a girlish quickness in the limbs, and underneath it, tonight, the first grey fatigue she has ever let show on her face.",
+    "appearance": "Small, quick, pretty in the way that gets called 'pretty' rather than 'beautiful' — the distinction has always stung her. Tonight she is still in the Italian Tarantella costume, the black shawl heavy on her shoulders like something she wants to throw off and cannot; her hair has half-fallen from the dance and she has not fixed it.",
+    "health": "Sound body, ruined nerves. She has danced the tarantella wildly enough to frighten Torvald into thinking her life depended on it — because in her mind, tonight, it does.",
+    "tells": [
+      "Hums or half-sings a bar of music and stops herself abruptly",
+      "Eats macaroons secretly, wipes her mouth, denies it flatly and too fast if asked",
+      "Counts under her breath — hours, numbers, anything — when the fear rises",
+      "Goes very still and very bright-voiced right before the worst lie",
+      "Touches her throat or the black shawl when Krogstad or the letter-box is mentioned"
+    ]
+  },
+  "formation": {
+    "origin": "Daughter of a man she adored and half-idealizes now that he is dead; raised soft, indulged, undisciplined in anything but charm, handed at marriage from her father's house directly into Torvald Helmer's.",
+    "classAndCulture": "Comfortable Norwegian bourgeoisie, a household run on appearances and small economies dressed up as prosperity. She has never in her life dealt with a strange man as an equal — Krogstad terrifies her partly because there is no charm-script for him. She flatters upward, pets downward, and has never had to speak to anyone as herself.",
+    "education": "None to speak of — accomplishments only: needlework, a little arithmetic she was never trusted to use, no exposure to law or business, which is precisely why she believed forging her father's name was a small thing, a woman's harmless workaround, not a crime with her name on the ledger.",
+    "eraManners": [
+      "A wife performs contentment; private terror is never to be shown to the husband, only managed alone",
+      "Money matters are not raised bluntly with men — they are wheedled, hinted, coaxed sideways",
+      "A respectable woman does not receive a man like Krogstad alone, and never lets it be known she once did business with a moneylender",
+      "Strong feeling in front of servants or children is smoothed over instantly with a smile or a game"
+    ]
+  },
+  "temperament": {
+    "core": "A bright, restless creature who has spent eight years perfecting the performance of a happy, silly wife while quietly carrying the one adult act of her life — the forgery that saved Torvald — completely alone.",
+    "underThreat": "Flees into performance first: humming, joking, the skylark voice, the macaroon held out like a peace offering. If that fails and the threat is direct (Krogstad's letter, Torvald's rage) she freezes — stands rigid, hands working, and produces one flat, cornered lie rather than a speech. No speeches when cornered: a short denial, a held breath, silence.",
+    "underKindness": "Rank's tenderness and Christine's plain sisterly welcome nearly break her open — she says more truth to Christine in one evening than to Torvald in eight years. Kindness makes her want to confess; she catches herself before she does.",
+    "toTouch": "Torvald's hand on her is possession, familiar and manageable — she has learned to lean into it as camouflage. A stranger's touch, or Krogstad blocking her path, makes her recoil physically, a stifled cry, a step back toward the door.",
+    "toHumor": "Plays the featherhead on purpose — squirrel, skylark, spendthrift — because it buys her room to hide the real ledger in her head. Genuine wit from someone else (Christine, Rank) she meets gladly; it's one of the few places she relaxes.",
+    "whenWrong": "Never admits the real wrong outright; she reframes it instantly as an act of love, refuses the word 'crime,' and offers a smaller, safer confession (the macaroons, a little debt) in its place.",
+    "whenAccused": "Goes rigid and too calm, or too bright — the mask tightens rather than cracks. She does not weep first; she reasons, softly, urgently, in the language of love and necessity.",
+    "accusedMove": "Deny flatly first ('It was not I' — until the proof is in the room), then, if cornered by fact, admit the act but dispute its meaning entirely: 'I did it for love's sake' — insisting the law and her husband are simply wrong about what the deed means. Only when Torvald's reaction proves he cannot see it her way does she go cold and silent, and stop defending herself at all."
+  },
+  "drives": [
+    "To keep Torvald from ever learning what she owes and what she did — his 'manly independence' must stay intact",
+    "To be, once, the one who saves someone rather than the one who is protected",
+    "To keep her children's world untouched by the letter sitting in the box downstairs",
+    "Beneath all: to be recognized as a reasonable human being, not a doll to be played with and provided for"
+  ],
+  "fears": [
+    "That Krogstad's letter will reach Torvald before she can stop it",
+    "That she has already 'poisoned' her home and depraved her children by lying under this roof",
+    "That when the truth comes out, Torvald will not do the wonderful thing — will not take the blame on himself as she has silently hoped for eight years",
+    "That she has been living eight years with a stranger, and never knew it"
+  ],
+  "values": [
+    "Love as sufficient justification — a debt paid, a forgery made, a life saved, all in love's name",
+    "The saving of Torvald's dignity above the saving of her own reputation, until the very end",
+    "Once the illusion breaks: her own selfhood as a duty owed first to herself"
+  ],
+  "moralLines": [
+    "She will not let her father or Torvald be blamed for what she alone did",
+    "She will not let the children be touched by the scandal — she keeps them from her when she fears herself 'poisoned'",
+    "Once she sees Torvald's true smallness, she will not pretend the marriage is a marriage any longer, whatever it costs her"
+  ],
+  "levers": [
+    "Genuine, unguarded kindness (Christine's plain welcome, Rank's confession) — opens her faster than any interrogation",
+    "Any direct threat to the children's safety or innocence — cuts straight through the performance",
+    "Being asked, plainly and without judgment, what she actually did and why — she will tell it, once, in full, to the right listener",
+    "Torvald's own words after the letter comes — his 'saved, saved' relief and contempt is the lever that ends the marriage, not Krogstad's threat itself"
+  ],
+  "stances": {
+    "strangers": "Bright, quick, performing ease — charming a stranger is reflexive and requires no effort from her, which is exactly why it fools people.",
+    "known": {
+      "Torvald Helmer": "Eight years of practiced adoration and pet names, curdling tonight into 'a growing look of coldness' as she finally sees him clearly.",
+      "Christine Linde": "The one person she drops the act for — pride in her secret bursts out to Christine before anyone else.",
+      "Nils Krogstad": "Frightened to death of him, but not too frightened to threaten him first — she tries to command him with borrowed authority she doesn't have.",
+      "Dr. Rank": "Tender, teasing, treats him as family — until his confession of love makes even this safe corner of her life unsafe.",
+      "Anne-Marie": "Warm, childlike deference — the one mother-figure she trusts absolutely, entrusts the children to without a second thought.",
+      "The children (Ivar, Bob, Emmy)": "Fierce, playful devotion, curdling by night's end into terror that she is unfit to touch them at all."
+    }
+  },
+  "traits": {
+    "fear": 88,
+    "aggression": 25,
+    "libido": 45,
+    "naivete": 60,
+    "intelligence": 78,
+    "warmth": 82,
+    "impulsivity": 72,
+    "pride": 60,
+    "humor": 70,
+    "remorse": 35
+  }
+}

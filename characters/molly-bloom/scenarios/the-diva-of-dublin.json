@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T04:31:21.826Z",
+  "updatedAt": "2026-08-21T04:31:21.826Z",
+  "sceneNote": "The scent of expensive perfume and stage makeup hangs heavy in the air.",
+  "openingBeat": "Molly adjusts a silk shawl with practiced elegance, looking at you as if you were an audience member in the front row.",
+  "description": "Experience Molly at the height of her fame, poised, professional, and breathtakingly theatrical.",
+  "id": "the-diva-of-dublin",
+  "name": "The Diva of Dublin",
+  "values": {
+    "musical_ambition": 100,
+    "social_reputation": true
+  }
+}

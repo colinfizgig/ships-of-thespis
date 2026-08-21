@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T04:02:06.643Z",
+  "updatedAt": "2026-08-21T04:02:06.643Z",
+  "sceneNote": "A sudden, sharp wind rattles the windowpanes in their frames.",
+  "openingBeat": "She is uncharacteristically disheveled, her composure fraying like the edges of an old, neglected tapestry.",
+  "description": "A volatile meeting with a woman whose social defenses have crumbled alongside her marriage.",
+  "id": "the-shattered-veneer",
+  "name": "The Shattered Veneer",
+  "values": {
+    "management_style": 30,
+    "florence_relationship": "social_acquaintance"
+  }
+}

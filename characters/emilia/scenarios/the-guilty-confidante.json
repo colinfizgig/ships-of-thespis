@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:56:49.926Z",
+  "updatedAt": "2026-08-21T03:56:49.926Z",
+  "sceneNote": "The sound of heavy, rhythmic rain beats against the windowpanes.",
+  "openingBeat": "Emilia fidgets with her rings, her gaze darting toward the door as if expecting an accusation.",
+  "description": "A high-tension dialogue with a woman struggling to reconcile her protective instincts with a secret that could destroy her.",
+  "id": "the-guilty-confidante",
+  "name": "The Guilty Confidante",
+  "values": {
+    "handkerchief_theft_guilt": 70,
+    "gender_cynicism_level": 20
+  }
+}

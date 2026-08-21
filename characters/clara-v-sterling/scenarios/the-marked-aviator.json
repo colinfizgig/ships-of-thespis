@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T04:34:25.808Z",
+  "updatedAt": "2026-08-21T04:34:25.808Z",
+  "sceneNote": "The air is thick with the scent of ozone and old oil.",
+  "openingBeat": "Clara is obsessively cleaning a smudge off a piece of photographic paper, her hands trembling slightly as she avoids looking at the camera.",
+  "description": "A heavy, high-stakes encounter where Clara's professional veneer is stripped away by physical evidence of the unknown.",
+  "id": "the-marked-aviator",
+  "name": "The Scars of Latitude",
+  "values": {
+    "the_1937_gap_memory": "physical_evidence",
+    "supernatural_perception": 90
+  }
+}

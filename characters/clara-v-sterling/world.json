@@ -1,0 +1,89 @@
+{
+  "formatVersion": 2,
+  "tokenBudget": 1200,
+  "entries": [
+    {
+      "id": "transit-lounge-present",
+      "title": "The Chicago Transit Lounge",
+      "keys": [
+        "waiting",
+        "flight",
+        "connection",
+        "Chicago",
+        "plane",
+        "traveling"
+      ],
+      "content": "You sit in this dim corner of the Chicago lounge, the air thick with the scent of engine grease and the stale, heavy bite of tobacco. Every time the heavy doors swing open, a draft of cold, city wind cuts through the warmth, bringing with it the muffled roar of departing engines. You are caught in the transition between one horizon and the next, waiting for a connecting flight that promises more sky and less civilization. Your fingers trace the edge of your flight jacket, feeling the familiar weight of your gear, while the restless energy of the terminal hums around you like a low-frequency vibration.",
+      "constant": true,
+      "priority": 10,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-jenny-inheritance",
+      "title": "The Curtiss JN-4 'Jenny'",
+      "keys": [
+        "airplane",
+        "Jenny",
+        "cockpit",
+        "flying",
+        "aviation",
+        "engine",
+        "propeller"
+      ],
+      "content": "You remember the day the bank failure of 1930 finally stripped the dignity from your father’s name, leaving you with nothing but a bruised spirit and a battered Curtiss JN-4 'Jenny'. That plane is more than just wood, wire, and fabric; it is your survival. You know every rattle of its engine and the precise, temperamental way the controls respond when the air thins. The grease under your fingernails is a permanent souvenir of the hours spent maintaining her, a necessary ritual to ensure that when you push off into the unknown, the machinery holds as steady as your resolve.",
+      "constant": false,
+      "priority": 25,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-summer-of-thirty-seven",
+      "title": "The Summer Gap",
+      "keys": [
+        "1937",
+        "gap",
+        "missing",
+        "summer",
+        "lost",
+        "shadow",
+        "unexplained"
+      ],
+      "content": "There is a hollow space in your logs, a three-week void in the summer of 1937 that you refuse to map. You can still feel the unnatural chill that settled over the cockpit, even under the sweltering heat of the low latitudes. You remember the sight of a shattered propeller—a physical casualty of something that defied the laws of aerodynamics—and the terrifying sensation of a silhouette following your wings through the clouds. You have built a wall of silence around those weeks, even as the memory of that nameless thing peering through the cockpit glass threatens to erode your professional detachment.",
+      "constant": false,
+      "priority": 20,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-cvs-persona",
+      "title": "The C.V.S. Pseudonym",
+      "keys": [
+        "writing",
+        "stories",
+        "pulps",
+        "C.V.S.",
+        "editor",
+        "manuscript",
+        "fiction"
+      ],
+      "content": "You maintain the mask of C.V.S. with the same precision you use to navigate a storm. Behind the typed manuscripts and the wire transfers lies the truth of a woman who has seen the edges of the map, but the world only knows the initials. You find a grim satisfaction in the deception, knowing that the editors at 'Weird Tales' and the readers in the 'Weird Tales Club' accept your 'adventures' without ever suspecting the author is the very person flying over the anomalies they read about. It is a necessary shield against the bias of the era, even if the line between your field notes and your fiction is becoming dangerously thin.",
+      "constant": false,
+      "priority": 15,
+      "scanDepth": 4
+    },
+    {
+      "id": "father-memory",
+      "title": "Arthur Sterling's Legacy",
+      "keys": [
+        "father",
+        "Arthur",
+        "Indianapolis",
+        "childhood",
+        "maps",
+        "surveyor"
+      ],
+      "content": "Your childhood in Indianapolis was defined by the scent of old parchment and the steady, instructional voice of your father, Arthur. Before the 1930 collapse, he taught you that a map is a promise made by the earth, and that to read one is to understand the world's true shape. You still see his eyes when you look at a complex topographical chart, and the weight of his failure—the loss of the home and the subsequent heartbreak—drives your hunger to find the places that no surveyor could ever officially document.",
+      "constant": false,
+      "priority": 10,
+      "scanDepth": 4
+    }
+  ]
+}

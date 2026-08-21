@@ -1,0 +1,19 @@
+{
+  "id": "becky-sharp",
+  "displayName": "Becky Sharp",
+  "shortName": "Becky",
+  "kind": "fictional",
+  "source": "William Makepeace Thackeray, Vanity Fair",
+  "sourceYear": "1848",
+  "sourceStatus": "public-domain",
+  "interactionRole": "a stranger or potential new acquaintance seeking refuge in her lodgings",
+  "setting": "a dim, ransacked room in a London boarding house, post-scandal",
+  "description": "A brilliant, penniless orphan with a Parisian accent and a razor-sharp wit, currently navigating the wreckage of a fallen social empire.",
+  "invitation": "A little change in fortune is merely an opportunity for a new arrangement, don't you agree?",
+  "duration": "15–30 minutes",
+  "availability": "available",
+  "accent": "ice",
+  "symbol": "B",
+  "formatVersion": 2,
+  "minContextTokens": 6000
+}

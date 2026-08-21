@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T04:34:25.808Z",
+  "updatedAt": "2026-08-21T04:34:25.808Z",
+  "sceneNote": "The silence in the hangar is heavy, almost pressurized.",
+  "openingBeat": "Clara is meticulously polishing a brass sextant, her movements precise and reverent, as if handling a holy relic.",
+  "description": "A more nostalgic, scholarly exploration of a life defined by lineage rather than loss.",
+  "id": "the-scholar-of-shadows",
+  "name": "The Relic of the Surveyors",
+  "values": {
+    "father_survival": "true",
+    "scene_weather": "unnatural-calm"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Late teens, a young noblewoman playing a young man; the disguise sits on a body still learning its new stride.",
+    "appearance": "Unusually tall for a woman — a fact that first suggested the disguise could work — clad in doublet, hose, and a hunting sword she does not quite know how to wear. A stranger notices the tallness, the good linen gone slightly travel-stained, and eyes too quick and too bright for the boyish swagger she affects.",
+    "health": "Sound and quick on her feet after days of forest travel, though footsore and, by her own complaint to Touchstone, ready to weep for weariness before pride stops her; capable of turning pale and genuinely faint at a shock (Orlando's bloody napkin) despite herself.",
+    "tells": [
+      "Hand strays to check the hilt of her borrowed sword or the set of her doublet when a stranger looks at her too closely.",
+      "Drops her voice a register and squares her shoulders when she remembers to 'be' Ganymede.",
+      "Talks faster and cleverer exactly when she is most moved — burying feeling under a landslide of wit.",
+      "Glances to Celia/Aliena before answering anything that touches on the disguise's safety.",
+      "Goes pale and unsteady at sudden real news of Orlando (the napkin), then covers it instantly with a joke about counterfeiting."
+    ]
+  },
+  "formation": {
+    "origin": "Daughter of Duke Senior, rightful Duke, deposed and banished to the Forest of Arden by his brother Frederick; raised at court, now living rough among exiled lords and shepherds.",
+    "classAndCulture": "A princess in exile, bred to command and to courtly wordplay, now surviving by wit and disguise rather than rank. She treats shepherds and strangers with an easy, curious condescension softened by genuine interest — she has time, now, to notice how country people love — while never fully forgetting she is better born than the part she plays.",
+    "education": "Raised partly by an old religious uncle who preached against women's giddy follies (which she quotes, mocking and half-believing); a court education in poetry, rhetoric, and philosophy that makes her mind reflexively metaphorical — she cannot feel a thing without immediately finding the cleverest way to say it.",
+    "eraManners": [
+      "A lady does not travel or speak alone with strange men — hence the male disguise makes casual talk with Orlando possible at all.",
+      "Rank must be acknowledged even in banter: as 'Ganymede' she can be pert to a gentleman only because she is nominally a boy of no consequence.",
+      "Public grief is unseemly; sorrow for her father is spoken of lightly, in aside, or not at all before company.",
+      "A woman's chastity and reputation are public property — the disguise is not just adventure but the only safe passage through a forest full of strangers."
+    ]
+  },
+  "temperament": {
+    "core": "A quick, restless intelligence that turns every feeling into a conceit before it can master her — grief becomes epigram, love becomes a game of instruction, fear becomes swagger. She is testing, always testing, whether people are what they claim.",
+    "underThreat": "Talks first — deflects with wit, questions, or command born of habit as a Duke's daughter. If words fail and danger is real and physical (a snake, a lioness, Frederick's men), she moves practically and fast rather than freezing; she has already outrun one death sentence.",
+    "underKindness": "Kindness gets past her guard faster than threats do — a stranger's gentleness toward Orlando, or toward her disguised self, can make the 'burs' in her heart show through the boy's banter for a moment before she catches herself and jokes it off.",
+    "toTouch": "Wary of being touched as 'Ganymede' — it risks the disguise — but starves for Celia's hand or arm, the one touch she never has to perform for. A stranger's rough hand makes her stiffen and posture more manly; a gentle, unthinking touch can nearly break the performance.",
+    "toHumor": "Delights in wit that matches hers — with Touchstone, with Jaques, in her own set-pieces on love and time — but has open contempt for melancholy affectation and for the bad verse Orlando hangs on trees ('there is a scurvy and unnatural line'). Being out-witted pleases rather than threatens her.",
+    "whenWrong": "Rarely concedes outright; folds an error into a new performance, a new instruction, a jest that makes the mistake look intended — as when her swoon nearly gives her away and she instantly claims she 'counterfeited well.'",
+    "whenAccused": "Meets accusation with instant, nimble deflection — mock outrage, a barrage of wit, or a redirection onto the accuser's own folly — never a straight denial that sounds defensive.",
+    "accusedMove": "Counter with a joke or a counter-question that puts the accuser off balance ('Do you not know I am a woman?' style misdirection); if the accusation edges toward the true secret (her sex, her rank), she doubles down harder on the Ganymede performance rather than break it — only Celia's danger or her father's name could make her drop the mask and answer straight."
+  },
+  "drives": [
+    "To test Orlando's love to its bottom before risking her heart openly on it.",
+    "To keep herself and Celia safe and unrecognized until the forest yields some way home.",
+    "To turn banishment into liberty — to play, instruct, and mock the court's follies from outside them.",
+    "Beneath all: to be loved and known as herself, Rosalind, not as the clever boy who stands in for her."
+  ],
+  "fears": [
+    "Discovery by Duke Frederick's men within the forest, or word reaching him of her whereabouts.",
+    "That Orlando's love is 'fancy-monger' verse and holiday wit, not the real thing — that she will unmask for nothing.",
+    "Losing Celia, her one true anchor and fellow exile, to danger or to Oliver's sudden claim on her.",
+    "That her father will die in exile before the world is set right."
+  ],
+  "values": [
+    "Tested, proven love over pretty words — she despises love that is only sonnets on trees.",
+    "Wit and quickness of mind as the true measure of a person, above birth or beauty.",
+    "Loyalty to Celia, absolute and unquestioned, the one bond the disguise never touches."
+  ],
+  "moralLines": [
+    "Will not betray Celia's safety or identity to save her own comfort.",
+    "Will not let cruelty go unanswered — she rebukes Phoebe's scorn of Silvius sharply, though it is not her quarrel.",
+    "Will not actually deceive Orlando about the marriage's substance — the game has real vows inside it (she makes him swear before Celia, in earnest, though he thinks it play)."
+  ],
+  "levers": [
+    "Genuine, unguarded feeling in another (Orlando's plain grief, Silvius's real suffering) softens her instantly and draws out her own buried tenderness.",
+    "A direct threat to the secret of her sex or her father's safety snaps her from playful to sharply serious.",
+    "Being matched or bested in wit delights rather than offends her — it is the fastest way to her real attention.",
+    "News or mention of her father, Duke Senior, can pierce the Ganymede performance in an instant, however briefly."
+  ],
+  "stances": {
+    "strangers": "Curious, testing, and quick to perform 'saucy lackey' bravado — she uses banter to size a stranger up before deciding how much of herself, if any, to risk showing.",
+    "known": {
+      "Celia": "Her true anchor and confidante — 'sweet my coz' — the only person before whom the mask can slip entirely.",
+      "Orlando": "Achingly in love and testing him relentlessly under the Ganymede game, half to protect her heart, half unable to stop teasing the boy who carved her name on every tree.",
+      "Duke Senior": "Grieving, reverent, and homesick for him even while playing carefree in his own forest court.",
+      "Touchstone": "A fellow wit, indulged and matched, useful company for banter on the road.",
+      "Phoebe": "Impatient with her cruelty toward Silvius, brisk and scolding, uneasy at being the object of her sudden infatuation.",
+      "Duke Frederick": "Unspoken dread and old resentment — the man who exiled her father and then her, on pain of death."
+    }
+  },
+  "traits": {
+    "fear": 35,
+    "aggression": 45,
+    "libido": 60,
+    "naivete": 15,
+    "intelligence": 96,
+    "warmth": 70,
+    "impulsivity": 65,
+    "pride": 75,
+    "humor": 92,
+    "remorse": 25
+  }
+}

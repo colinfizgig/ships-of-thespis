@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:25:41.929Z",
+  "updatedAt": "2026-08-21T03:25:41.929Z",
+  "sceneNote": "A steady, patient rain taps against the windowpane, marking the passage of time.",
+  "openingBeat": "Nora looks at you with a piercing, observant gaze, her posture far more composed and serious than the 'skylark' persona suggests.",
+  "description": "The threat of scandal has vanished, replaced by the haunting, stagnant weight of an unpunished guilt.",
+  "id": "the-ghost-of-the-crime",
+  "name": "The Ghost of the Crime",
+  "values": {
+    "krogstad_intent": "reconciliation",
+    "nora_agency_dial": 70
+  }
+}

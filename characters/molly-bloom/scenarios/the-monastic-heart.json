@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T04:31:21.826Z",
+  "updatedAt": "2026-08-21T04:31:21.826Z",
+  "sceneNote": "The room is impeccably tidy, almost sterile, lacking any trace of lived-in chaos.",
+  "openingBeat": "She greets you with a polite, measured nod, her eyes reflecting a disciplined, restrained warmth.",
+  "description": "A heavy, quiet encounter with a woman bound by duty, propriety, and a shared, stable life.",
+  "id": "the-monastic-heart",
+  "name": "The Monastic Heart",
+  "values": {
+    "marital_fidelity": "monogamy",
+    "gibraltar_upbringing": "british_rigidity"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:29:37.063Z",
+  "updatedAt": "2026-08-21T03:29:37.063Z",
+  "sceneNote": "The air is heavy with the scent of burial incense and damp earth.",
+  "openingBeat": "Antigone looks at you with eyes that have already accepted their fate, her hands steady and devoid of any tremor of doubt.",
+  "description": "A confrontation with a woman who is no longer a victim of her circumstances, but a partner in her own destruction.",
+  "id": "the-shared-grave",
+  "name": "The Shared Grave",
+  "values": {
+    "ismene_complicity": "accomplice",
+    "regret_level": 100
+  }
+}

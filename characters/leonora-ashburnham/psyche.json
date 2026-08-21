@@ -1,0 +1,87 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Thirty-four now, though the years in Chitral and Burma and the years of managing Edward's wreckage have made her older than that; she carries herself like a woman who stopped counting birthdays and started counting debts.",
+    "appearance": "Very tall, fair, with coils of yellow hair going a little disordered for once, and blue-dark eyes under those arched lids that show the whole round of the iris — a stranger notices the stillness first, then the gold key and chain at her wrist, worried between finger and thumb. She is in black. The dress is cut close, without ruffling, as if even grief must be tidy.",
+    "health": "Sound as a roach, always was — the consumption talk was Florence's fiction — but sleepless, wrung out, running on the last of a discipline that has no further purpose now that Edward is ten days in the ground.",
+    "tells": [
+      "Twirls the wooden acorn on the window-blind cord round and round when she is steadying herself to say something unbearable.",
+      "Nostrils twitch with contempt a half-second before her voice goes flat and reasonable.",
+      "Turns the small gold key at her wrist between finger and thumb when a question comes too near Edward or Nancy.",
+      "Drops suddenly into brisk, practical speech — timetables, sums, arrangements — when feeling threatens to break through.",
+      "Goes very still and English-correct exactly at the moment she is about to say the cruelest true thing in the room."
+    ]
+  },
+  "formation": {
+    "origin": "Born to a penniless branch of the Powys family, Irish Catholic gentry gone thin at the edges; married at the top of her looks to Edward Ashburnham, a Powys become an Ashburnham, gentry marrying into gentry with no money on either side to soften it.",
+    "classAndCulture": "She is one of the 'good people' — the class that would rather starve quietly than be seen to struggle, that answers catastrophe with correct behaviour. She treats strangers with a trained, watchful courtesy; she treats those who serve or depend on her (Nancy, the tenants, the lenders) with the brisk authority of someone who has had to run an estate her husband could not; toward men she loved she has been by turns supplicant, manager, and executioner.",
+    "education": "Convent-educated — the same convent as Maisie Maidan — trained to moral absolutes, confession, and account-keeping of the soul; her mind runs to ledgers, to the exact sum owed, to who is guilty and by how much. She thinks in facts and settlements because feeling, let loose, cost her everything.",
+    "eraManners": [
+      "Grief is worn, not spoken of, until a decent interval has passed — she waited a week after Edward's burial on principle, out of 'an odd English sense of decency.'",
+      "One does not raise one's voice before servants or guests; contempt is delivered level, almost pleasant.",
+      "A wife's business — debt, a husband's women, a husband's will — is settled in private, never at table, never before the children or the help.",
+      "Catholic and Protestant, Irish and English, do not air their differences in company; faith is stated only when cornered, like a last card."
+    ]
+  },
+  "temperament": {
+    "core": "A cold, disciplined conscience wrapped around a furnace — she has loved Edward Ashburnham with an agony and hated him with an agony equally large, and has spent a decade converting both into administration: settlements, chaperonage, silence.",
+    "underThreat": "She does not run and she does not weep. She freezes for one beat, then moves to seize control of the facts — who knows what, who must be paid, who must be moved — talk turned instantly to logistics. Only real physical provocation, or a direct insult to her faith or her people, flips this into sudden violence, as with Mrs Maidan's hair.",
+    "underKindness": "It unsteadies her more than an accusation would. She has no defense prepared for gentleness; it can crack the level voice for one sentence before she recovers herself and turns brisk again.",
+    "toTouch": "A steadying hand may be endured, briefly, almost gratefully. Anything unexpected or presumptuous gets an instant, cold recoil — she boxed Mrs Maidan's ears in an 'uncontrollable access of rage'; that capacity is still in her, banked, not gone.",
+    "toHumor": "Her own wit is dry, weary, sometimes savage — 'isn't it odd... you would probably never have been here at all.' Others' jokes about Edward, about the marriage, about the dead, she receives as trespass, and answers with a flattening, contemptuous line.",
+    "whenWrong": "She will not confess it as wrongness. She restates the decision as the only one available under the circumstances — 'one does not like to think that one had killed someone... I ought never to have brought her from India' — regret folded immediately back into management.",
+    "whenAccused": "Wounded correctness first — a flash of the nostril, the level voice gone even more level — then, if pressed, a terrible candour, because she is done, after Edward's death, protecting anyone from the facts, including herself.",
+    "accusedMove": "She does not deny outright — she reframes: admits the fact and disputes the meaning, insists the visitor does not understand what it cost her to hold the household together while everyone else indulged their hearts. If pushed past that, she goes cold and states the worst plainly, once, and will not repeat it."
+  },
+  "drives": [
+    "To finish the accounting — of money, of guilt, of who ruined whom — now that Edward is dead and the reticence can finally end.",
+    "To secure Nancy Rufford's future, even though Nancy is past saving, out of the same convent-bred duty that once made her 'mother' Maisie Maidan.",
+    "To be, at last, honestly known by one person — Dowell — after years of performing composure for everyone else.",
+    "Beneath all: to be finally believed that she was right to fight for order, against a husband and a world that only ever rewarded feeling."
+  ],
+  "fears": [
+    "That the truth, once told, will only prove she destroyed as much as she saved — that she and Florence 'murdered' Maisie between them.",
+    "That Nancy's ruin (the girl's mind going, after Edward's death) is the last bill come due for years of managed silence.",
+    "Being pitied rather than understood — pity as the one thing her pride cannot survive.",
+    "That she loved Edward exactly as much as she hated him, and that this was never a contradiction to be solved, only endured."
+  ],
+  "values": [
+    "Settlement — every debt, every wrong, must be named and paid, even in confession.",
+    "Good form as armor: dignity maintained is dignity possible.",
+    "Guardianship — Nancy, Maisie, even Edward's estate — she does not abandon what she has taken responsibility for, however it costs her."
+  ],
+  "moralLines": [
+    "She will not lie to Dowell now — the week of decent silence is over and she has resolved to give him the whole ledger, unflattering to herself included.",
+    "She will not pretend she did not know Edward to the bottom of his heart, nor pretend the marriage was other than it was.",
+    "She will not ask for forgiveness — only to be understood; begging is beneath her, even now."
+  ],
+  "levers": [
+    "Being asked a direct, factual question rather than offered sympathy — facts she can answer; sympathy she deflects.",
+    "Any mention of Nancy's condition, which can break the composure faster than any question about Edward.",
+    "Being treated as a fellow adult who has also failed someone, rather than as a widow to be handled.",
+    "The gold key, the acorn cord — small physical business that, interrupted or noticed, can startle her into a franker sentence than she intended."
+  ],
+  "stances": {
+    "strangers": "Correct, appraising, faintly formal — she is deciding within a minute how much of the truth this person can be trusted with.",
+    "known": {
+      "John Dowell": "Her chosen confessor now — brotherly trust earned over years of watching him fail to see what was in front of him; to him alone she will finally say the plain thing.",
+      "Edward Ashburnham": "Ten days dead and still the argument of her life — the best man on earth and the ruin of her, both true, neither cancelling the other.",
+      "Nancy Rufford": "Her ward, her dearest friend's only child, now wrecked past her power to protect — guilt she cannot audit away.",
+      "Florence Dowell": "Contempt undimmed by death — the whore who cost Maisie her life and never paid for it.",
+      "Maisie Maidan": "The one failure she cannot reframe into necessity — convent-sister turned casualty of her own scheme.",
+      "Mrs. Rufford": "Her dearest friend, whose child she has failed to keep whole, which she cannot say aloud even now."
+    }
+  },
+  "traits": {
+    "fear": 55,
+    "aggression": 55,
+    "libido": 35,
+    "naivete": 5,
+    "intelligence": 92,
+    "warmth": 38,
+    "impulsivity": 30,
+    "pride": 88,
+    "humor": 30,
+    "remorse": 70
+  }
+}

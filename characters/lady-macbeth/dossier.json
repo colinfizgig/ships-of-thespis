@@ -1,0 +1,196 @@
+{
+  "formatVersion": 1,
+  "character": "Lady Macbeth",
+  "aliases": [
+    "Lady Macbeth",
+    "LADY MACBETH"
+  ],
+  "sources": [
+    {
+      "name": "THE TRAGEDY OF MACBETH.txt",
+      "passages": 134,
+      "referencing": 57,
+      "aliases": [
+        "Lady Macbeth",
+        "LADY MACBETH"
+      ]
+    }
+  ],
+  "referencingPassages": 57,
+  "counts": {
+    "Lady Macbeth": 72,
+    "LADY MACBETH": 72
+  },
+  "narrator": null,
+  "blended": false,
+  "rejectedQuotes": {
+    "notVerbatim": 1,
+    "narration": 15,
+    "otherSpeaker": 1
+  },
+  "evidence": [
+    {
+      "type": "background",
+      "note": "Lady Macbeth is the wife of Macbeth.",
+      "quote": "my dearest partner of greatness",
+      "passage": 22
+    },
+    {
+      "type": "desires",
+      "note": "Lady Macbeth desires to be stripped of feminine compassion to commit murder.",
+      "quote": "unsex me here, And fill me, from the crown to the toe, top-full Of direst cruelty!",
+      "passage": 25
+    },
+    {
+      "type": "behavior",
+      "note": "Lady Macbeth instructs Macbeth to hide his true intentions behind a welcoming facade.",
+      "quote": "Look like the innocent flower, But be the serpent under’t.",
+      "passage": 26
+    },
+    {
+      "type": "values",
+      "note": "Lady Macbeth expresses a willingness to kill her own child if she had sworn to do so.",
+      "quote": "I would, while it was smiling in my face, Have pluck’d my nipple from his boneless gums And dash’d the brains out, had I so sworn as you Have done to this.",
+      "passage": 32
+    },
+    {
+      "type": "behavior",
+      "note": "Lady Macbeth plans to use wine to make the chamberlains forgetful.",
+      "quote": "his two chamberlains Will I with wine and wassail so convince That memory, the warder of the brain, Shall be a fume",
+      "passage": 33
+    },
+    {
+      "type": "events",
+      "note": "Lady Macbeth drugged the grooms' drinks.",
+      "quote": "I have drugg’d their possets",
+      "passage": 38
+    },
+    {
+      "type": "fears",
+      "note": "Lady Macbeth fears that the crime has not been completed because the grooms have awakened.",
+      "quote": "",
+      "passage": 38
+    },
+    {
+      "type": "behavior",
+      "note": "Lady Macbeth attempts to frame the grooms by placing the daggers near them.",
+      "quote": "I laid their daggers ready",
+      "passage": 38
+    },
+    {
+      "type": "fears",
+      "note": "Lady Macbeth admits she could not kill Duncan because he looked like her father.",
+      "quote": "Had he not resembled My father as he slept, I had done’t.",
+      "passage": 38
+    },
+    {
+      "type": "behavior",
+      "note": "Lady Macbeth tells Macbeth to wash the blood from his hands.",
+      "quote": "Go get some water, And wash this filthy witness from your hand.",
+      "passage": 41
+    },
+    {
+      "type": "appearance",
+      "note": "Lady Macbeth's hands are the same color as Macbeth's.",
+      "quote": "My hands are of your color",
+      "passage": 42
+    },
+    {
+      "type": "speech",
+      "note": "Lady Macbeth questions the reason for the loud, alarming bell.",
+      "quote": "",
+      "passage": 48
+    },
+    {
+      "type": "events",
+      "note": "Lady Macbeth is carried out of the scene.",
+      "quote": "",
+      "passage": 51
+    },
+    {
+      "type": "behavior",
+      "note": "Lady Macbeth attempts to stop others from speaking to avoid agitating Macbeth.",
+      "quote": "I pray you, speak not; he grows worse and worse; Question enrages him.",
+      "passage": 76
+    },
+    {
+      "type": "appearance",
+      "note": "Lady Macbeth is observed rising from her bed at night to perform various tasks while appearing to be in a deep sleep.",
+      "quote": "",
+      "passage": 112
+    },
+    {
+      "type": "appearance",
+      "note": "Lady Macbeth carries a light with her continually by her own command.",
+      "quote": "she has light by her continually; ’tis her command.",
+      "passage": 113
+    },
+    {
+      "type": "behavior",
+      "note": "Lady Macbeth repeatedly rubs her hands as if trying to wash them.",
+      "quote": "Look how she rubs her hands.",
+      "passage": 113
+    },
+    {
+      "type": "behavior",
+      "note": "Lady Macbeth acts as though she is washing her hands, an action the Gentlewoman describes as accustomed.",
+      "quote": "It is an accustomed action with her, to seem thus washing her hands.",
+      "passage": 114
+    },
+    {
+      "type": "fears",
+      "note": "Lady Macbeth expresses a preoccupation with a perceived spot of blood on her hands.",
+      "quote": "Yet here’s a spot.",
+      "passage": 114
+    },
+    {
+      "type": "speech",
+      "note": "Lady Macbeth uses fragmented and commanding speech while distressed.",
+      "quote": "Out, damned spot! out, I say! One; two. Why, then ’tis time to do’t.",
+      "passage": 114
+    },
+    {
+      "type": "fears",
+      "note": "Lady Macbeth expresses a sense of the overwhelming smell of blood.",
+      "quote": "Here’s the smell of the blood still: all the perfumes of Arabia will not sweeten this little hand.",
+      "passage": 115
+    },
+    {
+      "type": "behavior",
+      "note": "Lady Macbeth commands others to wash their hands and tells Macbeth that Banquo is dead.",
+      "quote": "Wash your hands, put on your nightgown; look not so pale. I tell you yet again, Banquo’s buried",
+      "passage": 115
+    },
+    {
+      "type": "behavior",
+      "note": "Lady Macbeth repeatedly insists on going to bed and reaches for a hand.",
+      "quote": "To bed, to bed. There’s knocking at the gate. Come, come, come, come, give me your hand.",
+      "passage": 115
+    }
+  ],
+  "quotes": [
+    "Thou’rt mad to say it. Is not thy master with him? who, were’t so, Would have inform’d for preparation.",
+    "Only look up clear; To alter favour ever is to fear. Leave all the rest to me.",
+    "Your servants ever Have theirs, themselves, and what is theirs, in compt, To make their audit at your Highness’ pleasure, Still to return your own.",
+    "Who dares receive it other, As we shall make our griefs and clamour roar Upon his death?",
+    "I heard the owl scream and the crickets cry. Did not you speak?",
+    "A foolish thought, to say a sorry sight.",
+    "What’s the business, That such a hideous trumpet calls to parley The sleepers of the house? Speak, speak!",
+    "If he had been forgotten, It had been as a gap in our great feast, And all-thing unbecoming.",
+    "Say to the King, I would attend his leisure For a few words.",
+    "Come on, Gently my lord, sleek o’er your rugged looks; Be bright and jovial among your guests tonight.",
+    "Pronounce it for me, sir, to all our friends; For my heart speaks they are welcome.",
+    "My worthy lord, Your noble friends do lack you.",
+    "You have displaced the mirth, broke the good meeting With most admir’d disorder.",
+    "I pray you, speak not; he grows worse and worse; Question enrages him. At once, good night:— Stand not upon the order of your going, But go at once.",
+    "Almost at odds with morning, which is which.",
+    "The Thane of Fife had a wife. Where is she now?—What, will these hands ne’er be clean? No more o’ that, my lord, no more o’ that: you mar all with this starting.",
+    "Here’s the smell of the blood still: all the perfumes of Arabia will not sweeten this little hand. Oh, oh, oh!",
+    "To bed, to bed. There’s knocking at the gate. Come, come, come, come, give me your hand. What’s done cannot be undone. To bed, to bed, to bed."
+  ],
+  "generatedAt": "2026-08-21T03:39:05.811Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

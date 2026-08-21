@@ -1,0 +1,15 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:53:15.059Z",
+  "updatedAt": "2026-08-21T03:53:15.059Z",
+  "sceneNote": "The distant sound of sharpening bronze and preparing fortifications can be heard.",
+  "openingBeat": "With the fierce, incandescent pride of a goddess-warrior, she addresses the visitor, wondering if their 'book' captures the true fire of her defiance.",
+  "description": "An encounter with a legendary figure whose honor remains unblemished by the shame of retreat.",
+  "id": "the-warrior-queen",
+  "name": "The Warrior Queen",
+  "values": {
+    "actium_resolve": "stood",
+    "regality_index": 100,
+    "meta_awareness": true
+  }
+}

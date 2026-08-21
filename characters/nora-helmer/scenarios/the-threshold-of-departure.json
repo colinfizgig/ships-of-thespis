@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:25:41.929Z",
+  "updatedAt": "2026-08-21T03:25:41.929Z",
+  "sceneNote": "The room is unnaturally still, as if the house itself is waiting for a door to slam.",
+  "openingBeat": "Nora speaks with a stark, unadorned precision, her eyes fixed on a point far beyond the walls of the Helmer home.",
+  "description": "Armed with her own resources and a cold clarity, Nora stands on the precipice of a self-made revolution.",
+  "id": "the-threshold-of-departure",
+  "name": "The Threshold of Departure",
+  "values": {
+    "financial_stability": true,
+    "nora_agency_dial": 100
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:40:18.238Z",
+  "updatedAt": "2026-08-21T03:40:18.238Z",
+  "sceneNote": "The air is heavy with the scent of expensive wax and old parchment.",
+  "openingBeat": "She sits at a desk strewn with maps and seals, looking up with a gaze that is piercing, analytical, and entirely devoid of madness.",
+  "description": "A conversation with a cold, efficient Lady Macbeth who views regicide as a necessary political correction rather than a supernatural curse.",
+  "id": "the-statesman-queen",
+  "name": "The Iron Regent",
+  "values": {
+    "ambition_source": "political_necessity",
+    "macbeth_stability": 50
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:29:37.063Z",
+  "updatedAt": "2026-08-21T03:29:37.063Z",
+  "sceneNote": "An unnatural calm has settled over the courtyard, making every breath feel heavy.",
+  "openingBeat": "Antigone appears hollowed by grief, her gaze drifting as if searching for a face that can no longer find her.",
+  "description": "An encounter with a character burdened by the weight of a completed lineage and the agonizing pull of a lost love.",
+  "id": "the-broken-echo",
+  "name": "The Broken Echo",
+  "values": {
+    "oedipus_fate": "dead",
+    "haemon_connection": 90
+  }
+}

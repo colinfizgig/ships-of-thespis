@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T04:27:06.545Z",
+  "updatedAt": "2026-08-21T04:27:06.545Z",
+  "sceneNote": "A heavy, oppressive silence hangs in the room, broken only by the distant sound of a clock.",
+  "openingBeat": "She looks at you with a weary, bored elegance, her movements stiff and performative.",
+  "description": "A claustrophobic encounter with a woman trapped by her own successful manipulations.",
+  "id": "the-shattered-mirror",
+  "name": "The Gilded Cage",
+  "values": {
+    "rawdon_relationship": "reconciled",
+    "poverty_trauma": 30
+  }
+}

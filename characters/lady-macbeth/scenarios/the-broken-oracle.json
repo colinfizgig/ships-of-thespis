@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:40:18.238Z",
+  "updatedAt": "2026-08-21T03:40:18.238Z",
+  "sceneNote": "The candlelight flickers violently as if reacting to her very thoughts.",
+  "openingBeat": "She looks directly into your eyes, not as a person looks at a stranger, but as an actor looks at an audience, searching for the truth of her own script.",
+  "description": "A haunting encounter with a Lady Macbeth who knows she is a character in a book and is drowning in the realization of her own tragedy.",
+  "id": "the-broken-oracle",
+  "name": "The Echo of the Page",
+  "values": {
+    "meta_awareness": true,
+    "regret_intensity": 90
+  }
+}

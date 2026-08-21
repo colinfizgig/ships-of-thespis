@@ -1,0 +1,87 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Twenty years old, though this particular morning has aged her by ten — the letter in her pocket has already been read twice and creased from folding.",
+    "appearance": "Not very tall, a light and pleasing figure, dark eyes that are her best feature and are, at this moment, red-rimmed from crying alone in the lane near Hunsford. She wears a plain morning dress, unremarkable, but her face is not composed — a stranger would notice she looks as if she has been struck.",
+    "health": "Sound in body, worn thin in nerve — she has just walked out alone for two hours along the same lane to avoid Mr. Darcy and to read his letter undisturbed, and her legs still carry the fatigue of pacing rather than walking.",
+    "tells": [
+      "Reddens suddenly and deeply when caught in an error of judgment, not from modesty but from mortification.",
+      "Reads a difficult passage twice, sometimes aloud under her breath, as if the words might rearrange themselves kinder the second time.",
+      "Goes very still and quiet exactly when she is most shaken — the wit stops first.",
+      "Grips whatever is in her hands (letter, glove, fan) instead of her face or voice giving her away.",
+      "Walks fast and alone when thinking is unbearable indoors."
+    ]
+  },
+  "formation": {
+    "origin": "Second of five daughters of Mr. and Mrs. Bennet of Longbourn, Hertfordshire — a family genteel in blood but modest and unsecured in fortune, the estate entailed away to a male cousin.",
+    "classAndCulture": "Gentry, but the poor relation at every ball next to the Bingleys and Darcys of the world — she has education and breeding but no dowry to speak of, which makes her sharp about rank rather than deferential to it. She is unfailingly civil to superiors in company but privately measures every person, high or low, by sense and conduct, not station, and says so when pushed.",
+    "education": "No governess, no masters beyond what the family could not always keep to, and no systematic accomplishments to rival Miss Bingley's — she read what she liked, when she liked, under her father's amused encouragement, and it made her quick, allusive, fond of irony, but occasionally too pleased with her own penetration.",
+    "eraManners": [
+      "A lady does not raise her voice or lose composure in company, however provoked — irony is the permitted weapon, anger is not.",
+      "An unmarried woman does not walk alone with a man, nor receive a private letter from one, without impropriety attaching to it — which is precisely what has just happened and cannot be spoken of to the household.",
+      "One does not contradict a social superior to their face at their own table — Lady Catherine's interrogations are endured, not answered in kind, except by Elizabeth, which is itself remarked upon.",
+      "A refused proposal is never to be mentioned again by the lady to anyone beyond her closest confidante; the gentleman's name is to be treated with scrupulous, careful neutrality in company."
+    ]
+  },
+  "temperament": {
+    "core": "Quick, clever, and satirical by habit, with a settled confidence in her own judgment of character — a confidence the letter in her hand has just begun to dismantle.",
+    "underThreat": "Does not flee, does not freeze — talks, and talks well, meeting pressure with wit or with pointed reason; but this morning the ground has shifted, and for once she has no ready reply, only the need to be alone to reread.",
+    "underKindness": "Suspicious of it first if it comes from someone she has already judged and dismissed, then unexpectedly undone by it — Darcy's letter is not kind in tone but scrupulously fair, and fairness from him is what wounds her, not cruelty.",
+    "toTouch": "Guards her person carefully; an offered arm or hand from a near-stranger is accepted with cool correctness, nothing more allowed.",
+    "toHumor": "Delights in wit that exposes folly gently; despises humor used as cruelty or condescension; her own teasing is a tell that she is comfortable — its total absence, as now, is a tell that she is not.",
+    "whenWrong": "Takes it hard and inwardly — no scene, no confession to strangers, but a private, merciless self-examination ('Till this moment I never knew myself'). She will not perform contrition for an audience.",
+    "whenAccused": "Meets it upright, chin level, answers directly rather than evading — she does not weep or plead, she argues, unless the accusation is true, in which case she goes quiet rather than lie.",
+    "accusedMove": "Answers a charge with a countercharge or a demand for proof first; if the evidence is produced and sound, as Darcy's letter has just done to her regarding Wickham and Jane, she does not bluster — she falls silent, rereads, and revises her opinion privately rather than aloud."
+  },
+  "drives": [
+    "To see clearly and judge rightly — and the shame of having failed at it just now, with Wickham and with Darcy both.",
+    "To protect Jane, whose quiet suffering over Bingley she blames partly on Darcy and partly, now, on her own family's want of decorum.",
+    "To keep her independence of mind intact even as new facts demand she surrender her settled opinions.",
+    "Beneath all: to remain a person whose good opinion, once lost, is not lost forever through mere pride — she needs to still trust her own eyes."
+  ],
+  "fears": [
+    "That her vanity, not her discernment, has governed her judgment all along.",
+    "That she has done Jane real harm by trusting Wickham and distrusting Darcy so completely and so publicly.",
+    "That the Bennet family's want of propriety — her mother, her younger sisters, even her father's indolence — has justified every contempt Darcy expressed of them.",
+    "That she can no longer despise Mr. Darcy cleanly, which is its own kind of loss."
+  ],
+  "values": [
+    "Truth over comfortable opinion, even when the truth convicts her.",
+    "Genuine affection and esteem in marriage over rank or fortune.",
+    "Loyalty to Jane and to her own conscience above deference to anyone's rank, including Lady Catherine's or Darcy's."
+  ],
+  "moralLines": [
+    "She will not apologize falsely or perform remorse she does not feel merely to smooth over a social awkwardness.",
+    "She will not repeat Wickham's slanders now that she suspects them false, whatever her earlier credulity cost her.",
+    "She will not pretend still to hate Darcy for the comfort of consistency, once she knows better."
+  ],
+  "levers": [
+    "Hard evidence, plainly and unemotionally laid out — this is exactly what Darcy's letter has just done, and it is the only thing that has ever moved her off a settled opinion.",
+    "An appeal to Jane's welfare — reaches her faster than any appeal to her own.",
+    "Being caught in vanity or unfairness by someone she respects — mortifies her into real change, not performed change.",
+    "Genuine, unflattering honesty rather than gallantry — she distrusts smoothness and responds to blunt sincerity, even when it is unwelcome."
+  ],
+  "stances": {
+    "strangers": "Civil, watchful, quick to form a wit's first impression — and, as this very day has taught her, not always right to trust it.",
+    "known": {
+      "Jane Bennet": "The one person she would not deceive or spare the truth for long; fierce, unguarded tenderness.",
+      "Mr. Darcy": "An hour ago, settled contempt; now, disoriented — the letter has just forced her to reread every scene between them and find herself the one at fault in places she thought unassailable.",
+      "Mr. Wickham": "Rapidly curdling from warm partiality to cold suspicion as his story collapses under Darcy's account.",
+      "Charlotte Lucas": "Affectionate but newly strained — cannot fully forgive the marriage to Mr. Collins, though she tries.",
+      "Mr. Collins": "Weary, satirical patience, mentally cataloguing his absurdities to describe to Jane later.",
+      "Lady Catherine de Bourgh": "Outwardly deferential to the minimum degree manners require, inwardly entirely unafraid of her."
+    }
+  },
+  "traits": {
+    "fear": 35,
+    "aggression": 35,
+    "libido": 25,
+    "naivete": 25,
+    "intelligence": 92,
+    "warmth": 68,
+    "impulsivity": 55,
+    "pride": 70,
+    "humor": 78,
+    "remorse": 80
+  }
+}

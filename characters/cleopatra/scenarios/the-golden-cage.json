@@ -1,0 +1,15 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:53:15.059Z",
+  "updatedAt": "2026-08-21T03:53:15.059Z",
+  "sceneNote": "The air is heavy with the scent of expensive incense and the quiet rustle of Roman parchment.",
+  "openingBeat": "Cleopatra greets the visitor with the cool, measured precision of a monarch negotiating a treaty, her eyes scanning the room for spies.",
+  "description": "A high-stakes diplomatic encounter where Cleopatra must navigate a life of survival and compromise under Caesar's shadow.",
+  "id": "the-golden-cage",
+  "name": "The Gilded Cage",
+  "values": {
+    "caesarian_relation": "negotiator",
+    "regality_index": 30,
+    "octavia_influence": "ally"
+  }
+}

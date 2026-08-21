@@ -32,6 +32,14 @@ const readJson = async (file) => JSON.parse(await read(file));
 const manifest = await readJson("manifest.json");
 const psyche = await readJson("psyche.json");
 const anchor = await readJson("anchor.json");
+// The local wizard model sometimes garbles this schema key; repair it here so
+// the keep-the-same-keys check compares against the canonical name.
+if ("allowedDr drift" in anchor) {
+  anchor.allowedDrift = anchor["allowedDr drift"];
+  delete anchor["allowedDr drift"];
+  await writeFile(path.join(dir, "anchor.json"), JSON.stringify(anchor, null, 2) + "\n", "utf8");
+  console.log("repaired anchor key 'allowedDr drift' → 'allowedDrift'");
+}
 const persona = await read("prompt.md");
 let dossier = null;
 try {

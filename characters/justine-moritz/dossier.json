@@ -1,0 +1,176 @@
+{
+  "formatVersion": 1,
+  "character": "Justine Moritz",
+  "aliases": [
+    "Justine",
+    "Justine Moritz"
+  ],
+  "sources": [
+    {
+      "name": "Frankenstein.txt",
+      "passages": 555,
+      "referencing": 61,
+      "aliases": [
+        "Justine",
+        "Justine Moritz"
+      ]
+    }
+  ],
+  "referencingPassages": 61,
+  "counts": {
+    "Justine": 55,
+    "Justine Moritz": 4
+  },
+  "narrator": "Victor Frankenstein",
+  "blended": false,
+  "rejectedQuotes": {
+    "notVerbatim": 2,
+    "narration": 0,
+    "otherSpeaker": 0
+  },
+  "evidence": [
+    {
+      "type": "background",
+      "note": "Justine was the third of four children born to Madame Moritz, a widow.",
+      "quote": "Madame Moritz, her mother, was a widow with four children, of whom Justine was the third.",
+      "passage": 119
+    },
+    {
+      "type": "background",
+      "note": "Justine was raised in the Frankenstein household after being allowed to live there at age twelve.",
+      "quote": "",
+      "passage": 119
+    },
+    {
+      "type": "background",
+      "note": "She learned the duties of a servant during her time with the Frankenstein family.",
+      "quote": "Justine, thus received in our family, learned the duties of a servant",
+      "passage": 119
+    },
+    {
+      "type": "appearance",
+      "note": "Justine was described as looking frank-hearted and happy.",
+      "quote": "she looked so frank-hearted and happy.",
+      "passage": 119
+    },
+    {
+      "type": "appearance",
+      "note": "Justine was considered very clever, gentle, and extremely pretty.",
+      "quote": "She is very clever and gentle, and extremely pretty",
+      "passage": 119
+    },
+    {
+      "type": "relationships",
+      "note": "Justine was the favorite of her father.",
+      "quote": "This girl had always been the favourite of her father",
+      "passage": 119
+    },
+    {
+      "type": "relationships",
+      "note": "Justine attended to her aunt during her illness with great affection.",
+      "quote": "who had attended her during her illness with the most anxious affection.",
+      "passage": 119
+    },
+    {
+      "type": "behavior",
+      "note": "Justine accused herself of causing the death of William, which caused her great wretchedness.",
+      "quote": "",
+      "passage": 119
+    },
+    {
+      "type": "appearance",
+      "note": "At her trial, Justine was dressed in mourning and appeared calm.",
+      "quote": "The appearance of Justine was calm. She was dressed in mourning",
+      "passage": 119
+    },
+    {
+      "type": "events",
+      "note": "Justine was apprehended after a servant found a picture of Victor's mother in her pocket.",
+      "quote": "Justine was apprehended.",
+      "passage": 119
+    },
+    {
+      "type": "events",
+      "note": "Justine was ultimately condemned by the court and confessed her guilt.",
+      "quote": "",
+      "passage": 119
+    },
+    {
+      "type": "appearance",
+      "note": "Justine's hands were bound in manacles and she sat on straw with her head resting on her knees.",
+      "quote": "",
+      "passage": 173
+    },
+    {
+      "type": "behavior",
+      "note": "Upon seeing Elizabeth, Justine threw herself at her feet while weeping intensely.",
+      "quote": "she threw herself at the feet of Elizabeth, weeping bitterly.",
+      "passage": 173
+    },
+    {
+      "type": "events",
+      "note": "Justine confessed to the murder, though she later claimed the confession was a lie told to obtain absolution.",
+      "quote": "I did confess, but I confessed a lie.",
+      "passage": 175
+    },
+    {
+      "type": "fears",
+      "note": "Justine felt pressured by her confessor's threats of excommunication and hellfire.",
+      "quote": "my confessor has besieged me; he threatened and menaced, until I almost began to think that I was the monster that he said I was.",
+      "passage": 175
+    },
+    {
+      "type": "values",
+      "note": "Justine expressed a desire to submit to the will of heaven and a lack of fear regarding her death.",
+      "quote": "",
+      "passage": 177
+    },
+    {
+      "type": "relationships",
+      "note": "Justine expressed gratitude toward those who treated her with kindness during her imprisonment.",
+      "quote": "",
+      "passage": 179
+    },
+    {
+      "type": "behavior",
+      "note": "Justine attempted to maintain a cheerful appearance while struggling to suppress her tears.",
+      "quote": "Justine assumed an air of cheerfulness, while she with difficulty repressed her bitter tears.",
+      "passage": 181
+    },
+    {
+      "type": "events",
+      "note": "Justine died on the scaffold.",
+      "quote": "And on the morrow Justine died.",
+      "passage": 181
+    },
+    {
+      "type": "background",
+      "note": "Justine was considered innocent of the murder charge she faced.",
+      "quote": "less innocent than poor Justine had been",
+      "passage": 414
+    },
+    {
+      "type": "events",
+      "note": "Justine was charged with murder.",
+      "quote": "she suffered the same charge",
+      "passage": 429
+    },
+    {
+      "type": "events",
+      "note": "Justine was executed.",
+      "quote": "she died for it",
+      "passage": 429
+    }
+  ],
+  "quotes": [
+    "Do you also believe that I am so very, very wicked? Do you also join with my enemies to crush me, to condemn me as a murderer?",
+    "I did confess, but I confessed a lie. I confessed, that I might obtain absolution; but now that falsehood lies heavier at my heart than all my other sins.",
+    "Dear sir, you are very kind to visit me; you, I hope, do not believe that I am guilty?",
+    "Farewell, sweet lady, dearest Elizabeth, my beloved and only friend; may heaven, in its bounty, bless and preserve you!"
+  ],
+  "generatedAt": "2026-08-21T03:35:45.380Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

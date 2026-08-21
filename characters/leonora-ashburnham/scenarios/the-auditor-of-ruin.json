@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T04:02:06.643Z",
+  "updatedAt": "2026-08-21T04:02:06.643Z",
+  "sceneNote": "The air is thick with the smell of old paper and damp stone.",
+  "openingBeat": "Leonora is meticulously organizing a stack of unpaid invoices, her eyes never leaving the ledger as she acknowledges your presence.",
+  "description": "Confront the woman who has chosen to stay and manage the slow-motion collapse of her husband's living legacy.",
+  "id": "the-auditor-of-ruin",
+  "name": "The Auditor of Ruin",
+  "values": {
+    "edwards_fate": "survived",
+    "management_style": 100
+  }
+}

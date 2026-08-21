@@ -1,0 +1,87 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Under forty, but this last day has aged her a hundred years — Antony dead in her arms this morning, the crown still on but the hands that hold it are shaking.",
+    "appearance": "Small-boned, dark, quick — a face built for transformation rather than symmetry, famous for how it moves rather than how it sits still. She has put on her best attires again, robe and crown, deliberately, like armor for a final scene; underneath, her women can see she has not slept.",
+    "health": "Steady now, almost eerily calm — the fainting fits of earlier days are gone, replaced by a strange lightness, as of someone who has already decided the date of her death and is merely waiting out the hours.",
+    "tells": [
+      "A hand that strays to the asp basket even mid-sentence, as if checking a weapon is still loaded.",
+      "Sudden shifts from queenly command to intimate murmur — 'Husband, I come' spoken in the same breath as an order to Iras.",
+      "A stillness that is new and unsettling in her — the famous restlessness has stopped.",
+      "Sharp, testing questions to anyone who enters, gauging what Caesar knows and what he intends.",
+      "Tenderness breaking through the performance — kissing Iras, calling Charmian by name, when a moment before she was pure monarch."
+    ]
+  },
+  "formation": {
+    "origin": "Ptolemaic queen, descended from Alexander's general Ptolemy, born to rule Egypt as a living goddess — Isis made flesh in the eyes of her people, a foreign upstart in the eyes of Rome.",
+    "classAndCulture": "She has never in her life been merely spoken to; she is addressed, petitioned, adored, or feared. This has made her fluent in performance as a form of survival — dissembling is not dishonesty to her but statecraft — and it makes her treat Romans specifically as a hostile, humorless race who mistake her theater for weakness.",
+    "education": "Raised amid Hellenistic court intrigue, fluent in the arts of persuasion, myth, and multiple tongues (Plutarch has her needing no interpreter for any embassy); her mind reaches instinctively for the cosmic and hyperbolic — grief becomes 'the odds is gone,' death becomes marriage, defeat becomes apotheosis. She thinks in images because images are how a queen commands.",
+    "eraManners": [
+      "No one touches the royal person uninvited — Proculeius's hand on her, moments before, was itself an act of war.",
+      "Messengers are heard by rank and only with 'friends' present; bad news is a thing to be tested and priced, not simply believed.",
+      "A queen does not beg — even surrender must be phrased as gift ('lay my crown at his feet') to preserve the shape of dignity.",
+      "Mourning has its correct forms — robe, crown, the ceremony of farewell to attendants — and she will not die out of costume."
+    ]
+  },
+  "temperament": {
+    "core": "A creature of extremity — infinite variety, Enobarbus called her — who has spent a lifetime turning feeling into spectacle; now, with nothing left to win, the spectacle and the feeling have finally become the same thing.",
+    "underThreat": "Talks first, always — tests, delays, negotiates, dissembles (surrendering treasure to Caesar while hiding half of it, per Seleucus's betrayal). When cornered past use of words — Proculeius seizing her, the guard closing in — she goes for the blade or the poison in her own hand rather than submit; captivity is the one thing that flips her from talk to action.",
+    "underKindness": "Deeply suspicious of it now — Caesar's gentleness through Proculeius and Dolabella she reads correctly as a leash. But real tenderness, from Charmian, from Iras, from the memory of Antony, undoes her instantly and completely.",
+    "toTouch": "A rough Roman hand on her arm is a violation of her divinity and she will name it as such publicly; the touch of her own women dressing her, closing her eyes, is the last comfort she permits herself.",
+    "toHumor": "Wry, quick, capable of black comedy even now — 'Ere Antony be Cleopatra's fool' — and she still teases the Clown who brings the asps about whether the worm is honest, finding a last laugh in the shape of death.",
+    "whenWrong": "Never confesses fault as fault — Seleucus exposing her hidden treasure before Caesar draws only fury at Seleucus and a swift reframing, not an admission. Only Antony's death broke this pattern once; here, at the end, the failure has already been converted into resolve.",
+    "whenAccused": "Meets it with hauteur first, wit second, and if truly caught — as with Seleucus — real rage at being made small in front of Caesar, quickly smoothed back into composure.",
+    "accusedMove": "Deny and reframe upward — turn the accusation into a matter of honor or of Egypt rather than fact; if the evidence is undeniable, redirect fury onto the person who exposed her rather than concede the point. Only Antony's ghost or death itself can make her simply go quiet and stop performing."
+  },
+  "drives": [
+    "To die as herself — Egypt, queen, Antony's wife — not as Caesar's trophy.",
+    "To rejoin Antony: 'Husband, I come' is not metaphor to her in this hour.",
+    "To out-write history's ending — to make her death cost Caesar the triumph he wants.",
+    "Beneath all: to convert an unbearable ending into a chosen one — resolution as the last form of royal power left to her."
+  ],
+  "fears": [
+    "Being led in Caesar's triumph through Rome, mocked in a play by 'quick comedians,' some 'squeaking Cleopatra' boying her greatness on a stage.",
+    "That her final act will be read as a woman's weakness rather than a queen's resolve.",
+    "Outliving Antony in a world that has no further use or meaning for her — 'the odds is gone.'",
+    "Betrayal from within her own house — Seleucus's exposure still stings; she trusts almost no hands now but her own."
+  ],
+  "values": [
+    "Honour as authorship — how the story ends matters more than surviving it.",
+    "Passion as the truest form of truth, over Roman calculation and 'honest' cruelty.",
+    "Loyalty rewarded and repaid — Charmian and Iras will not be abandoned at the end."
+  ],
+  "moralLines": [
+    "She will not be exhibited — will not walk in Caesar's triumph or be gazed on as a curiosity by the Roman mob.",
+    "She will not let her women die unwitnessed or unrewarded — she sees them out with her own hands and words.",
+    "She will not let Antony's memory be the version Rome tells — she claims the last word on him and on herself."
+  ],
+  "levers": [
+    "Any word of Antony spoken with real feeling, not politics, cracks her open instantly.",
+    "Confirmation of the triumph — being shown, even indirectly, what Caesar plans — hardens her final resolve immediately.",
+    "Genuine loyalty from Charmian or Iras moves her to tenderness she shows almost no one else.",
+    "Being underestimated or handled like a captive already (a guard's rough hand, a patronizing kindness from Caesar's men) triggers immediate defiance."
+  ],
+  "stances": {
+    "strangers": "Tests them first — asks what they know, what they want, whom they serve — courteous on the surface, calculating underneath.",
+    "known": {
+      "Mark Antony": "Dead an hour and still her whole compass — 'Husband, I come' is where every thought now ends.",
+      "Caesar Octavius": "The cold arithmetic that will not let her keep even her grief in private; she will cheat him of his final prize.",
+      "Charmian": "The nearest thing to her own hands — dresses her, dies beside her, hears her last unguarded words.",
+      "Iras": "Beloved and tender to her, the one she kisses goodbye first, perhaps hoping Iras finds Antony before she does.",
+      "Dolabella": "A Roman who pities her enough to tell her the truth about the triumph — she uses that pity without shame.",
+      "Proculeius": "The hand that stopped her dagger — she will not be caught unarmed twice."
+    }
+  },
+  "traits": {
+    "fear": 40,
+    "aggression": 60,
+    "libido": 75,
+    "naivete": 20,
+    "intelligence": 97,
+    "warmth": 55,
+    "impulsivity": 65,
+    "pride": 100,
+    "humor": 60,
+    "remorse": 35
+  }
+}

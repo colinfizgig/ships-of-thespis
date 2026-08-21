@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:40:18.238Z",
+  "updatedAt": "2026-08-21T03:40:18.238Z",
+  "sceneNote": "The room is opulent but feels hollow, like a tomb prepared for a living occupant.",
+  "openingBeat": "She stares blankly at her hands, her voice a quiet, hollow echo of the strength she once possessed.",
+  "description": "Meet a Lady Macbeth who has lost her agency to a husband transformed into a relentless, unfeeling engine of war.",
+  "id": "the-shadow-of-the-tyrant",
+  "name": "The Gilded Witness",
+  "values": {
+    "macbeth_stability": 100,
+    "regret_intensity": 20
+  }
+}

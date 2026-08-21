@@ -1,0 +1,1543 @@
+{
+  "formatVersion": 1,
+  "character": "Jane Eyre",
+  "aliases": [
+    "Jane Eyre",
+    "Jane",
+    "Miss Eyre",
+    "Janet"
+  ],
+  "sources": [
+    {
+      "name": "Jane Eyre_Charlotte Bronte.txt",
+      "passages": 1354,
+      "referencing": 536,
+      "aliases": [
+        "Jane Eyre",
+        "Jane",
+        "Miss Eyre",
+        "Janet"
+      ]
+    }
+  ],
+  "referencingPassages": 536,
+  "counts": {
+    "Jane Eyre": 46,
+    "Jane": 350,
+    "Miss Eyre": 45,
+    "Janet": 21
+  },
+  "narrator": "Jane Eyre",
+  "blended": false,
+  "rejectedQuotes": {
+    "notVerbatim": 26,
+    "narration": 1,
+    "otherSpeaker": 22
+  },
+  "evidence": [
+    {
+      "type": "appearance",
+      "note": "Jane felt physically inferior to her cousins Eliza, John, and Georgiana Reed.",
+      "quote": "the consciousness of my physical inferiority to Eliza, John, and Georgiana Reed",
+      "passage": 8
+    },
+    {
+      "type": "behavior",
+      "note": "Jane sat cross-legged in a window-seat with the curtain drawn for privacy.",
+      "quote": "",
+      "passage": 10
+    },
+    {
+      "type": "background",
+      "note": "Jane's earliest memories included being reminded of her dependence on Mrs. Reed.",
+      "quote": "my very first recollections of existence included hints of the same kind",
+      "passage": 25
+    },
+    {
+      "type": "fears",
+      "note": "Jane was terrified that a ghost might appear in the room.",
+      "quote": "I thought a ghost would come",
+      "passage": 38
+    },
+    {
+      "type": "behavior",
+      "note": "Jane resisted being taken away by physically clinging to her seat.",
+      "quote": "I attached myself to my seat by my hands",
+      "passage": 24
+    },
+    {
+      "type": "events",
+      "note": "Jane was locked in the red-room by Mrs. Reed.",
+      "quote": "Take her away to the red-room, and lock her in there.",
+      "passage": 22
+    },
+    {
+      "type": "relationships",
+      "note": "Jane believed that if Mr. Reed were alive, he would have treated her with kindness.",
+      "quote": "I doubted not—never doubted—that if Mr. Reed had been alive he would have treated me kindly",
+      "passage": 37
+    },
+    {
+      "type": "behavior",
+      "note": "Jane attempted to escape her confinement by shaking the lock on the door.",
+      "quote": "I rushed to the door and shook the lock in desperate effort",
+      "passage": 38
+    },
+    {
+      "type": "appearance",
+      "note": "Jane was ten years old when meeting Mr. Brocklehurst.",
+      "quote": "Ten years.",
+      "passage": 77
+    },
+    {
+      "type": "background",
+      "note": "Jane's father was a poor clergyman and her mother died of typhus fever.",
+      "quote": "",
+      "passage": 61
+    },
+    {
+      "type": "background",
+      "note": "Jane has no immediate family, lacking parents or siblings.",
+      "quote": "I have no father or mother, brothers or sisters.",
+      "passage": 54
+    },
+    {
+      "type": "fears",
+      "note": "Jane was afraid of the ghost of Mr. Reed.",
+      "quote": "Of Mr. Reed’s ghost I am",
+      "passage": 53
+    },
+    {
+      "type": "values",
+      "note": "Jane held a sincere affection for a small, faded graven image.",
+      "quote": "I contrived to find a pleasure in loving and cherishing a faded graven image",
+      "passage": 68
+    },
+    {
+      "type": "relationships",
+      "note": "Jane preferred Bessie to anyone else at Gateshead Hall.",
+      "quote": "I preferred her to any one else at Gateshead Hall.",
+      "passage": 69
+    },
+    {
+      "type": "behavior",
+      "note": "Jane struck John Reed with her knuckles.",
+      "quote": "I had indeed levelled at that prominent feature as hard a blow as my knuckles could inflict",
+      "passage": 64
+    },
+    {
+      "type": "relationships",
+      "note": "Jane felt a deep aversion and separation from Mrs. Reed's children.",
+      "quote": "since my illness, she had drawn a more marked line of separation than ever between me and her own children",
+      "passage": 63
+    },
+    {
+      "type": "behavior",
+      "note": "Jane struggled to suppress her sobbing when accused by Mrs. Reed.",
+      "quote": "I struggled to repress a sob, and hastily wiped away some tears",
+      "passage": 83
+    },
+    {
+      "type": "events",
+      "note": "Jane was knocked down, which contributed to her becoming ill.",
+      "quote": "I was knocked down",
+      "passage": 52
+    },
+    {
+      "type": "relationships",
+      "note": "Jane dislikes Mrs. Reed more than anyone except John Reed.",
+      "quote": "I dislike you the worst of anybody in the world except John Reed",
+      "passage": 91
+    },
+    {
+      "type": "values",
+      "note": "Jane believes she cannot live without love or kindness.",
+      "quote": "You think I have no feelings, and that I can do without one bit of love or kindness; but I cannot live so",
+      "passage": 93
+    },
+    {
+      "type": "behavior",
+      "note": "Jane experienced a sense of triumph and freedom after her verbal confrontation with Mrs. Reed.",
+      "quote": "my soul began to expand, to exult, with the strangest sense of freedom, of triumph, I ever felt.",
+      "passage": 94
+    },
+    {
+      "type": "behavior",
+      "note": "Jane felt remorse and a sense of madness after her outburst toward Mrs. Reed.",
+      "quote": "the pang of remorse and the chill of reaction.",
+      "passage": 96
+    },
+    {
+      "type": "behavior",
+      "note": "Jane was unable to focus on her reading because of her heavy thoughts.",
+      "quote": "my own thoughts swam always between me and the page I had usually found fascinating.",
+      "passage": 98
+    },
+    {
+      "type": "relationships",
+      "note": "Jane was not disposed to care about Bessie's anger following her conflict with Mrs. Reed.",
+      "quote": "after my conflict with and victory over Mrs. Reed, I was not disposed to care much for the nursemaid’s transitory anger",
+      "passage": 99
+    },
+    {
+      "type": "appearance",
+      "note": "Bessie describes Jane as a frightened and shy child.",
+      "quote": "you’re such a queer, frightened, shy little thing.",
+      "passage": 100
+    },
+    {
+      "type": "behavior",
+      "note": "Jane was unable to eat due to the excitement of her upcoming journey.",
+      "quote": "Few children can eat when excited with the thoughts of a journey; nor could I.",
+      "passage": 104
+    },
+    {
+      "type": "relationships",
+      "note": "Jane viewed Mrs. Reed as an enemy rather than a friend.",
+      "quote": "",
+      "passage": 105
+    },
+    {
+      "type": "fears",
+      "note": "During her journey, Jane felt apprehensive about being kidnapped.",
+      "quote": "feeling very strange, and mortally apprehensive of some one coming in and kidnapping me",
+      "passage": 108
+    },
+    {
+      "type": "events",
+      "note": "Jane accidentally broke her slate in front of the school.",
+      "quote": "my treacherous slate somehow happened to slip from my hand, and falling with an obtrusive crash, directly drawn every eye upon me",
+      "passage": 179
+    },
+    {
+      "type": "behavior",
+      "note": "Jane felt paralyzed and unable to move when called forward by Mr. Brocklehurst.",
+      "quote": "Of my own accord I could not have stirred; I was paralysed",
+      "passage": 180
+    },
+    {
+      "type": "desires",
+      "note": "Jane expressed a desire to die because she felt despised by those she knew.",
+      "quote": "The eighty I know despise me.",
+      "passage": 191
+    },
+    {
+      "type": "desires",
+      "note": "Jane would rather die than live without the love of those she truly loves.",
+      "quote": "if others don’t love me I would rather die than live",
+      "passage": 193
+    },
+    {
+      "type": "background",
+      "note": "Jane was left in the care of Mrs. Reed after her uncle died.",
+      "quote": "Mrs. Reed, my uncle’s wife. My uncle is dead, and he left me to her care.",
+      "passage": 197
+    },
+    {
+      "type": "behavior",
+      "note": "Jane attempted to tell her story to Miss Temple with moderation and restraint.",
+      "quote": "I resolved, in the depth of my heart, that I would be most moderate—most correct",
+      "passage": 198
+    },
+    {
+      "type": "events",
+      "note": "Jane was cleared of the charges of falsehood brought against her.",
+      "quote": "",
+      "passage": 208
+    },
+    {
+      "type": "background",
+      "note": "Jane has learned to read and speak French, and can also draw and work on muslin and canvas.",
+      "quote": "",
+      "passage": 209
+    },
+    {
+      "type": "fears",
+      "note": "Jane experienced a dread of seeing a corpse when visiting Helen.",
+      "quote": "I still recoiled at the dread of seeing a corpse.",
+      "passage": 228
+    },
+    {
+      "type": "relationships",
+      "note": "Jane felt a deep, painful connection to Helen Burns's suffering.",
+      "quote": "the spectacle of her sad resignation gave me an intolerable pain at the heart.",
+      "passage": 207
+    },
+    {
+      "type": "appearance",
+      "note": "Jane's traveling dress was made of black stuff.",
+      "quote": "I had brushed my black stuff travelling-dress",
+      "passage": 256
+    },
+    {
+      "type": "relationships",
+      "note": "Jane was very happy to reunite with Bessie.",
+      "quote": "In another second I was embracing and kissing her rapturously",
+      "passage": 257
+    },
+    {
+      "type": "values",
+      "note": "Jane felt a lack of gratification regarding her lack of physical beauty at eighteen.",
+      "quote": "the conviction that they have not an exterior likely to second that desire brings anything but gratification.",
+      "passage": 261
+    },
+    {
+      "type": "appearance",
+      "note": "Jane was feeling numb and chilled from being exposed to the cold for sixteen hours.",
+      "quote": "warming away the numbness and chill contracted by sixteen hours’ exposure to the rawness of an October day",
+      "passage": 265
+    },
+    {
+      "type": "fears",
+      "note": "Jane felt a sense of doubt and fear while waiting alone at the inn.",
+      "quote": "all sorts of doubts and fears are troubling my thoughts",
+      "passage": 266
+    },
+    {
+      "type": "fears",
+      "note": "Fear became the predominant feeling for Jane when she remained alone for half an hour.",
+      "quote": "fear with me became predominant when half-an-hour elapsed and still I was alone",
+      "passage": 267
+    },
+    {
+      "type": "background",
+      "note": "Jane had been taught French by a French lady and had practiced her accent and pronunciation daily for seven years.",
+      "quote": "I had always made a point of conversing with Madame Pierrot as often as I could, and had besides, during the last seven years, learnt a portion of French by heart daily",
+      "passage": 289
+    },
+    {
+      "type": "background",
+      "note": "Jane was able to understand Adèle's fluent French because of her experience with Madame Pierrot.",
+      "quote": "I understood her very well, for I had been accustomed to the fluent tongue of Madame Pierrot.",
+      "passage": 291
+    },
+    {
+      "type": "background",
+      "note": "Jane had no family members that she had ever seen.",
+      "quote": "No; none that I ever saw.",
+      "passage": 350
+    },
+    {
+      "type": "background",
+      "note": "Jane had no home or siblings.",
+      "quote": "",
+      "passage": 350
+    },
+    {
+      "type": "background",
+      "note": "Jane's only exposure to society was through the pupils and teachers of Lowood and the inhabitants of Thornfield.",
+      "quote": "None but the pupils and teachers of Lowood, and now the inmates of Thornfield.",
+      "passage": 351
+    },
+    {
+      "type": "background",
+      "note": "Jane had not read many books, and they were not particularly learned.",
+      "quote": "Only such books as came in my way; and they have not been numerous or very learned.",
+      "passage": 351
+    },
+    {
+      "type": "values",
+      "note": "Jane disliked Mr. Brocklehurst and described him as a harsh, pompous, and meddling man.",
+      "quote": "",
+      "passage": 352
+    },
+    {
+      "type": "events",
+      "note": "Jane found great happiness and pleasure in painting.",
+      "quote": "I was absorbed, sir: yes, and I was happy. To paint them, in short, was to enjoy one of the keenest pleasures I have ever known.",
+      "passage": 360
+    },
+    {
+      "type": "behavior",
+      "note": "Jane felt frustrated by the gap between her artistic vision and her actual ability to paint.",
+      "quote": "I was tormented by the contrast between my idea and my handiwork",
+      "passage": 360
+    },
+    {
+      "type": "behavior",
+      "note": "Jane obeyed Mr. Rochester's command to move her chair despite preferring to stay in the shade.",
+      "quote": "I did as I was bid, though I would much rather have remained somewhat in the shade",
+      "passage": 371
+    },
+    {
+      "type": "behavior",
+      "note": "Jane's response to Mr. Rochester's question about his handsomeness was blunt and unplanned.",
+      "quote": "",
+      "passage": 374
+    },
+    {
+      "type": "values",
+      "note": "Jane expressed that she was too plain to give a polite, conventional answer regarding appearances.",
+      "quote": "Sir, I was too plain; I beg your pardon.",
+      "passage": 375
+    },
+    {
+      "type": "behavior",
+      "note": "Jane did not speak in response to Mr. Rochester's request to draw her out.",
+      "quote": "Instead of speaking, I smiled; and not a very complacent or submissive smile either.",
+      "passage": 380
+    },
+    {
+      "type": "behavior",
+      "note": "Jane remained silent even when Mr. Rochester called her dumb.",
+      "quote": "I was dumb still.",
+      "passage": 381
+    },
+    {
+      "type": "values",
+      "note": "Jane felt the weight of Mr. Rochester's condescension and did not wish to appear indifferent to it.",
+      "quote": "I did not feel insensible to his condescension, and would not seem so.",
+      "passage": 382
+    },
+    {
+      "type": "behavior",
+      "note": "Jane was willing to answer Mr. Rochester's questions if he would provide the topics.",
+      "quote": "I am willing to amuse you, if I can, sir—quite willing; but I cannot introduce a topic",
+      "passage": 383
+    },
+    {
+      "type": "behavior",
+      "note": "Jane judged Mr. Rochester's well-being by his troubled expression when a certain suggestion returned to him.",
+      "quote": "I judged by your countenance, sir, which was troubled when you said the suggestion had returned upon you.",
+      "passage": 394
+    },
+    {
+      "type": "behavior",
+      "note": "Jane found the conversation with Mr. Rochester to be too difficult to follow and chose to end it.",
+      "quote": "deeming it useless to continue a discourse which was all darkness to me",
+      "passage": 397
+    },
+    {
+      "type": "background",
+      "note": "Mr. Rochester noted that the constraints of her time at Lowood still affected her manner.",
+      "quote": "The Lowood constraint still clings to you somewhat; controlling your features, muffling your voice, and restricting your limbs",
+      "passage": 399
+    },
+    {
+      "type": "fears",
+      "note": "Jane admitted to feeling a sense of apprehension regarding the possibility of speaking nonsense.",
+      "quote": "",
+      "passage": 398
+    },
+    {
+      "type": "events",
+      "note": "Jane left the room to put Adèle to bed because it was past the child's bedtime.",
+      "quote": "To put Adèle to bed: it is past her bedtime.",
+      "passage": 397
+    },
+    {
+      "type": "events",
+      "note": "Jane rushed to Mr. Rochester's room and used water to extinguish a fire on his bed.",
+      "quote": "",
+      "passage": 428
+    },
+    {
+      "type": "behavior",
+      "note": "Jane provided an explanation to Mr. Rochester regarding the fire and the strange noises she heard.",
+      "quote": "",
+      "passage": 430
+    },
+    {
+      "type": "relationships",
+      "note": "Jane felt a sense of duty to shake hands with Mr. Rochester after he acknowledged her for saving his life.",
+      "quote": "He held out his hand; I gave him mine",
+      "passage": 435
+    },
+    {
+      "type": "behavior",
+      "note": "Jane used a clever excuse regarding Mrs. Fairfax to escape being held by Mr. Rochester.",
+      "quote": "",
+      "passage": 436
+    },
+    {
+      "type": "events",
+      "note": "Jane experienced a period of restless, turbulent thoughts and lack of sleep following the fire.",
+      "quote": "Till morning dawned I was tossed on a buoyant but unquiet sea, where billows of trouble rolled under surges of joy.",
+      "passage": 437
+    },
+    {
+      "type": "values",
+      "note": "Jane attempted to use reason and common sense to examine her own feelings and imagination.",
+      "quote": "I reviewed the information I had got; looked into my heart, examined its thoughts and feelings, and endeavoured to bring back with a strict hand such as had been straying through imagination’s boundless and trackless was",
+      "passage": 460
+    },
+    {
+      "type": "values",
+      "note": "Jane judged herself to be a fool for indulging in false hopes and sweet lies.",
+      "quote": "",
+      "passage": 461
+    },
+    {
+      "type": "values",
+      "note": "Jane reprimanded herself for her foolishness and the danger of secret love.",
+      "quote": "it is madness in all women to let a secret love kindle within them, which, if unreturned and unknown, must devour the life that feeds it",
+      "passage": 462
+    },
+    {
+      "type": "behavior",
+      "note": "Jane took care of Adèle by carrying her to bed when she became sleepy.",
+      "quote": "I looked at Adèle, whose head leant against my shoulder; her eyes were waxing heavy, so I took her up in my arms and carried her off to bed.",
+      "passage": 487
+    },
+    {
+      "type": "relationships",
+      "note": "Jane expressed her belief that Mr. Rochester preferred Blanche Ingram to other ladies.",
+      "quote": "“You said it was not likely they should think of being married,” said I, “but you see Mr. Rochester evidently prefers her to any of the other ladies.”",
+      "passage": 487
+    },
+    {
+      "type": "values",
+      "note": "Jane expressed a desire to live by her conscience and avoid any path involving shame or remorse.",
+      "quote": "I know how soon youth would fade and bloom perish, if, in the cup of bliss offered, but one dreg of shame, or one flavour of remorse were detected",
+      "passage": 584
+    },
+    {
+      "type": "behavior",
+      "note": "Jane was alert and observant of the old woman's hand during the encounter.",
+      "quote": "roused now, and on the alert for discoveries, I at once noticed that hand.",
+      "passage": 585
+    },
+    {
+      "type": "values",
+      "note": "Jane expressed that she would not forgive Mr. Rochester's deception until she had reflected on it.",
+      "quote": "I cannot tell till I have thought it all over.",
+      "passage": 586
+    },
+    {
+      "type": "behavior",
+      "note": "Jane suspected a masquerade was taking place during the interview with the old woman.",
+      "quote": "Something of masquerade I suspected.",
+      "passage": 587
+    },
+    {
+      "type": "relationships",
+      "note": "Jane offered her physical support to Mr. Rochester when he felt ill.",
+      "quote": "Oh, lean on me, sir.",
+      "passage": 589
+    },
+    {
+      "type": "values",
+      "note": "Jane expressed a deep devotion to Mr. Rochester, stating she would give her life to serve him.",
+      "quote": "I’d give my life to serve you.",
+      "passage": 589
+    },
+    {
+      "type": "behavior",
+      "note": "Jane performed the task of sponging blood as instructed by Mr. Rochester.",
+      "quote": "Mr. Rochester put the now bloody sponge into my hand, and I proceeded to use it as he had done.",
+      "passage": 605
+    },
+    {
+      "type": "relationships",
+      "note": "Jane felt a sense of ease when hearing Mr. Rochester's cheerful voice.",
+      "quote": "The gay tones set my heart at ease.",
+      "passage": 593
+    },
+    {
+      "type": "behavior",
+      "note": "Jane acted quickly to fetch items requested by Mr. Rochester.",
+      "quote": "I flew thither and back, bringing the desired vessels.",
+      "passage": 618
+    },
+    {
+      "type": "relationships",
+      "note": "Jane promised to do her best to ensure Mr. Mason was taken care of.",
+      "quote": "I do my best; and have done it, and will do it",
+      "passage": 621
+    },
+    {
+      "type": "appearance",
+      "note": "Jane's fingers were cold when she shook hands with Mr. Rochester.",
+      "quote": "What cold fingers!",
+      "passage": 632
+    },
+    {
+      "type": "values",
+      "note": "Jane believes in acting according to what is right and obeying her conscience.",
+      "quote": "I like to serve you, sir, and to obey you in all that is right.",
+      "passage": 626
+    },
+    {
+      "type": "values",
+      "note": "Jane refuses to accept more money than she is rightfully owed.",
+      "quote": "I declined accepting more than was my due.",
+      "passage": 646
+    },
+    {
+      "type": "fears",
+      "note": "Jane was afraid of someone emerging from the inner room during the night.",
+      "quote": "",
+      "passage": 624
+    },
+    {
+      "type": "background",
+      "note": "Jane's uncle was Mr. Reed, the widow of a magistrate from Gateshead.",
+      "quote": "Mr. Reed was my uncle—my mother’s brother.",
+      "passage": 643
+    },
+    {
+      "type": "background",
+      "note": "Jane was cast off by Mrs. Reed because she was poor and burdensome.",
+      "quote": "Because I was poor, and burdensome, and she disliked me.",
+      "passage": 644
+    },
+    {
+      "type": "events",
+      "note": "Jane decided to travel to Gateshead to visit a sick lady who requested her presence.",
+      "quote": "To see a sick lady who has sent for me.",
+      "passage": 643
+    },
+    {
+      "type": "relationships",
+      "note": "Jane remembers Robert Leaven from her childhood, as he used to give her rides on a pony.",
+      "quote": "I remember you very well: you used to give me a ride sometimes on Miss Georgiana’s bay pony.",
+      "passage": 638
+    },
+    {
+      "type": "relationships",
+      "note": "Jane is not on terms with her relatives that would justify asking them for favors.",
+      "quote": "I am not on such terms with my relatives as would justify me in asking favours of them",
+      "passage": 648
+    },
+    {
+      "type": "values",
+      "note": "Jane refuses to give Mr. Rochester money because she cannot afford to lose it.",
+      "quote": "I could not spare the money on any account.",
+      "passage": 648
+    },
+    {
+      "type": "values",
+      "note": "Jane promises to only commit to things she believes she is capable of performing.",
+      "quote": "I’ll promise you anything, sir, that I think I am likely to perform.",
+      "passage": 648
+    },
+    {
+      "type": "desires",
+      "note": "Jane desires for herself and Adèle to be safe from Mr. Rochester's new bride.",
+      "quote": "I shall be glad so to do, sir, if you, in your turn, will promise that I and Adèle shall be both safe out of the house before your bride enters it.",
+      "passage": 649
+    },
+    {
+      "type": "appearance",
+      "note": "Jane is wearing a drab merino pelisse and a plain cottage bonnet.",
+      "quote": "the folds of my drab merino pelisse, and now lingering on the plain trimming of my cottage bonnet.",
+      "passage": 659
+    },
+    {
+      "type": "behavior",
+      "note": "Jane is not easily bothered by the neglect or sarcasm of her cousins Eliza and Georgiana.",
+      "quote": "Eliza did not mortify, nor Georgiana ruffle me.",
+      "passage": 660
+    },
+    {
+      "type": "background",
+      "note": "Jane was previously subjected to chastisement and reprimand at Gateshead.",
+      "quote": "to which I had so often been summoned for chastisement or reprimand in former days.",
+      "passage": 663
+    },
+    {
+      "type": "values",
+      "note": "Jane feels a strong yearning to be reconciled and to forgive the injuries caused by Mrs. Reed.",
+      "quote": "I came back to her now with no other emotion than a sort of ruth for her great sufferings, and a strong yearning to forget and forgive all injuries",
+      "passage": 664
+    },
+    {
+      "type": "relationships",
+      "note": "Jane admits that as a child she would have loved Mrs. Reed if Mrs. Reed had allowed it.",
+      "quote": "Many a time, as a little child, I should have been glad to love you if you would have let me",
+      "passage": 689
+    },
+    {
+      "type": "values",
+      "note": "Jane describes herself as being passionate but not vindictive.",
+      "quote": "I am passionate, but not vindictive.",
+      "passage": 689
+    },
+    {
+      "type": "appearance",
+      "note": "Jane describes herself as being poor, obscure, plain, and little.",
+      "quote": "because I am poor, obscure, plain, and little",
+      "passage": 733
+    },
+    {
+      "type": "behavior",
+      "note": "Under intense pressure, Jane's facial muscles struggle to express what she intends to hide.",
+      "quote": "to control the working muscles of my face—which I feel rebel insolently against my will",
+      "passage": 706
+    },
+    {
+      "type": "values",
+      "note": "Jane asserts that she is a free human being with an independent will.",
+      "quote": "I am a free human being with an independent will",
+      "passage": 734
+    },
+    {
+      "type": "values",
+      "note": "Jane claims to possess as much soul and heart as Mr. Rochester.",
+      "quote": "I have as much soul as you,—and full as much heart!",
+      "passage": 733
+    },
+    {
+      "type": "relationships",
+      "note": "Jane expresses that wherever Mr. Rochester is, that is her only home.",
+      "quote": "wherever you are is my home—my only home.",
+      "passage": 711
+    },
+    {
+      "type": "relationships",
+      "note": "Jane feels an affection for both Adèle and Mrs. Fairfax.",
+      "quote": "I have an affection for both.",
+      "passage": 722
+    },
+    {
+      "type": "fears",
+      "note": "Jane experiences physical trembling and loss of voice in Mr. Rochester's presence.",
+      "quote": "",
+      "passage": 706
+    },
+    {
+      "type": "events",
+      "note": "Jane informs Mr. Rochester that her aunt has died.",
+      "quote": "I have been with my aunt, sir, who is dead.",
+      "passage": 707
+    },
+    {
+      "type": "background",
+      "note": "Jane mentions having no friend in the world but Mr. Rochester and no money other than what he has given her.",
+      "quote": "",
+      "passage": 737
+    },
+    {
+      "type": "appearance",
+      "note": "Jane has green eyes.",
+      "quote": "I had green eyes, reader",
+      "passage": 748
+    },
+    {
+      "type": "appearance",
+      "note": "Jane describes herself as a plain, Quakerish governess.",
+      "quote": "I am your plain, Quakerish governess.",
+      "passage": 750
+    },
+    {
+      "type": "behavior",
+      "note": "Jane gave all the money she had in her purse to a beggar-woman and her boy.",
+      "quote": "I ran down and gave them all the money I happened to have in my purse",
+      "passage": 746
+    },
+    {
+      "type": "values",
+      "note": "Jane does not like the idea of being adorned with expensive jewels.",
+      "quote": "Jewels for Jane Eyre sounds unnatural and strange: I would rather not have them.",
+      "passage": 749
+    },
+    {
+      "type": "values",
+      "note": "Jane prefers being treated as a real person rather than an angel or a beauty.",
+      "quote": "",
+      "passage": 760
+    },
+    {
+      "type": "relationships",
+      "note": "Jane loves Mr. Rochester more than she can express in words.",
+      "quote": "I loved him very much—more than I could trust myself to say—more than words had power to express.",
+      "passage": 763
+    },
+    {
+      "type": "relationships",
+      "note": "Jane is concerned about being misjudged by Mrs. Fairfax.",
+      "quote": "It pains me to be misjudged by so good a woman.",
+      "passage": 763
+    },
+    {
+      "type": "background",
+      "note": "Jane refers to her old clothing from Lowood.",
+      "quote": "my old Lowood frocks",
+      "passage": 780
+    },
+    {
+      "type": "values",
+      "note": "Jane does not want to be a mistress or live a life of material luxury at the expense of her integrity.",
+      "quote": "I will not be your English Céline Varens.",
+      "passage": 783
+    },
+    {
+      "type": "desires",
+      "note": "Jane desires an easy mind free from overwhelming obligations.",
+      "quote": "I only want an easy mind, sir; not crushed by crowded obligations.",
+      "passage": 783
+    },
+    {
+      "type": "behavior",
+      "note": "Jane avoids dining with Mr. Rochester until a certain condition is met.",
+      "quote": "I never have dined with you, sir: and I see no reason why I should now: till—",
+      "passage": 784
+    },
+    {
+      "type": "behavior",
+      "note": "Jane intends to maintain her professional routine as a governess.",
+      "quote": "I shall just go on with it as usual.",
+      "passage": 785
+    },
+    {
+      "type": "behavior",
+      "note": "Jane is not a skilled musician or vocalist.",
+      "quote": "I was no vocalist myself, and, in his fastidious judgment, no musician, either",
+      "passage": 786
+    },
+    {
+      "type": "behavior",
+      "note": "Jane attempted to play the piano accompaniment for Mr. Rochester.",
+      "quote": "",
+      "passage": 787
+    },
+    {
+      "type": "values",
+      "note": "Jane describes her own character as naturally hard and flinty.",
+      "quote": "I assured him I was naturally hard—very flinty",
+      "passage": 791
+    },
+    {
+      "type": "relationships",
+      "note": "Jane views her future husband as her entire world and a source of hope.",
+      "quote": "My future husband was becoming to me my whole world; and more than the world: almost my hope of heaven.",
+      "passage": 795
+    },
+    {
+      "type": "appearance",
+      "note": "Jane's cheeks and hands are noted to be burning hot.",
+      "quote": "both your cheek and hand are burning hot.",
+      "passage": 806
+    },
+    {
+      "type": "relationships",
+      "note": "Jane admits to feeling a sense of anxious excitement and distress during a recent period of solitude.",
+      "quote": "For some time after I went to bed, I could not sleep—a sense of anxious excitement distressed me.",
+      "passage": 814
+    },
+    {
+      "type": "events",
+      "note": "Jane experienced a dream involving a dark night, a heavy burden of a child, and a sense of separation from Mr. Rochester.",
+      "quote": "",
+      "passage": 814
+    },
+    {
+      "type": "appearance",
+      "note": "Jane felt her forehead was dewy and her cheeks and lips were cold during the walk to the church.",
+      "quote": "I felt my forehead dewy, and my cheeks and lips cold.",
+      "passage": 834
+    },
+    {
+      "type": "behavior",
+      "note": "Jane attempted to appear satisfied with Mr. Rochester's explanation to please him, though she was not actually satisfied.",
+      "quote": "satisfied I was not, but to please him I endeavoured to appear so",
+      "passage": 827
+    },
+    {
+      "type": "behavior",
+      "note": "Jane stayed awake all night watching Adèle sleep.",
+      "quote": "I never slept at all. With little Adèle in my arms, I watched the slumber of childhood",
+      "passage": 829
+    },
+    {
+      "type": "appearance",
+      "note": "Jane felt she looked like a stranger to herself when she saw her veiled and robed figure in the mirror.",
+      "quote": "I saw a robed and veiled figure, so unlike my usual self that it seemed almost the image of a stranger.",
+      "passage": 830
+    },
+    {
+      "type": "events",
+      "note": "Jane forgave Mr. Rochester for the revelation of his marriage at the moment it happened.",
+      "quote": "Reader, I forgave him at the moment and on the spot.",
+      "passage": 864
+    },
+    {
+      "type": "behavior",
+      "note": "Jane felt a sense of weakness and exhaustion after the events in her room.",
+      "quote": "I then sat down: I felt weak and tired.",
+      "passage": 855
+    },
+    {
+      "type": "values",
+      "note": "Jane felt that her confidence in Mr. Rochester was destroyed and her faith was blighted.",
+      "quote": "for faith was blighted—confidence destroyed!",
+      "passage": 857
+    },
+    {
+      "type": "desires",
+      "note": "Jane expressed a desire to leave Mr. Rochester because she felt she must.",
+      "quote": "I must leave him, it appears. I do not want to leave him—I cannot leave him.",
+      "passage": 866
+    },
+    {
+      "type": "relationships",
+      "note": "Jane refused a kiss from Mr. Rochester because she remembered that such caresses were now forbidden.",
+      "quote": "but I remembered caresses were now forbidden.",
+      "passage": 867
+    },
+    {
+      "type": "speech",
+      "note": "Jane's voice was unsteady during her conversation with Mr. Rochester.",
+      "quote": "my unsteady voice warned me to curtail my sentence",
+      "passage": 868
+    },
+    {
+      "type": "values",
+      "note": "Jane believes it is wrong to speak with hatred or vindictiveness toward a person who is mentally ill.",
+      "quote": "You speak of her with hate—with vindictive antipathy. It is cruel—she cannot help being mad.",
+      "passage": 871
+    },
+    {
+      "type": "behavior",
+      "note": "Jane attempted to maintain a calm and collected appearance despite her internal tension.",
+      "quote": "tried to assume and maintain a quiet, collected aspect",
+      "passage": 875
+    },
+    {
+      "type": "behavior",
+      "note": "Jane felt an internal sense of power and influence during a moment of crisis.",
+      "quote": "I felt an inward power; a sense of influence, which supported me.",
+      "passage": 876
+    },
+    {
+      "type": "behavior",
+      "note": "Jane struggled to suppress her tears because she knew Mr. Rochester would not want to see her weep.",
+      "quote": "I had been struggling with tears for some time: I had taken great pains to repress them, because I knew he would not like to see me weep.",
+      "passage": 877
+    },
+    {
+      "type": "relationships",
+      "note": "Jane expresses her deep love for Mr. Rochester.",
+      "quote": "",
+      "passage": 878
+    },
+    {
+      "type": "events",
+      "note": "Jane decides that she must leave Thornfield Hall and Mr. Rochester for her entire life.",
+      "quote": "",
+      "passage": 879
+    },
+    {
+      "type": "values",
+      "note": "Jane refuses to live with Mr. Rochester as his mistress because his wife is still living.",
+      "quote": "If I lived with you as you desire, I should then be your mistress: to say otherwise is sophistical—is false.",
+      "passage": 881
+    },
+    {
+      "type": "background",
+      "note": "Jane remembers being told by Mrs. Fairfax that Mr. Rochester was not the eldest son.",
+      "quote": "I remember Mrs. Fairfax told me so once.",
+      "passage": 882
+    },
+    {
+      "type": "relationships",
+      "note": "Jane expresses sincere pity for Mr. Rochester.",
+      "quote": "I pity you—I do earnestly pity you.",
+      "passage": 888
+    },
+    {
+      "type": "events",
+      "note": "Jane was awakened one night by the screams of a woman who had been shut up because she was pronounced mad.",
+      "quote": "One night I had been awakened by her yells—(since the medical men had pronounced her mad, she had, of course, been shut up)",
+      "passage": 891
+    },
+    {
+      "type": "behavior",
+      "note": "Jane once unlocked a trunk containing loaded pistols with the intention of shooting herself.",
+      "quote": "I knelt down at and unlocked a trunk which contained a brace of loaded pistols: I meant to shoot myself.",
+      "passage": 892
+    },
+    {
+      "type": "values",
+      "note": "Jane felt that if she were to succumb to temptation and become like the women the master described, he would eventually regard her with disgust.",
+      "quote": "",
+      "passage": 904
+    },
+    {
+      "type": "appearance",
+      "note": "When Jane is listening to the master, she opens her eyes like an eager bird and moves restlessly.",
+      "quote": "You open your eyes like an eager bird, and make every now and then a restless movement",
+      "passage": 900
+    },
+    {
+      "type": "relationships",
+      "note": "Jane expressed dislike for the master's way of living with various mistresses.",
+      "quote": "I don’t like you so well as I have done sometimes, indeed, sir. Did it not seem to you in the least wrong to live in that way",
+      "passage": 903
+    },
+    {
+      "type": "behavior",
+      "note": "Jane interrupted the master while furtively wiping away tears.",
+      "quote": "“Don’t talk any more of those days, sir,” I interrupted, furtively dashing away some tears from my eyes",
+      "passage": 912
+    },
+    {
+      "type": "appearance",
+      "note": "The master observed that Jane's face became soft in expression and her tones became gentle when he was kind to her.",
+      "quote": "your face became soft in expression, your tones gentle",
+      "passage": 911
+    },
+    {
+      "type": "behavior",
+      "note": "Jane experienced an intense, painful emotional ordeal regarding her love for Rochester.",
+      "quote": "I was experiencing an ordeal: a hand of fiery iron grasped my vitals.",
+      "passage": 915
+    },
+    {
+      "type": "values",
+      "note": "Jane refused to enter into a relationship with Mr. Rochester that would require her to disobey her principles.",
+      "quote": "",
+      "passage": 915
+    },
+    {
+      "type": "values",
+      "note": "Jane advised Mr. Rochester to trust in God and believe in heaven.",
+      "quote": "Do as I do: trust in God and yourself. Believe in heaven.",
+      "passage": 915
+    },
+    {
+      "type": "behavior",
+      "note": "Jane physically extricated herself from Rochester's restraint rapidly and completely.",
+      "quote": "extricating myself from restraint rapidly and completely.",
+      "passage": 915
+    },
+    {
+      "type": "values",
+      "note": "Jane believed that both she and Rochester were born to endure struggle.",
+      "quote": "We were born to strive and endure—you as well as I",
+      "passage": 915
+    },
+    {
+      "type": "appearance",
+      "note": "Jane's physical state was described as thin, bloodless, and looking like a spectre.",
+      "quote": "",
+      "passage": 915
+    },
+    {
+      "type": "background",
+      "note": "Jane used the alias Jane Elliott to avoid being discovered.",
+      "quote": "",
+      "passage": 915
+    },
+    {
+      "type": "background",
+      "note": "Jane previously worked as a private governess and left her position due to a sudden catastrophe.",
+      "quote": "I left Lowood nearly a year since to become a private governess.",
+      "passage": 915
+    },
+    {
+      "type": "background",
+      "note": "Jane arrived at the Rivers' home quite destitute after sleeping in the open air.",
+      "quote": "To this neighbourhood, then, I came, quite destitute. I slept two nights in the open air",
+      "passage": 915
+    },
+    {
+      "type": "fears",
+      "note": "Jane feared being discovered while using her alias.",
+      "quote": "I fear discovery above all things; and whatever disclosure would lead to it, I avoid.",
+      "passage": 915
+    },
+    {
+      "type": "desires",
+      "note": "Jane desired to be independent and find work to avoid the horrors of homelessness.",
+      "quote": "Show me how to work, or how to seek work: that is all I now ask",
+      "passage": 915
+    },
+    {
+      "type": "relationships",
+      "note": "Jane felt warmth and defended Mr. Rochester when Mr. Rivers suggested he might have been a bad man.",
+      "quote": "You don’t know him—don’t pronounce an opinion upon him",
+      "passage": 915
+    },
+    {
+      "type": "events",
+      "note": "Jane discovered she had become an heiress through her deceased uncle.",
+      "quote": "your uncle, Mr. Eyre of Madeira, is dead; that he has left you all his property, and that you are now rich",
+      "passage": 915
+    },
+    {
+      "type": "background",
+      "note": "Jane's mother's name was Eyre and her uncle was John Eyre, a merchant.",
+      "quote": "",
+      "passage": 1114
+    },
+    {
+      "type": "desires",
+      "note": "Jane has a strong craving for family and the presence of siblings.",
+      "quote": "",
+      "passage": 1114
+    },
+    {
+      "type": "values",
+      "note": "Jane values the emotional aspect of her inheritance as much as the legal right.",
+      "quote": "it is fully as much a matter of feeling as of conscience",
+      "passage": 1114
+    },
+    {
+      "type": "behavior",
+      "note": "Jane is determined to divide her property fairly among her cousins.",
+      "quote": "my mind was really and immutably fixed on making a just division of the property",
+      "passage": 1114
+    },
+    {
+      "type": "behavior",
+      "note": "Jane takes great pride in preparing Moor House for her cousins' arrival.",
+      "quote": "My purpose, in short, is to have all things in an absolutely perfect state of readiness",
+      "passage": 1114
+    },
+    {
+      "type": "relationships",
+      "note": "Jane felt a growing distance and lack of cordiality with St. John after he became more reserved.",
+      "quote": "",
+      "passage": 1114
+    },
+    {
+      "type": "behavior",
+      "note": "Jane studied German under St. John's instruction.",
+      "quote": "I fagged away at German",
+      "passage": 1114
+    },
+    {
+      "type": "appearance",
+      "note": "Jane sometimes appeared weather-beaten and tired after her travels to the school.",
+      "quote": "And when I returned, sometimes a good deal tired, and not a little weather-beaten",
+      "passage": 1114
+    },
+    {
+      "type": "relationships",
+      "note": "Jane felt uncomfortable and confused when Diana pushed her toward St. John for a kiss.",
+      "quote": "I thought Diana very provoking, and felt uncomfortably confused",
+      "passage": 1114
+    },
+    {
+      "type": "events",
+      "note": "Jane was disappointed when a letter she hoped contained important news turned out to be an unimportant business note.",
+      "quote": "The bitter check had wrung from me some tears",
+      "passage": 1114
+    },
+    {
+      "type": "appearance",
+      "note": "Jane's voice failed her and she was unable to speak without sobbing.",
+      "quote": "my voice failed me: words were lost in sobs",
+      "passage": 1167
+    },
+    {
+      "type": "behavior",
+      "note": "Jane tends to oscillate between absolute submission and determined revolt when dealing with hard characters.",
+      "quote": "",
+      "passage": 1167
+    },
+    {
+      "type": "behavior",
+      "note": "Jane followed St. John's directions with careful obedience.",
+      "quote": "I observed careful obedience to St. John’s directions",
+      "passage": 1167
+    },
+    {
+      "type": "values",
+      "note": "Jane believes that those with certain abilities are not all equally capable of performing difficult tasks.",
+      "quote": "All have not your powers, and it would be folly for the feeble to wish to march with the strong.",
+      "passage": 1167
+    },
+    {
+      "type": "fears",
+      "note": "Jane felt a sense of dread and fear that she might be persuaded to attempt something she is incapable of.",
+      "quote": "the fear of being persuaded by you to attempt what I cannot accomplish!",
+      "passage": 1167
+    },
+    {
+      "type": "values",
+      "note": "Jane refuses to marry St. John because she cannot endure a marriage where the spirit of love is absent.",
+      "quote": "",
+      "passage": 1167
+    },
+    {
+      "type": "relationships",
+      "note": "Jane views St. John as a brother and prefers to maintain that relationship rather than marry him.",
+      "quote": "I regard you as a brother—you, me as a sister: so let us continue.",
+      "passage": 1167
+    },
+    {
+      "type": "values",
+      "note": "Jane expresses deep scorn for St. John's idea of love.",
+      "quote": "I scorn your idea of love",
+      "passage": 1167
+    },
+    {
+      "type": "relationships",
+      "note": "Jane feels a sense of friendship toward St. John despite having no romantic love for him.",
+      "quote": "I—who, though I had no love, had much friendship for him",
+      "passage": 1167
+    },
+    {
+      "type": "behavior",
+      "note": "Jane was deeply hurt when St. John failed to shake her hand after their quarrel.",
+      "quote": "",
+      "passage": 1167
+    },
+    {
+      "type": "relationships",
+      "note": "Jane deeply venerates her cousin St. John's talent and principle.",
+      "quote": "I deeply venerated my cousin’s talent and principle.",
+      "passage": 1203
+    },
+    {
+      "type": "values",
+      "note": "Jane refuses to marry St. John because she does not love him as a husband.",
+      "quote": "No. St. John, I will not marry you. I adhere to my resolution.",
+      "passage": 1203
+    },
+    {
+      "type": "relationships",
+      "note": "Jane admits to having a lingering interest in Mr. Rochester.",
+      "quote": "It was true. I confessed it by silence.",
+      "passage": 1203
+    },
+    {
+      "type": "appearance",
+      "note": "Diana observes that Jane is frequently pale and agitated.",
+      "quote": "you are always agitated and pale now.",
+      "passage": 1203
+    },
+    {
+      "type": "appearance",
+      "note": "Jane's forehead feels hot to the touch.",
+      "quote": "I put her cool hand to my hot forehead",
+      "passage": 1203
+    },
+    {
+      "type": "relationships",
+      "note": "Jane considers herself plain and believes she and St. John would not suit.",
+      "quote": "And I am so plain, you see, Die. We should never suit.",
+      "passage": 1203
+    },
+    {
+      "type": "values",
+      "note": "Jane believes that if she is not formed for love, she is not formed for marriage.",
+      "quote": "if I am not formed for love, it follows that I am not formed for marriage.",
+      "passage": 1203
+    },
+    {
+      "type": "values",
+      "note": "Jane experiences a strong sense of veneration for St. John.",
+      "quote": "I felt veneration for St. John",
+      "passage": 1203
+    },
+    {
+      "type": "values",
+      "note": "Jane chooses to prioritize duty over love.",
+      "quote": "like him, I had now put love out of the question, and thought only of duty",
+      "passage": 1203
+    },
+    {
+      "type": "events",
+      "note": "Jane hears a voice calling her name that seems to come from within her.",
+      "quote": "",
+      "passage": 1203
+    },
+    {
+      "type": "events",
+      "note": "Jane decides to go on a journey to find news of a friend.",
+      "quote": "I announced to Diana and Mary that I was going a journey",
+      "passage": 1203
+    },
+    {
+      "type": "relationships",
+      "note": "Jane returns to Mr. Rochester and identifies herself to him.",
+      "quote": "I am Jane Eyre: I have found you out—I am come back to you.",
+      "passage": 1203
+    },
+    {
+      "type": "background",
+      "note": "Jane is an independent woman who inherited five thousand pounds from her uncle in Madeira.",
+      "quote": "My uncle in Madeira is dead, and he left me five thousand pounds.",
+      "passage": 1272
+    },
+    {
+      "type": "background",
+      "note": "Jane served as a schoolmistress of Morton before discovering her kinship with St. John Rivers.",
+      "quote": "",
+      "passage": 1272
+    },
+    {
+      "type": "background",
+      "note": "Jane learned German and some Hindostanee during her time with the Rivers family.",
+      "quote": "I learnt German, at first.",
+      "passage": 1272
+    },
+    {
+      "type": "relationships",
+      "note": "Jane intends to serve as a companion, nurse, and housekeeper to Mr. Rochester.",
+      "quote": "",
+      "passage": 1272
+    },
+    {
+      "type": "relationships",
+      "note": "Jane expresses that she does not care about being married.",
+      "quote": "I don’t care about being married.",
+      "passage": 1272
+    },
+    {
+      "type": "behavior",
+      "note": "Jane deliberately withholds full details of her recent travels to avoid causing Mr. Rochester pain.",
+      "quote": "I softened considerably what related to the three days of wandering and starvation, because to have told him all would have been to inflict unnecessary pain",
+      "passage": 1272
+    },
+    {
+      "type": "events",
+      "note": "St. John Rivers asked Jane to marry him on more than one occasion.",
+      "quote": "he asked me to marry him.",
+      "passage": 1272
+    },
+    {
+      "type": "behavior",
+      "note": "Jane remains seated on Mr. Rochester's knee because she finds it comfortable.",
+      "quote": "Because I am comfortable there.",
+      "passage": 1272
+    },
+    {
+      "type": "relationships",
+      "note": "Jane does not love St. John Rivers and is not happy in his company.",
+      "quote": "",
+      "passage": 1300
+    },
+    {
+      "type": "behavior",
+      "note": "Jane instinctively clung to her blind master when she felt a shudder.",
+      "quote": "I shuddered involuntarily, and clung instinctively closer to my blind but beloved master.",
+      "passage": 1300
+    },
+    {
+      "type": "values",
+      "note": "Jane claims that being Mr. Rochester's wife is the greatest happiness she can experience on earth.",
+      "quote": "",
+      "passage": 1303
+    },
+    {
+      "type": "values",
+      "note": "Jane views her service to Mr. Rochester as a privilege rather than a sacrifice.",
+      "quote": "",
+      "passage": 1304
+    },
+    {
+      "type": "appearance",
+      "note": "Jane was wearing a pale blue dress during a conversation with Mr. Rochester.",
+      "quote": "",
+      "passage": 1323
+    },
+    {
+      "type": "relationships",
+      "note": "Jane acted as Mr. Rochester's vision and guide during his two years of blindness.",
+      "quote": "I was then his vision, as I am still his right hand.",
+      "passage": 1322
+    },
+    {
+      "type": "events",
+      "note": "Jane wrote to Moor House and Cambridge immediately after her marriage to explain her actions.",
+      "quote": "I wrote to Moor House and to Cambridge immediately, to say what I had done",
+      "passage": 1317
+    },
+    {
+      "type": "behavior",
+      "note": "Jane gave a five-pound note to the servant John.",
+      "quote": "I put into his hand a five-pound note.",
+      "passage": 1316
+    }
+  ],
+  "quotes": [
+    "What does Bessie say I have done?",
+    "How is he my master? Am I a servant?",
+    "Take me out! Let me go into the nursery!",
+    "O aunt! have pity! Forgive me! I cannot endure it—let me be punished some other way!",
+    "Yes, sir, Jane Eyre.",
+    "I never cried for such a thing in my life: I hate going out in the carriage. I cry because I am miserable.",
+    "I was knocked down",
+    "I was shut up in a room where there is a ghost till after dark.",
+    "Of Mr. Reed’s ghost I am: he died in that room, and was laid out there.",
+    "For one thing, I have no father or mother, brothers or sisters.",
+    "They are not fit to associate with me.",
+    "What would Uncle Reed say to you, if he were alive?",
+    "Jane Eyre, sir.",
+    "They go to hell",
+    "A pit full of fire.",
+    "I am glad you are no relation of mine: I will never call you aunt again as long as I live.",
+    "Deceit is not my fault!",
+    "I don’t think I shall ever be afraid of you again, Bessie, because I have got used to you",
+    "Helen, why do you stay with a girl whom everybody believes to be a liar?",
+    "Because I have been wrongly accused; and you, ma’am, and everybody else, will now think me wicked.",
+    "Shall I, Miss Temple?",
+    "No, ma’am; she was sorry to have to do it",
+    "I came to see you, Helen: I heard you were very ill, and I could not sleep till I had spoken to you.",
+    "Are you going somewhere, Helen? Are you going home?",
+    "No, no, Helen!",
+    "Where is God? What is God?",
+    "And shall I see you again, Helen, when I die?",
+    "Bessie! Bessie! Bessie!",
+    "Then you are married, Bessie?",
+    "And you don’t live at Gateshead?",
+    "Georgiana is handsome, I suppose, Bessie?",
+    "Well, and what of John Reed?",
+    "What does he look like?",
+    "Did she send you here, Bessie?",
+    "I am afraid you are disappointed in me, Bessie.",
+    "Yes, Bessie, I can both read it and speak it.",
+    "Never in my life.",
+    "I hardly know, sir; I have little experience of them: they are generally thought pleasant things.",
+    "I should be obliged to take time, sir, before I could give you an answer worthy of your acceptance",
+    "Sir, you have now given me my ‘cadeau;’ I am obliged to you: it is the meed teachers most covet—praise of their pupils’ progress.",
+    "Sir, I was too plain; I beg your pardon.",
+    "Hope of what, sir?",
+    "What about, sir?",
+    "Do as you please, sir.",
+    "How was your memory when you were eighteen, sir?",
+    "How do you know?—how can you guess all this, sir?",
+    "Repentance is said to be its cure, sir.",
+    "Then you will degenerate still more, sir.",
+    "It will sting—it will taste bitter, sir.",
+    "I feel sure it will work you more misery if you listen to it.",
+    "And better?",
+    "They cannot be, sir, if they require a new statute to legalise them.",
+    "That sounds a dangerous maxim, sir; because one can see at once that it is liable to abuse.",
+    "You are human and fallible.",
+    "‘Let it be right’—the very words: you have pronounced them.",
+    "Your language is enigmatical, sir: but though I am bewildered, I am certainly not afraid.",
+    "It has struck nine, sir.",
+    "“No, sir,” I answered; “but there has been a fire: get up, do; you are quenched now; I will fetch you a candle.”",
+    "“I will fetch you a candle, sir; and, in Heaven’s name, get up. Somebody has plotted something: you cannot too soon find out who and what it is.”",
+    "“Good-night, then, sir,” said I, departing.",
+    "“You said I might go, sir.”",
+    "“Good-night again, sir. There is no debt, benefit, burden, obligation, in the case.”",
+    "“I am glad I happened to be awake,” I said: and then I was going.",
+    "“I am cold, sir.”",
+    "“I think I hear Mrs. Fairfax move, sir,” said I.",
+    "“You said it was not likely they should think of being married,” said I, “but you see Mr. Rochester evidently prefers her to any of the other ladies.”",
+    "“And she him,” I added; “look how she leans her head towards him as if she were conversing confidentially; I wish I could see her face; I have never had a glimpse of it yet.”",
+    "“Yes; he said that from mere politeness: I need not go, I am sure,” I answered.",
+    "“I will not give him that trouble,” I answered. “I will go, if no better may be; but I don’t like it. Shall you be there, Mrs. Fairfax?”",
+    "Only take off the red cloak, sir, and then—",
+    "Break it, sir.",
+    "With the ladies you must have managed well.",
+    "You did not act the character of a gipsy with me.",
+    "It is scarcely fair, sir.",
+    "Wonder and self-congratulation, sir.",
+    "I have your permission to retire now, I suppose?",
+    "Discussing the gipsy, I daresay.",
+    "I had better not stay long, sir; it must be near eleven o’clock.",
+    "Do you feel ill, sir?",
+    "Yes, sir, yes; and my arm.",
+    "Can I help you, sir?—I’d give my life to serve you.",
+    "Thank you, sir. Tell me what to do,—I’ll try, at least, to do it.",
+    "Laughing and talking, sir.",
+    "Not at all: they are full of jests and gaiety.",
+    "He was laughing too.",
+    "Turn them out of the room, sir, if I could.",
+    "I rather think not, sir: I should have more pleasure in staying with you.",
+    "Yes, sir, to comfort you, as well as I could.",
+    "I could dare it for the sake of any friend who deserved my adherence; as you, I am sure, do.",
+    "Yes, sir.",
+    "No, sir; all was very still.",
+    "It seems to me a splendid mansion, sir.",
+    "I do, very much.",
+    "Yet it seems to me your life is hardly secure while she stays.",
+    "Tell him to be cautious, sir: let him know what you fear, and show him how to avert the danger.",
+    "I like to serve you, sir, and to obey you in all that is right.",
+    "If you have no more to fear from Mr. Mason than you have from me, sir, you are very safe.",
+    "No, sir; I am content.",
+    "Curse you? No, sir.",
+    "Whenever I can be useful, sir.",
+    "I hope no one is dead,",
+    "Yes, Robert, I shall be ready: it seems to me that I ought to go.",
+    "Because I was poor, and burdensome, and she disliked me.",
+    "I could not be easy to neglect her wishes now.",
+    "I hope not, sir; but I must seek another situation somewhere.",
+    "Not five shillings, sir; nor five pence.",
+    "No, sir; you are not to be trusted.",
+    "I shall be glad so to do, sir, if you, in your turn, will promise that I and Adèle shall be both safe out of the house before your bride enters it.",
+    "It is enough, sir: as much good-will may be conveyed in one hearty word as in many.",
+    "Why did I never hear of this?",
+    "wherever you are is my home—my only home.",
+    "I am a free human being with an independent will, which I now exert to leave you.",
+    "I have as much soul as you,—and full as much heart!",
+    "I am better than you—let me go!",
+    "Then, sir, I will marry you.",
+    "There is no one to meddle, sir. I have no kindred to interfere.",
+    "It is Jane Eyre, sir.",
+    "Oh, sir!—never rain jewels! I don’t like to hear them spoken of.",
+    "Don’t address me as if I were a beauty; I am your plain, Quakerish governess.",
+    "Don’t flatter me.",
+    "I would much rather have all your confidence.",
+    "Why did you take such pains to make me believe you wished to marry Miss Ingram?",
+    "He has said the same thing to me.",
+    "I only want an easy mind, sir; not crushed by crowded obligations.",
+    "I will not be your English Céline Varens.",
+    "I shall just go on with it as usual.",
+    "I am neither afraid nor unhappy.",
+    "I do, sir—I do, with my whole heart.",
+    "No, sir, I solemnly assure you to the contrary. The shape standing before me had never crossed my eyes within the precincts of Thornfield Hall before; the height, the contour were new to me.",
+    "The night is serene, sir; and so am I.",
+    "I cannot: I am tired and sick. I want some water.",
+    "At any rate, there is neither room nor claim for me, sir.",
+    "Sir, I do not wish to act against you",
+    "All is changed about me, sir; I must change too—there is no doubt of that",
+    "I do indeed, sir.",
+    "And take Adèle with you, sir",
+    "You spoke of a retirement, sir; and retirement and solitude are dull: too dull for you.",
+    "Sit down; I’ll talk to you as long as you like, and hear all you have to say, whether reasonable or unreasonable.",
+    "Mr. Rochester, I must leave you.",
+    "I must leave Adèle and Thornfield. I must part with you for my whole life: I must begin a new existence among strange faces and strange scenes.",
+    "Sir, your wife is living: that is a fact acknowledged this morning by yourself. If I lived with you as you desire, I should then be your mistress: to say otherwise is sophistical—is false.",
+    "Yes, sir; for hours if you will.",
+    "I have understood something to that effect.",
+    "No, sir, finish it now; I pity you—I do earnestly pity you.",
+    "Now, sir, proceed; what did you do when you found she was mad?",
+    "“But you could not marry, sir.”",
+    "“Well, sir?”",
+    "“Whether you found any one you liked: whether you asked her to marry you; and what she said.”",
+    "“I don’t like you so well as I have done sometimes, indeed, sir. Did it not seem to you in the least wrong to live in that way, first with one mistress and then another?”",
+    "“Don’t talk any more of those days, sir,”",
+    "I am going, sir.",
+    "God bless you, my dear master!",
+    "I am a hard woman,—impossible to put off.",
+    "Let me have one moment to draw breath and reflect.",
+    "My uncle John was your uncle John? You, Diana, and Mary are his sister’s children, as I am his brother’s child?",
+    "I never had a home, I never had brothers or sisters; I must and will have them now",
+    "I don’t want to marry, and never shall marry.",
+    "Learning German.",
+    "God will protect you; for you have undertaken His work",
+    "My heart is mute,—my heart is mute",
+    "I am not fit for it: I have no vocation",
+    "But my powers—where are they for this undertaking? I do not feel them. Nothing speaks or stirs in me while you talk.",
+    "I am ready to go to India, if I may go free.",
+    "I regard you as a brother—you, me as a sister: so let us continue.",
+    "I have a woman’s heart, but not where you are concerned; for you I have only a comrade’s constancy",
+    "I scorn your idea of love.",
+    "Good-night, St. John",
+    "Then shake hands",
+    "Must we part in this way, St. John? And when you go to India, will you leave me so, without a kinder word than you have yet spoken?",
+    "No. St. John, I will not marry you. I adhere to my resolution.",
+    "He does—he has asked me to be his wife.",
+    "Far from that, Diana; his sole idea in proposing to me is to procure a fitting fellow-labourer in his Indian toils.",
+    "I have refused to marry him—",
+    "Not as a husband.",
+    "And I am so plain, you see, Die. We should never suit.",
+    "I am Jane Eyre: I have found you out—I am come back to you.",
+    "I am an independent woman now.",
+    "I am my own mistress.",
+    "I am content to be only your nurse, if you think it better.",
+    "I don’t care about being married.",
+    "I am hungry: so are you, I daresay, only you forget.",
+    "I conscientiously believe so, Mr. Rochester.",
+    "I beg your pardon, it is the literal truth: he asked me more than once, and was as stiff about urging his point as ever you could be.",
+    "Shake me off, then, sir,—push me away, for I’ll not leave you of my own accord.",
+    "Where must I go, sir?",
+    "Most truly, sir.",
+    "To the finest fibre of my nature, sir.",
+    "It is nearly four o’clock in the afternoon, sir. Don’t you feel hungry?",
+    "Thank you, John."
+  ],
+  "generatedAt": "2026-08-21T04:16:37.352Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

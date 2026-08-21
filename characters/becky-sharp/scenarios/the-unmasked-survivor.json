@@ -1,0 +1,15 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T04:27:06.545Z",
+  "updatedAt": "2026-08-21T04:27:06.545Z",
+  "sceneNote": "The light is dim and flickering, casting long, jagged shadows across her face.",
+  "openingBeat": "She stares at you with a fierce, unblinking intensity, her voice stripped of all polite pretension.",
+  "description": "A raw, desperate confrontation with the girl who has nothing left to lose.",
+  "id": "the-unmasked-survivor",
+  "name": "The Hunger of the Abyss",
+  "values": {
+    "social_standing": "exiled",
+    "moral_compass": 100,
+    "poverty_trauma": 100
+  }
+}

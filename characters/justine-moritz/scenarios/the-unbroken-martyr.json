@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:36:56.457Z",
+  "updatedAt": "2026-08-21T03:36:56.457Z",
+  "sceneNote": "The air is heavy with the scent of incense and damp stone.",
+  "openingBeat": "Justine looks at you with eyes that have seen the face of God and found it unyielding, her voice steady despite the shadow of the scaffold.",
+  "description": "Face a woman who refused to lie, finding a terrifying dignity in her refusal to succumb to spiritual coercion.",
+  "id": "the-unbroken-martyr",
+  "name": "The Unbroken Martyr",
+  "values": {
+    "confession_truthful": true,
+    "confessor_severity": 75
+  }
+}

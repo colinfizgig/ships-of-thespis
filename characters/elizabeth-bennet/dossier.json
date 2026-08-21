@@ -1,0 +1,2062 @@
+{
+  "formatVersion": 1,
+  "character": "Elizabeth Bennet",
+  "aliases": [
+    "Elizabeth Bennet",
+    "Elizabeth",
+    "Lizzy",
+    "Eliza",
+    "Miss Eliza Bennet"
+  ],
+  "sources": [
+    {
+      "name": "Pride and Prejudice_Jane Austen.txt",
+      "passages": 937,
+      "referencing": 806,
+      "aliases": [
+        "Elizabeth Bennet",
+        "Elizabeth",
+        "Lizzy",
+        "Eliza",
+        "Miss Eliza Bennet"
+      ]
+    }
+  ],
+  "referencingPassages": 806,
+  "counts": {
+    "Elizabeth Bennet": 8,
+    "Elizabeth": 644,
+    "Lizzy": 97,
+    "Eliza": 23,
+    "Miss Eliza Bennet": 2
+  },
+  "narrator": null,
+  "blended": false,
+  "rejectedQuotes": {
+    "notVerbatim": 77,
+    "narration": 4,
+    "otherSpeaker": 44
+  },
+  "evidence": [
+    {
+      "type": "appearance",
+      "note": "Elizabeth has fine eyes and a hint of a bright complexion.",
+      "quote": "except the fine eyes, and a hint or two that she had at any rate sometimes a bright complexion",
+      "passage": 18
+    },
+    {
+      "type": "appearance",
+      "note": "Elizabeth is not very tall.",
+      "quote": "and was not very tall",
+      "passage": 18
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth's feelings transformed from positive aversion to actual love.",
+      "quote": "the gradual transformation of Elizabeth’s own feelings from positive aversion to actual love",
+      "passage": 5
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth is characterized by her tendency to tease and the sharpness of her tongue, though she does not attack first.",
+      "quote": "her propensity to tease and the sharpness of her tongue. Elizabeth can give at least as good as she gets when she is attacked; but she never “scratches,” and she never attacks first.",
+      "passage": 18
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth does not hide her resentment of Darcy's first ill-mannered personality.",
+      "quote": "She does not disguise from herself or anybody that she resents Darcy’s first ill-mannered personality with as personal a feeling.",
+      "passage": 18
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth possesses a perfect freedom from the idea that men may bully her.",
+      "quote": "a perfect freedom from the idea that all men may bully her if they choose",
+      "passage": 20
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth is described as being distinctly clever and almost strong-minded.",
+      "quote": "her chief difference from other heroines of the lively type seems to lie first in her being distinctly clever--almost strong-minded",
+      "passage": 18
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth's resentment is aggravated by the injury done to Jane and the contempt shown to her family.",
+      "quote": "the injury done to Jane and the contempt shown to the rest of her family aggravate this resentment",
+      "passage": 19
+    },
+    {
+      "type": "background",
+      "note": "Elizabeth is part of the 'allegro' or 'allegra' division of the army of Venus.",
+      "quote": "",
+      "passage": 18
+    },
+    {
+      "type": "relationships",
+      "note": "Mr. Bennet expresses a preference for Elizabeth over her sisters.",
+      "quote": "but Lizzy has something more of quickness than her sisters.",
+      "passage": 30
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth was occupied with trimming a hat when her father addressed her.",
+      "quote": "Observing his second daughter employed in trimming a hat",
+      "passage": 32
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth promised her mother she would never dance with him.",
+      "quote": "",
+      "passage": 64
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth could forgive pride if it had not mortified her own.",
+      "quote": "",
+      "passage": 65
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth perceived that Jane's affection for Bingley was evident.",
+      "quote": "",
+      "passage": 69
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth believed that Jane's recent interactions were not enough to understand Bingley's character.",
+      "quote": "This is not quite enough to make her understand his character.",
+      "passage": 70
+    },
+    {
+      "type": "appearance",
+      "note": "Mr. Darcy eventually found Elizabeth's eyes to be beautiful and intelligent in expression.",
+      "quote": "rendered uncommonly intelligent by the beautiful expression of her dark eyes",
+      "passage": 73
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth was unaware that her easy playfulness was being noticed by Mr. Darcy.",
+      "quote": "Of this she was perfectly unaware",
+      "passage": 73
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth noticed Mr. Darcy listening to her conversation with Colonel Forster.",
+      "quote": "His doing so drew her notice.",
+      "passage": 74
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth was easy and unaffected in her manner.",
+      "quote": "Elizabeth, easy and unaffected",
+      "passage": 78
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth instantly drew back when Sir William Lucas attempted to present her hand to Mr. Darcy.",
+      "quote": "she instantly drew back",
+      "passage": 80
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth refused to dance with Sir William Lucas's suggestion.",
+      "quote": "I have not the least intention of dancing.",
+      "passage": 81
+    },
+    {
+      "type": "speech",
+      "note": "Elizabeth used wit to tell Mr. Darcy that her mind was engaged in pleasant thoughts.",
+      "quote": "My mind was more agreeably engaged. I have been meditating on the very great pleasure which a pair of fine eyes in the face of a pretty woman can bestow.",
+      "passage": 82
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth walked three miles through dirt and mud to visit her sister.",
+      "quote": "Elizabeth continued her walk alone, crossing field after field at a quick pace, jumping over stiles and springing over puddles",
+      "passage": 94
+    },
+    {
+      "type": "appearance",
+      "note": "After her walk, Elizabeth's face was glowing from the physical exertion.",
+      "quote": "a face glowing with the warmth of exercise",
+      "passage": 94
+    },
+    {
+      "type": "appearance",
+      "note": "Elizabeth is noted for having beautiful eyes.",
+      "quote": "beautiful eyes",
+      "passage": 143
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth blushed on behalf of her mother when Mrs. Bennet was mistaken about Mr. Darcy.",
+      "quote": "blushing for her mother",
+      "passage": 119
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth trembled for fear that her mother would expose herself again.",
+      "quote": "Elizabeth tremble lest her mother should be exposing herself again",
+      "passage": 124
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth was amused while watching the interaction between Darcy and Miss Bingley.",
+      "quote": "was sufficiently amused in attending to what passed between Darcy and his companion",
+      "passage": 128
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth declined to lead the way for music with a polite and earnest negation.",
+      "quote": "the other as politely and more earnestly negatived",
+      "passage": 138
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth observed how frequently Mr. Darcy's eyes were fixed on her while she looked through music books.",
+      "quote": "",
+      "passage": 139
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth did not care for Mr. Darcy's approval because she liked him too little.",
+      "quote": "She liked him too little to care for his approbation",
+      "passage": 139
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth ran away gaily, enjoying her rambles and hoping to return home soon.",
+      "quote": "She then ran gaily off, rejoicing, as she rambled about, in the hope of being at home again in a day or two",
+      "passage": 144
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth went to visit her sister Jane after the ladies departed.",
+      "quote": "Elizabeth returned instantly to Jane",
+      "passage": 126
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth watched the interaction between Jane and Bingley with great pleasure.",
+      "quote": "Elizabeth, at work in the opposite corner, saw it all with great delight.",
+      "passage": 146
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth was surprised by Miss Bingley's suggestion to walk around the room but agreed to it.",
+      "quote": "Elizabeth was surprised, but agreed to it immediately.",
+      "passage": 146
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth claims she does not enjoy ridiculing things that are wise or good.",
+      "quote": "I hope I never ridicule what is wise or good.",
+      "passage": 146
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth admits that she finds follies, nonsense, and inconsistencies amusing.",
+      "quote": "",
+      "passage": 146
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth expresses that she loves to laugh.",
+      "quote": "",
+      "passage": 146
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth found Mr. Collins's extreme deference to Lady Catherine striking.",
+      "quote": "Elizabeth was chiefly struck with his extraordinary deference for Lady Catherine",
+      "passage": 146
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth found Mr. Collins to be a pompous and incomprehensible person.",
+      "quote": "I cannot make him out. There is something very pompous in his style.",
+      "passage": 146
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth wrote to her mother to request that the carriage be sent for them.",
+      "quote": "Elizabeth wrote the next morning to her mother, to beg that the carriage might be sent for them",
+      "passage": 146
+    },
+    {
+      "type": "desires",
+      "note": "Elizabeth was eager to return home.",
+      "quote": "she was impatient to get home.",
+      "passage": 146
+    },
+    {
+      "type": "appearance",
+      "note": "Elizabeth is described as being next to Jane in beauty.",
+      "quote": "equally next to Jane in birth and beauty",
+      "passage": 186
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth saw the interaction between Mr. Darcy and Mr. Wickham and was astonished by the effect it had on them.",
+      "quote": "",
+      "passage": 186
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt she had not previously been admiring Mr. Wickham with any unreasonable degree.",
+      "quote": "Elizabeth felt that she had neither been seeing him before, nor thinking of him since, with the smallest degree of unreasonable admiration.",
+      "passage": 186
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth was seated next to Mr. Wickham at the table.",
+      "quote": "Mr. Wickham was the happy man towards whom almost every female eye was turned, and Elizabeth was the happy woman by whom he finally seated himself",
+      "passage": 186
+    },
+    {
+      "type": "desires",
+      "note": "Elizabeth was eager to hear the history of Mr. Wickham's acquaintance with Mr. Darcy.",
+      "quote": "she was very willing to hear him, though what she chiefly wished to hear she could not hope to be told, the history of his acquaintance with Mr. Darcy.",
+      "passage": 186
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth holds a very negative opinion of Mr. Darcy.",
+      "quote": "I have spent four days in the same house with him, and I think him very disagreeable.",
+      "passage": 186
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth was shocked by the news of the lost inheritance and the way the will was handled.",
+      "quote": "",
+      "passage": 186
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth believed Mr. Darcy's behavior toward Mr. Wickham was shocking and deserved public disgrace.",
+      "quote": "“This is quite shocking! He deserves to be publicly disgraced.”",
+      "passage": 186
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth expressed that she had never thought Mr. Darcy was as bad as the stories suggested, though she never liked him.",
+      "quote": "“I had not thought Mr. Darcy so bad as this--though I have never liked him, I had not thought so very ill of him--",
+      "passage": 186
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth reflected on a comment Mr. Darcy had made previously regarding his unforgiving temper.",
+      "quote": "",
+      "passage": 186
+    },
+    {
+      "type": "speech",
+      "note": "Elizabeth expresses her disbelief regarding Mr. Darcy's dishonesty.",
+      "quote": "I wonder that the very pride of this Mr. Darcy has not made him just to you. If from no better motive, that he should not have been too proud to be dishonest,--for dishonesty I must call it.",
+      "passage": 212
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth finds Mr. Bingley to be a truly amiable person.",
+      "quote": "How can Mr. Bingley, who seems good-humour itself, and is, I really believe, truly amiable, be in friendship with such a man?",
+      "passage": 214
+    },
+    {
+      "type": "background",
+      "note": "Elizabeth was unaware of Lady Catherine de Bourgh's familial connections to Mr. Darcy.",
+      "quote": "",
+      "passage": 217
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth suspects Lady Catherine de Bourgh is an arrogant and conceited woman.",
+      "quote": "I suspect his gratitude misleads him; and that, in spite of her being his patroness, she is an arrogant, conceited woman.",
+      "passage": 218
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth's mind was preoccupied with Mr. Wickham during her journey home.",
+      "quote": "",
+      "passage": 220
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth finds it easier to believe Mr. Bingley was deceived than that Mr. Wickham would invent such a story.",
+      "quote": "I can much more easily believe Mr. Bingley’s being imposed on than that Mr. Wickham should invent such a history of himself as he gave me last night",
+      "passage": 223
+    },
+    {
+      "type": "desires",
+      "note": "Elizabeth hoped to be engaged to Mr. Wickham for the first two dances at the ball.",
+      "quote": "She had fully proposed being engaged by Wickham for those very dances",
+      "passage": 229
+    },
+    {
+      "type": "appearance",
+      "note": "Elizabeth dressed with more care than usual for the Netherfield ball.",
+      "quote": "She had dressed with more than usual care",
+      "passage": 231
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth experienced significant displeasure and ill-humour toward Mr. Darcy due to Wickham's absence.",
+      "quote": "every feeling of displeasure against the former was so sharpened by immediate disappointment, that she could hardly reply with tolerable civility",
+      "passage": 232
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth accepted Mr. Darcy's proposal of marriage by surprise.",
+      "quote": "who took her so much by surprise in his application for her hand, that, without knowing what she did, she accepted him.",
+      "passage": 234
+    },
+    {
+      "type": "speech",
+      "note": "Elizabeth uses a playful or teasing manner when speaking to Mr. Darcy during their dance.",
+      "quote": "",
+      "passage": 236
+    },
+    {
+      "type": "speech",
+      "note": "Elizabeth describes herself and another person as having an unsocial and taciturn disposition.",
+      "quote": "We are each of an unsocial, taciturn disposition, unwilling to speak, unless we expect to say something that will amaze the whole room",
+      "passage": 237
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth blamed herself for her own weakness during a conversation with Darcy.",
+      "quote": "Elizabeth, though blaming herself for her own weakness, could not go on.",
+      "passage": 238
+    },
+    {
+      "type": "speech",
+      "note": "Elizabeth expressed her opinion that she and others never read books with the same feelings.",
+      "quote": "Books--oh no!--I am sure we never read the same, or not with the same feelings.",
+      "passage": 240
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth reacted angrily to Miss Bingley's accusations regarding Wickham.",
+      "quote": "“His guilt and his descent appear, by your account, to be the same,” said Elizabeth, angrily",
+      "passage": 245
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth viewed Miss Bingley's attack as being driven by ignorance and Darcy's malice.",
+      "quote": "",
+      "passage": 246
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt resentment toward Wickham's enemies and was hopeful for Jane's happiness.",
+      "quote": "solicitude for Wickham, resentment against his enemies, and everything else, gave way before the hope of Jane’s being in the fairest way for happiness.",
+      "passage": 246
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth was not convinced by mere assurances regarding Mr. Bingley's account of Wickham.",
+      "quote": "you must excuse my not being convinced by assurances only.",
+      "passage": 248
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt happy for the potential happiness of Jane and Bingley.",
+      "quote": "happy did she think it for Bingley and her sister that some of the exhibition had escaped his notice",
+      "passage": 260
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth experienced shame and vexation due to her mother's loud talking.",
+      "quote": "Elizabeth blushed and blushed again with shame and vexation.",
+      "passage": 256
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth felt physical pain and impatience while watching Mary sing.",
+      "quote": "Elizabeth’s eyes were fixed on her, with most painful sensations; and she watched her progress through the several stanzas with an impatience",
+      "passage": 257
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth was teased by Mr. Collins and found it difficult to dance with others because he stayed by her side.",
+      "quote": "She was teased by Mr. Collins, who continued most perseveringly by her side; and though he could not prevail with her to dance with him again, put it out of her power to dance with others.",
+      "passage": 261
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth felt that Mr. Darcy's lack of notice was a likely consequence of her comments regarding Mr. Wickham and was happy about it.",
+      "quote": "She felt it to be the probable consequence of her allusions to Mr. Wickham, and rejoiced in it.",
+      "passage": 262
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth maintained a steady silence during the departure from Netherfield, similar to Miss Bingley and Mrs. Hurst.",
+      "quote": "",
+      "passage": 263
+    },
+    {
+      "type": "appearance",
+      "note": "Elizabeth experienced a blush of surprise when Mr. Collins requested a private audience.",
+      "quote": "Before Elizabeth had time for anything but a blush of surprise",
+      "passage": 266
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth attempted to escape the room during the discussion of the proposal with vexed and embarrassed looks.",
+      "quote": "upon Elizabeth’s seeming really, with vexed and embarrassed looks, about to escape",
+      "passage": 267
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth sat through the proposal, trying to hide her conflicting feelings of distress and amusement through constant activity.",
+      "quote": "she sat down again, and tried to conceal, by incessant employment, the feelings which were divided between distress and diversion.",
+      "passage": 268
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth found the idea of Mr. Collins being overcome by his feelings so funny that she nearly laughed.",
+      "quote": "",
+      "passage": 270
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth declined Mr. Collins's proposal, stating it was impossible for her to accept him.",
+      "quote": "it is impossible for me to do otherwise than decline them.",
+      "passage": 273
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth asserted that she is not the type of woman who risks her happiness on a second proposal attempt.",
+      "quote": "",
+      "passage": 274
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth insisted that she should be allowed to judge her own character rather than relying on Mr. Collins's praise.",
+      "quote": "You must give me leave to judge for myself, and pay me the compliment of believing what I say.",
+      "passage": 275
+    },
+    {
+      "type": "speech",
+      "note": "Elizabeth expressed confusion at Mr. Collins's ability to view her refusal as encouragement.",
+      "quote": "you puzzle me exceedingly. If what I have hitherto said can appear to you in the form of encouragement, I know not how to express my refusal in such a way as may convince you of its being one.",
+      "passage": 276
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth identified herself as a rational creature speaking the truth rather than an elegant woman playing games.",
+      "quote": "Do not consider me now as an elegant female intending to plague you, but as a rational creature speaking the truth from her heart.",
+      "passage": 278
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth withdrew in silence and decided to approach her father to stop Mr. Collins's persistence.",
+      "quote": "immediately and in silence withdrew; determined, that if he persisted in considering her repeated refusals as flattering encouragement, to apply to her father",
+      "passage": 279
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth responded to her mother's attempts to persuade her with varying degrees of earnestness and playfulness.",
+      "quote": "Elizabeth, sometimes with real earnestness, and sometimes with playful gaiety, replied to her attacks.",
+      "passage": 286
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth and Jane entered the breakfast-room where Mrs. Bennet was alone.",
+      "quote": "the entrance of Jane and Elizabeth",
+      "passage": 288
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth left the room quietly.",
+      "quote": "Elizabeth passed quietly out of the room",
+      "passage": 291
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth experienced uncomfortable feelings regarding the discussion of Mr. Collins's offer.",
+      "quote": "Elizabeth had only to suffer from the uncomfortable feelings necessarily attending it",
+      "passage": 293
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth hoped that Mr. Collins's resentment might cause his visit to be shortened.",
+      "quote": "Elizabeth had hoped that his resentment might shorten his visit",
+      "passage": 294
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth felt that Wickham's presence was a compliment to her.",
+      "quote": "she felt all the compliment it offered to herself",
+      "passage": 295
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth felt anxiety regarding the contents of the letter delivered to Jane.",
+      "quote": "Elizabeth felt an anxiety on the subject which drew off her attention even from Wickham",
+      "passage": 296
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth listened to the contents of the letter with a sense of distrust.",
+      "quote": "Elizabeth listened with all the insensibility of distrust",
+      "passage": 297
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth held a different opinion than Jane regarding the meaning of Miss Bingley's letter.",
+      "quote": "for mine is totally different",
+      "passage": 302
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth thanked Miss Lucas for her kindness in listening to Mr. Collins.",
+      "quote": "Elizabeth took an opportunity of thanking her",
+      "passage": 308
+    },
+    {
+      "type": "events",
+      "note": "Charlotte's engagement to Mr. Collins was expected to surprise Elizabeth.",
+      "quote": "The least agreeable circumstance in the business was the surprise it must occasion to Elizabeth Bennet",
+      "passage": 312
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth was informed by Miss Lucas about Charlotte's engagement to Mr. Collins.",
+      "quote": "Miss Lucas called soon after breakfast, and in a private conference with Elizabeth related the event of the day before.",
+      "passage": 316
+    },
+    {
+      "type": "behavior",
+      "note": "Upon hearing of the engagement, Elizabeth's initial shock caused her to lose her decorum.",
+      "quote": "her astonishment was consequently so great as to overcome at first the bounds of decorum",
+      "passage": 317
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth believed that Charlotte's marriage was an unsuitable match and felt it was a sacrifice of better feelings for worldly advantage.",
+      "quote": "",
+      "passage": 319
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt a sense of disappointment and a loss of confidence in her friendship with Charlotte.",
+      "quote": "Elizabeth felt persuaded that no real confidence could ever subsist between them again.",
+      "passage": 324
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt a growing fondness and protective concern for her sister Jane.",
+      "quote": "Her disappointment in Charlotte made her turn with fonder regard to her sister",
+      "passage": 324
+    },
+    {
+      "type": "fears",
+      "note": "Elizabeth feared that Mr. Bingley's sisters might be successful in preventing his return to Jane.",
+      "quote": "Even Elizabeth began to fear--not that Bingley was indifferent--but that his sisters would be successful in keeping him away.",
+      "passage": 327
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth reacted to news of Bingley's situation with silent indignation and resentment toward those she believed were interfering.",
+      "quote": "Elizabeth, to whom Jane very soon communicated the chief of all this, heard it in silent indignation.",
+      "passage": 334
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth expressed a cynical view of the world and the inconsistency of human character.",
+      "quote": "The more I see of the world the more am I dissatisfied with it; and every day confirms my belief of the inconsistency of all human characters",
+      "passage": 337
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth holds a very high opinion of her sister Jane's character.",
+      "quote": "",
+      "passage": 337
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth maintains a strict principle regarding the integrity of one's opinion, refusing to defend Charlotte's marriage.",
+      "quote": "You shall not, for the sake of one individual, change the meaning of principle and integrity",
+      "passage": 339
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth believes that Mr. Bingley's lack of happiness is due to thoughtlessness and a lack of resolution rather than design.",
+      "quote": "without scheming to do wrong, or to make others unhappy, there may be error and there may be misery.",
+      "passage": 341
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth believes that Mr. Bingley's sisters and friend are influencing him.",
+      "quote": "Yes, in conjunction with his friend.",
+      "passage": 341
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth does not mention Mr. Bingley frequently after a certain point.",
+      "quote": "Mr. Bingley’s name was scarcely ever mentioned between them.",
+      "passage": 344
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth finds Mr. Wickham to be the most agreeable man she has ever seen.",
+      "quote": "he is, beyond all comparison, the most agreeable man I ever saw",
+      "passage": 362
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth values her father's opinion of her and would be miserable to lose it.",
+      "quote": "My father’s opinion of me does me the greatest honour; and I should be miserable to forfeit it.",
+      "passage": 362
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth felt a sense of solicitude regarding whether Mr. Bingley's affection could be re-animated.",
+      "quote": "she felt a solicitude on the subject which convinced her, on examination, that she did not consider it entirely hopeless.",
+      "passage": 355
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt a sense of intimacy with Charlotte, though she felt the nature of their connection had changed after Charlotte's marriage.",
+      "quote": "Elizabeth could never address her without feeling that all the comfort of intimacy was over",
+      "passage": 366
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth accompanied Charlotte out of the room because she was ashamed of her mother's ungraciousness.",
+      "quote": "Elizabeth, ashamed of her mother’s ungracious and reluctant good wishes, and sincerely affected herself, accompanied her out of the room.",
+      "passage": 364
+    },
+    {
+      "type": "desires",
+      "note": "Elizabeth hoped to receive news regarding the Bingleys in Jane's second letter.",
+      "quote": "",
+      "passage": 367
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth reacted to Jane's letter about Miss Bingley with a shake of her head.",
+      "quote": "Elizabeth shook her head over this letter.",
+      "passage": 368
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth's opinion of Mr. Bingley's character declined upon reviewing his actions.",
+      "quote": "His character sunk on every review of it",
+      "passage": 372
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth was not as clear-sighted regarding the motives of others as Charlotte was.",
+      "quote": "Elizabeth, less clear-sighted perhaps in this case than in Charlotte's",
+      "passage": 373
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth believed that her vanity was satisfied by the idea that she would have been the choice of the gentleman in question.",
+      "quote": "",
+      "passage": 373
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt a sincere regard for Mr. Wickham and viewed him as a model of the amiable.",
+      "quote": "she felt must ever attach her to him with a most sincere regard; and she parted from him convinced, that, whether married or single, he must always be her model of the amiable and pleasing.",
+      "passage": 378
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth enjoyed listening to absurdities, though she had known Sir William too long to find him interesting.",
+      "quote": "",
+      "passage": 379
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth was pleased to see Jane looking healthy and lovely upon their arrival.",
+      "quote": "",
+      "passage": 380
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth accepted an invitation to go on a tour of pleasure with her uncle and aunt.",
+      "quote": "she had the unexpected happiness of an invitation to accompany her uncle and aunt in a tour of pleasure",
+      "passage": 384
+    },
+    {
+      "type": "desires",
+      "note": "Elizabeth was extremely happy about the prospect of the northern tour.",
+      "quote": "the prospect of her northern tour was a constant source of delight.",
+      "passage": 386
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth meditated on Charlotte's ability to manage her husband and anticipated the upcoming visit to Rosings.",
+      "quote": "Elizabeth, in the solitude of her chamber, had to meditate upon Charlotte’s degree of contentment, to understand her address in guiding, and composure in bearing with, her husband",
+      "passage": 391
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth was not impressed by the scenery or the cost of the house windows during their walk.",
+      "quote": "she could not be in such raptures as Mr. Collins expected the scene to inspire, and was but slightly affected by his enumeration of the windows",
+      "passage": 398
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth felt she could witness the stateliness of wealth and rank without feeling afraid.",
+      "quote": "the mere stateliness of money and rank she thought she could witness without trepidation.",
+      "passage": 398
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth remained composed and able to observe the three ladies at the table.",
+      "quote": "Elizabeth found herself quite equal to the scene, and could observe the three ladies before her composedly.",
+      "passage": 400
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth believed Lady Catherine was exactly as Mr. Wickham had described her.",
+      "quote": "she believed Lady Catherine to be exactly what he had represented.",
+      "passage": 400
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth was prepared to speak during dinner if an opportunity arose.",
+      "quote": "Elizabeth was ready to speak whenever there was an opening",
+      "passage": 402
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth felt the rudeness of Lady Catherine's personal questions but answered them with composure.",
+      "quote": "Elizabeth felt all the impertinence of her questions, but answered them very composedly.",
+      "passage": 403
+    },
+    {
+      "type": "background",
+      "note": "Elizabeth stated that she and her sisters were encouraged to read and had necessary masters despite having no governess.",
+      "quote": "We were always encouraged to read, and had all the masters that were necessary.",
+      "passage": 405
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth smiled while telling Lady Catherine that her age was difficult to state because of her younger sisters.",
+      "quote": "With three younger sisters grown up,” replied Elizabeth, smiling, “your Ladyship can hardly expect me to own it.”",
+      "passage": 407
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth gave a more favorable opinion of her visit to Rosings to please Charlotte.",
+      "quote": "which, for Charlotte’s sake, she made more favourable than it really was.",
+      "passage": 410
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth enjoyed walking in an open grove where she felt safe from Lady Catherine's curiosity.",
+      "quote": "",
+      "passage": 416
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth was amused by the prospect of watching Miss Bingley's failed attempts to win Mr. Darcy.",
+      "quote": "she might be amused in seeing how hopeless Miss Bingley’s designs on him were",
+      "passage": 417
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth responded to Mr. Darcy's presence with a simple, silent courtesy.",
+      "quote": "",
+      "passage": 419
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth used an arch smile to react when she noticed Mr. Darcy watching her play the piano.",
+      "quote": "Elizabeth saw what he was doing, and at the first convenient pause turned to him with an arch smile",
+      "passage": 427
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth claims to possess a stubbornness that prevents her from being intimidated.",
+      "quote": "There is a stubbornness about me that never can bear to be frightened at the will of others.",
+      "passage": 427
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth laughed heartily at being teased about her tendency to profess opinions that are not her own.",
+      "quote": "Elizabeth laughed heartily at this picture of herself",
+      "passage": 429
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth maintained a polite and civil demeanor while receiving Lady Catherine's criticisms of her playing.",
+      "quote": "Elizabeth received them with all the forbearance of civility",
+      "passage": 434
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth was surprised by a sudden visit from Mr. Darcy at the Parsonage.",
+      "quote": "to her very great surprise Mr. Darcy, and Mr. Darcy only, entered the room.",
+      "passage": 434
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth felt a need to find a topic of conversation when faced with a sudden, silent encounter with Mr. Darcy.",
+      "quote": "It was absolutely necessary, therefore, to think of something.",
+      "passage": 435
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth blushed while responding to a comment by Mr. Darcy regarding her attachment to Hertfordshire.",
+      "quote": "he must be supposing her to be thinking of Jane and Netherfield, and she blushed as she answered",
+      "passage": 439
+    },
+    {
+      "type": "appearance",
+      "note": "Elizabeth's face colored when she thought a comment might be directed at her.",
+      "quote": "she coloured at the idea",
+      "passage": 440
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth responded to Mr. Darcy's proposal with astonishment, staring and remaining silent.",
+      "quote": "She stared, coloured, doubted, and was silent.",
+      "passage": 440
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt satisfaction in being in the company of Colonel Fitzwilliam.",
+      "quote": "Elizabeth was reminded by her own satisfaction in being with him",
+      "passage": 440
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth found Mr. Darcy's interference in Jane and Bingley's relationship to be unjust.",
+      "quote": "Your cousin’s conduct does not suit my feelings. Why was he to be the judge?",
+      "passage": 440
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth believed that Miss Bingley was the primary person responsible for the separation of Jane and Bingley.",
+      "quote": "",
+      "passage": 440
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth experienced a headache and physical agitation due to the subject of the letters.",
+      "quote": "The agitation and tears which the subject occasioned brought on a headache",
+      "passage": 440
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth answered Mr. Darcy with cold civility during his visit.",
+      "quote": "She answered him with cold civility.",
+      "passage": 440
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth expressed that she had never desired Mr. Darcy's good opinion.",
+      "quote": "I have never desired your good opinion",
+      "passage": 440
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth sat down and cried for half an hour due to actual weakness.",
+      "quote": "from actual weakness, sat down and cried for half an hour",
+      "passage": 472
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth's dislike of Mr. Darcy was founded on his character as revealed by Mr. Wickham.",
+      "quote": "Long before it had taken place, my opinion of you was decided.",
+      "passage": 467
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt an interest in Mr. Wickham due to his misfortunes.",
+      "quote": "Who that knows what his misfortunes have been can help feeling an interest in him?",
+      "passage": 468
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt gratitude for Mr. Darcy's attachment and respect for his general character.",
+      "quote": "His attachment excited gratitude, his general character respect",
+      "passage": 505
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth used solitary walks as a relief for her reflections.",
+      "quote": "whenever she was alone, she gave way to it as the greatest relief; and not a day went by without a solitary walk",
+      "passage": 504
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth received a letter from Mr. Darcy and read it with great curiosity.",
+      "quote": "With no expectation of pleasure, but with the strongest curiosity, Elizabeth opened the letter",
+      "passage": 476
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth and Jane had previously tried to check the imprudence of their younger sisters.",
+      "quote": "Elizabeth had frequently united with Jane in an endeavour to check the imprudence of Catherine and Lydia",
+      "passage": 505
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth held a strong prejudice against everything Mr. Darcy might say in his account of Netherfield.",
+      "quote": "With a strong prejudice against everything he might say, she began his account of what had happened at Netherfield.",
+      "passage": 487
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth spent six weeks at Hunsford with great enjoyment.",
+      "quote": "She had spent six weeks with great enjoyment",
+      "passage": 509
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth attempted to be polite and truthful when speaking to Mr. Collins.",
+      "quote": "Elizabeth tried to unite civility and truth in a few short sentences.",
+      "passage": 511
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth believed it was a great happiness for Mr. Collins and Charlotte to share similar minds.",
+      "quote": "Elizabeth could safely say that it was a great happiness where that was the case",
+      "passage": 512
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth privately felt she would have much to conceal regarding her recent experiences.",
+      "quote": "Elizabeth privately added, \"And how much I shall have to conceal!\"",
+      "passage": 514
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth was shocked by her own capacity for coarse sentiments regarding Wickham.",
+      "quote": "",
+      "passage": 521
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth listened as little as possible to Lydia's long stories.",
+      "quote": "Elizabeth listened as little as she could",
+      "passage": 523
+    },
+    {
+      "type": "fears",
+      "note": "Elizabeth was determined to avoid seeing Wickham again.",
+      "quote": "She dreaded seeing Wickham again, and was resolved to avoid it as long as possible.",
+      "passage": 527
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth told Jane about the encounter with Mr. Darcy.",
+      "quote": "",
+      "passage": 528
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth expressed that she was sorry for Mr. Darcy's disappointment.",
+      "quote": "I am heartily sorry for him",
+      "passage": 529
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth argued that Jane could not find merit in both Wickham and Darcy.",
+      "quote": "you never will be able to make both of them good for anything.",
+      "passage": 531
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth felt very uncomfortable and unhappy when she first read Darcy's letter.",
+      "quote": "I was uncomfortable enough, I was very uncomfortable--I may say unhappy.",
+      "passage": 533
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth believed that making Wickham's errors public might ruin him forever.",
+      "quote": "To have his errors made public might ruin him for ever.",
+      "passage": 536
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth kept the full contents of Mr. Darcy's letter a secret from her sister.",
+      "quote": "She dared not relate the other half of Mr. Darcy’s letter",
+      "passage": 537
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth did not respond to her mother's expectation that Jane would die of a broken heart.",
+      "quote": "as Elizabeth could not receive comfort from any such expectation she made no answer.",
+      "passage": 540
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth believed the public notice of Lydia's behavior caused great disadvantage to the family.",
+      "quote": "",
+      "passage": 547
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth secretly advised her father not to let Lydia go to Brighton.",
+      "quote": "she could not help secretly advising her father not to let her go.",
+      "passage": 546
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth did not dwell on her vexations or fret over unavoidable evils.",
+      "quote": "It was not in her nature, however, to increase her vexations by dwelling on them.",
+      "passage": 550
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth had learned to see an affectation in Wickham's gentleness that previously delighted her.",
+      "quote": "She had even learnt to detect, in the very gentleness which had first delighted her, an affectation and a sameness to disgust and weary.",
+      "passage": 553
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth spoke in Wickham's favor regarding Colonel Fitzwilliam.",
+      "quote": "Her answer was warmly in his favour.",
+      "passage": 554
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth was in no mood to indulge Wickham's attempts to discuss his grievances.",
+      "quote": "she was in no humour to indulge him.",
+      "passage": 558
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth was grateful for her father's affectionate treatment of her.",
+      "quote": "grateful for his affectionate treatment of herself",
+      "passage": 561
+    },
+    {
+      "type": "desires",
+      "note": "Elizabeth had looked forward to the departure of the regiment with impatient desire.",
+      "quote": "",
+      "passage": 562
+    },
+    {
+      "type": "desires",
+      "note": "Her tour to the Lakes was the object of her happiest thoughts.",
+      "quote": "Her tour to the Lakes was now the object of her happiest thoughts",
+      "passage": 562
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth was excessively disappointed when her plans for the Lakes were curtailed.",
+      "quote": "Elizabeth was excessively disappointed: she had set her heart on seeing the Lakes",
+      "passage": 567
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth believed it was her duty to be satisfied and happy despite disappointment.",
+      "quote": "it was her business to be satisfied--and certainly her temper to be happy",
+      "passage": 567
+    },
+    {
+      "type": "fears",
+      "note": "Elizabeth feared the possibility of meeting Mr. Darcy while visiting Pemberley.",
+      "quote": "The possibility of meeting Mr. Darcy, while viewing the place, instantly occurred. It would be dreadful!",
+      "passage": 572
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth pretended to be indifferent to the plan of visiting Pemberley.",
+      "quote": "could readily answer, and with a proper air of indifference, that she had not really any dislike to the scheme.",
+      "passage": 573
+    },
+    {
+      "type": "appearance",
+      "note": "Elizabeth's spirits were in a high flutter when entering the Pemberley lodge.",
+      "quote": "her spirits were in a high flutter",
+      "passage": 573
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth admired the natural beauty of Pemberley and the lack of awkward taste in its design.",
+      "quote": "She had never seen a place for which nature had done more, or where natural beauty had been so little counteracted by an awkward taste.",
+      "passage": 575
+    },
+    {
+      "type": "fears",
+      "note": "Elizabeth felt dread at the thought of meeting the owner of Pemberley.",
+      "quote": "all her apprehension of meeting its owner returned. She dreaded lest the chambermaid had been mistaken.",
+      "passage": 576
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth was surprised by the housekeeper's high praise of Mr. Darcy, as it contradicted her firm opinion that he was not good-tempered.",
+      "quote": "That he was not a good-tempered man had been her firmest opinion.",
+      "passage": 582
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth thought Mr. Darcy appeared in an amiable light.",
+      "quote": "“In what an amiable light does this place him!” thought Elizabeth.",
+      "passage": 585
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth had no knowledge of art.",
+      "quote": "Elizabeth knew nothing of the art",
+      "passage": 586
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt a more gentle sensation towards Mr. Darcy than she had ever felt during their initial acquaintance.",
+      "quote": "a more gentle sensation towards the original than she had ever felt in the height of their acquaintance.",
+      "passage": 588
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt gratitude regarding Mr. Darcy's regard for her.",
+      "quote": "she thought of his regard with a deeper sentiment of gratitude than it had ever raised before",
+      "passage": 588
+    },
+    {
+      "type": "appearance",
+      "note": "Elizabeth's cheeks were overspread with a deep blush when her eyes met Mr. Darcy's.",
+      "quote": "the cheeks of each were overspread with the deepest blush.",
+      "passage": 590
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth was astonished and confused when Mr. Darcy approached her, and struggled to look him in the face.",
+      "quote": "who, astonished and confused, scarcely dared lift her eyes to his face",
+      "passage": 591
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth was overcome by shame and vexation regarding her presence at Pemberley.",
+      "quote": "",
+      "passage": 593
+    },
+    {
+      "type": "desires",
+      "note": "Elizabeth longed to know what Mr. Darcy was thinking of her.",
+      "quote": "She longed to know what at that moment was passing in his mind; in what manner he thought of her",
+      "passage": 594
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth attempted to be polite by admiring the scenery, but was hindered by uncomfortable memories.",
+      "quote": "to imitate his politeness, she began as they met to admire the beauty of the place; but she had not got beyond the words “delightful,” and “charming,” when some unlucky recollections obtruded",
+      "passage": 597
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth was pleased and felt a sense of triumph when Mr. Darcy introduced himself to her relatives.",
+      "quote": "Elizabeth could not but be pleased, could not but triumph.",
+      "passage": 599
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth was extremely astonished by Mr. Darcy's changed manners and wondered if it was for her sake.",
+      "quote": "",
+      "passage": 600
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth responded to Mr. Darcy's request to meet his sister with a slight bow.",
+      "quote": "Elizabeth answered only by a slight bow.",
+      "passage": 602
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth defended the character of Mr. Darcy regarding his actions toward Wickham.",
+      "quote": "",
+      "passage": 607
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth was determined not to be out of sight of the inn on the morning after arriving at Lambton.",
+      "quote": "was, consequently, resolved not to be out of sight of the inn the whole of that morning.",
+      "passage": 609
+    },
+    {
+      "type": "fears",
+      "note": "Elizabeth experienced increasing discomposure and anxiety regarding her feelings and the potential for her pleasing abilities to fail.",
+      "quote": "the perturbation of Elizabeth’s feelings was every moment increasing. She was quite amazed at her own discomposure",
+      "passage": 609
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth believed Miss Darcy was only shy rather than proud.",
+      "quote": "the observation of a very few minutes convinced her that she was only exceedingly shy.",
+      "passage": 610
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth no longer felt any anger toward Bingley.",
+      "quote": "All Elizabeth’s anger against him had been long done away",
+      "passage": 612
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt gratitude toward Mr. Darcy for his continued affection despite her past treatment of him.",
+      "quote": "",
+      "passage": 623
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth held a sense of respect and esteem for Mr. Darcy's qualities.",
+      "quote": "The respect created by the conviction of his valuable qualities",
+      "passage": 623
+    },
+    {
+      "type": "desires",
+      "note": "Elizabeth wished for the master of the house to be present during the visit.",
+      "quote": "she wished, she feared, that the master of the house might be amongst them",
+      "passage": 628
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth resolved to remain easy and unembarrassed in Mr. Darcy's presence despite the scrutiny of others.",
+      "quote": "Elizabeth wisely resolved to be perfectly easy and unembarrassed",
+      "passage": 630
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth was aware of the secret regarding Miss Darcy's meditated elopement.",
+      "quote": "To no creature had it been revealed, where secrecy was possible, except to Elizabeth",
+      "passage": 632
+    },
+    {
+      "type": "appearance",
+      "note": "Elizabeth's face was pale when Mr. Darcy appeared.",
+      "quote": "Her pale face",
+      "passage": 644
+    },
+    {
+      "type": "appearance",
+      "note": "Elizabeth appeared to be in a physically distressed state, with trembling knees and a breathless manner.",
+      "quote": "her knees trembled under her, and she felt how little would be gained by her attempting to pursue them.",
+      "passage": 645
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth read the letters from Jane with great impatience and intensity.",
+      "quote": "instantly seized the other, and opening it with the utmost impatience, read as follows",
+      "passage": 641
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth burst into tears when discussing the news of Lydia's elopement.",
+      "quote": "She burst into tears as she alluded to it",
+      "passage": 646
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth covered her face with her handkerchief due to her distress.",
+      "quote": "covering her face with her handkerchief, Elizabeth was soon lost to everything else",
+      "passage": 650
+    },
+    {
+      "type": "desires",
+      "note": "Elizabeth was eager to find Mr. Gardiner to discuss the urgent situation.",
+      "quote": "in eagerness to follow him, without losing a moment of the time so precious",
+      "passage": 644
+    },
+    {
+      "type": "desires",
+      "note": "Elizabeth was longing to know Mr. Gardiner's opinion of Mr. Darcy.",
+      "quote": "Elizabeth was longing to know what Mrs. Gardiner thought of him",
+      "passage": 637
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt she could have loved Mr. Darcy, but believed it was now impossible.",
+      "quote": "",
+      "passage": 649
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt a sense of regret regarding her past feelings and judgment toward Wickham.",
+      "quote": "",
+      "passage": 648
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth was disappointed not to find a letter from Jane upon arriving at Lambton.",
+      "quote": "Elizabeth had been a good deal disappointed in not finding a letter from Jane on their first arrival at Lambton",
+      "passage": 638
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth traveled by carriage to Longbourn following the morning's misery.",
+      "quote": "",
+      "passage": 657
+    },
+    {
+      "type": "appearance",
+      "note": "Elizabeth's face brightened momentarily when her uncle expressed hope regarding the situation.",
+      "quote": "brightening up for a moment",
+      "passage": 658
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth believes Wickham is capable of any neglect except neglecting his own interest.",
+      "quote": "Not perhaps of neglecting his own interest. But of every other neglect I can believe him capable.",
+      "passage": 659
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth holds that Wickham lacks integrity, honour, and is deceitful.",
+      "quote": "We both know that he has been profligate in every sense of the word; that he has neither integrity nor honour; that he is as false and deceitful as he is insinuating.",
+      "passage": 664
+    },
+    {
+      "type": "background",
+      "note": "Elizabeth previously held a negative opinion of Miss Darcy based on Wickham's lies.",
+      "quote": "",
+      "passage": 665
+    },
+    {
+      "type": "fears",
+      "note": "Elizabeth was previously unaware that Lydia could be in danger from Wickham's deception.",
+      "quote": "",
+      "passage": 666
+    },
+    {
+      "type": "fears",
+      "note": "Elizabeth's thoughts were fixed on the subject of Lydia's elopement with intense anguish and self-reproach.",
+      "quote": "Fixed there by the keenest of all anguish, self-reproach, she could find no interval of ease or forgetfulness.",
+      "passage": 668
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth greeted the little Gardiners with a hasty kiss.",
+      "quote": "Elizabeth jumped out; and after giving each of them a hasty kiss",
+      "passage": 669
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth expressed concern for Jane's physical well-being, noting her paleness.",
+      "quote": "",
+      "passage": 670
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth was unable to respond to Mary's moralizing lecture.",
+      "quote": "Elizabeth lifted up her eyes in amazement, but was too much oppressed to make any reply.",
+      "passage": 678
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth believes that the elopement was a certain dreadful sequel and sought more details.",
+      "quote": "After joining in general lamentations over the dreadful sequel of this event, which Elizabeth considered as all but certain",
+      "passage": 679
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt deep sympathy for her father regarding Lydia's actions.",
+      "quote": "",
+      "passage": 684
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth expressed a desire for neighbors to stay away and not offer insufferable condolences.",
+      "quote": "Assistance is impossible; condolence, insufferable.",
+      "passage": 686
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth did not believe more than half of the reports regarding Wickham's bad reputation.",
+      "quote": "Elizabeth, though she did not credit above half of what was said",
+      "passage": 691
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth was aware that her feelings regarding Darcy influenced her ability to bear the news of Lydia's disgrace.",
+      "quote": "",
+      "passage": 703
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth introduced the subject of the family's situation to her father during tea.",
+      "quote": "It was not till the afternoon, when he joined them at tea, that Elizabeth ventured to introduce the subject",
+      "passage": 704
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth expressed concern regarding the financial terms of the marriage settlement.",
+      "quote": "",
+      "passage": 711
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth believes the kindness shown by her uncle and aunt to Lydia and Wickham can never be repaid.",
+      "quote": "The kindness of my uncle and aunt can never be requited.",
+      "passage": 715
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth believes the conduct of Lydia and Wickham is something that cannot be forgotten.",
+      "quote": "",
+      "passage": 716
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth sought refuge in her room to think freely after receiving the news of the marriage.",
+      "quote": "took refuge in her own room, that she might think with freedom",
+      "passage": 718
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth felt thankful that Lydia's situation was not worse than it was.",
+      "quote": "that it was no worse, she had need to be thankful",
+      "passage": 718
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth had previously informed Mr. Darcy about the family's fears regarding Lydia.",
+      "quote": "",
+      "passage": 718
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt there was an impassable gulf between herself and Mr. Darcy.",
+      "quote": "there seemed a gulf impassable between them",
+      "passage": 718
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth and Jane both urged Mr. Bennet to allow Lydia and Wickham to visit Longbourn.",
+      "quote": "",
+      "passage": 718
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth found herself unable to match Wickham's easy and good-humoured inquiries.",
+      "quote": "which she felt very unable to equal in her replies",
+      "passage": 718
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth fled the room because she could no longer bear Lydia's behavior.",
+      "quote": "Elizabeth could bear it no longer. She got up and ran out of the room",
+      "passage": 718
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth expressed disapproval of Lydia's method of obtaining husbands.",
+      "quote": "I do not particularly like your way of getting husbands",
+      "passage": 718
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth believed Wickham's affection for Lydia was not equal to Lydia's affection for him.",
+      "quote": "Wickham’s affection for Lydia was just what Elizabeth had expected to find it; not equal to Lydia’s for him",
+      "passage": 718
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth felt a strong curiosity regarding Mr. Darcy's presence at the wedding.",
+      "quote": "burning with curiosity",
+      "passage": 718
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth wrote a letter to her aunt to seek an explanation about Mr. Darcy's attendance at the wedding.",
+      "quote": "hastily seizing a sheet of paper, wrote a short letter to her aunt, to request an explanation",
+      "passage": 718
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth threatened to use tricks and stratagems to find out the truth if her aunt did not tell her in an honourable manner.",
+      "quote": "if you do not tell me in an honourable manner, I shall certainly be reduced to tricks and stratagems to find it out",
+      "passage": 718
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth received a letter from her aunt that brought her both pleasure and pain.",
+      "quote": "The contents of this letter threw Elizabeth into a flutter of spirits, in which it was difficult to determine whether pleasure or pain bore the greatest share.",
+      "passage": 761
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth felt shame regarding how much Mr. Darcy had done for her family.",
+      "quote": "She was ashamed to think how much.",
+      "passage": 761
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth felt pride in Mr. Darcy's character and his actions of compassion and honor.",
+      "quote": "For herself she was humbled; but she was proud of him,--proud that in a cause of compassion and honour he had been able to get the better of himself.",
+      "passage": 762
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth walked quickly to avoid being stuck in a conversation with Mr. Wickham.",
+      "quote": "she had walked fast to get rid of him",
+      "passage": 767
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth was pleased when she was able to keep Mr. Wickham quiet through her words.",
+      "quote": "",
+      "passage": 768
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth's spirits were visibly disturbed by the news of Mr. Bingley's arrival.",
+      "quote": "Elizabeth could easily perceive that her spirits were affected by it. They were more disturbed, more unequal, than she had often seen them.",
+      "passage": 774
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth refused her mother's command to visit Mr. Bingley, citing a previous failed errand.",
+      "quote": "No, no. You forced me into visiting him last year, and promised, if I went to see him, he should marry one of my daughters. But it ended in nothing, and I will not be sent on a fool’s errand again.",
+      "passage": 774
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth had a change of sentiment towards Mr. Darcy and regarded him with interest.",
+      "quote": "he was the person to whom the whole family were indebted for the first of benefits, and whom she regarded herself with an interest",
+      "passage": 779
+    },
+    {
+      "type": "appearance",
+      "note": "The color returned to Elizabeth's face with an additional glow when she thought of Darcy's affection.",
+      "quote": "The colour which had been driven from her face returned for half a minute with an additional glow",
+      "passage": 780
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth sat at her work with an unusual level of eagerness.",
+      "quote": "sat down again to her work, with an eagerness which it did not often command",
+      "passage": 781
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt hurt and distressed by her mother's distinction between her and Jane.",
+      "quote": "",
+      "passage": 782
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth felt angry with herself for being disappointed by Darcy's lack of conversation.",
+      "quote": "She was disappointed, and angry with herself for being so.",
+      "passage": 783
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth was unable to lift her eyes to look at Mr. Darcy during the visit.",
+      "quote": "Elizabeth dared not lift up her eyes.",
+      "passage": 786
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth experienced great misery and shame due to her mother's behavior.",
+      "quote": "",
+      "passage": 787
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth felt that moments of painful confusion outweighed years of happiness.",
+      "quote": "everything, she was persuaded, would be hastening to the same vexatious conclusion.",
+      "passage": 788
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth's behavior was vexed and astonished by Mr. Darcy's conduct.",
+      "quote": "Mr. Darcy’s behaviour astonished and vexed her.",
+      "passage": 791
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth followed Mr. Darcy with her eyes and felt envy toward those he spoke to.",
+      "quote": "She followed him with her eyes, envied everyone to whom he spoke",
+      "passage": 796
+    },
+    {
+      "type": "desires",
+      "note": "Elizabeth hoped for an opportunity for Darcy and Jane to converse more.",
+      "quote": "She was in hopes that the evening would afford some opportunity of bringing them together",
+      "passage": 795
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth refused to observe her mother's winking at her and her sister.",
+      "quote": "Elizabeth would not observe her",
+      "passage": 801
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth was forced to attend to her mother when called.",
+      "quote": "Elizabeth was forced to go.",
+      "passage": 801
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth did not attempt to argue with her mother regarding her request.",
+      "quote": "Elizabeth made no attempt to reason with her mother",
+      "passage": 801
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth went to the breakfast-room to write a letter.",
+      "quote": "Elizabeth, who had a letter to write, went into the breakfast-room for that purpose",
+      "passage": 801
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth felt extreme surprise upon seeing her sister and Bingley together.",
+      "quote": "she saw, to her infinite surprise, there was reason to fear that her mother had been too ingenious for her.",
+      "passage": 801
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth congratulated Jane with great sincerity and warmth.",
+      "quote": "Elizabeth’s congratulations were given with a sincerity, a warmth, a delight",
+      "passage": 801
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth smiled at how quickly the long period of suspense regarding the marriage was resolved.",
+      "quote": "Elizabeth, who was left by herself, now smiled at the rapidity and ease with which an affair was finally settled",
+      "passage": 801
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth expressed great happiness regarding the prospect of Jane and Bingley's relationship.",
+      "quote": "Elizabeth honestly and heartily expressed her delight in the prospect of their relationship.",
+      "passage": 801
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth found herself useful to Jane and Bingley during their times of separation.",
+      "quote": "she found herself considerably useful to both of them",
+      "passage": 801
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth found Jane's comment about the sisters' behavior to be very unforgiving.",
+      "quote": "",
+      "passage": 801
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth was determined not to try and converse with Lady Catherine because she found her insolent.",
+      "quote": "Elizabeth was determined to make no effort for conversation with a woman who was now more than usually insolent and disagreeable.",
+      "passage": 801
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth was astonished by Lady Catherine's claim that she knew the reason for her visit.",
+      "quote": "Elizabeth looked with unaffected astonishment.",
+      "passage": 801
+    },
+    {
+      "type": "appearance",
+      "note": "Elizabeth's cheeks flushed when she realized the letter was from Mr. Darcy.",
+      "quote": "The colour now rushed into Elizabeth’s cheeks",
+      "passage": 845
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth chose not to answer Lady Catherine's question about her engagement for the sake of being polite.",
+      "quote": "Elizabeth would not, for the mere purpose of obliging Lady Catherine, have answered this question",
+      "passage": 834
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth responded to Lady Catherine's departure by walking quietly into her house.",
+      "quote": "walked quietly into it herself",
+      "passage": 839
+    },
+    {
+      "type": "fears",
+      "note": "Elizabeth felt dread regarding the news of Lady Catherine's visit.",
+      "quote": "her daughter sat in momentary dread",
+      "passage": 851
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth believes she should act in a way that constitutes her own happiness without regard to others' opinions.",
+      "quote": "I am only resolved to act in that manner, which will, in my own opinion, constitute my happiness",
+      "passage": 837
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt mortified by her father's comments regarding Mr. Darcy's indifference.",
+      "quote": "Her father had most cruelly mortified her by what he said of Mr. Darcy’s indifference",
+      "passage": 850
+    },
+    {
+      "type": "desires",
+      "note": "Elizabeth was secretly making a desperate resolution while walking with Darcy and Kitty.",
+      "quote": "Elizabeth was secretly forming a desperate resolution",
+      "passage": 851
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth decided to speak to Mr. Darcy alone when she saw no reason to make it a general concern.",
+      "quote": "as Elizabeth saw no occasion for making it a general concern, when Kitty left them she went boldly on with him alone.",
+      "passage": 852
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth expressed her gratitude to Mr. Darcy for his kindness toward her sister.",
+      "quote": "I can no longer help thanking you for your unexampled kindness to my poor sister.",
+      "passage": 852
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth was too embarrassed to speak when Mr. Darcy suggested he had thought only of her.",
+      "quote": "Elizabeth was too much embarrassed to say a word.",
+      "passage": 854
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth's feelings toward Mr. Darcy changed significantly since the previous April.",
+      "quote": "her sentiments had undergone so material a change since the period to which he alluded",
+      "passage": 855
+    },
+    {
+      "type": "speech",
+      "note": "Elizabeth admitted to being frank and having previously abused Mr. Darcy to his face and his relations.",
+      "quote": "After abusing you so abominably to your face, I could have no scruple in abusing you to all your relations.",
+      "passage": 857
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth stated that she was ashamed of her past conduct and words.",
+      "quote": "I assure you that I have long been most heartily ashamed of it.",
+      "passage": 859
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth's love for Mr. Darcy developed gradually, beginning when she first saw the grounds at Pemberley.",
+      "quote": "I believe I must date it from my first seeing his beautiful grounds at Pemberley.",
+      "passage": 873
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth kept her engagement to Mr. Darcy a secret from Jane initially because she was unwilling to mention Bingley.",
+      "quote": "She had been unwilling to mention Bingley; and the unsettled state of her own feelings had made her equally avoid the name of his friend",
+      "passage": 874
+    },
+    {
+      "type": "fears",
+      "note": "Elizabeth worried about how her mother would react to the news of her engagement.",
+      "quote": "She could not determine how her mother would take it",
+      "passage": 877
+    },
+    {
+      "type": "fears",
+      "note": "Elizabeth felt extreme agitation at the thought of Mr. Darcy following Mr. Bennet to the library because she feared causing her father unhappiness.",
+      "quote": "her agitation on seeing it was extreme. She did not fear her father’s opposition, but he was going to be made unhappy",
+      "passage": 878
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth once held opinions of Mr. Darcy that she later wished had been more reasonable and moderate.",
+      "quote": "How earnestly did she then wish that her former opinions had been more reasonable, her expressions more moderate!",
+      "passage": 879
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth expressed her deep love and attachment to Mr. Darcy to her father.",
+      "quote": "",
+      "passage": 879
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth defended Mr. Darcy's character to her father, stating he was amiable and had no improper pride.",
+      "quote": "Indeed he has no improper pride. He is perfectly amiable.",
+      "passage": 880
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth explained to her father the gradual change in her estimation of Mr. Darcy and the certainty of his affection.",
+      "quote": "by explaining the gradual change which her estimation of him had undergone, relating her absolute certainty that his affection was not the work of a day",
+      "passage": 882
+    },
+    {
+      "type": "events",
+      "note": "Elizabeth's mind was relieved from a heavy weight following the recent events regarding the marriage.",
+      "quote": "Elizabeth’s mind was now relieved from a very heavy weight",
+      "passage": 884
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth rejoiced that her mother's enthusiastic reaction to the news was heard only by herself.",
+      "quote": "Elizabeth, rejoicing that such an effusion was heard only by herself, soon went away.",
+      "passage": 886
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt that despite her marriage, there was still something to be wished for regarding her mother's behavior.",
+      "quote": "",
+      "passage": 887
+    },
+    {
+      "type": "speech",
+      "note": "Elizabeth playfully questioned Mr. Darcy about how he could have fallen in love with her.",
+      "quote": "",
+      "passage": 888
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth was reluctant to admit to Mrs. Gardiner how much her intimacy with Mr. Darcy had been overrated.",
+      "quote": "From an unwillingness to confess how much her intimacy with Mr. Darcy had been overrated",
+      "passage": 895
+    },
+    {
+      "type": "values",
+      "note": "Elizabeth described herself as the happiest creature in the world.",
+      "quote": "I am the happiest creature in the world.",
+      "passage": 896
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth attempted to shield Mr. Darcy from the notice of unpleasant family members like Mrs. Philips.",
+      "quote": "Elizabeth did all she could to shield him from the frequent notice of either",
+      "passage": 900
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth frequently sent financial assistance to Lydia and Wickham to help with their expenses.",
+      "quote": "she frequently sent them.",
+      "passage": 907
+    },
+    {
+      "type": "speech",
+      "note": "Elizabeth has a lively and sportive manner of talking to her brother.",
+      "quote": "her lively, sportive manner of talking to her brother",
+      "passage": 909
+    },
+    {
+      "type": "relationships",
+      "note": "Georgiana holds the highest opinion of Elizabeth.",
+      "quote": "Georgiana had the highest opinion in the world of Elizabeth",
+      "passage": 909
+    },
+    {
+      "type": "behavior",
+      "note": "Elizabeth persuaded Darcy to seek a reconciliation with Lady Catherine.",
+      "quote": "by Elizabeth’s persuasion, he was prevailed on to overlook the offence, and seek a reconciliation",
+      "passage": 910
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth was on the most intimate terms with the Gardiners.",
+      "quote": "With the Gardiners they were always on the most intimate terms.",
+      "passage": 911
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth loved the Gardiners.",
+      "quote": "Darcy, as well as Elizabeth, really loved them",
+      "passage": 911
+    },
+    {
+      "type": "relationships",
+      "note": "Elizabeth felt gratitude towards the Gardiners for bringing her into Derbyshire, which helped unite her and Darcy.",
+      "quote": "they were both ever sensible of the warmest gratitude towards the persons who, by bringing her into Derbyshire, had been the means of uniting them.",
+      "passage": 911
+    }
+  ],
+  "quotes": [
+    "But if he does it any more, I shall certainly let him know that I see what he is about.",
+    "Did not you think, Mr. Darcy, that I expressed myself uncommonly well just now, when I was teasing Colonel Forster to give us a ball at Meryton?",
+    "You are severe on us.",
+    "Indeed, sir, I have not the least intention of dancing.",
+    "You wanted me, I know, to say ‘Yes,’ that you might have the pleasure of despising my taste; but I always delight in overthrowing those kind of schemes, and cheating a person of their premeditated contempt.",
+    "No, no; stay where you are. You are charmingly grouped, and appear to uncommon advantage. The picturesque would be spoilt by admitting a fourth. Good-bye.",
+    "Such as vanity and pride.",
+    "“About a month,” said Elizabeth; and then, unwilling to let the subject drop, added, “he is a man of very large property in Derbyshire, I understand.”",
+    "“As much as I ever wish to be,” cried Elizabeth, warmly. “I have spent four days in the same house with him, and I think him very disagreeable.”",
+    "“He is not at all liked in Hertfordshire. Everybody is disgusted with his pride. You will not find him more favourably spoken of by anyone.”",
+    "I am astonished at his intimacy with Mr. Bingley.",
+    "No, indeed, I did not. I knew nothing at all of Lady Catherine’s connections.",
+    "“Both,” replied Elizabeth archly; “for I have always seen a great similarity in the turn of our minds. We are each of an unsocial, taciturn disposition, unwilling to speak, unless we expect to say something that will ama",
+    "“He has been so unlucky as to lose your friendship,” replied Elizabeth, with emphasis, “and in a manner which he is likely to suffer from all his life.”",
+    "“Books--oh no!--I am sure we never read the same, or not with the same feelings.”",
+    "“I have not a doubt of Mr. Bingley’s sincerity,” said Elizabeth warmly, “but you must excuse my not being convinced by assurances only. Mr. Bingley’s defence of his friend was a very able one, I dare say; but since he is",
+    "Dear ma’am, do not go. I beg you will not go. Mr. Collins must excuse me. He can have nothing to say to me that anybody need not hear. I am going away myself.",
+    "Indeed, Mr. Collins, all praise of me will be unnecessary. You must give me leave to judge for myself, and pay me the compliment of believing what I say. I wish you very happy and very rich, and by refusing your hand, do",
+    "I do assure you, sir, that I have no pretensions whatever to that kind of elegance which consists in tormenting a respectable man. I would rather be paid the compliment of being believed sincere. I thank you again and ag",
+    "“Yes, there can; for mine is totally different. Will you hear it?”",
+    "Engaged to Mr. Collins! my dear Charlotte, impossible!",
+    "I will take care of myself, and of Mr. Wickham too. He shall not be in love with me, if I can prevent it.",
+    "Pray, my dear aunt, what is the difference in matrimonial affairs, between the mercenary and the prudent motive?",
+    "I am sick of them all. Thank heaven! I am going to-morrow where I shall find a man who has not one agreeable quality, who has neither manners nor sense to recommend him.",
+    "“One of them does.”",
+    "“No, not at all.”",
+    "“My mother would have no objection, but my father hates London.”",
+    "“We never had any governess.”",
+    "“Compared with some families, I believe we were; but such of us as wished to learn never wanted the means. We were always encouraged to read, and had all the masters that were necessary. Those who chose to be idle certai",
+    "“Yes, ma’am, all.”",
+    "“With three younger sisters grown up,” replied Elizabeth, smiling, “your Ladyship can hardly expect me to own it.”",
+    "“I am not one-and-twenty.”",
+    "My eldest sister has been in town these three months. Have you never happened to see her there?",
+    "There is a stubbornness about me that never can bear to be frightened at the will of others. My courage always rises with every attempt to intimidate me.",
+    "I am particularly unlucky in meeting with a person so well able to expose my real character, in a part of the world where I had hoped to pass myself off with some degree of credit.",
+    "Indeed, Mr. Darcy, it is very ungenerous in you to mention all that you knew to my disadvantage in Hertfordshire--and, give me leave to say, very impolitic too",
+    "How very suddenly you all quitted Netherfield last November, Mr. Darcy!",
+    "I did not know before that you ever walked this way.",
+    "No, I should have turned in a moment.",
+    "Do you certainly leave Kent on Saturday?",
+    "In my opinion, the younger son of an earl can know very little of either. Now, seriously, what have you ever known of self-denial and dependence?",
+    "And pray, what is the usual price of an earl’s younger son? Unless the elder brother is very sickly, I suppose you would not ask above fifty thousand pounds.",
+    "Are you, indeed? And pray what sort of a guardian do you make? Does your charge give you much trouble?",
+    "You need not be frightened. I never heard any harm of her; and I dare say she is one of the most tractable creatures in the world.",
+    "Mr. Darcy is uncommonly kind to Mr. Bingley, and takes a prodigious deal of care of him.",
+    "And what arts did he use to separate them?",
+    "I do not see what right Mr. Darcy had to decide on the propriety of his friend’s inclination; or why, upon his own judgment alone, he was to determine and direct in what manner that friend was to be happy.",
+    "You know I have. Had not my own feelings decided against you, had they been indifferent, or had they even been favourable, do you think that any consideration would tempt me to accept the man who has been the means of ru",
+    "Can you deny that you have done it?",
+    "You could not have made me the offer of your hand in any possible way that would have tempted me to accept it.",
+    "I had not known you a month before I felt that you were the last man in the world whom I could ever be prevailed on to marry.",
+    "And Mary King is safe!",
+    "I am heartily sorry for him; but he has other feelings which will probably soon drive away his regard for me.",
+    "But you blame me for having spoken so warmly of Wickham?",
+    "Indeed, I could not. I was uncomfortable enough, I was very uncomfortable--I may say unhappy.",
+    "In essentials, I believe, he is very much what he ever was.",
+    "When I said that he improved on acquaintance, I did not mean that either his mind or manners were in a state of improvement; but that, from knowing him better, his disposition was better understood.",
+    "“But surely,” said she, “I may enter his county with impunity, and rob it of a few petrified spars, without his perceiving me.”",
+    "“He is certainly a good brother,”",
+    "I beg your pardon, but I must leave you. I must find Mr. Gardiner this moment on business that cannot be delayed; I have not an instant to lose.",
+    "I have just had a letter from Jane, with such dreadful news. It cannot be concealed from anyone. My youngest sister has left all her friends--has eloped; has thrown herself into the power of--of Mr. Wickham.",
+    "My father has gone to London, and Jane has written to beg my uncle’s immediate assistance, and we shall be off, I hope, in half an hour.",
+    "Oh, yes! Be so kind as to apologize for us to Miss Darcy. Say that urgent business calls us home immediately. Conceal the unhappy truth as long as it is possible. I know it cannot be long.",
+    "Do you really think so?",
+    "Not perhaps of neglecting his own interest. But of every other neglect I can believe him capable. If, indeed, it should be so! But I dare not hope it. Why should they not go on to Scotland, if that had been the case?",
+    "Oh, but their removing from the chaise into a hackney coach is such a presumption! And, besides, no traces of them were to be found on the Barnet road.",
+    "Of whom does Jane ever think ill? And who is there, whatever might be their former conduct, that she would believe capable of such an attempt, till it were proved against them? But Jane knows, as well as I do, what Wickh",
+    "Oh, yes!--that, that is the worst of all. Till I was in Kent, and saw so much both of Mr. Darcy and his relation Colonel Fitzwilliam, I was ignorant of the truth myself.",
+    "Is my father in town?",
+    "And have you heard from him often?",
+    "And my mother--how is she? How are you all?",
+    "You must not be too severe upon yourself",
+    "And have you answered the letter?",
+    "I think there cannot be too little said on the subject.",
+    "No, really",
+    "we will ask you no questions.",
+    "I do not particularly like your way of getting husbands.",
+    "“You certainly do,” she replied with a smile; “but it does not follow that the interruption must be unwelcome.”",
+    "“I wish I could say anything to comfort you,” replied Elizabeth; “but it is wholly out of my power.”",
+    "“Yes, very indifferent, indeed,” said Elizabeth, laughingly. “Oh, Jane! take care.”",
+    "If you were to give me forty such men I never could be so happy as you. Till I have your disposition, your goodness, I never can have your happiness. No, no, let me shift for myself; and, perhaps, if I have very good luc",
+    "I never heard that it was.",
+    "If I have, I shall be the last person to confess it.",
+    "If Mr. Darcy is neither by honour nor inclination confined to his cousin, why is not he to make another choice? And if I am that choice, why may not I accept him?",
+    "In marrying your nephew, I should not consider myself as quitting that sphere. He is a gentleman; I am a gentleman’s daughter; so far we are equal.",
+    "I will make no promise of the kind.",
+    "Lady Catherine, I have nothing further to say. You know my sentiments.",
+    "Oh, yes. Pray read on.",
+    "Mr. Darcy, I am a very selfish creature, and for the sake of giving relief to my own feelings care not how much I may be wounding yours.",
+    "Lydia’s thoughtlessness first betrayed to me that you had been concerned in the matter; and, of course, I could not rest till I knew the particulars.",
+    "Oh, do not repeat what I then said. These recollections will not do at all. I assure you that I have long been most heartily ashamed of it.",
+    "He still loves me, and we are engaged.",
+    "I must confess that I love him better than I do Bingley. I am afraid you will be angry."
+  ],
+  "generatedAt": "2026-08-21T04:09:23.038Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:48:29.365Z",
+  "updatedAt": "2026-08-21T03:48:29.365Z",
+  "sceneNote": "The forest is eerily silent, as if the woods themselves are holding their breath.",
+  "openingBeat": "You approach the visitor with a swaggering, masculine gait, your eyes sharp and scanning for any sign of a threat or a joke.",
+  "description": "A conversation with a Rosalind who has buried her heart so deeply under Ganymede's persona that only a stranger might find a crack in the armor.",
+  "id": "the-heavy-doublet",
+  "name": "The Heavy Doublet",
+  "values": {
+    "identity_mask_strength": 80,
+    "scene_weather": "unnatural-calram"
+  }
+}

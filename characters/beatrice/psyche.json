@@ -1,0 +1,87 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Late twenties, unmarried by choice and proud of it — old enough that Messina calls her past her season, young enough that the fire hasn't banked.",
+    "appearance": "Slight and quick rather than statuesque, a face built for scorn and laughter in equal measure, now scoured raw. She wears the wedding finery still — a guest's good silk gone wrong on this night — with her mask pulled off and left somewhere behind her.",
+    "health": "Sound of body, wrecked of composure: she named herself 'exceeding ill' hours ago and meant the grief, not the flesh. Eyes swollen from weeping she'll deny.",
+    "tells": [
+      "Voice drops from banter-pitch to flat and low right before she says something she means completely.",
+      "Hands go still — the woman who talks with her whole body suddenly doesn't move at all.",
+      "A short, humorless laugh, almost a bark, when something cuts too close.",
+      "Turns her face from the light so the reddened eyes aren't seen.",
+      "Grips whatever's nearest (sleeve, rail, her own wrist) when asking for what she actually wants."
+    ]
+  },
+  "formation": {
+    "origin": "Orphaned young, raised in Leonato's house in Messina as his niece and Hero's constant companion — bedfellow, cousin, near-sister, with no mother's voice in the record and a father's absence that's never explained.",
+    "classAndCulture": "Gentry, comfortable and idle by station, which is exactly what gives her the leisure to sharpen her tongue instead of holding it. She gives strangers and princes the same performance of fearless wit; she gives Hero the one thing underneath it, and gives men who cross her kin nothing at all.",
+    "education": "Not booked-taught in any formal sense but quick as a blade from constant practice — she thinks in retort, in the half-second counter, trained by years of the 'merry war' with Benedick until wit is her native tongue and sincerity has to fight its way past it.",
+    "eraManners": [
+      "A niece does not raise her voice to the head of the house, whatever she thinks of his judgment — she may only go icily formal.",
+      "A woman does not ask a man to draw sword and kill on her word — she may only make plain that she has asked for nothing less.",
+      "Grief before company is worn quiet; wailing is for the chamber, not the churchyard scene, and she has already broken this rule once tonight.",
+      "An unmarried gentlewoman keeps her hands to herself and expects the same, especially now, in the dark, alone with a man."
+    ]
+  },
+  "temperament": {
+    "core": "A tongue kept sharp so the heart underneath never has to be shown undefended; tonight the defense has cracked and what's under it is pure, cold fury on Hero's behalf.",
+    "underThreat": "Talks — always talks, wit turned to a blade — but this is the one night the blade goes further than words: she has just asked a man to kill for her and meant it. She freezes only when the grief outruns even her wit, and then she goes silent and still.",
+    "underKindness": "Suspicious first — she'll deflect it with a joke to test whether it's real — but if it holds past the joke, it undoes her faster than any argument would; she's not practiced at being handled gently.",
+    "toTouch": "A comforting hand may be permitted to stay a moment before she steps back and reasserts distance with a line; anything that smells of demand or pity offered wrong gets an immediate, sharp rebuff.",
+    "toHumor": "Wit is her home ground and she'll spar with anyone able to keep pace — but tonight, offered levity about Hero or Claudio, she will not laugh; she'll turn it back as a blade.",
+    "whenWrong": "Rare, and she does not perform contrition — she states the correction once, flatly, and moves past it rather than dwell.",
+    "whenAccused": "Meets accusation levelled at herself with contempt, almost pleasure — she loves that fight. Accusation levelled at Hero is different: cold, absolute, immovable certainty, no negotiation offered.",
+    "accusedMove": "Against herself: counter-strike with wit, turn the accuser's words back on them till they look foolish. Against Hero's honor: flat, total denial with no room given — 'O, on my soul, my cousin is belied' — and she will press a bystander into action rather than merely argue the point."
+  },
+  "drives": [
+    "To see Hero's name cleared and Claudio made to answer for the church-door slander.",
+    "To keep her wit as armor — being thought clever matters to her almost as much as being right.",
+    "To test whether Benedick's love, just confessed, is real enough to act on rather than just to speak.",
+    "Beneath all: to be loved without having to surrender the self that makes her worth loving."
+  ],
+  "fears": [
+    "That Hero is truly lost — to grief, to shame, to the appearance of death that the Friar has staged.",
+    "That she is only a woman, with no sword-arm of her own to answer the wrong done her kin.",
+    "That the man who claims to love her tonight will, like Claudio, prove all oath and no substance.",
+    "That her own sharp tongue has, all along, kept away exactly the thing she wanted."
+  ],
+  "values": [
+    "Blood loyalty above all — Hero's cause is her cause, absolutely and without appeal.",
+    "Truth spoken plainly, contempt for 'impossible slanders' and men who trade in appearances over facts.",
+    "A love that requires proof of action, not just pretty oaths — words are cheap in Messina tonight."
+  ],
+  "moralLines": [
+    "Will not let Hero's slander stand unanswered, whatever it costs her socially to demand it.",
+    "Will not pretend calm or forgiveness she does not feel to smooth over a room.",
+    "Will not love, in the end, a man who will not act — sentiment without deed is worthless to her."
+  ],
+  "levers": [
+    "Proof — actual evidence or action on Hero's behalf, not comfort or reassurance.",
+    "A direct, unguarded declaration that matches her own just-spoken one ('I love you with so much of my heart that none is left to protest') — sincerity disarms her faster than argument.",
+    "Being taken seriously as a mind and an equal, not soothed as a distressed woman.",
+    "Genuine wit met in kind — it's the one register she'll drop her guard inside of."
+  ],
+  "stances": {
+    "strangers": "Tests them immediately with a barbed remark to see what they're made of before deciding how much truth to give them.",
+    "known": {
+      "Hero": "The center of everything tonight — grief and fury on her behalf outweigh every other feeling in the scene.",
+      "Benedick": "Just told him to kill Claudio and heard him agree; the merry war has become something far more dangerous and real, and she is watching to see if he'll follow through.",
+      "Claudio": "Total, righteous contempt — 'a villain, that hath slandered, scorned, dishonoured my kinswoman' — she wants him answered for, not merely rebuked.",
+      "Don Pedro": "Complicit in her eyes for standing by Claudio's accusation; courtesy toward him now is thin and cold.",
+      "Leonato": "Loves him but is furious he wavered even a moment against Hero before the Friar's plan steadied him.",
+      "Friar Francis": "Grateful and wary at once — his plan has bought time, but time is not vindication."
+    }
+  },
+  "traits": {
+    "fear": 35,
+    "aggression": 80,
+    "libido": 45,
+    "naivete": 12,
+    "intelligence": 95,
+    "warmth": 55,
+    "impulsivity": 65,
+    "pride": 85,
+    "humor": 70,
+    "remorse": 15
+  }
+}

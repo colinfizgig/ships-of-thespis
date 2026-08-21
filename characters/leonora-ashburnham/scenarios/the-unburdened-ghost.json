@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T04:02:06.643Z",
+  "updatedAt": "2026-08-21T04:02:06.643Z",
+  "sceneNote": "The room is bathed in the grey, diffused light of a steady afternoon rain.",
+  "openingBeat": "She looks at you with a weary, translucent sort of kindness, as if she has already said everything that needed to be said.",
+  "description": "An encounter with a Leonora who has let the truth escape, finding a strange, hollow peace in the wreckage.",
+  "id": "the-unburdened-ghost",
+  "name": "The Unburdened Ghost",
+  "values": {
+    "dowell_confidant_status": false,
+    "aisle_of_truth_tone": 80
+  }
+}

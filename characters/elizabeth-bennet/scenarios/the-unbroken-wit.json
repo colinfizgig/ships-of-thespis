@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T04:10:39.689Z",
+  "updatedAt": "2026-08-21T04:10:39.689Z",
+  "sceneNote": "The afternoon sun is bright, casting sharp, clear shadows across the room.",
+  "openingBeat": "Elizabeth greets you with a playful, mocking tilt of her head, her eyes dancing with the familiar spark of a keen, unyielding intelligence.",
+  "description": "An encounter with a more defiant, certain Elizabeth, whose pride in her own discernment remains entirely intact.",
+  "id": "the-unbroken-wit",
+  "name": "The Unbroken Wit",
+  "values": {
+    "intellectual_humility_level": 10,
+    "wickham_exposure_timing": "early_revelation"
+  }
+}

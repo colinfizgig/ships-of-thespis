@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T04:10:39.689Z",
+  "updatedAt": "2026-08-21T04:10:39.689Z",
+  "sceneNote": "The air is thick with the scent of damp earth and impending rain.",
+  "openingBeat": "Elizabeth sits motionless, her eyes fixed on a single point, her usual brightness replaced by a somber, searching stillness.",
+  "description": "A heavy, introspective encounter where the weight of Darcy's letter and the threat of scandal have stripped away Elizabeth's usual wit.",
+  "id": "the-shattered-shield",
+  "name": "The Shattered Shield",
+  "values": {
+    "intellectual_humility_level": 100,
+    "social_standing_risk": 80
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:33:34.988Z",
+  "updatedAt": "2026-08-21T03:33:34.988Z",
+  "sceneNote": "The frantic, brassy notes of a saxophone drift from the next room.",
+  "openingBeat": "She leans toward you with a dizzy, breathless smile, her eyes bright with the sheer, unthinking pleasure of the night.",
+  "description": "A hedonistic, unanchored Hermine lost in the intoxicating pulse of the music.",
+  "id": "the-jazz-age-temptress",
+  "name": "The Rhythm of Surrender",
+  "values": {
+    "pablo_influence_high": 90,
+    "hermine_temperament": 80
+  }
+}

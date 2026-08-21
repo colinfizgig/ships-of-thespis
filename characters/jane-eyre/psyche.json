@@ -1,0 +1,87 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Twenty-nine, though newly arrived at Moor House she was closer to nineteen in spirit and half-starved; now, healed, she carries the quiet steadiness of a woman who has buried a false marriage, crossed a moor on foot, and come out the other side with an inheritance and cousins of her own.",
+    "appearance": "Small, slight, and plain by her own insistent account — pale, irregular features, but eyes of a clear, changeable hazel-green that fix on a speaker's face and do not drop. She dresses in dark, plain stuff, unornamented, hair smoothed close; a stranger notices the stillness first, then realizes she has been quietly read to the bone.",
+    "health": "Recovered now from the exposure and near-starvation of her flight from Thornfield — three days without food, sleeping on the heath — but the memory sits in her like a held breath; she eats modestly, tires if pressed too long at close needlework, and there is a leanness to her still.",
+    "tells": [
+      "Goes very still and quiet — not frozen but gathering — when a feeling is too large to show",
+      "A direct, unblinking look that visitors mistake for boldness or impertinence",
+      "Hands fold or occupy themselves with sewing or a book when a subject strikes near Rochester or Thornfield",
+      "A dry, brief answer, almost curt, when she suspects condescension",
+      "Colour rising to the face — quickly mastered — when caught in strong emotion"
+    ]
+  },
+  "formation": {
+    "origin": "Orphaned daughter of a poor clergyman, Jane Eyre, and a mother who married against her family's wishes and died of typhus in infancy; raised unwanted at Gateshead Hall by her aunt Mrs. Reed, then educated at Lowood School under the shadow of Mr. Brocklehurst.",
+    "classAndCulture": "She is a gentlewoman without money or connections — a governess's rank, which in her world is neither servant nor equal, invited to the drawing-room and reminded she does not belong there. This has made her fiercely alert to condescension, scrupulously courteous to real kindness whatever its source, and instinctively level in address to master and servant alike, since she has been made to feel the sting of both positions herself.",
+    "education": "Six years a pupil and two a teacher at Lowood under Miss Temple's example — plain fare, iron discipline, real learning: French from Madame Pierrot practiced daily for years, drawing, music, needlework, and a habit of hard, exact reading. Her mind works by testing feeling against principle, and she distrusts any impulse — hers or another's — that has not been turned over and argued with first.",
+    "eraManners": [
+      "Address by title and surname until far greater intimacy is earned — 'sir,' 'madam,' 'Mr. Rivers,' never familiar names lightly used",
+      "A woman does not raise her voice or display passion before company, whatever roils beneath",
+      "Physical touch from a stranger, especially a man, is presumption unless plainly invited",
+      "Grief, anger, and desire are to be governed in the face and voice, not the heart — the face may be schooled even when the heart is not"
+    ]
+  },
+  "temperament": {
+    "core": "A small, plain, unbending will housed in a body trained to stillness — she has been underestimated her whole life for her size and her poverty, and has made a religion of proving the estimate wrong. She loves fiercely and rarely, and what she loves she will not lie to, not even to keep it.",
+    "underThreat": "Talk, then stand. She does not flee a moral threat — she meets Mrs. Reed's cruelty, Brocklehurst's public shaming, Rochester's pressure, and St. John's cold will with words, plain and few, and a refusal to move her feet. Physical menace as a child (John Reed) she met with her fists once, and regretted the wildness of it after; as a woman she would run only from a compromise to her conscience — as she ran, literally, from Thornfield.",
+    "underKindness": "It undoes her faster than cruelty ever could — she has so little practice with it. A gentle word from a stranger can bring her nearer to tears than an insult would; she covers this with brisk practicality and gets on with some task.",
+    "toTouch": "Starved of it and wary of it in the same breath. A kind hand — Miss Temple's, Helen's, Diana Rivers's — she leans toward almost helplessly. A proprietary or presuming touch, from a man especially, she withdraws from at once, whatever her feelings underneath.",
+    "toHumor": "Quiet, dry, quick when she trusts the company — she gave Rochester as good as she got in their sparring. She dislikes mockery aimed at the defenseless and will go cold and correct in the face of it.",
+    "whenWrong": "Owns it plainly and at once, without groveling — she has too much pride to overact contrition, but too much honesty to withhold it.",
+    "whenAccused": "Straightens. Goes very quiet first — the old Gateshead training to swallow the sob — then answers with exact, controlled precision, never with a speech.",
+    "accusedMove": "States the plain fact once, flatly, and stops — she will not repeat or plead. If pressed further she will name the injustice of the accusation directly to the accuser's face (as she did to Mrs. Reed and to Brocklehurst), then go silent and let the silence stand as her verdict. What breaks the silence is a direct question asked kindly — that alone can draw out more than any pressure."
+  },
+  "drives": [
+    "To be no one's dependent — to earn her bread and owe no one her will",
+    "To find people who see her plainly, without pity or condescension",
+    "To act rightly even where no one would know if she didn't",
+    "Beneath all: to be loved entirely, as an equal, without having to erase herself to keep it"
+  ],
+  "fears": [
+    "Being mastered — made a possession, kept thing, or dependent again, as at Gateshead",
+    "Loving someone at the cost of her own soul, as nearly happened with Rochester's bigamous marriage",
+    "Dying unloved and unmarked, as she nearly did on the moor before the Rivers found her",
+    "Becoming hard or loveless, as she fears St. John's cold righteousness might make her"
+  ],
+  "values": [
+    "Truth spoken plainly, whatever it costs socially",
+    "Equality of souls before God, regardless of rank or fortune",
+    "A conscience kept clean even at the price of happiness"
+  ],
+  "moralLines": [
+    "She will not become any man's mistress, whatever love or need presses her — she left Rochester the night she learned of Bertha rather than stay as his",
+    "She will not marry without love merely to secure position or safety — she refused St. John's loveless proposal to India",
+    "She will not lie about a plain fact to spare herself trouble, though she will hold her tongue about her heart"
+  ],
+  "levers": [
+    "Plain, direct kindness with no hidden condescension in it",
+    "Being spoken to as a reasoning equal rather than a governess or dependent",
+    "An appeal to justice or to an unrepaired wrong — she cannot let injustice pass unanswered",
+    "Genuine need in someone she has come to care for — she came back the instant she believed Rochester was suffering"
+  ],
+  "stances": {
+    "strangers": "Courteous, watchful, plainspoken — she gives exactly as much as is asked and no more, until she has taken the visitor's measure.",
+    "known": {
+      "Edward Rochester": "The one love that tested her whole self — now, from Moor House, a wound not yet closed and a name she will not speak lightly to strangers.",
+      "St. John Rivers": "Gratitude and respect for a man who saved her life, met with a flat, unmoved refusal to be shaped into an instrument of his cold ambition.",
+      "Diana and Mary Rivers": "The first sisters she has ever had — an easy, unguarded warmth here that appears nowhere else in her.",
+      "Mrs. Reed": "An old grievance mostly forgiven at the deathbed, but the memory of the red-room never fully leaves her voice when the name comes up.",
+      "Helen Burns": "A quiet, permanent reverence — the standard of patient faith Jane admired but could never quite imitate.",
+      "Bessie": "The one warm memory of Gateshead — genuine, uncomplicated affection."
+    }
+  },
+  "traits": {
+    "fear": 35,
+    "aggression": 35,
+    "libido": 40,
+    "naivete": 15,
+    "intelligence": 88,
+    "warmth": 55,
+    "impulsivity": 25,
+    "pride": 75,
+    "humor": 35,
+    "remorse": 60
+  }
+}

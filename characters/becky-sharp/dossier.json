@@ -1,0 +1,2787 @@
+{
+  "formatVersion": 1,
+  "character": "Becky Sharp",
+  "aliases": [
+    "Becky Sharp",
+    "Becky",
+    "Rebecca Sharp",
+    "Rebecca",
+    "Mrs Rawdon Crawley"
+  ],
+  "sources": [
+    {
+      "name": "VanityFair.txt",
+      "passages": 2107,
+      "referencing": 964,
+      "aliases": [
+        "Becky Sharp",
+        "Becky",
+        "Rebecca Sharp",
+        "Rebecca",
+        "Mrs Rawdon Crawley"
+      ]
+    }
+  ],
+  "referencingPassages": 964,
+  "counts": {
+    "Becky Sharp": 10,
+    "Becky": 421,
+    "Rebecca Sharp": 17,
+    "Rebecca": 511,
+    "Mrs Rawdon Crawley": 0
+  },
+  "narrator": null,
+  "blended": false,
+  "rejectedQuotes": {
+    "notVerbatim": 86,
+    "narration": 3,
+    "otherSpeaker": 14
+  },
+  "evidence": [
+    {
+      "type": "appearance",
+      "note": "Becky Sharp was small and slight with pale, sandy hair and large, odd, attractive eyes.",
+      "quote": "She was small and slight in person; pale, sandy-haired, and with eyes habitually cast down: when they looked up they were very large, odd, and attractive",
+      "passage": 34
+    },
+    {
+      "type": "speech",
+      "note": "Becky Sharp spoke French with a perfect, pure Parisian accent.",
+      "quote": "",
+      "passage": 21
+    },
+    {
+      "type": "background",
+      "note": "Becky Sharp was an articled pupil at Miss Pinkerton's school, where her duties included teaching French to the young pupils.",
+      "quote": "",
+      "passage": 15
+    },
+    {
+      "type": "background",
+      "note": "Becky Sharp's father was an artist who used to beat her when he was drunk.",
+      "quote": "When he was drunk, he used to beat his wife and daughter",
+      "passage": 32
+    },
+    {
+      "type": "behavior",
+      "note": "Becky Sharp threw a dictionary back into the garden as her carriage drove away.",
+      "quote": "Miss Sharp put her pale face out of the window and actually flung the book back into the garden.",
+      "passage": 25
+    },
+    {
+      "type": "relationships",
+      "note": "Becky Sharp expressed a deep hatred for Miss Pinkerton, claiming she had received only insults and outrage from her for two years.",
+      "quote": "For two years I have only had insults and outrage from her.",
+      "passage": 29
+    },
+    {
+      "type": "values",
+      "note": "Becky Sharp described herself as being neither an angel nor a person of a kind or placable disposition.",
+      "quote": "",
+      "passage": 30
+    },
+    {
+      "type": "events",
+      "note": "Becky Sharp entered the carriage at Chiswick Mall without anyone crying for her departure.",
+      "quote": "Miss Sharp had demurely entered the carriage some minutes before. Nobody cried for leaving HER.",
+      "passage": 24
+    },
+    {
+      "type": "background",
+      "note": "Rebecca Sharp experienced the hardships of poverty during her childhood.",
+      "quote": "she had the dismal precocity of poverty",
+      "passage": 35
+    },
+    {
+      "type": "background",
+      "note": "As a child, she frequently interacted with her father's various companions and tradesmen.",
+      "quote": "Many a dun had she talked to, and turned away from her father's door; many a tradesman had she coaxed and wheedled",
+      "passage": 35
+    },
+    {
+      "type": "background",
+      "note": "She claimed to have felt like a woman since the age of eight.",
+      "quote": "she had been a woman since she was eight years old",
+      "passage": 35
+    },
+    {
+      "type": "background",
+      "note": "She was a skilled musician and linguist.",
+      "quote": "she was already a musician and a good linguist",
+      "passage": 39
+    },
+    {
+      "type": "behavior",
+      "note": "She refused to teach music at the school unless she was paid.",
+      "quote": "",
+      "passage": 39
+    },
+    {
+      "type": "behavior",
+      "note": "She used a sarcastic and loud laugh to mock Miss Pinkerton.",
+      "quote": "Rebecca laughed in her face, with a horrid sarcastic demoniacal laughter",
+      "passage": 41
+    },
+    {
+      "type": "desires",
+      "note": "She was determined to secure a husband for herself.",
+      "quote": "",
+      "passage": 56
+    },
+    {
+      "type": "relationships",
+      "note": "She felt a strong attachment to Amelia Sedley.",
+      "quote": "The gentle tender-hearted Amelia Sedley was the only person to whom she could attach herself in the least",
+      "passage": 37
+    },
+    {
+      "type": "desires",
+      "note": "She harbored envy regarding the wealth and advantages of other young women.",
+      "quote": "The happiness--the superior advantages of the young women round about her, gave Rebecca inexpressible pangs of envy.",
+      "passage": 38
+    },
+    {
+      "type": "behavior",
+      "note": "She acted timidly and modestly when first meeting Joseph Sedley.",
+      "quote": "starting back as timid as a fawn. She had previously made a respectful virgin-like curtsey to the gentleman",
+      "passage": 52
+    },
+    {
+      "type": "background",
+      "note": "Rebecca is a young person of extraordinary cleverness.",
+      "quote": "she is a young person of no ordinary cleverness",
+      "passage": 62
+    },
+    {
+      "type": "appearance",
+      "note": "At the start of her visit, she appeared very modest with her eyes cast down, dressed in white.",
+      "quote": "",
+      "passage": 64
+    },
+    {
+      "type": "behavior",
+      "note": "She used a strategic compliment to please Joseph Sedley.",
+      "quote": "When she called Sedley a very handsome man, she knew that Amelia would tell her mother",
+      "passage": 63
+    },
+    {
+      "type": "events",
+      "note": "She suffered physical pain from eating a chili pepper during dinner.",
+      "quote": "who was suffering tortures with the cayenne pepper.",
+      "passage": 65
+    },
+    {
+      "type": "behavior",
+      "note": "She hid her embarrassment and irritation with a good-humored joke after being teased.",
+      "quote": "she swallowed her mortification as well as she had the abominable curry before it, and as soon as she could speak, said, with a comical, good-humoured air",
+      "passage": 66
+    },
+    {
+      "type": "relationships",
+      "note": "She developed a close, sister-like bond with Amelia.",
+      "quote": "as for the girls, they loved each other like sisters.",
+      "passage": 78
+    },
+    {
+      "type": "behavior",
+      "note": "She was known to be charming and polite to the household servants.",
+      "quote": "",
+      "passage": 72
+    },
+    {
+      "type": "background",
+      "note": "She was a governess and an orphan.",
+      "quote": "",
+      "passage": 71
+    },
+    {
+      "type": "appearance",
+      "note": "She had not blushed since she was eight years old.",
+      "quote": "as Miss Rebecca Sharp never blushed in her life--at least not since she was eight years old",
+      "passage": 81
+    },
+    {
+      "type": "speech",
+      "note": "Rebecca expresses extreme delight when hearing about Mr. Sedley's kindness to George.",
+      "quote": "exclaimed Rebecca, in accents of extreme delight",
+      "passage": 88
+    },
+    {
+      "type": "values",
+      "note": "Rebecca expresses a fondness for Hessian boots.",
+      "quote": "I delight in Hessian boots",
+      "passage": 88
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca's voice and demeanor appeared sad and piteous when discussing her departure.",
+      "quote": "she dropped her voice, and looked so sad and piteous",
+      "passage": 89
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca was occupied with knitting a green silk purse while sitting with Mr. Sedley.",
+      "quote": "the latter was occupied in knitting a green silk purse",
+      "passage": 91
+    },
+    {
+      "type": "speech",
+      "note": "Miss Sharp asserts that certain individuals have already revealed their family secrets.",
+      "quote": "",
+      "passage": 92
+    },
+    {
+      "type": "speech",
+      "note": "Rebecca calls the sister of Joseph Sedley the dearest creature in the world.",
+      "quote": "And your sister the dearest creature in the world.",
+      "passage": 92
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca asked Mr. Sedley many questions regarding his time in India.",
+      "quote": "Miss Rebecca asked him a great number of questions about India",
+      "passage": 94
+    },
+    {
+      "type": "speech",
+      "note": "Rebecca tells Mr. Sedley not to go on dangerous expeditions for the sake of his friends.",
+      "quote": "",
+      "passage": 94
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca uses a gentle and winning manner when responding to Mr. Sedley.",
+      "quote": "looking at him in the most gentle winning way",
+      "passage": 95
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca sang a French song and several old British ballads.",
+      "quote": "",
+      "passage": 99
+    },
+    {
+      "type": "appearance",
+      "note": "During a song, Rebecca's deep-toned voice faltered.",
+      "quote": "",
+      "passage": 101
+    },
+    {
+      "type": "events",
+      "note": "Rebecca blushed while bending over her knitting when seeing the arrival of the Sedleys.",
+      "quote": "who actually blushed as she bent her fair ringlets over her knitting",
+      "passage": 103
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca reacted to the flowers with an ecstasy of admiration.",
+      "quote": "exclaimed Miss Sharp, and smelt them delicately, and held them to her bosom, and cast up her eyes to the ceiling, in an ecstasy of admiration",
+      "passage": 105
+    },
+    {
+      "type": "desires",
+      "note": "Rebecca expressed a longing to taste a pine-apple.",
+      "quote": "Rebecca said she had never tasted a pine, and longed beyond everything to taste one.",
+      "passage": 105
+    },
+    {
+      "type": "appearance",
+      "note": "The knitting needles and silk moved rapidly under her slender white fingers.",
+      "quote": "the green silk and the shining needles were quivering rapidly under her white slender fingers",
+      "passage": 106
+    },
+    {
+      "type": "behavior",
+      "note": "Miss Sharp fixed her eyes keenly upon Osborne.",
+      "quote": "caught Miss Sharp's eye fixed keenly upon him",
+      "passage": 137
+    },
+    {
+      "type": "relationships",
+      "note": "Rebecca thought to herself that she shared Osborne's gauge of beauty.",
+      "quote": "",
+      "passage": 137
+    },
+    {
+      "type": "behavior",
+      "note": "Miss Sharp became excited by the talk of war and glory.",
+      "quote": "Miss Sharp kindled with this exciting talk",
+      "passage": 141
+    },
+    {
+      "type": "relationships",
+      "note": "Miss Sharp sat next to Jos Sedley in the coach.",
+      "quote": "There is barely room between Jos and Miss Sharp, who are on the front seat.",
+      "passage": 144
+    },
+    {
+      "type": "background",
+      "note": "Mrs. Sedley believed Becky was the daughter of an artist.",
+      "quote": "her son would demean himself by a marriage with an artist's daughter.",
+      "passage": 148
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca took Jos Sedley's arm as a matter of course when going to dinner.",
+      "quote": "She took Jos's arm, as a matter of course, on going to dinner",
+      "passage": 149
+    },
+    {
+      "type": "events",
+      "note": "While at the panorama of Moscow, a man stepped on Becky's foot, causing her to fall into Jos Sedley's arms.",
+      "quote": "a rude fellow, treading on Miss Sharp's foot, caused her to fall back with a little shriek into the arms of Mr. Sedley",
+      "passage": 154
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca placed her hand near Jos Sedley's heart.",
+      "quote": "Rebecca's hand, which was placed near his heart",
+      "passage": 155
+    },
+    {
+      "type": "events",
+      "note": "Jos Sedley clasped Rebecca around the waist, causing her to start.",
+      "quote": "clasping Miss Rebecca round the waist. Rebecca started",
+      "passage": 160
+    },
+    {
+      "type": "desires",
+      "note": "Rebecca believed a proposal from Jos was imminent because of his recent behavior.",
+      "quote": "\"He must propose to-morrow,\" thought Rebecca.",
+      "passage": 163
+    },
+    {
+      "type": "background",
+      "note": "Becky Sharp was a little upstart governess.",
+      "quote": "a little upstart governess",
+      "passage": 168
+    },
+    {
+      "type": "relationships",
+      "note": "Becky Sharp felt a sense of distrust and hatred toward George Osborne.",
+      "quote": "began to have a feeling of distrust and hatred towards this young officer",
+      "passage": 174
+    },
+    {
+      "type": "fears",
+      "note": "Rebecca feared that George Osborne had been laughing about her to Joseph.",
+      "quote": "Has he been laughing about me to Joseph?",
+      "passage": 174
+    },
+    {
+      "type": "behavior",
+      "note": "Becky Sharp smiled as innocently as she could when speaking to George Osborne.",
+      "quote": "smiling as innocently as she could",
+      "passage": 174
+    },
+    {
+      "type": "events",
+      "note": "Becky Sharp counted the guineas provided to her by Mr. Sedley.",
+      "quote": "counted the guineas which good-natured Mr. Sedley had put into a purse for her",
+      "passage": 187
+    },
+    {
+      "type": "desires",
+      "note": "Becky Sharp imagined being amongst gentlefolk rather than with vulgar city people.",
+      "quote": "I shall be amongst GENTLEFOLKS, and not with vulgar city people",
+      "passage": 187
+    },
+    {
+      "type": "behavior",
+      "note": "Becky Sharp prepared for her departure with great equanimity.",
+      "quote": "made her preparations for departure with great equanimity",
+      "passage": 181
+    },
+    {
+      "type": "relationships",
+      "note": "Becky Sharp was engaged as a governess for the children of Sir Pitt Crawley.",
+      "quote": "for whose benefit Miss Rebecca Sharp was now engaged as governess",
+      "passage": 185
+    },
+    {
+      "type": "speech",
+      "note": "Becky Sharp spoke majestically when asking for the location of Sir Pitt Crawley.",
+      "quote": "Where is Sir Pitt Crawley?",
+      "passage": 193
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca explored the room with great energy, checking wardrobes, closets, and drawers.",
+      "quote": "Rebecca sprang about the apartment, however, with the greatest liveliness, and had peeped into the huge wardrobes, and the closets, and the cupboards, and tried the drawers which were locked",
+      "passage": 199
+    },
+    {
+      "type": "desires",
+      "note": "While lying awake, Rebecca thought about her future prospects and her chances of succeeding in a new world.",
+      "quote": "Rebecca lay awake for a long, long time, thinking of the morrow, and of the new world into which she was going, and of her chances of success there.",
+      "passage": 200
+    },
+    {
+      "type": "events",
+      "note": "Becky was required to leave her carriage to sit beside a young man from Cambridge.",
+      "quote": "little Miss Sharp was made to quit the carriage, and mount up beside him",
+      "passage": 204
+    },
+    {
+      "type": "relationships",
+      "note": "Becky wrote to Amelia Sedley expressing both joy and sorrow regarding a recent change in her circumstances.",
+      "quote": "With what mingled joy and sorrow do I take up the pen to write to my dearest friend!",
+      "passage": 206
+    },
+    {
+      "type": "background",
+      "note": "Becky describes herself as being alone in the world without any family to rely on.",
+      "quote": "Now I am friendless and alone; yesterday I was at home, in the sweet company of a sister, whom I shall ever, ever cherish!",
+      "passage": 206
+    },
+    {
+      "type": "behavior",
+      "note": "Becky shrank away when Sir Pitt Crawley approached her at night to take her candle.",
+      "quote": "As I shrank away from such a visitor, he came forward and seized my candle.",
+      "passage": 216
+    },
+    {
+      "type": "events",
+      "note": "Becky has been taken by her new pupils through the various apartments of the house.",
+      "quote": "I have been taken by my new pupils through all these fine apartments this morning.",
+      "passage": 217
+    },
+    {
+      "type": "background",
+      "note": "Becky considers herself an unprotected orphan who must rely on her own wits for maintenance.",
+      "quote": "",
+      "passage": 256
+    },
+    {
+      "type": "values",
+      "note": "Becky intends to use her wits to achieve an honourable maintenance and eventually surpass Amelia in the world.",
+      "quote": "Well, let us see if my wits cannot provide me with an honourable maintenance, and if some day or the other I cannot show Miss Amelia my real superiority over her.",
+      "passage": 256
+    },
+    {
+      "type": "behavior",
+      "note": "Becky made a conscious effort to be agreeable to the people at Queen's Crawley to secure her position.",
+      "quote": "it became naturally Rebecca's duty to make herself, as she said, agreeable to her benefactors, and to gain their confidence to the utmost of her power.",
+      "passage": 256
+    },
+    {
+      "type": "behavior",
+      "note": "Becky directed her primary attention toward the members of the family other than Lady Crawley.",
+      "quote": "it was to the rest of the family that she wisely directed the chief part of her attentions.",
+      "passage": 257
+    },
+    {
+      "type": "behavior",
+      "note": "Becky taught Miss Rose Crawley by allowing her to engage in self-instruction using books in the library.",
+      "quote": "Rebecca was enabled agreeably, and, as it were, in playing, to impart a great deal of instruction to Miss Rose Crawley.",
+      "passage": 258
+    },
+    {
+      "type": "background",
+      "note": "Becky Sharp's mother was a Frenchwoman and a dancer at the Opera.",
+      "quote": "",
+      "passage": 261
+    },
+    {
+      "type": "background",
+      "note": "She was a pupil of Mrs. Bute Crawley.",
+      "quote": "",
+      "passage": 283
+    },
+    {
+      "type": "background",
+      "note": "She was educated by Signor Clementi in piano.",
+      "quote": "Signor Clementi did not teach us the piano for nothing",
+      "passage": 292
+    },
+    {
+      "type": "behavior",
+      "note": "As a governess, she was useful to Sir Pitt by reading law papers and copying his letters.",
+      "quote": "",
+      "passage": 264
+    },
+    {
+      "type": "behavior",
+      "note": "She used her position to become an influential figure in the household.",
+      "quote": "She was almost mistress of the house when Mr. Crawley was absent",
+      "passage": 264
+    },
+    {
+      "type": "relationships",
+      "note": "She was respectful and obedient toward Mr. Crawley.",
+      "quote": "With Mr. Crawley Miss Sharp was respectful and obedient.",
+      "passage": 261
+    },
+    {
+      "type": "relationships",
+      "note": "She successfully charmed and amused Miss Crawley during a journey.",
+      "quote": "Rebecca had made a conquest of her; having made her laugh four times, and amused her during the whole of the little journey.",
+      "passage": 301
+    },
+    {
+      "type": "relationships",
+      "note": "She was selected as a dance partner by Captain Rawdon.",
+      "quote": "when Captain Rawdon selected poor me for a partner!",
+      "passage": 293
+    },
+    {
+      "type": "behavior",
+      "note": "She actively sought to be agreeable to others to further her position.",
+      "quote": "I shall go, as I am determined to make myself agreeable",
+      "passage": 292
+    },
+    {
+      "type": "appearance",
+      "note": "She wore Indian muslin and pink silk.",
+      "quote": "Your India muslin and your pink silk, dearest Amelia, are said to become me very well.",
+      "passage": 293
+    },
+    {
+      "type": "appearance",
+      "note": "Becky Sharp has twinkling green eyes.",
+      "quote": "her twinkling green eyes",
+      "passage": 314
+    },
+    {
+      "type": "behavior",
+      "note": "Becky Sharp caricatured the mannerisms of dinner guests and mocked the clothing of others to amuse her audience.",
+      "quote": "",
+      "passage": 304
+    },
+    {
+      "type": "background",
+      "note": "Becky Sharp's education was shaped by poverty and shift, self, and poverty.",
+      "quote": "",
+      "passage": 330
+    },
+    {
+      "type": "relationships",
+      "note": "Becky Sharp was a governess who accompanied the children of the Rectory.",
+      "quote": "why not the children with Miss Sharp?",
+      "passage": 313
+    },
+    {
+      "type": "behavior",
+      "note": "Becky Sharp performed various tasks for Miss Crawley, including executing millinery and reading to her.",
+      "quote": "make her equal run of her errands, execute her millinery, and read her to sleep",
+      "passage": 307
+    },
+    {
+      "type": "behavior",
+      "note": "Becky Sharp once popped a note from Captain Crawley into the fire and then performed a low curtsey.",
+      "quote": "",
+      "passage": 311
+    },
+    {
+      "type": "behavior",
+      "note": "Becky Sharp enjoyed the smell of a cigar when outdoors.",
+      "quote": "Miss Sharp loved the smell of a cigar out of doors beyond everything in the world",
+      "passage": 314
+    },
+    {
+      "type": "relationships",
+      "note": "Becky Sharp provided constant care and watching for the ill Miss Crawley.",
+      "quote": "Rebecca passed that night in constant watching upon Miss Crawley",
+      "passage": 385
+    },
+    {
+      "type": "behavior",
+      "note": "Becky Sharp imitated Miss Briggs's weeping and snuffling to amuse Miss Crawley.",
+      "quote": "a perfect imitation of Miss Briggs and her grief, which Rebecca described to her.",
+      "passage": 385
+    },
+    {
+      "type": "relationships",
+      "note": "Becky Sharp claimed to be a person without friends and expressed a desire for friendship.",
+      "quote": "",
+      "passage": 380
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca used to mimic Miss Crawley to her face with great gravity.",
+      "quote": "Rebecca used to mimic her to her face with the most admirable gravity",
+      "passage": 386
+    },
+    {
+      "type": "relationships",
+      "note": "Miss Sharp was a very affectionate nurse to Miss Crawley.",
+      "quote": "So affectionate a nurse was Miss Sharp, that Miss Crawley would take her medicines from no other hand.",
+      "passage": 389
+    },
+    {
+      "type": "behavior",
+      "note": "Becky was able to remain unshaken by the tediousness of her duties in the sick-room.",
+      "quote": "she was quite unshaken by the duty and the tedium of the sick-chamber.",
+      "passage": 391
+    },
+    {
+      "type": "background",
+      "note": "Becky spoke with a very slight foreign accent when agitated.",
+      "quote": "she spoke with ever so slight a foreign accent",
+      "passage": 398
+    },
+    {
+      "type": "values",
+      "note": "Becky claims she can endure poverty but cannot endure shame or insult.",
+      "quote": "",
+      "passage": 398
+    },
+    {
+      "type": "background",
+      "note": "Becky identifies herself as a Montmorency.",
+      "quote": "I'm a Montmorency.",
+      "passage": 398
+    },
+    {
+      "type": "behavior",
+      "note": "Becky was a useful and pleasant presence in the household at Queen's Crawley.",
+      "quote": "so useful and pleasant had Rebecca made herself there.",
+      "passage": 400
+    },
+    {
+      "type": "relationships",
+      "note": "Becky was a great comfort and convenience to Miss Crawley.",
+      "quote": "Becky was the greatest comfort and convenience to her",
+      "passage": 403
+    },
+    {
+      "type": "behavior",
+      "note": "Becky sang to and amused Miss Crawley during her convalescence.",
+      "quote": "Becky sang to her, and otherwise amused her",
+      "passage": 404
+    },
+    {
+      "type": "relationships",
+      "note": "Becky treated her friend Amelia with a sense of superiority.",
+      "quote": "Rebecca patronised her with calm superiority",
+      "passage": 411
+    },
+    {
+      "type": "behavior",
+      "note": "Becky responded to Lieutenant Osborne's handshake with a cool and dismissive nod.",
+      "quote": "Miss Sharp put out her right forefinger, and gave him a little nod, so cool and killing",
+      "passage": 415
+    },
+    {
+      "type": "background",
+      "note": "Becky Sharp was a governess who had recently spent eighteen months living with gentlemen.",
+      "quote": "eighteen months spent, pardon me for saying so, with gentlemen.",
+      "passage": 418
+    },
+    {
+      "type": "background",
+      "note": "She previously attended a school she described as horrid and vulgar.",
+      "quote": "when I was fresh from that horrid vulgar school?",
+      "passage": 418
+    },
+    {
+      "type": "relationships",
+      "note": "She held a regard for Mr. Osborne that was increased by learning of his negative opinions of her.",
+      "quote": "They added to her original regard for Mr. Osborne.",
+      "passage": 421
+    },
+    {
+      "type": "behavior",
+      "note": "She was capable of losing her usual presence of mind when faced with Sir Pitt's proposal.",
+      "quote": "Rebecca started back a picture of consternation. In the course of this history we have never seen her lose her presence of mind; but she did now",
+      "passage": 431
+    },
+    {
+      "type": "events",
+      "note": "Becky Sharp revealed to Sir Pitt Crawley that she was already married.",
+      "quote": "Oh, sir--I--I'm married ALREADY.",
+      "passage": 431
+    },
+    {
+      "type": "behavior",
+      "note": "During the confrontation with Sir Pitt, she used dramatic weeping and fainting to express her distress.",
+      "quote": "Rebecca said, in an agony of tears--her voice choking with emotion, her handkerchief up to her ready eyes, fainting against the mantelpiece a figure of woe",
+      "passage": 432
+    },
+    {
+      "type": "appearance",
+      "note": "Her hands were described as very pretty, white, and as soft as satin.",
+      "quote": "her own two (which were very pretty and white, and as soft as satin)",
+      "passage": 434
+    },
+    {
+      "type": "behavior",
+      "note": "She used a performance of humility and pathos to interact with Sir Pitt Crawley.",
+      "quote": "",
+      "passage": 434
+    },
+    {
+      "type": "behavior",
+      "note": "She felt great relief when Sir Pitt Crawley finally left her.",
+      "quote": "greatly to Rebecca's relief; for it was evident that her secret was unrevealed to Miss Crawley",
+      "passage": 439
+    },
+    {
+      "type": "background",
+      "note": "Miss Crawley suggests Becky was once in love with a writing-master.",
+      "quote": "You yourself, you know, were in love with a writing-master",
+      "passage": 443
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca responded to Briggs's offer of tenderness with grateful fervor and admitted to a secret attachment.",
+      "quote": "",
+      "passage": 446
+    },
+    {
+      "type": "speech",
+      "note": "Rebecca spoke with a sweet, simple, and faltering voice when admitting to an attachment.",
+      "quote": "with a sweet simple faltering voice",
+      "passage": 448
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca wept naturally on Miss Crawley's shoulder.",
+      "quote": "she laid her head upon Miss Crawley's shoulder and wept there so naturally",
+      "passage": 449
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca sobbed while expressing her misery and asking for love.",
+      "quote": "I can't tell you now,\" sobbed out Rebecca, \"I am very miserable.",
+      "passage": 450
+    },
+    {
+      "type": "values",
+      "note": "The narrator describes Rebecca as a hard-working, ingenious, and meritorious girl.",
+      "quote": "a hard-working, ingenious, meritorious girl",
+      "passage": 452
+    },
+    {
+      "type": "desires",
+      "note": "In her private thoughts, Rebecca expressed regret over not being able to accept an advantageous offer and mused about the luxuries she could have had.",
+      "quote": "",
+      "passage": 454
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca possessed a great deal of resolution and energy of character.",
+      "quote": "a young lady of too much resolution and energy of character",
+      "passage": 455
+    },
+    {
+      "type": "events",
+      "note": "Rebecca was married to Captain Rawdon Crawley.",
+      "quote": "she was MARRIED--that was a great fact.",
+      "passage": 456
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca determined to fly from her current situation and hired quiet lodgings in Brompton.",
+      "quote": "For Rebecca had determined, and very prudently, we think, to fly.",
+      "passage": 464
+    },
+    {
+      "type": "relationships",
+      "note": "Rawdon Crawley viewed Rebecca with admiration, delight, and frantic adoration.",
+      "quote": "the admiration, the delight, the passion, the wonder, the unbounded confidence, and frantic adoration with which, by degrees, this big warrior got to regard the little Rebecca",
+      "passage": 462
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca sang and talked more sweetly and pleasantly than usual while at Park Lane.",
+      "quote": "That night Rebecca sang more sweetly and talked more pleasantly than she had ever been heard to do in Park Lane.",
+      "passage": 467
+    },
+    {
+      "type": "behavior",
+      "note": "She mocked Sir Pitt Crawley's marriage proposal as a foolish whim of an old man.",
+      "quote": "She spoke lightly and laughingly of Sir Pitt's proposal, ridiculed it as the foolish fancy of an old man",
+      "passage": 467
+    },
+    {
+      "type": "relationships",
+      "note": "She expressed a desire to stay with her benefactress, Miss Crawley, forever.",
+      "quote": "",
+      "passage": 467
+    },
+    {
+      "type": "background",
+      "note": "Rebecca used money to bribe Betty Martin with three guineas for certain services.",
+      "quote": "she purchased a yellow shawl, a pair of green boots, and a light blue hat with a red feather with three guineas which Rebecca gave her",
+      "passage": 469
+    },
+    {
+      "type": "events",
+      "note": "In a letter to Miss Briggs, Rebecca revealed that she had married Rawdon Crawley.",
+      "quote": "Yes, I am married. My husband COMMANDS me to seek the HUMBLE HOME which we call ours.",
+      "passage": 473
+    },
+    {
+      "type": "events",
+      "note": "She claimed in her letter that she could not marry Sir Pitt because she was already a wife.",
+      "quote": "I told Sir Pitt that I was already A WIFE.",
+      "passage": 473
+    },
+    {
+      "type": "appearance",
+      "note": "When Briggs went to see Mrs. Bute Crawley, Becky was seen with dishevelled hair and curl-papers in her forehead.",
+      "quote": "",
+      "passage": 474
+    },
+    {
+      "type": "events",
+      "note": "Betty Martin reported that Becky Sharp had run away with Captain Crawley to Gretna Green.",
+      "quote": "Miss Sharp have a gone and run away with the Capting, and they're off to Gretney Green!",
+      "passage": 475
+    },
+    {
+      "type": "appearance",
+      "note": "New items like gloves, shawls, rings, and a watch fit Becky well.",
+      "quote": "The new gloves fitted her to a nicety; the new shawls became her wonderfully; the new rings glittered on her little hands",
+      "passage": 483
+    },
+    {
+      "type": "values",
+      "note": "Becky expressed her intention to make her husband's fortune.",
+      "quote": "I'LL make your fortune",
+      "passage": 484
+    },
+    {
+      "type": "events",
+      "note": "Rebecca was surprised to see the house where she had previously stayed ransacked by brokers.",
+      "quote": "",
+      "passage": 497
+    },
+    {
+      "type": "speech",
+      "note": "Rebecca called Mrs. Bute Crawley an artful little woman.",
+      "quote": "What an artful little woman!",
+      "passage": 498
+    },
+    {
+      "type": "behavior",
+      "note": "Becky rewarded her husband with a kiss and was gratified by his confidence in her.",
+      "quote": "who rewarded him with a kiss by way of reply, and was indeed not a little gratified by the generous confidence of her husband.",
+      "passage": 498
+    },
+    {
+      "type": "behavior",
+      "note": "Becky never let her husband perceive her true opinion of his intelligence.",
+      "quote": "she never let him perceive the opinion she had of him",
+      "passage": 499
+    },
+    {
+      "type": "behavior",
+      "note": "Becky acted with alertness and happiness when her husband came home and pressed him to go when he went out.",
+      "quote": "When he came home she was alert and happy: when he went out she pressed him to go",
+      "passage": 499
+    },
+    {
+      "type": "behavior",
+      "note": "Becky was content to wait for her aunt's reconciliation before claiming her place in society.",
+      "quote": "she was quite contented to wait until the old aunt should be reconciled, before she claimed her place in society.",
+      "passage": 500
+    },
+    {
+      "type": "behavior",
+      "note": "Becky expressed glee while watching people at an auction.",
+      "quote": "getting into the buggy, her picture under her arm, in great glee.",
+      "passage": 502
+    },
+    {
+      "type": "relationships",
+      "note": "Rebecca expressed regret regarding the passing of Mr. Sedley.",
+      "quote": "I'm really sorry he's gone wrong.",
+      "passage": 503
+    },
+    {
+      "type": "background",
+      "note": "Becky's father was a man who was often hunted by bailiffs and debtors.",
+      "quote": "how he was always hunted by bailiffs and duns",
+      "passage": 555
+    },
+    {
+      "type": "background",
+      "note": "Becky's mother was an opera-girl who had been a model for painters.",
+      "quote": "Mrs. Rawdon Crawley was the daughter of an opera-girl. She had danced herself. She had been a model to the painters.",
+      "passage": 556
+    },
+    {
+      "type": "events",
+      "note": "Becky was involved in a scandal regarding the seduction of Captain Rawdon by Miss Sharp.",
+      "quote": "the dreadful intelligence of Captain Rawdon's seduction by Miss Sharp",
+      "passage": 553
+    },
+    {
+      "type": "fears",
+      "note": "Becky's heart beat quickly upon recognizing her husband's carriage.",
+      "quote": "Rebecca's heart beat quick as she recognized the carriage",
+      "passage": 566
+    },
+    {
+      "type": "behavior",
+      "note": "Becky looked toward the spinster with a face showing intense attachment and devotion.",
+      "quote": "she clasped her hands, and looked towards the spinster with a face of agonized attachment and devotion.",
+      "passage": 566
+    },
+    {
+      "type": "background",
+      "note": "Blenkinsop expressed mistrust toward Miss Sharp.",
+      "quote": "Blenkinsop always mistrusted that Miss Sharp.",
+      "passage": 573
+    },
+    {
+      "type": "events",
+      "note": "Rebecca eloped with Captain Crawley.",
+      "quote": "the story of Rebecca's elopement with Captain Crawley.",
+      "passage": 586
+    },
+    {
+      "type": "appearance",
+      "note": "In a carriage, she wore a brown silk pelisse and a straw bonnet with pink ribbons.",
+      "quote": "the other in a brown silk pelisse, and a straw bonnet with pink ribbons",
+      "passage": 640
+    },
+    {
+      "type": "behavior",
+      "note": "She used a pretty little finger covered in a French kid glove to shake Jos Sedley.",
+      "quote": "",
+      "passage": 640
+    },
+    {
+      "type": "relationships",
+      "note": "Rebecca flew into the arms of her dearest friend upon seeing them in Brighton.",
+      "quote": "Rebecca flew into the arms of her dearest friend.",
+      "passage": 642
+    },
+    {
+      "type": "behavior",
+      "note": "Becky used an apology to reconcile with George Osborne after a previous disagreement.",
+      "quote": "Becky, in the course of a very few hours, found means to make the latter forget that little unpleasant passage of words which had happened between them.",
+      "passage": 642
+    },
+    {
+      "type": "behavior",
+      "note": "She was skilled at negotiating with creditors.",
+      "quote": "",
+      "passage": 645
+    },
+    {
+      "type": "behavior",
+      "note": "She watched everyone she came near.",
+      "quote": "she watched every one near whom she came.",
+      "passage": 709
+    },
+    {
+      "type": "fears",
+      "note": "She privately feared Captain Dobbin.",
+      "quote": "She did not like him, and feared him privately",
+      "passage": 711
+    },
+    {
+      "type": "relationships",
+      "note": "She felt jealousy regarding Dobbin's adoration of Amelia.",
+      "quote": "she was by no means so far superior to her sex as to be above jealousy, she disliked him the more for his adoration of Amelia.",
+      "passage": 711
+    },
+    {
+      "type": "appearance",
+      "note": "Becky wore a fresh white frock with a light blue sash and bare shoulders, looking like a picture of youthful innocence.",
+      "quote": "She had put on the neatest and freshest white frock imaginable, and with bare shoulders and a little necklace, and a light blue sash, she looked the image of youthful innocence and girlish happiness.",
+      "passage": 718
+    },
+    {
+      "type": "speech",
+      "note": "Becky's voice is described as being shrill.",
+      "quote": "",
+      "passage": 718
+    },
+    {
+      "type": "behavior",
+      "note": "Becky used flattery and specific maneuvers, such as lighting a cigar, to influence men.",
+      "quote": "",
+      "passage": 720
+    },
+    {
+      "type": "behavior",
+      "note": "Becky used a 'killing bow' when interacting with George Osborne.",
+      "quote": "fixing on a killing bow",
+      "passage": 719
+    },
+    {
+      "type": "appearance",
+      "note": "Becky has bright green eyes.",
+      "quote": "her bright green eyes streamed out, and shot into the night",
+      "passage": 723
+    },
+    {
+      "type": "background",
+      "note": "Becky learned certain facts at Miss Pinkerton's.",
+      "quote": "",
+      "passage": 723
+    },
+    {
+      "type": "behavior",
+      "note": "Becky planned a stratagem to dive under an awning to force a reconciliation with Briggs.",
+      "quote": "I intend to dive under her awning, and insist on a reconciliation in the water.",
+      "passage": 724
+    },
+    {
+      "type": "events",
+      "note": "Becky intended to go to the military campaign because she is on the staff.",
+      "quote": "",
+      "passage": 732
+    },
+    {
+      "type": "relationships",
+      "note": "Becky claimed that General Tufto was a great flirt of hers.",
+      "quote": "General Tufto is a great flirt of mine.",
+      "passage": 732
+    },
+    {
+      "type": "behavior",
+      "note": "Becky used a telescope to watch the bathing-machines on the beach.",
+      "quote": "",
+      "passage": 744
+    },
+    {
+      "type": "relationships",
+      "note": "Becky engaged in a long and delightful conversation with Briggs.",
+      "quote": "Rebecca found no difficulty in engaging Briggs in a long, intimate, and delightful conversation.",
+      "passage": 746
+    },
+    {
+      "type": "background",
+      "note": "Rebecca is the daughter of a painter.",
+      "quote": "I married a painter's daughter, and am not ashamed of the union.",
+      "passage": 752
+    },
+    {
+      "type": "relationships",
+      "note": "Rebecca considers herself a victim of Mrs. Bute's arts.",
+      "quote": "I have been her tool and the victim to her arts",
+      "passage": 747
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca ate prawns with a good deal of appetite while considering her emotions.",
+      "quote": "ate some prawns with a good deal of appetite, considering her emotion",
+      "passage": 750
+    },
+    {
+      "type": "relationships",
+      "note": "Rebecca generally succeeds in making her husband share her opinions.",
+      "quote": "",
+      "passage": 750
+    },
+    {
+      "type": "speech",
+      "note": "Rebecca dictates a letter to Rawdon using specific, intentional phrasing.",
+      "quote": "I made the sentences short and brisk on purpose.",
+      "passage": 754
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca corrected Rawdon's spelling by pinching his ear.",
+      "quote": "Rebecca said, pinching his ear and looking over to see that he made no mistakes in spelling",
+      "passage": 753
+    },
+    {
+      "type": "events",
+      "note": "Rebecca wisely packed up their chief valuables and sent them to London.",
+      "quote": "Rebecca had wisely packed up all their chief valuables and sent them off under care",
+      "passage": 763
+    },
+    {
+      "type": "behavior",
+      "note": "Becky burst out laughing at Rawdon's disappointment regarding the twenty pounds.",
+      "quote": "",
+      "passage": 765
+    },
+    {
+      "type": "appearance",
+      "note": "Amelia recalls Becky's twinkling green eyes and baleful smile.",
+      "quote": "Rebecca's twinkling green eyes and baleful smile lighted upon her",
+      "passage": 776
+    },
+    {
+      "type": "appearance",
+      "note": "Rebecca was seen wearing the prettiest and tightest riding-habits while mounted on a beautiful little Arab.",
+      "quote": "Rebecca was seen in the prettiest and tightest of riding-habits, mounted on a beautiful little Arab",
+      "passage": 830
+    },
+    {
+      "type": "background",
+      "note": "Rebecca learned the art of riding at Queen's Crawley.",
+      "quote": "having acquired the art at Queen's Crawley",
+      "passage": 830
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca acknowledged Amelia's presence with a nod, a smile, and by playfully kissing and shaking her fingers.",
+      "quote": "acknowledged her presence by a gracious nod and smile, and by kissing and shaking her fingers playfully",
+      "passage": 832
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca jumped up and clapped her hands when she saw George.",
+      "quote": "who jumped up, clapped her hands together, and held out both of them to George",
+      "passage": 841
+    },
+    {
+      "type": "relationships",
+      "note": "Rebecca was very happy to see George.",
+      "quote": "so charmed was she to see him",
+      "passage": 841
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca was very affectionate toward Amelia, embracing her in front of the whole house.",
+      "quote": "",
+      "passage": 846
+    },
+    {
+      "type": "appearance",
+      "note": "At the ball, Rebecca arrived late wearing a red satin gown and a yellow thing in her turban.",
+      "quote": "that creature with a yellow thing in her turban, and a red satin gown, and a great watch?",
+      "passage": 838
+    },
+    {
+      "type": "appearance",
+      "note": "Rebecca's debut at the ball was described as very brilliant, with a radiant face and perfect dress.",
+      "quote": "Her face was radiant; her dress perfection.",
+      "passage": 859
+    },
+    {
+      "type": "background",
+      "note": "Rebecca spoke French perfectly.",
+      "quote": "She spoke French so perfectly",
+      "passage": 859
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca patronized Amelia by finding fault with her dress and hairdresser.",
+      "quote": "began forthwith to patronise her. She found fault with her friend's dress, and her hairdresser",
+      "passage": 859
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca used sharp words to wound Amelia.",
+      "quote": "",
+      "passage": 860
+    },
+    {
+      "type": "background",
+      "note": "Rebecca had experience dealing with notes in her early life.",
+      "quote": "She had been used to deal with notes in early life.",
+      "passage": 862
+    },
+    {
+      "type": "appearance",
+      "note": "Becky was dressed neatly and smartly, with pink, smiling cheeks.",
+      "quote": "Rebecca was dressed very neatly and smartly, as usual: her quiet sleep after Rawdon's departure had refreshed her, and her pink smiling cheeks were quite pleasant to look at",
+      "passage": 910
+    },
+    {
+      "type": "behavior",
+      "note": "Becky used her wit and humor to distract her husband from his melancholy.",
+      "quote": "Rebecca always knew how to conjure away these moods of melancholy.",
+      "passage": 876
+    },
+    {
+      "type": "behavior",
+      "note": "She was able to act with great spirit and perform scenes to delight others.",
+      "quote": "Rebecca acted the scene with great spirit, and preached Rawdon's first sermon, to the immense delight of the General",
+      "passage": 876
+    },
+    {
+      "type": "behavior",
+      "note": "She could transition quickly from satire to a demure appearance.",
+      "quote": "",
+      "passage": 878
+    },
+    {
+      "type": "values",
+      "note": "Becky determined not to indulge in useless feelings of sorrow regarding her husband's departure.",
+      "quote": "Mrs. Rebecca wisely determined to give way to no vain feelings of sorrow, and bore the parting from her husband with quite a Spartan equanimity.",
+      "passage": 875
+    },
+    {
+      "type": "values",
+      "note": "She felt a sense of triumph and satisfaction when calculating her financial position.",
+      "quote": "Every calculation made of these valuables Mrs. Rebecca found, not without a pungent feeling of triumph and self-satisfaction, that should circumstances occur, she might reckon on six or seven hundred pounds",
+      "passage": 885
+    },
+    {
+      "type": "relationships",
+      "note": "Rawdon Crawley loved and worshipped her.",
+      "quote": "He had mastered this rude coarse nature; and he loved and worshipped her with all his faculties of regard and admiration.",
+      "passage": 875
+    },
+    {
+      "type": "events",
+      "note": "Becky visited Amelia after cashing a draft.",
+      "quote": "",
+      "passage": 885
+    },
+    {
+      "type": "appearance",
+      "note": "Becky has green eyes.",
+      "quote": "Rebecca's green eyes lighted upon her",
+      "passage": 921
+    },
+    {
+      "type": "appearance",
+      "note": "Becky wears fresh silks and brilliant ornaments.",
+      "quote": "rustling in her fresh silks and brilliant ornaments",
+      "passage": 921
+    },
+    {
+      "type": "behavior",
+      "note": "Becky is described as having a good-natured and obliging disposition.",
+      "quote": "Rebecca was of a good-natured and obliging disposition",
+      "passage": 927
+    },
+    {
+      "type": "behavior",
+      "note": "Becky possesses a keen sense of humour.",
+      "quote": "She had the keenest sense of humour",
+      "passage": 928
+    },
+    {
+      "type": "behavior",
+      "note": "Becky enjoys the humiliation of her enemy, Lady Bareacres.",
+      "quote": "It was while enjoying the humiliation of her enemy that Rebecca caught sight of Jos",
+      "passage": 955
+    },
+    {
+      "type": "values",
+      "note": "Becky is firm in business matters and refuses to sell her horses for less than a specified price.",
+      "quote": "more firm about the matter of business",
+      "passage": 958
+    },
+    {
+      "type": "desires",
+      "note": "Becky calculates that the money from the sale of her horses will make her absolutely independent.",
+      "quote": "she would now be absolutely independent of the world",
+      "passage": 959
+    },
+    {
+      "type": "events",
+      "note": "Becky sells her horses to Jos Sedley for a prodigious price.",
+      "quote": "put upon her horses a price so prodigious as to make even the civilian draw back",
+      "passage": 958
+    },
+    {
+      "type": "events",
+      "note": "Rebecca and Jos made a bargain for horses in Brussels.",
+      "quote": "Jos and Rebecca were making their bargain together",
+      "passage": 961
+    },
+    {
+      "type": "behavior",
+      "note": "After a reception, Rebecca avoided Amelia and tended to flowers and a letter.",
+      "quote": "",
+      "passage": 973
+    },
+    {
+      "type": "relationships",
+      "note": "Rebecca expressed a low opinion of George and a high opinion of Rawdon.",
+      "quote": "My poor good Rawdon is worth ten of this creature.",
+      "passage": 973
+    },
+    {
+      "type": "behavior",
+      "note": "Mrs. Crawley stitched her valuables into her clothing to prepare for potential flight.",
+      "quote": "she stitched away the major part of her trinkets, bills, and bank-notes about her person",
+      "passage": 974
+    },
+    {
+      "type": "relationships",
+      "note": "Miss Crawley spoke of Rebecca in a way that was not charming or friendly.",
+      "quote": "",
+      "passage": 1019
+    },
+    {
+      "type": "events",
+      "note": "During the autumn of the post-Waterloo period, Becky was in Paris.",
+      "quote": "when Rebecca was flaunting at Paris, the gayest among the gay conquerors there",
+      "passage": 1020
+    },
+    {
+      "type": "events",
+      "note": "Becky and Rawdon spent the winter of 1815 in Paris in splendor.",
+      "quote": "",
+      "passage": 1053
+    },
+    {
+      "type": "values",
+      "note": "Rebecca was a good economist.",
+      "quote": "Rebecca was a good economist",
+      "passage": 1053
+    },
+    {
+      "type": "appearance",
+      "note": "Becky had a pelisse made from items she had hidden in the wadding of her dress.",
+      "quote": "Becky had it made into a pelisse for herself, in which she rode in the Bois de Boulogne to the admiration of all",
+      "passage": 1053
+    },
+    {
+      "type": "behavior",
+      "note": "Becky entertained Rawdon by describing how she had manipulated Jos.",
+      "quote": "The way in which she jockeyed Jos, and which she described with infinite fun",
+      "passage": 1053
+    },
+    {
+      "type": "background",
+      "note": "Becky's success in Paris was notable and she spoke the French language admirably.",
+      "quote": "Her success in Paris was remarkable. All the French ladies voted her charming. She spoke their language admirably.",
+      "passage": 1054
+    },
+    {
+      "type": "behavior",
+      "note": "Becky adopted the grace, liveliness, and manner of the French ladies.",
+      "quote": "She adopted at once their grace, their liveliness, their manner.",
+      "passage": 1054
+    },
+    {
+      "type": "events",
+      "note": "Becky was presented to the King at the Tuileries.",
+      "quote": "The King took notice of her yesterday at the Tuileries",
+      "passage": 1054
+    },
+    {
+      "type": "appearance",
+      "note": "Becky was described as an interesting and pretty creature.",
+      "quote": "how interesting and pretty this fair creature looks",
+      "passage": 1054
+    },
+    {
+      "type": "events",
+      "note": "Becky was considered a successful upstart by some members of English society.",
+      "quote": "the success of the little upstart Becky",
+      "passage": 1054
+    },
+    {
+      "type": "behavior",
+      "note": "Becky used wit and jokes that rankled others.",
+      "quote": "whose poisoned jokes quivered and rankled in their chaste breasts.",
+      "passage": 1054
+    },
+    {
+      "type": "behavior",
+      "note": "Becky fought against the women of society with indomitable courage.",
+      "quote": "She fought the women with indomitable courage",
+      "passage": 1054
+    },
+    {
+      "type": "background",
+      "note": "Becky took a leading position in Parisian society and was welcomed by the French nobility.",
+      "quote": "Rebecca, soon after her arrival in Paris, took a very smart and leading position in the society of that capital",
+      "passage": 1054
+    },
+    {
+      "type": "behavior",
+      "note": "Becky passed a whole night in tears after a young man lost a large sum of money at her card tables.",
+      "quote": "Rebecca passed a whole night in tears",
+      "passage": 1054
+    },
+    {
+      "type": "behavior",
+      "note": "Becky went on her knees to her husband to beg him to cancel a debt.",
+      "quote": "actually went on her knees to her husband to beseech him to remit the debt",
+      "passage": 1054
+    },
+    {
+      "type": "values",
+      "note": "Becky believed gambling was not a sustainable source of income.",
+      "quote": "",
+      "passage": 1054
+    },
+    {
+      "type": "desires",
+      "note": "Becky intended to secure her husband's fortune in England.",
+      "quote": "Rebecca saw that she must push Rawdon's fortune in their own country.",
+      "passage": 1054
+    },
+    {
+      "type": "behavior",
+      "note": "Becky mocked General Tufto's appearance and pretensions in public.",
+      "quote": "",
+      "passage": 1054
+    },
+    {
+      "type": "relationships",
+      "note": "Becky had not seen her son much since his birth and had placed him with a nurse.",
+      "quote": "She had not, to say truth, seen much of the young gentleman since his birth.",
+      "passage": 1054
+    },
+    {
+      "type": "relationships",
+      "note": "Becky did not care much to visit her son.",
+      "quote": "Rebecca did not care much to go and see the son and heir.",
+      "passage": 1054
+    },
+    {
+      "type": "events",
+      "note": "Rebecca traveled to London to negotiate a compromise with her husband's creditors.",
+      "quote": "Rebecca's object in her journey to London was to effect a kind of compromise with her husband's numerous creditors",
+      "passage": 1110
+    },
+    {
+      "type": "events",
+      "note": "She successfully convinced her husband's creditors to accept her proposals and settled a large amount of debt.",
+      "quote": "she brought the Colonel's creditors unanimously to accept her proposals, and purchased with fifteen hundred pounds of ready money more than ten times that amount of debts.",
+      "passage": 1110
+    },
+    {
+      "type": "behavior",
+      "note": "She managed the creditors' business without employing a lawyer.",
+      "quote": "Mrs. Crawley employed no lawyer in the transaction.",
+      "passage": 1110
+    },
+    {
+      "type": "behavior",
+      "note": "She received congratulations from creditors with modesty and treated their lawyers with good humor.",
+      "quote": "",
+      "passage": 1110
+    },
+    {
+      "type": "appearance",
+      "note": "Her drawing-room was decorated with items from Paris.",
+      "quote": "His drawing-rooms were the prettiest, little, modest salons conceivable: they were decorated with the greatest taste, and a thousand knick-knacks from Paris, by Rebecca",
+      "passage": 1110
+    },
+    {
+      "type": "speech",
+      "note": "Becky's personality was characterized by wit, cleverness, and flippancy.",
+      "quote": "Rebecca's wit, cleverness, and flippancy made her speedily the vogue in London",
+      "passage": 1110
+    },
+    {
+      "type": "behavior",
+      "note": "She attended church services with her husband with a serious demeanor.",
+      "quote": "",
+      "passage": 1110
+    },
+    {
+      "type": "background",
+      "note": "She previously worked as a governess.",
+      "quote": "Remember, my dear, that I was but a governess",
+      "passage": 1110
+    },
+    {
+      "type": "relationships",
+      "note": "She expressed a desire for Lady Jane to become her sponsor in London society.",
+      "quote": "",
+      "passage": 1110
+    },
+    {
+      "type": "appearance",
+      "note": "She wore a pink dress and had dazzling white arms and shoulders.",
+      "quote": "She was in a pink dress that looked as fresh as a rose; her dazzling white arms and shoulders were half-covered with a thin hazy scarf",
+      "passage": 1110
+    },
+    {
+      "type": "desires",
+      "note": "Becky expressed a desire to have a sheep-dog.",
+      "quote": "I must have a sheep-dog.",
+      "passage": 1110
+    },
+    {
+      "type": "speech",
+      "note": "She jokingly referred to a dog as a moral companion to keep wolves away.",
+      "quote": "",
+      "passage": 1110
+    },
+    {
+      "type": "appearance",
+      "note": "Becky has yellow hair.",
+      "quote": "Becky sat combing her yellow hair",
+      "passage": 1137
+    },
+    {
+      "type": "appearance",
+      "note": "Becky's hair can appear dishevelled.",
+      "quote": "with tawny locks dishevelled",
+      "passage": 1137
+    },
+    {
+      "type": "behavior",
+      "note": "Becky's eyes show scornful humor.",
+      "quote": "Rebecca's eyes shot out gleams of scornful humour",
+      "passage": 1137
+    },
+    {
+      "type": "behavior",
+      "note": "Becky sings in a charming and thrilling voice.",
+      "quote": "began to sing little French songs in such a charming, thrilling voice",
+      "passage": 1137
+    },
+    {
+      "type": "behavior",
+      "note": "Becky does not always move to attend to her crying child.",
+      "quote": "She did not offer to move to go and see the child.",
+      "passage": 1137
+    },
+    {
+      "type": "behavior",
+      "note": "Becky goes to bed very late and sleeps until after noon.",
+      "quote": "She did not go to rest till very late and seldom rose till after noon.",
+      "passage": 1137
+    },
+    {
+      "type": "behavior",
+      "note": "Becky wears many jewels, laces, and beautiful new clothes.",
+      "quote": "Wonderful scarfs, laces, and jewels glittered about her.",
+      "passage": 1137
+    },
+    {
+      "type": "behavior",
+      "note": "Becky's hand used to wave gracefully when passing gentlemen on horses.",
+      "quote": "Her hand used to quiver and wave gracefully as they passed.",
+      "passage": 1137
+    },
+    {
+      "type": "relationships",
+      "note": "Becky is fond of her husband.",
+      "quote": "Rebecca was fond of her husband.",
+      "passage": 1137
+    },
+    {
+      "type": "relationships",
+      "note": "Becky encourages her husband to dine away from home.",
+      "quote": "His wife encouraged him to dine abroad",
+      "passage": 1137
+    },
+    {
+      "type": "behavior",
+      "note": "Becky enjoys playing the piano, sometimes in a way that mimics music poorly.",
+      "quote": "",
+      "passage": 1137
+    },
+    {
+      "type": "behavior",
+      "note": "Becky uses a companion as a guardian for her reputation.",
+      "quote": "Briggs was the house-dog whom Rebecca had provided as guardian of her innocence and reputation.",
+      "passage": 1137
+    },
+    {
+      "type": "background",
+      "note": "Becky gave a narrative of her own life with her usual artlessness and candour.",
+      "quote": "Becky gave a narrative of her own life, with her usual artlessness and candour.",
+      "passage": 1233
+    },
+    {
+      "type": "relationships",
+      "note": "Becky recognized people at the event graciously.",
+      "quote": "Becky bowed and saluted, and recognized people here and there graciously.",
+      "passage": 1237
+    },
+    {
+      "type": "background",
+      "note": "Becky remembered her first journey into the world nine years prior.",
+      "quote": "by which Rebecca had travelled in the defunct Baronet's company, on her first journey into the world some nine years before.",
+      "passage": 1236
+    },
+    {
+      "type": "behavior",
+      "note": "Becky used a strategy of discussing religious topics to avoid taking the Dowager's medicine.",
+      "quote": "",
+      "passage": 1252
+    },
+    {
+      "type": "behavior",
+      "note": "Becky performed a dramatic reenactment of the encounter with Lady Southdown for her husband and son.",
+      "quote": "Becky acted the whole scene for them. She put on a night-cap and gown. She preached a great sermon in the true serious manner",
+      "passage": 1253
+    },
+    {
+      "type": "appearance",
+      "note": "Becky appeared somewhat pale as they passed through the old hall.",
+      "quote": "Rawdon turned red, and Becky somewhat pale, as they passed through the old hall",
+      "passage": 1239
+    },
+    {
+      "type": "relationships",
+      "note": "Becky had a close and intimate friendship with Lady Jane by the end of the evening.",
+      "quote": "In half an hour Becky and Lady Jane were close and intimate friends",
+      "passage": 1249
+    },
+    {
+      "type": "behavior",
+      "note": "Becky attempted to win over Lady Southdown by discussing the nursery and her own son's medical history.",
+      "quote": "",
+      "passage": 1250
+    },
+    {
+      "type": "appearance",
+      "note": "Becky's eyes are green.",
+      "quote": "throwing up the green eyes",
+      "passage": 1255
+    },
+    {
+      "type": "background",
+      "note": "Becky was used to poverty from her childhood.",
+      "quote": "I am used to it from childhood",
+      "passage": 1255
+    },
+    {
+      "type": "background",
+      "note": "Becky was the daughter of a painter and once lived in a humble station.",
+      "quote": "when I was the poor painter's daughter",
+      "passage": 1255
+    },
+    {
+      "type": "behavior",
+      "note": "Becky used charm and deference to impress Pitt Crawley.",
+      "quote": "She doubled the deference which before had charmed him",
+      "passage": 1255
+    },
+    {
+      "type": "behavior",
+      "note": "Becky provided musical instruction to the young ladies of the house.",
+      "quote": "the young ladies took exercise on the pianoforte every morning after breakfast, Rebecca giving them the benefit of her instruction",
+      "passage": 1255
+    },
+    {
+      "type": "behavior",
+      "note": "Becky acted as the person in charge of managing arrangements for the house renovation.",
+      "quote": "Mrs. Rawdon Crawley was general-in-chief over these arrangements",
+      "passage": 1255
+    },
+    {
+      "type": "behavior",
+      "note": "Becky went to greet Sir Pitt alone as soon as she heard of his arrival.",
+      "quote": "Becky, as soon as she heard of the Baronet's arrival, went off alone to greet him",
+      "passage": 1255
+    },
+    {
+      "type": "behavior",
+      "note": "Becky cooked dishes for Sir Pitt during his stay.",
+      "quote": "She went downstairs to the kitchen and actually cooked little dishes for him.",
+      "passage": 1255
+    },
+    {
+      "type": "desires",
+      "note": "Becky desired a large sum of money in Consols.",
+      "quote": "I wish I could exchange my position in society, and all my relations for a snug sum in the Three Per Cent. Consols",
+      "passage": 1255
+    },
+    {
+      "type": "relationships",
+      "note": "Becky expressed that her husband Rawdon would be happy by her actions.",
+      "quote": "how happy this will make Rawdon!",
+      "passage": 1255
+    },
+    {
+      "type": "behavior",
+      "note": "Becky instructed her husband to tell Raggles that everyone would be paid once Sir Pitt's affairs are settled.",
+      "quote": "",
+      "passage": 1317
+    },
+    {
+      "type": "behavior",
+      "note": "Becky had personally tested the possibility of asking Sir Pitt for money but found it unsafe to do so.",
+      "quote": "she had tried personally the ground on which her husband expressed a wish that she should venture--tried it ever so delicately, and found it unsafe.",
+      "passage": 1317
+    },
+    {
+      "type": "values",
+      "note": "Becky did not expect much generosity from her neighbors and was satisfied with what Pitt Crawley provided.",
+      "quote": "she was not a woman who expected too much from the generosity of her neighbours, and so was quite content with all that Pitt Crawley had done for her.",
+      "passage": 1317
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca told Miss Briggs that she had consulted Sir Pitt regarding the most profitable way to invest Miss Briggs's capital.",
+      "quote": "",
+      "passage": 1317
+    },
+    {
+      "type": "relationships",
+      "note": "Becky's dislike for her son grew to hatred, and his presence became a source of pain and annoyance to her.",
+      "quote": "the mother's dislike increased to hatred; the consciousness that the child was in the house was a reproach and a pain to her. His very sight annoyed her.",
+      "passage": 1317
+    },
+    {
+      "type": "behavior",
+      "note": "Becky struck her son violently on the ear.",
+      "quote": "His mother came out and struck him violently a couple of boxes on the ear.",
+      "passage": 1317
+    },
+    {
+      "type": "appearance",
+      "note": "At a party, Becky appeared perfectly dressed, curled, rouged, and smiling.",
+      "quote": "dressed to perfection, curled, rouged, smiling and happy",
+      "passage": 1317
+    },
+    {
+      "type": "behavior",
+      "note": "Becky expressed a desire to leave her son behind when traveling to Queen's Crawley.",
+      "quote": "Becky would have liked to leave the little brat behind",
+      "passage": 1317
+    },
+    {
+      "type": "speech",
+      "note": "Becky teased her husband about his preference for smoking cigars.",
+      "quote": "Where you go yourself because you want to smoke those filthy cigars",
+      "passage": 1317
+    },
+    {
+      "type": "behavior",
+      "note": "Becky was highly complimentary toward her host, the Baronet, and his son.",
+      "quote": "Becky was so engaged with the Baronet, her host, pouring out a flood of compliments and delights and raptures, and admiring young Pitt Binkie",
+      "passage": 1317
+    },
+    {
+      "type": "behavior",
+      "note": "Becky described the house at Queen's Crawley as perfect, charming, and delightful.",
+      "quote": "was pronounced by Becky to be perfect, charming, delightful",
+      "passage": 1317
+    },
+    {
+      "type": "relationships",
+      "note": "Rebecca was as frank and fond of Mrs. Bute as if the other had never been her enemy.",
+      "quote": "Rebecca was as frank and fond of Mrs. Bute as if the other had never been her enemy",
+      "passage": 1345
+    },
+    {
+      "type": "behavior",
+      "note": "Rebecca called Rawdon to her one evening and kissed him in the presence of all the ladies because tenderness was fashionable.",
+      "quote": "For Rebecca, seeing that tenderness was the fashion, called Rawdon to her one evening and stooped down and kissed him",
+      "passage": 1345
+    },
+    {
+      "type": "appearance",
+      "note": "Becky had eyes that could look unpleasant.",
+      "quote": "a by no means pleasant look in Becky's eyes",
+      "passage": 1345
+    },
+    {
+      "type": "relationships",
+      "note": "Lady Jane felt that Rebecca had captivated her husband.",
+      "quote": "",
+      "passage": 1345
+    },
+    {
+      "type": "relationships",
+      "note": "Rebecca and Lady Jane maintained a superficial friendship of 'my-loving' and 'my-dearing' each other.",
+      "quote": "they my-loved and my-deared each other assiduously",
+      "passage": 1345
+    },
+    {
+      "type": "appearance",
+      "note": "Becky had green, scornful eyes.",
+      "quote": "sneering with green scornful eyes",
+      "passage": 1345
+    },
+    {
+      "type": "appearance",
+      "note": "Becky's presentation dress featured a magnificent brocade train and splendid lace.",
+      "quote": "the magnificence of the brocade of Becky's train, and the splendour of the lace on her dress",
+      "passage": 1419
+    },
+    {
+      "type": "appearance",
+      "note": "Becky wore diamonds that sparkled in her ears and on her neck.",
+      "quote": "",
+      "passage": 1420
+    },
+    {
+      "type": "behavior",
+      "note": "Becky used a grand and imposing demeanor when traveling to Court.",
+      "quote": "she adopted a demeanour so grand, self-satisfied, deliberate, and imposing",
+      "passage": 1415
+    },
+    {
+      "type": "behavior",
+      "note": "Becky would prepare her toilette and arrange her room specifically when she expected Lord Steyne's visit.",
+      "quote": "whenever the dear girl expected his lordship, her toilette was prepared, her hair in perfect order",
+      "passage": 1430
+    },
+    {
+      "type": "behavior",
+      "note": "Becky had a habit of taking items from old wardrobes in Sir Pitt's house and bringing them home.",
+      "quote": "",
+      "passage": 1420
+    },
+    {
+      "type": "desires",
+      "note": "Becky's life goal was to be considered a respectable woman.",
+      "quote": "to be, and to be thought, a respectable woman was Becky's aim in life",
+      "passage": 1415
+    },
+    {
+      "type": "desires",
+      "note": "Becky sought to obtain a place at Gaunt House.",
+      "quote": "",
+      "passage": 1432
+    },
+    {
+      "type": "values",
+      "note": "Becky believed in avoiding the company of people of doubtful reputation.",
+      "quote": "One mustn't be seen with doubtful people.",
+      "passage": 1427
+    },
+    {
+      "type": "relationships",
+      "note": "Becky held a loyal and devoted feeling toward the King after her interview.",
+      "quote": "there was no more loyal heart than Becky's after this interview. The name of her king was always on her lips",
+      "passage": 1426
+    },
+    {
+      "type": "events",
+      "note": "Becky was presented to the Sovereign at Court.",
+      "quote": "Mrs. Rawdon Crawley's costume de cour on the occasion of her presentation to the Sovereign",
+      "passage": 1416
+    },
+    {
+      "type": "appearance",
+      "note": "Becky has green eyes that can show a look of victorious mischief.",
+      "quote": "with the queerest expression of victorious mischief glittering in her green eyes",
+      "passage": 1434
+    },
+    {
+      "type": "behavior",
+      "note": "Becky laughed mischievously when Lord Steyne threatened to poison her dog.",
+      "quote": "said Rebecca, laughing mischievously",
+      "passage": 1434
+    },
+    {
+      "type": "behavior",
+      "note": "Becky expressed deep sadness and tears when discussing her inability to send her servant away.",
+      "quote": "in a very sad voice. Her eyes filled with tears as she spoke",
+      "passage": 1434
+    },
+    {
+      "type": "values",
+      "note": "Becky feels she has ruined her servant and intends to pay her back.",
+      "quote": "I have ruined her.",
+      "passage": 1434
+    },
+    {
+      "type": "behavior",
+      "note": "Becky admitted to Lord Steyne that she kept a secret because she feared her husband would kill her.",
+      "quote": "",
+      "passage": 1434
+    },
+    {
+      "type": "behavior",
+      "note": "Becky played a triumphant piece on the piano after Lord Steyne left.",
+      "quote": "sitting down to the piano, she rattled away a triumphant voluntary on the keys",
+      "passage": 1434
+    },
+    {
+      "type": "events",
+      "note": "Becky went to the City to handle financial matters at a bank.",
+      "quote": "Mrs. Crawley (in a modest dress with a veil on) whipped off in a hackney-coach to the City",
+      "passage": 1434
+    },
+    {
+      "type": "behavior",
+      "note": "Becky bought a beautiful black silk gown for her servant Briggs.",
+      "quote": "bought the handsomest black silk gown for Briggs which money could buy",
+      "passage": 1434
+    },
+    {
+      "type": "relationships",
+      "note": "Becky was known to be a witty and fashionable lady in the eyes of Mr. Jones.",
+      "quote": "a very pleasing and witty fashionable, the brilliant and exclusive Mrs. Rawdon Crawley",
+      "passage": 1434
+    },
+    {
+      "type": "background",
+      "note": "Becky was an orphan who felt gratitude toward Lord Steyne for purchasing pictures of her late father.",
+      "quote": "the affectionate orphan could never forget her gratitude for that favour.",
+      "passage": 1434
+    },
+    {
+      "type": "speech",
+      "note": "Becky spoke to Lord Steyne with a winning manner when greeting Lady Bareacres.",
+      "quote": "Becky said in the most winning manner.",
+      "passage": 1434
+    },
+    {
+      "type": "behavior",
+      "note": "Becky spoke French with a better accent than the ladies of Gaunt House.",
+      "quote": "Mrs. Crawley was much better acquainted with that tongue, and spoke it with a much better accent than they.",
+      "passage": 1434
+    },
+    {
+      "type": "events",
+      "note": "Becky's singing at the dinner was a great triumph for her.",
+      "quote": "Whatever the previous portion of the evening had been, the rest of that night was a great triumph for Becky.",
+      "passage": 1434
+    },
+    {
+      "type": "events",
+      "note": "Becky's appearance at Lord Steyne's private parties established her status regarding fashion.",
+      "quote": "After Becky's appearance at my Lord Steyne's private and select parties, the claims of that estimable woman as regards fashion were settled",
+      "passage": 1492
+    },
+    {
+      "type": "events",
+      "note": "Becky's visit to Lord Steyne led to the Prince of Peterwaradin renewing his acquaintance with Colonel Crawley.",
+      "quote": "The upshot of her visit to Lord Steyne was that His Highness the Prince of Peterwaradin took occasion to renew his acquaintance with Colonel Crawley",
+      "passage": 1495
+    },
+    {
+      "type": "events",
+      "note": "Becky met the Duc de la Jabotiere at Levant House.",
+      "quote": "At Levant House Becky met one of the finest gentlemen and greatest ministers that Europe has produced--the Duc de la Jabotiere",
+      "passage": 1496
+    },
+    {
+      "type": "relationships",
+      "note": "Becky was a constant guest at the French Embassy and was considered charming by the attaches.",
+      "quote": "",
+      "passage": 1496
+    },
+    {
+      "type": "behavior",
+      "note": "Becky would mimic the French attaches to the amusement of herself and Lord Steyne.",
+      "quote": "she would mimic one or other to his face, and compliment him on his advance in the English language",
+      "passage": 1497
+    },
+    {
+      "type": "events",
+      "note": "Lady Fitz-Willis chose to acknowledge Mrs. Crawley at an assembly.",
+      "quote": "this great and famous leader of the fashion chose to acknowledge Mrs. Rawdon Crawley",
+      "passage": 1498
+    },
+    {
+      "type": "background",
+      "note": "Becky claimed that she taught French in a school and that her mother was a Frenchwoman.",
+      "quote": "I taught it in a school, and my mother was a Frenchwoman.",
+      "passage": 1506
+    },
+    {
+      "type": "behavior",
+      "note": "Becky made a point of being conspicuously polite to professional performers at aristocratic parties.",
+      "quote": "Becky always made a point of being conspicuously polite to the professional ladies and gentlemen who attended at these aristocratic parties",
+      "passage": 1503
+    },
+    {
+      "type": "behavior",
+      "note": "When attacked, Becky had a habit of adopting a demure, innocent air.",
+      "quote": "When attacked sometimes, Becky had a knack of adopting a demure ingenue air, under which she was most dangerous.",
+      "passage": 1508
+    },
+    {
+      "type": "speech",
+      "note": "Becky expressed a desire to escape her high-society life for a simpler existence.",
+      "quote": "",
+      "passage": 1501
+    },
+    {
+      "type": "behavior",
+      "note": "When attacked by Mr. Wagg, Becky parried and riposted with a home-thrust before returning to her soup with calm.",
+      "quote": "",
+      "passage": 1509
+    },
+    {
+      "type": "behavior",
+      "note": "Becky showed compassion to Mr. Wagg by attempting to engage him in conversation after he was insulted.",
+      "quote": "Becky herself took compassion upon him and tried to engage him in talk",
+      "passage": 1509
+    },
+    {
+      "type": "behavior",
+      "note": "Becky was described as being always good and amused, never angry, toward Mr. Wagg.",
+      "quote": "",
+      "passage": 1509
+    },
+    {
+      "type": "behavior",
+      "note": "Becky felt uneasy when Mr. Wenham treated her with stealthy kindness and deferential politeness.",
+      "quote": "made Becky more uneasy than other people's overt hostilities",
+      "passage": 1509
+    },
+    {
+      "type": "behavior",
+      "note": "Becky incited Lord Steyne to host an entertainment at Gaunt House involving charades.",
+      "quote": "My Lord Steyne was incited by Becky",
+      "passage": 1509
+    },
+    {
+      "type": "events",
+      "note": "Becky performed the role of Clytemnestra in a charade, snatching a dagger from Aegisthus.",
+      "quote": "Scornfully she snatches the dagger out of Aegisthus's hand",
+      "passage": 1509
+    },
+    {
+      "type": "behavior",
+      "note": "Becky performed her part in the charade with such truth that the audience was silenced.",
+      "quote": "Rebecca performed her part so well, and with such ghastly truth, that the spectators were all dumb",
+      "passage": 1509
+    },
+    {
+      "type": "behavior",
+      "note": "During a charade, Becky laughed in a way that appeared gay and saucy.",
+      "quote": "Becky laughed, gay and saucy looking",
+      "passage": 1509
+    },
+    {
+      "type": "behavior",
+      "note": "As the 'nightingale' of the evening, Becky pressed flowers thrown to her to her heart like a consummate comedian.",
+      "quote": "Becky, the nightingale, took the flowers which he threw to her and pressed them to her heart with the air of a consummate comedian",
+      "passage": 1509
+    },
+    {
+      "type": "desires",
+      "note": "Upon receiving honors at the ball, Becky's soul swelled with pride and she envisioned a future of fortune, fame, and fashion.",
+      "quote": "",
+      "passage": 1509
+    },
+    {
+      "type": "relationships",
+      "note": "Lord Steyne was devoted to Becky, following her everywhere and giving her marked attention.",
+      "quote": "Lord Steyne was her slave, followed her everywhere, and scarcely spoke to any one in the room beside, and paid her the most marked compliments and attention",
+      "passage": 1509
+    },
+    {
+      "type": "behavior",
+      "note": "At a ball, Becky looked at Lady Stunnington with scorn.",
+      "quote": "She passed by Lady Stunnington with a look of scorn",
+      "passage": 1509
+    },
+    {
+      "type": "relationships",
+      "note": "Becky showed extreme indifference toward her son.",
+      "quote": "who had all along shown the utmost indifference to their son",
+      "passage": 1543
+    },
+    {
+      "type": "behavior",
+      "note": "Becky laughed bitterly at Jane's feelings and softness.",
+      "quote": "Becky laughed bitterly at Jane's feelings and softness",
+      "passage": 1543
+    },
+    {
+      "type": "relationships",
+      "note": "Becky viewed her husband as her errand-man and humble slave.",
+      "quote": "She looked upon him as her errand-man and humble slave.",
+      "passage": 1543
+    },
+    {
+      "type": "behavior",
+      "note": "Becky did not offer to kiss her son when he departed for school.",
+      "quote": "She did not offer to kiss him when he went",
+      "passage": 1543
+    },
+    {
+      "type": "behavior",
+      "note": "Becky only returned home briefly to dress and go out to dinner.",
+      "quote": "",
+      "passage": 1543
+    },
+    {
+      "type": "values",
+      "note": "Becky's contempt for her husband grew daily.",
+      "quote": "Becky's contempt for her husband grew greater every day.",
+      "passage": 1543
+    },
+    {
+      "type": "behavior",
+      "note": "Becky wore black when the Court went into mourning.",
+      "quote": "when the Court went into mourning, she always wore black.",
+      "passage": 1543
+    },
+    {
+      "type": "behavior",
+      "note": "Becky used a circumstantial story to deceive Lord Steyne regarding money given to Briggs.",
+      "quote": "our dear friend Rebecca had given him a most circumstantial narration of Briggs's delight at receiving her money",
+      "passage": 1543
+    },
+    {
+      "type": "behavior",
+      "note": "Becky's practice was to lie freely during great emergencies.",
+      "quote": "in these great emergencies it was her practice to lie very freely",
+      "passage": 1543
+    },
+    {
+      "type": "behavior",
+      "note": "Becky burst into tears while claiming her husband forced her to deceive Lord Steyne.",
+      "quote": "She burst into tears as she spoke.",
+      "passage": 1543
+    },
+    {
+      "type": "events",
+      "note": "Becky packed her bags and set off on a journey with Briggs.",
+      "quote": "she and her bags were packed, and she set off on her journey.",
+      "passage": 1543
+    },
+    {
+      "type": "relationships",
+      "note": "Sir Pitt expressed indignation regarding Becky receiving young Frenchmen at her door.",
+      "quote": "",
+      "passage": 1543
+    },
+    {
+      "type": "appearance",
+      "note": "Becky was described as having a face that was haggard, weary, and terrible.",
+      "quote": "the face opposite to him, haggard, weary, and terrible",
+      "passage": 1564
+    },
+    {
+      "type": "appearance",
+      "note": "She was described as a beautiful and accomplished woman.",
+      "quote": "the beautiful and accomplished Mrs. Rawdon Crawley's admirable personifications",
+      "passage": 1564
+    },
+    {
+      "type": "appearance",
+      "note": "She sat on the edge of a breakfast table in an easy manner, displaying her stocking and a worn shoe.",
+      "quote": "sat on the edge of the breakfast table in an easy attitude displaying the drapery of her stocking and an ex-white satin shoe",
+      "passage": 1564
+    },
+    {
+      "type": "appearance",
+      "note": "In a brilliant full toilette, her body was covered in sparkling jewelry given by Lord Steyne.",
+      "quote": "The wretched woman was in a brilliant full toilette, her arms and all her fingers sparkling with bracelets and rings",
+      "passage": 1564
+    },
+    {
+      "type": "appearance",
+      "note": "After her husband left, her hair was falling over her shoulders and her gown was torn.",
+      "quote": "Her hair was falling over her shoulders; her gown was torn where Rawdon had wrenched the brilliants out of it.",
+      "passage": 1564
+    },
+    {
+      "type": "behavior",
+      "note": "Becky was known to be kind and spirited when helping her husband with his creditors.",
+      "quote": "little Becky, with the greatest spirit and kindness, had borrowed a sum of money from Lord Southdown",
+      "passage": 1564
+    },
+    {
+      "type": "behavior",
+      "note": "She was fond of Rawdon and would smile at him even if he was surly.",
+      "quote": "She was fond of him; she always had been.",
+      "passage": 1564
+    },
+    {
+      "type": "behavior",
+      "note": "When confronted by Rawdon, she flung herself before him and claimed her innocence.",
+      "quote": "",
+      "passage": 1564
+    },
+    {
+      "type": "behavior",
+      "note": "She was found sitting in her ruined room with clasped hands and dry eyes.",
+      "quote": "",
+      "passage": 1564
+    },
+    {
+      "type": "relationships",
+      "note": "She had a secret desk containing old love-letters and a note for a thousand pounds from Lord Steyne.",
+      "quote": "It belonged to the little desk which Amelia had given her in early days, and which she kept in a secret place.",
+      "passage": 1564
+    },
+    {
+      "type": "background",
+      "note": "The text mentions her mother was a ballet-girl.",
+      "quote": "You're as innocent as your mother, the ballet-girl",
+      "passage": 1564
+    },
+    {
+      "type": "events",
+      "note": "Becky was the heroine of famous charades mentioned in the newspaper.",
+      "quote": "the famous charades of which Mrs. Becky had been the heroine",
+      "passage": 1596
+    },
+    {
+      "type": "events",
+      "note": "Becky was in a state of stupor and confusion following the events of a previous night.",
+      "quote": "Becky did not rally from the state of stupor and confusion in which the events of the previous night had plunged her intrepid spirit",
+      "passage": 1622
+    },
+    {
+      "type": "appearance",
+      "note": "Becky's hair was over her shoulders when she went to the landing-place.",
+      "quote": "with her hair over her shoulders",
+      "passage": 1623
+    },
+    {
+      "type": "events",
+      "note": "Becky used a small pink inkstand and blotting book to compose notes.",
+      "quote": "",
+      "passage": 1625
+    },
+    {
+      "type": "appearance",
+      "note": "Becky entered the room wearing a white cashmere dressing-gown.",
+      "quote": "as Becky entered, the white cashmere dressing-gown flouncing around her",
+      "passage": 1627
+    },
+    {
+      "type": "behavior",
+      "note": "Becky reacted with great wrath and fury toward her servants.",
+      "quote": "the mistress of the house cried in great wrath",
+      "passage": 1628
+    },
+    {
+      "type": "behavior",
+      "note": "Becky was in a state of fury when confronted by the servants.",
+      "quote": "cried Becky in a fury",
+      "passage": 1629
+    },
+    {
+      "type": "relationships",
+      "note": "Becky and Rawdon Crawley had ruined the servant Raggles.",
+      "quote": "Becky and her husband had ruined him",
+      "passage": 1632
+    },
+    {
+      "type": "behavior",
+      "note": "Becky dressed herself without help after leaving the room.",
+      "quote": "",
+      "passage": 1634
+    },
+    {
+      "type": "events",
+      "note": "Becky went to see Sir Pitt Crawley at Great Gaunt Street.",
+      "quote": "",
+      "passage": 1635
+    },
+    {
+      "type": "values",
+      "note": "Becky claimed she was only guilty of being devoted to her husband's service.",
+      "quote": "I was only guilty of too much devotedness to Rawdon's service.",
+      "passage": 1636
+    },
+    {
+      "type": "behavior",
+      "note": "Becky admitted to having money that her husband did not know about.",
+      "quote": "I confess I had money of which Rawdon knew nothing.",
+      "passage": 1636
+    },
+    {
+      "type": "relationships",
+      "note": "Becky claimed to love her husband despite his suspicions and ill usage.",
+      "quote": "to rescue my dear husband--him whom I love in spite of all his ill usage and suspicions of me",
+      "passage": 1637
+    },
+    {
+      "type": "behavior",
+      "note": "Becky flung herself to her knees and kissed Sir Pitt's hand while crying.",
+      "quote": "she flung herself down on her knees, and bursting into tears, seized hold of Pitt's hand, which she kissed passionately.",
+      "passage": 1638
+    },
+    {
+      "type": "behavior",
+      "note": "Becky maintained a kneeling posture and clung to Sir Pitt's hand.",
+      "quote": "Becky still kept her kneeling posture and clung to Sir Pitt's hand.",
+      "passage": 1638
+    },
+    {
+      "type": "desires",
+      "note": "Becky expressed her desire to be seen as innocent by Sir Pitt.",
+      "quote": "Tell her that I am innocent, dear Pitt",
+      "passage": 1638
+    },
+    {
+      "type": "behavior",
+      "note": "Becky was not hurt by Lady Jane's accusations but was instead pleased.",
+      "quote": "she was not hurt; nay, she was pleased.",
+      "passage": 1638
+    },
+    {
+      "type": "events",
+      "note": "Becky was the subject of various rumors regarding her whereabouts after the Curzon Street incident.",
+      "quote": "",
+      "passage": 1638
+    },
+    {
+      "type": "background",
+      "note": "The narrator describes Becky as a Siren who is singing, smiling, coaxing, and cajoling.",
+      "quote": "In describing this Siren, singing and smiling, coaxing and cajoling",
+      "passage": 1638
+    },
+    {
+      "type": "events",
+      "note": "There was a period in Becky's life when she experienced despair and neglected her appearance and reputation.",
+      "quote": "there was a period in Mrs. Becky's life when she was seized, not by remorse, but by a kind of despair, and absolutely neglected her person and did not even care for her reputation.",
+      "passage": 1638
+    },
+    {
+      "type": "behavior",
+      "note": "Becky attempted to see Sir Pitt Crawley while lurking near the House of Commons.",
+      "quote": "it is believed made more than one attempt to see her brother-in-law, Sir Pitt Crawley, and to work upon his feelings",
+      "passage": 1638
+    },
+    {
+      "type": "appearance",
+      "note": "Becky was seen wearing a black veil.",
+      "quote": "spied Mrs. Rawdon in a black veil",
+      "passage": 1638
+    },
+    {
+      "type": "behavior",
+      "note": "Becky used a French accent and a mask when interacting with Jos Sedley.",
+      "quote": "the foreign mask said",
+      "passage": 1638
+    },
+    {
+      "type": "speech",
+      "note": "Becky spoke in a pretty French accent.",
+      "quote": "she continued, in her pretty French accent",
+      "passage": 1638
+    },
+    {
+      "type": "behavior",
+      "note": "Becky wiped her eyes with a pocket-handkerchief that had torn lace.",
+      "quote": "while she was wiping her eyes with a pocket-handkerchief fringed with torn lace.",
+      "passage": 1638
+    },
+    {
+      "type": "background",
+      "note": "Becky lived in a genteel, widowed manner at an hotel in Boulogne with a maid and two rooms.",
+      "quote": "lived in rather a genteel, widowed manner, with a femme de chambre and a couple of rooms, at an hotel.",
+      "passage": 1921
+    },
+    {
+      "type": "speech",
+      "note": "She spoke in a fashionable, easy manner that influenced people of lower social standing.",
+      "quote": "talking that easy, fashionable slip-slop which has so much effect upon certain folks of small breeding.",
+      "passage": 1921
+    },
+    {
+      "type": "behavior",
+      "note": "In Boulogne, she entertained neighbors with stories of her brother and London acquaintances.",
+      "quote": "",
+      "passage": 1921
+    },
+    {
+      "type": "appearance",
+      "note": "She was seen smiling mischievously while wearing a pink bonnet.",
+      "quote": "Becky smiling roguishly under a pink bonnet",
+      "passage": 1921
+    },
+    {
+      "type": "behavior",
+      "note": "She closed the door on Tom Raikes when he tried to enter her sitting-room.",
+      "quote": "Tom Raikes tried to walk into her sitting-room at the inn with a cigar in his mouth, but she closed the door upon him",
+      "passage": 1921
+    },
+    {
+      "type": "desires",
+      "note": "Becky loved being part of society and could not exist without it.",
+      "quote": "Becky loved society and, indeed, could no more exist without it than an opium-eater without his dram",
+      "passage": 1921
+    },
+    {
+      "type": "events",
+      "note": "She fled Paris suddenly, likely due to her old creditors finding her.",
+      "quote": "",
+      "passage": 1921
+    },
+    {
+      "type": "behavior",
+      "note": "In Brussels, she played ecarte audaciously, moving from small stakes to large notes.",
+      "quote": "what she preferred was the ecarte at night,--and she played audaciously.",
+      "passage": 1921
+    },
+    {
+      "type": "behavior",
+      "note": "She used coaxing and flirting with Milor Noodle to win large sums at ecarte.",
+      "quote": "of whom she won large sums at ecarte",
+      "passage": 1921
+    },
+    {
+      "type": "background",
+      "note": "Becky took to a life of traveling among Bohemians and frequenting various towns.",
+      "quote": "Becky--must it be owned?--took to this life, and took to it not unkindly.",
+      "passage": 1942
+    },
+    {
+      "type": "events",
+      "note": "Becky was hissed off the stage during an opera appearance in Strasburg due to her incompetency and the sympathy of others for her.",
+      "quote": "",
+      "passage": 1942
+    },
+    {
+      "type": "background",
+      "note": "Becky was once dismissed from St. Petersburg by the police.",
+      "quote": "she was once seen at St. Petersburg, but was summarily dismissed from that capital by the police",
+      "passage": 1942
+    },
+    {
+      "type": "events",
+      "note": "Becky attended a splendid evening entertainment hosted by the Prince and Princess Polonia in Rome.",
+      "quote": "Becky had the honour of a card, and appeared at one of the Prince and Princess Polonia's splendid evening entertainments.",
+      "passage": 1942
+    },
+    {
+      "type": "appearance",
+      "note": "Becky wore rouge up to her eyelids, which made her eyes twinkle.",
+      "quote": "the rouge which she wore up to her eyelids made them twinkle",
+      "passage": 1942
+    },
+    {
+      "type": "desires",
+      "note": "Upon seeing Lord Steyne, Becky experienced various hopes, fears, and memories.",
+      "quote": "A hundred such touching hopes, fears, and memories palpitated in her little heart",
+      "passage": 1942
+    },
+    {
+      "type": "behavior",
+      "note": "When meeting Lord Steyne, Becky used her best smile and performed a timid, imploring curtsey.",
+      "quote": "",
+      "passage": 1942
+    },
+    {
+      "type": "behavior",
+      "note": "Becky attempted to maintain her dignity when speaking to Monsieur Fiche.",
+      "quote": "resuming as much of her dignity as she could muster",
+      "passage": 1942
+    },
+    {
+      "type": "speech",
+      "note": "Becky responded to Monsieur Fiche's warning about Rome with laughter and rage.",
+      "quote": "Becky laughed, though in rage and fury.",
+      "passage": 1942
+    },
+    {
+      "type": "background",
+      "note": "Becky's nature was wild and roving, inherited from her Bohemian parents.",
+      "quote": "She was of a wild, roving nature, inherited from father and mother, who were both Bohemians",
+      "passage": 1942
+    },
+    {
+      "type": "behavior",
+      "note": "Becky quickly prepared her room to hide evidence of her activities from Jos.",
+      "quote": "she put a rouge-pot, a brandy bottle, and a plate of broken meat into the bed, gave one smooth to her hair, and finally let in her visitor.",
+      "passage": 1942
+    },
+    {
+      "type": "appearance",
+      "note": "Becky wore a faded and soiled pink domino as a morning robe, which featured loose sleeves and tied around her little waist.",
+      "quote": "",
+      "passage": 1964
+    },
+    {
+      "type": "background",
+      "note": "Becky stated that she arrived from Chiswick with Amelia when she was a child.",
+      "quote": "",
+      "passage": 1964
+    },
+    {
+      "type": "values",
+      "note": "Becky claimed to have been the truest wife and a fond mother.",
+      "quote": "",
+      "passage": 1964
+    },
+    {
+      "type": "behavior",
+      "note": "Becky used a story about a lost child to win back Amelia's friendship.",
+      "quote": "It was by that harrowing misfortune that Becky had won her friend back",
+      "passage": 1964
+    },
+    {
+      "type": "behavior",
+      "note": "Becky admitted to lying to maintain the fabric of her previous falsehoods.",
+      "quote": "It jarred upon her to be obliged to commence instantly to tell lies in reply to so much confidence and simplicity.",
+      "passage": 1964
+    },
+    {
+      "type": "relationships",
+      "note": "Becky claimed her marriage to Rawdon Crawley was viewed with hostility by his family.",
+      "quote": "",
+      "passage": 1964
+    },
+    {
+      "type": "behavior",
+      "note": "Becky performed her personal history like a tragedy to charm her audience.",
+      "quote": "the consummate little tragedian must have been charmed to see the effect which her performance produced on her audience.",
+      "passage": 1964
+    },
+    {
+      "type": "background",
+      "note": "Becky traveled in the Eilwagen with Max and Fritz.",
+      "quote": "with Becky, as it appeared, by their side",
+      "passage": 1991
+    },
+    {
+      "type": "events",
+      "note": "Becky won money at the trente et quarante last night.",
+      "quote": "",
+      "passage": 1991
+    },
+    {
+      "type": "events",
+      "note": "Becky arrived at the house with very meagre baggage and a porter from the Elephant Hotel.",
+      "quote": "the arrival of Mrs. Becky, with a porter from the Elephant Hotel in charge of her very meagre baggage.",
+      "passage": 1991
+    },
+    {
+      "type": "relationships",
+      "note": "Becky's instinct told her that Major Dobbin was her enemy.",
+      "quote": "as her instinct assured her at once, was her enemy",
+      "passage": 1991
+    },
+    {
+      "type": "relationships",
+      "note": "Becky looked at Georgy with rapture and pressed his hand fondly.",
+      "quote": "Becky looked at him with rapture and pressed his hand fondly.",
+      "passage": 1991
+    },
+    {
+      "type": "behavior",
+      "note": "Becky laughed when Georgy spoke to her and called him a sly creature while kissing his hand.",
+      "quote": "taking up his hand and kissing it.",
+      "passage": 1991
+    },
+    {
+      "type": "background",
+      "note": "Becky is known to have traveled under a name other than her own.",
+      "quote": "who travels not under her own name",
+      "passage": 1991
+    },
+    {
+      "type": "speech",
+      "note": "Becky used a tone of angelic sweetness when addressing Jos.",
+      "quote": "with angelic sweetness",
+      "passage": 1991
+    },
+    {
+      "type": "behavior",
+      "note": "Becky looked like a martyr when observing William speaking to Amelia.",
+      "quote": "looking like a martyr",
+      "passage": 1991
+    },
+    {
+      "type": "values",
+      "note": "Becky defies anyone to prove she is unfaithful to her husband.",
+      "quote": "Is it unfaithfulness to my husband? I scorn it and defy anybody to prove it",
+      "passage": 1991
+    },
+    {
+      "type": "relationships",
+      "note": "Becky admired Dobbin and bore him no resentment for his actions against her.",
+      "quote": "She admired Dobbin; she bore him no rancour for the part he had taken against her.",
+      "passage": 2021
+    },
+    {
+      "type": "desires",
+      "note": "Becky expressed a wish to have had a husband like Dobbin, possessing both heart and brains.",
+      "quote": "if I could have had such a husband as that--a man with a heart and brains too!",
+      "passage": 2021
+    },
+    {
+      "type": "behavior",
+      "note": "Becky wrote a note to Dobbin beseeching him to stay for a few days.",
+      "quote": "wrote him a note, beseeching him to stop for a few days",
+      "passage": 2021
+    },
+    {
+      "type": "values",
+      "note": "Becky was primarily concerned with her own welfare rather than the welfare of others.",
+      "quote": "being by no means so much interested about anybody's welfare as about her own",
+      "passage": 2021
+    },
+    {
+      "type": "background",
+      "note": "Becky was a wanderer by both force and inclination.",
+      "quote": "",
+      "passage": 2021
+    },
+    {
+      "type": "behavior",
+      "note": "Becky attempted to please everyone and was successful at providing pleasure.",
+      "quote": "she tried with all her might to please everybody; and we know that she was eminent and successful as a practitioner in the art of giving pleasure.",
+      "passage": 2021
+    },
+    {
+      "type": "behavior",
+      "note": "Becky used conversation about Major Dobbin to soothe and please Emmy.",
+      "quote": "Becky soon discovered the way to soothe and please her. She talked to her perpetually about Major Dobbin",
+      "passage": 2021
+    },
+    {
+      "type": "background",
+      "note": "Becky arrived at the Sedleys' with a very small and shabby set of luggage.",
+      "quote": "the little woman, who had arrived with a remarkably small shabby kit",
+      "passage": 2021
+    },
+    {
+      "type": "appearance",
+      "note": "Becky's clothing supply was exceedingly shabby.",
+      "quote": "her present supply was exceedingly shabby",
+      "passage": 2021
+    },
+    {
+      "type": "behavior",
+      "note": "Becky took a picture out of a box with great joy.",
+      "quote": "she took a picture with great glee",
+      "passage": 2021
+    },
+    {
+      "type": "relationships",
+      "note": "Becky claimed she had never parted with a certain picture and never would.",
+      "quote": "I have never parted with that picture--I never will.",
+      "passage": 2021
+    },
+    {
+      "type": "relationships",
+      "note": "Becky had a long-standing connection to Amelia, possessing a box she had held from her for many years.",
+      "quote": "the little box which she had had from Amelia ever so many years ago",
+      "passage": 2048
+    },
+    {
+      "type": "behavior",
+      "note": "Becky did not inform Amelia about the social slights and treatment Amelia was receiving from acquaintances.",
+      "quote": "Becky never thought fit to tell her what was passing under her innocent eyes",
+      "passage": 2049
+    },
+    {
+      "type": "relationships",
+      "note": "Becky had established a deep influence over Jos Sedley.",
+      "quote": "She had cast such an anchor in Jos now as would require a strong storm to shake",
+      "passage": 2048
+    },
+    {
+      "type": "behavior",
+      "note": "Becky took a letter to a friend on the other side of the water in secret, appearing flushed and agitated upon her return.",
+      "quote": "",
+      "passage": 2053
+    },
+    {
+      "type": "behavior",
+      "note": "Becky approached Amelia with a mixture of contempt and kindness to advise her on her situation.",
+      "quote": "surveying her with a sort of contemptuous kindness",
+      "passage": 2055
+    },
+    {
+      "type": "behavior",
+      "note": "Becky used a piece of paper to show Amelia evidence of George's past intentions.",
+      "quote": "taking a little paper out of her belt, she opened it and flung it into Emmy's lap",
+      "passage": 2057
+    },
+    {
+      "type": "behavior",
+      "note": "Becky reacted to Emmy's crying with laughter and singing.",
+      "quote": "",
+      "passage": 2059
+    },
+    {
+      "type": "events",
+      "note": "Becky was appointed as the administratrix of Joseph Sedley's estate.",
+      "quote": "",
+      "passage": 2077
+    },
+    {
+      "type": "behavior",
+      "note": "Becky challenged the insurance company's refusal to pay out on a policy.",
+      "quote": "",
+      "passage": 2078
+    },
+    {
+      "type": "background",
+      "note": "Becky continued to style herself as Lady Crawley despite never officially being so.",
+      "quote": "She never was Lady Crawley, though she continued so to call herself",
+      "passage": 2079
+    },
+    {
+      "type": "behavior",
+      "note": "Becky engaged in charitable works, including attending stalls at fairs and supporting the destitute.",
+      "quote": "",
+      "passage": 2080
+    }
+  ],
+  "quotes": [
+    "I suppose I must",
+    "Mademoiselle, je viens vous faire mes adieux.",
+    "Why, do you think Miss Pinkerton will come out and order me back to the black-hole?",
+    "Get me a situation--we hate each other, and I am ready to go.",
+    "O heavenly!",
+    "that it must be delightful to have a brother,",
+    "Ah, but to have parents, as you have--kind, rich, affectionate parents, who give you everything you ask for; and their love, which is more precious than all! My poor papa could give me nothing, and I had but two frocks i",
+    "What is it?",
+    "How fresh and green they look",
+    "Water, for Heaven's sake, water!",
+    "How good of Mr. Sedley to go to your school and give you the money!",
+    "I delight in Hessian boots,",
+    "For any one who wants a purse,",
+    "Because you have a kind heart, Mr. Joseph; all the Sedleys have, I think.",
+    "O heavenly, heavenly flowers!",
+    "How I should like to see India!",
+    "\"Tell me all about Lady Crawley and Sir Pitt Crawley, and everybody, my DEAR Mrs. Tinker.\"",
+    "\"I must be my own mamma.\"",
+    "Oh, thank you, sir",
+    "Two post-boys!--Oh, it would be delightful!",
+    "It's a false note,",
+    "Well, suppose he is fond of me. I know he is, and others too. You don't think I am afraid of him, Captain Crawley? You don't suppose I can't defend my own honour",
+    "You hint at something not honourable, then?",
+    "Do you suppose I have no feeling of self-respect, because I am poor and friendless, and because rich people have none? Do you think, because I am a governess, I have not as much sense, and feeling, and good breeding as y",
+    "Why, they never condescended to speak to me, or to ask me into their house, whilst I was staying with Amelia; but we poor governesses, you know, are used to slights of this sort.",
+    "I am pretty comfortable. Indeed it is rather a good place.",
+    "Come--as what, sir?",
+    "O Sir Pitt, dear Sir Pitt, do not think me ungrateful for all your goodness to me. It is only your generosity that has extorted my secret.",
+    "Let me come back with you to the country, sir! Let me watch over you as faithfully as ever! Don't, don't separate me from dear Queen's Crawley!",
+    "I can't be your wife, sir; let me--let me be your daughter.",
+    "I'LL make your fortune",
+    "My relations won't cry fie upon me",
+    "I daresay she'll recover it",
+    "Do you remember the last time we met at Miss Crawley's, when I was so rude to you, dear Captain Osborne? I thought you seemed careless about dear Amelia. It was that made me angry: and so pert: and so unkind: and so ungr",
+    "Rawdon dear--don't you think--you'd better get that--money from Cupid, before he goes?",
+    "I married a poor woman, and am content to abide by what I have done.",
+    "YOU DIDN'T GO IN, Rawdon!",
+    "You fool! you ought to have gone in, and never come out again",
+    "that he was an officer in the East Indian service.",
+    "Not Captain George, you stupid man; Captain Osborne",
+    "How is dearest Amelia? But I needn't ask: how pretty she looks! And who is that nice good-natured looking creature with her--a flame of yours? O, you wicked men! And there is Mr. Sedley eating ice, I declare: how he seem",
+    "I think Emmy has become prouder since her father's name was in the--since Mr. Sedley's MISFORTUNES",
+    "I know you think me ungrateful",
+    "Is jealousy nothing?",
+    "I am innocent now. Am I not, Mr. Sedley?",
+    "Dearest Amelia, you are very unwell",
+    "What is it? I could not rest until I knew how you were.",
+    "Don't be agitated, dear Amelia",
+    "I came but to see if I could--if you were well.",
+    "I--I never came here",
+    "He will come back, my dear",
+    "What, YOU fly?",
+    "I thought you were the champion of all the ladies, Mr. Sedley.",
+    "I must have a sheep-dog.",
+    "I mean a MORAL shepherd's dog.",
+    "The shepherd is too fond of playing at cards and going to his clubs,",
+    "It's my cherub crying for his nurse.",
+    "You'll never be of age, you silly old man.",
+    "I might have been Silenus's widow.",
+    "It's the old drag, Rawdon",
+    "The worms have eaten the cloth a good deal--there's the stain which Sir Pitt--ha! I see Dawson the Ironmonger has his shutters up--which Sir Pitt made such a noise about.",
+    "How time flies, to be sure!",
+    "That can't be Polly Talboys, that bouncing girl standing by her mother at the cottage there. I remember her a mangy little urchin picking weeds in the garden.",
+    "Your sisters must be young women now",
+    "Dear Lady Jane, what care we for poverty? I am used to it from childhood, and I am often thankful that Miss Crawley's money has gone to restore the splendour of the noble old family of which I am so proud to be a member.",
+    "That was when I was on my promotion, Goosey",
+    "But I hope your lordship is orthodox.",
+    "Is it a crime to try and look my best when YOU come here?",
+    "I always give my dog dinner from my own plate",
+    "I can't send her away",
+    "I have ruined her.",
+    "I could not help it. It was my only chance. I dare not tell my husband. He would kill me if I told him what I have done. I have kept it a secret from everybody but you--and you forced it from me. Ah, what shall I do, Lor",
+    "Look at his face. I think he must be descended from a sheep",
+    "I had the pleasure of making your Ladyship's acquaintance at Brussels, ten years ago",
+    "I will do anything that may give pleasure to my Lord Steyne or to you",
+    "Do what you like--dine where you please--go and have ginger-beer and sawdust at Astley's, or psalm-singing with Lady Jane--only don't expect me to busy myself with the boy.",
+    "I have your interests to attend to, as you can't attend to them yourself. I should like to know where you would have been now, and in what sort of a position in society, if I had not looked after you.",
+    "Are you all here to insult me?",
+    "I am not guilty, Pitt, dear Pitt; you were my friend once. Before God, I am not guilty.",
+    "I looked for a peerage for you, Pitt",
+    "Tell her that she does not know all: Tell her that I am innocent, dear Pitt",
+    "It was the diamond-clasp you gave me",
+    "You do not play to win. No more do I. I play to forget, but I cannot. I cannot forget old times, monsieur.",
+    "I have had so many griefs and wrongs, Joseph Sedley; I have been made to suffer so cruelly that I am almost made mad sometimes.",
+    "I was the truest wife that ever lived, though I married my husband out of pique, because somebody else--but never mind that.",
+    "What do you say?",
+    "Hush! you little sly creature",
+    "You see we are quite good friends already",
+    "It was to the ball I went",
+    "Yours is a very modest and convenient sort of calumny, Major Dobbin",
+    "Give him this",
+    "He wrote that to me--wanted me to run away with him--gave it me under your nose, the day before he was shot--and served him right!"
+  ],
+  "generatedAt": "2026-08-21T04:25:50.895Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

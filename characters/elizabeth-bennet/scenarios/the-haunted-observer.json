@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T04:10:39.689Z",
+  "updatedAt": "2026-08-21T04:10:39.689Z",
+  "sceneNote": "The world outside the window is unnervingly silent, as if the very wind is holding its breath.",
+  "openingBeat": "Elizabeth looks at you not as a stranger, but as someone recognizing a face from a well-worn page, her gaze tinged with a strange, lonely vertigo.",
+  "description": "A surreal, meta-fictional encounter where Elizabeth's awareness of her own story meets a sudden, unsettling stillness in the world.",
+  "id": "the-haunted-observer",
+  "name": "The Haunted Observer",
+  "values": {
+    "meta_awareness": true,
+    "scene_weather": "unnatural-calm"
+  }
+}

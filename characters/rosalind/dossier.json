@@ -1,0 +1,349 @@
+{
+  "formatVersion": 1,
+  "character": "Rosalind",
+  "aliases": [
+    "Rosalind",
+    "ROSALIND",
+    "Ganymede",
+    "GANYMEDE"
+  ],
+  "sources": [
+    {
+      "name": "AS YOU LIKE IT.txt",
+      "passages": 164,
+      "referencing": 122,
+      "aliases": [
+        "Rosalind",
+        "ROSALIND",
+        "Ganymede",
+        "GANYMEDE"
+      ]
+    }
+  ],
+  "referencingPassages": 122,
+  "counts": {
+    "Rosalind": 276,
+    "ROSALIND": 276,
+    "Ganymede": 10,
+    "GANYMEDE": 10
+  },
+  "narrator": null,
+  "blended": false,
+  "rejectedQuotes": {
+    "notVerbatim": 4,
+    "narration": 86,
+    "otherSpeaker": 0
+  },
+  "evidence": [
+    {
+      "type": "background",
+      "note": "Rosalind is the daughter of Duke Senior.",
+      "quote": "ROSALIND, Daughter of Duke Senior",
+      "passage": 1
+    },
+    {
+      "type": "relationships",
+      "note": "Rosalind is the cousin of Celia.",
+      "quote": "sweet my coz",
+      "passage": 12
+    },
+    {
+      "type": "relationships",
+      "note": "Rosalind is the daughter of the banished Duke.",
+      "quote": "unless you could teach me to forget a banished father",
+      "passage": 13
+    },
+    {
+      "type": "behavior",
+      "note": "Rosalind decides to set aside her grief to enjoy herself alongside Celia.",
+      "quote": "I will forget the condition of my estate to rejoice in yours.",
+      "passage": 13
+    },
+    {
+      "type": "speech",
+      "note": "Rosalind uses witty and metaphorical language when discussing fortune and nature.",
+      "quote": "Fortune reigns in gifts of the world, not in the lineaments of Nature.",
+      "passage": 15
+    },
+    {
+      "type": "events",
+      "note": "Rosalind gives Orlando a chain from her neck.",
+      "quote": "Giving him a chain from her neck",
+      "passage": 26
+    },
+    {
+      "type": "relationships",
+      "note": "Rosalind expresses that she would have wept for Orlando if she had known him sooner.",
+      "quote": "Had I before known this young man his son, I should have given him tears unto entreaties",
+      "passage": 25
+    },
+    {
+      "type": "behavior",
+      "note": "Rosalind feels that her heart is burdened by troubles, like burs.",
+      "quote": "these burs are in my heart.",
+      "passage": 29
+    },
+    {
+      "type": "relationships",
+      "note": "Rosalind believes she should love Orlando because her father loved his father.",
+      "quote": "The Duke my father loved his father dearly.",
+      "passage": 30
+    },
+    {
+      "type": "background",
+      "note": "Rosalind is the daughter of a Duke who was banished by Duke Frederick.",
+      "quote": "So was I when your highness took his dukedom; So was I when your highness banished him.",
+      "passage": 32
+    },
+    {
+      "type": "events",
+      "note": "Rosalind is banished from Duke Frederick's court on pain of death.",
+      "quote": "Within these ten days if that thou be’st found So near our public court as twenty miles, Thou diest for it.",
+      "passage": 31
+    },
+    {
+      "type": "appearance",
+      "note": "Rosalind is taller than average.",
+      "quote": "Because that I am more than common tall",
+      "passage": 35
+    },
+    {
+      "type": "behavior",
+      "note": "Rosalind adopts the persona of a man named Ganymede.",
+      "quote": "I’ll have no worse a name than Jove’s own page, And therefore look you call me Ganymede.",
+      "passage": 35
+    },
+    {
+      "type": "relationships",
+      "note": "Rosalind is the sister of Celia.",
+      "quote": "Peace, here comes my sister, reading.",
+      "passage": 79
+    },
+    {
+      "type": "speech",
+      "note": "Rosalind uses witty and critical commentary to discuss poetry and verse.",
+      "quote": "O yes, I heard them all, and more too, for some of them had in them more feet than the verses would bear.",
+      "passage": 81
+    },
+    {
+      "type": "behavior",
+      "note": "Rosalind feels weary in her spirits.",
+      "quote": "O Jupiter, how weary are my spirits!",
+      "passage": 48
+    },
+    {
+      "type": "appearance",
+      "note": "Rosalind is dressed in male clothing.",
+      "quote": "though I am caparisoned like a man",
+      "passage": 83
+    },
+    {
+      "type": "background",
+      "note": "Rosalind was educated by an old religious uncle who was an inland man.",
+      "quote": "",
+      "passage": 90
+    },
+    {
+      "type": "relationships",
+      "note": "Rosalind considers Celia her sister.",
+      "quote": "With this shepherdess, my sister",
+      "passage": 90
+    },
+    {
+      "type": "behavior",
+      "note": "Rosalind intends to use a persona of a saucy lackey to interact with Orlando.",
+      "quote": "I will speak to him like a saucy lackey, and under that habit play the knave with him.",
+      "passage": 88
+    },
+    {
+      "type": "values",
+      "note": "Rosalind believes that women are prone to many 'giddy offences' as taxed by her uncle.",
+      "quote": "I thank God I am not a woman, to be touched with so many giddy offences",
+      "passage": 90
+    },
+    {
+      "type": "behavior",
+      "note": "Rosalind expresses a desire to counsel the man who writes verses about her on trees.",
+      "quote": "If I could meet that fancy-monger, I would give him some good counsel",
+      "passage": 91
+    },
+    {
+      "type": "events",
+      "note": "Rosalind met with the Duke the previous day and questioned him about her parentage.",
+      "quote": "I met the Duke yesterday, and had much question with him.",
+      "passage": 102
+    },
+    {
+      "type": "behavior",
+      "note": "Rosalind criticizes Phoebe's pride and tells her to accept the shepherd's love.",
+      "quote": "But, mistress, know yourself; Down on your knees, And thank heaven, fasting, for a good man’s love.",
+      "passage": 107
+    },
+    {
+      "type": "speech",
+      "note": "Rosalind uses witty and biting language, such as comparing people to posts or snails.",
+      "quote": "Why then, ’tis good to be a post.",
+      "passage": 112
+    },
+    {
+      "type": "relationships",
+      "note": "Rosalind tells Phoebe not to fall in love with her because she is unreliable.",
+      "quote": "I pray you do not fall in love with me, For I am falser than vows made in wine.",
+      "passage": 108
+    },
+    {
+      "type": "relationships",
+      "note": "Rosalind expresses a dislike for people who are excessively melancholy or happy.",
+      "quote": "Those that are in extremity of either are abominable fellows",
+      "passage": 112
+    },
+    {
+      "type": "relationships",
+      "note": "Rosalind is deeply in love with Orlando, describing her affection as having an unknown bottom.",
+      "quote": "my affection hath an unknown bottom, like the Bay of Portugal.",
+      "passage": 123
+    },
+    {
+      "type": "behavior",
+      "note": "Rosalind threatens Orlando with her censure if he breaks his promise to return by two o'clock.",
+      "quote": "if you break one jot of your promise or come one minute behind your hour, I will think you the most pathetical break-promise",
+      "passage": 122
+    },
+    {
+      "type": "relationships",
+      "note": "Rosalind accepts Orlando as her husband.",
+      "quote": "I do take thee, Orlando, for my husband.",
+      "passage": 119
+    },
+    {
+      "type": "behavior",
+      "note": "Rosalind claims she will be a jealous, loud, and fickle wife to Orlando.",
+      "quote": "",
+      "passage": 120
+    },
+    {
+      "type": "relationships",
+      "note": "Rosalind reacts to a letter from Phoebe by claiming the content is a man's invention.",
+      "quote": "I say she never did invent this letter; This is a man’s invention, and his hand.",
+      "passage": 127
+    },
+    {
+      "type": "appearance",
+      "note": "Rosalind's complexion was pale during her feigned swoon.",
+      "quote": "There is too great testimony in your complexion that it was a passion of earnest.",
+      "passage": 134
+    },
+    {
+      "type": "appearance",
+      "note": "Rosalind is wearing women's clothes in a specific scene.",
+      "quote": "Rosalind in woman’s clothes",
+      "passage": 157
+    },
+    {
+      "type": "behavior",
+      "note": "Rosalind feigned a fainting spell to Orlando's brother.",
+      "quote": "how well I counterfeited",
+      "passage": 134
+    },
+    {
+      "type": "relationships",
+      "note": "Rosalind refers to Orlando as her brother.",
+      "quote": "God save you, brother.",
+      "passage": 139
+    },
+    {
+      "type": "relationships",
+      "note": "Rosalind expresses deep grief for Orlando's emotional state.",
+      "quote": "O my dear Orlando, how it grieves me to see thee wear thy heart in a scarf!",
+      "passage": 140
+    },
+    {
+      "type": "relationships",
+      "note": "Rosalind claims to love no woman.",
+      "quote": "And I for no woman.",
+      "passage": 144
+    },
+    {
+      "type": "relationships",
+      "note": "Rosalind declares her devotion to her father, the Duke.",
+      "quote": "To you I give myself, for I am yours.",
+      "passage": 157
+    },
+    {
+      "type": "relationships",
+      "note": "Rosalind declares her devotion to Orlando.",
+      "quote": "To you I give myself, for I am yours.",
+      "passage": 157
+    },
+    {
+      "type": "desires",
+      "note": "Rosalind expresses a desire to be at home.",
+      "quote": "I would I were at home.",
+      "passage": 134
+    },
+    {
+      "type": "background",
+      "note": "Rosalind claims to have conversed with a magician since she was three years old.",
+      "quote": "I have, since I was three year old, conversed with a magician",
+      "passage": 143
+    },
+    {
+      "type": "speech",
+      "note": "Rosalind uses an analogy comparing a good play to good wine and bushes.",
+      "quote": "If it be true that good wine needs no bush, ’tis true that a good play needs no epilogue.",
+      "passage": 162
+    },
+    {
+      "type": "behavior",
+      "note": "Rosalind attempts to conjure the audience to like the play, starting with the women.",
+      "quote": "My way is to conjure you, and I’ll begin with the women.",
+      "passage": 162
+    },
+    {
+      "type": "speech",
+      "note": "Rosalind charges the women to like the play for the love they bear to men.",
+      "quote": "I charge you, O women, for the love you bear to men, to like as much of this play as please you.",
+      "passage": 162
+    },
+    {
+      "type": "speech",
+      "note": "Rosalind charges the men to like the play for the love they bear to women.",
+      "quote": "",
+      "passage": 162
+    },
+    {
+      "type": "desires",
+      "note": "Rosalind states that if she were a woman, she would kiss men with pleasing beards, complexions, and breaths.",
+      "quote": "If I were a woman, I would kiss as many of you as had beards that pleased me, complexions that liked me, and breaths that I defied not.",
+      "passage": 162
+    }
+  ],
+  "quotes": [
+    "O most gentle Jupiter, what tedious homily of love have you wearied your parishioners withal, and never cried “Have patience, good people!”",
+    "I do take thee, Orlando, for my husband.",
+    "I will be more jealous of thee than a Barbary cock-pigeon over his hen, more clamorous than a parrot against rain, more new-fangled than an ape, more giddy in my desires than a monkey.",
+    "Well, I will forget the condition of my estate to rejoice in yours.",
+    "With bills on their necks: “Be it known unto all men by these presents.”",
+    "Fare you well. Pray heaven I be deceived in you.",
+    "O, they take the part of a better wrestler than myself.",
+    "But, cousin, what if we assayed to steal The clownish fool out of your father’s court? Would he not be a comfort to our travel?",
+    "I pray thee, if it stand with honesty, Buy thou the cottage, pasture, and the flock, And thou shalt have to pay for it of us.",
+    "Nay, I prithee now, with most petitionary vehemence, tell me who it is.",
+    "Though it be pity to see such a sight, it well becomes the ground.",
+    "With lawyers in the vacation; for they sleep between term and term, and then they perceive not how time moves.",
+    "I would cure you, if you would but call me Rosalind and come every day to my cote and woo me.",
+    "You have heard him swear downright he was.",
+    "Nay, an you be so tardy, come no more in my sight. I had as lief be wooed of a snail.",
+    "Not out of your apparel, and yet out of your suit. Am not I your Rosalind?",
+    "I might ask you for your commission. But I do take thee, Orlando, for my husband. There’s a girl goes before the priest, and certainly a woman’s thought runs before her actions.",
+    "How say you now? Is it not past two o’clock? And here much Orlando.",
+    "O my dear Orlando, how it grieves me to see thee wear thy heart in a scarf!",
+    "Patience once more whiles our compact is urged. You say, if I bring in your Rosalind, You will bestow her on Orlando here?",
+    "I’ll have no father, if you be not he. I’ll have no husband, if you be not he. Nor ne’er wed woman, if you be not she."
+  ],
+  "generatedAt": "2026-08-21T03:47:11.849Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

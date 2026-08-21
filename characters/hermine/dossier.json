@@ -1,0 +1,442 @@
+{
+  "formatVersion": 1,
+  "character": "Hermine",
+  "aliases": [
+    "Hermine"
+  ],
+  "sources": [
+    {
+      "name": "Steppenwolf.txt",
+      "passages": 459,
+      "referencing": 153,
+      "aliases": [
+        "Hermine"
+      ]
+    }
+  ],
+  "referencingPassages": 153,
+  "counts": {
+    "Hermine": 115
+  },
+  "narrator": null,
+  "blended": false,
+  "rejectedQuotes": {
+    "notVerbatim": 5,
+    "narration": 2,
+    "otherSpeaker": 4
+  },
+  "evidence": [
+    {
+      "type": "appearance",
+      "note": "Hermine's face can appear boyish.",
+      "quote": "she was right. It was a boy’s face.",
+      "passage": 191
+    },
+    {
+      "type": "appearance",
+      "note": "Hermine has a small boyish lock of hair.",
+      "quote": "gave a shake of her head with its little boyish lock",
+      "passage": 191
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine experiences rapid shifts between deep seriousness and merriment.",
+      "quote": "her rapid changes from the deepest seriousness to the drollest merriment",
+      "passage": 191
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine is capable of intense, serious, and even tragic facial expressions.",
+      "quote": "a dark cloud of seriousness spread over her face.",
+      "passage": 191
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine eats with great appetite and enjoyment.",
+      "quote": "attacked her fowl with great relish.",
+      "passage": 191
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine lives entirely in the present moment.",
+      "quote": "her surrender to the moment was so simple and complete",
+      "passage": 191
+    },
+    {
+      "type": "speech",
+      "note": "Hermine's voice can sound maternal.",
+      "quote": "in a voice that was quite maternal.",
+      "passage": 191
+    },
+    {
+      "type": "values",
+      "note": "Hermine believes animals are more 'right' than men because they do not pretend.",
+      "quote": "They don’t flatter and they don’t intrude. They don’t pretend. They are as they are",
+      "passage": 191
+    },
+    {
+      "type": "relationships",
+      "note": "Hermine intends to command Harry.",
+      "quote": "This man will obey me. All he wants is that I should command him. And that’s what I’m going to do.",
+      "passage": 191
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine preferred to thoroughly inspect items before purchasing them.",
+      "quote": "Hermine, however, was not for such rapid transactions.",
+      "passage": 218
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine performed a careful inspection of the narrator's room.",
+      "quote": "Hermine made a careful inspection of my room.",
+      "passage": 219
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine taught the narrator the first steps of the fox-trot.",
+      "quote": "Hermine turned on a fox-trot and, after showing me the first steps, began to take me in hand.",
+      "passage": 219
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine laughed like a child after the second dance.",
+      "quote": "After the second dance she threw herself on the sofa and laughed like a child.",
+      "passage": 219
+    },
+    {
+      "type": "relationships",
+      "note": "Hermine was on excellent terms with the saxophone player, Pablo.",
+      "quote": "",
+      "passage": 223
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine scolded the narrator for sitting idly and looking unhappy at the tea-table.",
+      "quote": "She was not pleased with me. She scolded me and said that I was not there to wear such a face and sit idling at tea-tables.",
+      "passage": 224
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine looked at the narrator with contempt.",
+      "quote": "Hermine looked at me contemptuously.",
+      "passage": 224
+    },
+    {
+      "type": "values",
+      "note": "Hermine believed that one must take risks of being laughed at when addressing others.",
+      "quote": "",
+      "passage": 225
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine was watching the narrator and his dance partner.",
+      "quote": "I suddenly saw Hermine standing near me. She had been watching us.",
+      "passage": 227
+    },
+    {
+      "type": "relationships",
+      "note": "Hermine and the narrator shared a sense of being alone and finding life difficult.",
+      "quote": "Because it’s the same for me as for you, because I am alone exactly as you are, because I’m as little fond of life and men and myself as you are",
+      "passage": 233
+    },
+    {
+      "type": "values",
+      "note": "Hermine viewed herself as a teacher of the lighter arts of living to the narrator.",
+      "quote": "In this sphere, I am your teacher, and I shall be a better one than your ideal love ever was",
+      "passage": 237
+    },
+    {
+      "type": "relationships",
+      "note": "Hermine was always present in the narrator's life, acting as a guide, guardian, and counselor.",
+      "quote": "guided, guarded and counselled",
+      "passage": 241
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine could read the narrator's rebellious thoughts and escape impulses just by looking at their face.",
+      "quote": "",
+      "passage": 241
+    },
+    {
+      "type": "relationships",
+      "note": "The narrator's relationship with Pablo was influenced by the fact that Hermine liked him very much.",
+      "quote": "Hermine liked him so much and was so eager for his company.",
+      "passage": 244
+    },
+    {
+      "type": "events",
+      "note": "Hermine provided the key to the narrator's room to Maria.",
+      "quote": "I see Hermine gave you the key.",
+      "passage": 257
+    },
+    {
+      "type": "values",
+      "note": "The narrator believed Hermine had good and kind intentions.",
+      "quote": "She might be good and have the best and kindest intentions",
+      "passage": 256
+    },
+    {
+      "type": "values",
+      "note": "The narrator viewed Hermine as a wonderful person.",
+      "quote": "she might be a wonderful person",
+      "passage": 256
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine sent the bird of paradise to the narrator.",
+      "quote": "",
+      "passage": 254
+    },
+    {
+      "type": "relationships",
+      "note": "Hermine acted as a sort of shield or mask for Maria in relation to the narrator.",
+      "quote": "Hermine continued to stand in front of her and to hide her with a mask.",
+      "passage": 265
+    },
+    {
+      "type": "relationships",
+      "note": "Hermine is the soul-brother of Herman.",
+      "quote": "the legendary Herman, soul-brother of Hermine",
+      "passage": 266
+    },
+    {
+      "type": "background",
+      "note": "Hermine is a dancing mistress.",
+      "quote": "Hermine, my dancing mistress",
+      "passage": 269
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine is a firm and inexorable teacher who will not release her student from a lesson.",
+      "quote": "She was firm and inexorable and would not release me from a single lesson",
+      "passage": 269
+    },
+    {
+      "type": "relationships",
+      "note": "Hermine introduced the narrator to Maria.",
+      "quote": "",
+      "passage": 270
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine ensures that Maria does not take money from the narrator.",
+      "quote": "She took no money from me. Hermine saw to that.",
+      "passage": 271
+    },
+    {
+      "type": "relationships",
+      "note": "Hermine and Maria are friends.",
+      "quote": "we’re friends, after all.",
+      "passage": 276
+    },
+    {
+      "type": "relationships",
+      "note": "Hermine admits to having told Maria many things about the narrator.",
+      "quote": "Naturally I told her a lot about you, much more than you would have liked at the time.",
+      "passage": 277
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine kept her costume for the Fancy Dress Ball a secret.",
+      "quote": "She took the greatest care not to let out what her costume was to be.",
+      "passage": 279
+    },
+    {
+      "type": "appearance",
+      "note": "Hermine has eyes that are described as lovely and fearful.",
+      "quote": "Lovely, fearful eyes!",
+      "passage": 283
+    },
+    {
+      "type": "values",
+      "note": "Hermine believes that she and the narrator share a similar fate.",
+      "quote": "I am going to tell you now what it is that I know about you and me and our fate.",
+      "passage": 284
+    },
+    {
+      "type": "values",
+      "note": "Hermine believes that those who seek soul and creative work over gold and business cannot find a home in the modern world.",
+      "quote": "Whoever wants music instead of noise, joy instead of pleasure, soul instead of gold, creative work instead of business, passion instead of foolery, finds no home in this trivial world of ours",
+      "passage": 287
+    },
+    {
+      "type": "background",
+      "note": "Hermine taught the narrator the fox-trot.",
+      "quote": "you taught me the fox-trot!",
+      "passage": 288
+    },
+    {
+      "type": "values",
+      "note": "Hermine believes that the concept of eternity is found in the communion of saints and that humans belong to that kingdom.",
+      "quote": "",
+      "passage": 293
+    },
+    {
+      "type": "values",
+      "note": "Hermine suggests that even sin and vice can be a path toward saintliness.",
+      "quote": "Even sin can be a way to saintliness, sin and vice.",
+      "passage": 293
+    },
+    {
+      "type": "relationships",
+      "note": "Hermine is considered a friend of the narrator who has the ability to express his own thoughts back to him.",
+      "quote": "",
+      "passage": 295
+    },
+    {
+      "type": "relationships",
+      "note": "Maria suggests that Hermine might take the narrator away.",
+      "quote": "If Hermine takes you, you will come no more to me.",
+      "passage": 300
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine advised the narrator not to go to the Masked Ball until late.",
+      "quote": "This, too, Hermine had counselled me.",
+      "passage": 305
+    },
+    {
+      "type": "appearance",
+      "note": "Hermine was disguised as a man with an intelligent, pale face and a stylish collar.",
+      "quote": "It was Hermine, barely disguised by the make-up of her hair and a little paint. The stylish collar gave an unfamiliar look to the pallor of her intelligent face",
+      "passage": 319
+    },
+    {
+      "type": "appearance",
+      "note": "In her male costume, she wore wide black sleeves, white cuffs, and long black trousers.",
+      "quote": "the wide black sleeves of her dress-coat and the white cuffs made her hands look curiously small, and the long black trousers gave a curious elegance to her feet",
+      "passage": 319
+    },
+    {
+      "type": "behavior",
+      "note": "While dressed as a boy, Hermine maintained a distant and neutral persona.",
+      "quote": "while she seemed distant and neutral in her male mask",
+      "passage": 321
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine spoke with a spirited ease that often included mockery.",
+      "quote": "talking with a spirited ease that often had a little mockery in it",
+      "passage": 321
+    },
+    {
+      "type": "appearance",
+      "note": "Later in the night, Hermine appeared as a black Pierrette with a white-painted face, looking fresh and neat.",
+      "quote": "",
+      "passage": 329
+    },
+    {
+      "type": "appearance",
+      "note": "In her second costume, Hermine's hair and clothing were perfectly in place.",
+      "quote": "Her costume had not a crease and not a hair was out of place.",
+      "passage": 329
+    },
+    {
+      "type": "behavior",
+      "note": "At the end of the night, Hermine was pale but smiling.",
+      "quote": "Hermine was pale but smiling.",
+      "passage": 331
+    },
+    {
+      "type": "relationships",
+      "note": "Hermine's smile disappeared when she asked if the narrator was ready to leave.",
+      "quote": "",
+      "passage": 333
+    },
+    {
+      "type": "appearance",
+      "note": "Hermine's eyes are grey.",
+      "quote": "Hermine’s grey ones",
+      "passage": 335
+    },
+    {
+      "type": "appearance",
+      "note": "Hermine's skin is white and delicate.",
+      "quote": "her white and delicate skin",
+      "passage": 412
+    },
+    {
+      "type": "appearance",
+      "note": "Hermine has boyish hair and a white forehead.",
+      "quote": "The boyish hair hung low over the white forehead.",
+      "passage": 413
+    },
+    {
+      "type": "appearance",
+      "note": "Hermine's face is pale and blanched, with red lips.",
+      "quote": "Her lips shone red against the dead pallor of her blanched face",
+      "passage": 413
+    },
+    {
+      "type": "behavior",
+      "note": "Hermine once spoke with a terrifying earnestness about her desire to die by Harry's hand.",
+      "quote": "with a terrifying earnestness in her face as she said that she would have one aim only in making me her lover, and it was that she should die by my hand.",
+      "passage": 399
+    },
+    {
+      "type": "relationships",
+      "note": "Harry had been a friend to Hermine.",
+      "quote": "He had loved Erica and Maria, and had been Hermine’s friend",
+      "passage": 410
+    },
+    {
+      "type": "events",
+      "note": "Hermine was found naked and asleep alongside Pablo after sexual activity.",
+      "quote": "On a rug on the floor lay two naked figures, the beautiful Hermine and the beautiful Pablo side by side in a sleep of deep exhaustion after love’s play.",
+      "passage": 412
+    },
+    {
+      "type": "events",
+      "note": "Hermine was stabbed by Harry and died.",
+      "quote": "The blood welled out over her white and delicate skin.",
+      "passage": 412
+    },
+    {
+      "type": "events",
+      "note": "Hermine opened her eyes for a moment in pain and wonder as she was dying.",
+      "quote": "",
+      "passage": 412
+    },
+    {
+      "type": "desires",
+      "note": "Hermine desired to die by Harry's hand.",
+      "quote": "she would have one aim only in making me her lover, and it was that she should die by my hand.",
+      "passage": 399
+    },
+    {
+      "type": "events",
+      "note": "Hermine shrank in Pablo's fingers to the size of a toy-figure.",
+      "quote": "Hermine who at once shrank in his fingers to the dimensions of a toy-figure",
+      "passage": 431
+    },
+    {
+      "type": "events",
+      "note": "Hermine was placed in a waistcoat pocket.",
+      "quote": "put her in the very same waistcoat-pocket",
+      "passage": 431
+    },
+    {
+      "type": "relationships",
+      "note": "Pablo refers to Hermine and himself as 'lying there' together.",
+      "quote": "when you saw Hermine and me lying there",
+      "passage": 431
+    }
+  ],
+  "quotes": [
+    "Who knows, perhaps I am one and am simply in woman’s clothing,",
+    "Mind, don’t forget what you said to me. You said that I was to command you and that it would be a joy to you to obey my commands.",
+    "You won’t find it easy, but you will do it. You will carry out my command and--kill me.",
+    "The war against death, dear Harry, is always a beautiful, noble and wonderful and glorious thing, and so, it follows, is the war against war.",
+    "Now you can understand why people won’t get the habit of thinking and prefer calling Herr Haller a traitor to his country and waiting quietly for the next war to come along.",
+    "You’re not here for your amusement to-day. It is a dancing lesson.",
+    "She is just the girl you need, Steppenwolf--pretty, young, light hearted, an expert in love and not to be had every day.",
+    "I don’t know. For the honour of the world, I will suppose it to be in our time only--a disease, a momentary misfortune.",
+    "“You’re ready?”"
+  ],
+  "generatedAt": "2026-08-21T03:32:20.268Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

@@ -1,0 +1,442 @@
+{
+  "formatVersion": 1,
+  "character": "Cleopatra",
+  "aliases": [
+    "Cleopatra",
+    "CLEOPATRA"
+  ],
+  "sources": [
+    {
+      "name": "THE TRAGEDY OF ANTONY AND CLEOPATRA.txt",
+      "passages": 194,
+      "referencing": 149,
+      "aliases": [
+        "Cleopatra",
+        "CLEOPATRA"
+      ]
+    }
+  ],
+  "referencingPassages": 149,
+  "counts": {
+    "Cleopatra": 271,
+    "CLEOPATRA": 271
+  },
+  "narrator": null,
+  "blended": false,
+  "rejectedQuotes": {
+    "notVerbatim": 27,
+    "narration": 75,
+    "otherSpeaker": 0
+  },
+  "evidence": [
+    {
+      "type": "background",
+      "note": "Cleopatra is the Queen of Egypt.",
+      "quote": "CLEOPATRA, Queen of Egypt",
+      "passage": 4
+    },
+    {
+      "type": "relationships",
+      "note": "Cleopatra is in a romantic relationship with Antony.",
+      "quote": "Enter Antony and Cleopatra",
+      "passage": 4
+    },
+    {
+      "type": "speech",
+      "note": "Cleopatra challenges Antony to quantify the extent of his love.",
+      "quote": "If it be love indeed, tell me how much.",
+      "passage": 5
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra asserts her royal authority by claiming her status as Egypt's queen.",
+      "quote": "As I am Egypt’s queen",
+      "passage": 6
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra uses deception, instructing her servant to report her as sick if Antony is sad.",
+      "quote": "If you find him sad, Say I am dancing; if in mirth, report That I am sudden sick.",
+      "passage": 20
+    },
+    {
+      "type": "relationships",
+      "note": "Cleopatra expresses feelings of betrayal regarding Antony's connection to the deceased Fulvia.",
+      "quote": "O, never was there queen So mightily betrayed!",
+      "passage": 21
+    },
+    {
+      "type": "events",
+      "note": "Cleopatra reacts to the news of Fulvia's death with intense grief.",
+      "quote": "O most false love! Where be the sacred vials thou shouldst fill With sorrowful water?",
+      "passage": 24
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra instructs Charmian to perform a scene of dissembling to show honor.",
+      "quote": "Good now, play one scene Of excellent dissembling, and let it look Like perfect honour.",
+      "passage": 25
+    },
+    {
+      "type": "relationships",
+      "note": "Cleopatra experiences great distress and idleness when Antony is away.",
+      "quote": "That I might sleep out this great gap of time My Antony is away.",
+      "passage": 32
+    },
+    {
+      "type": "relationships",
+      "note": "Antony refers to Cleopatra as his 'serpent of old Nile'.",
+      "quote": "",
+      "passage": 34
+    },
+    {
+      "type": "appearance",
+      "note": "Cleopatra's barge was decorated with gold, purple sails, and silver oars.",
+      "quote": "",
+      "passage": 52
+    },
+    {
+      "type": "appearance",
+      "note": "Cleopatra's person was described as being more beautiful than nature could outwork.",
+      "quote": "",
+      "passage": 52
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra reacts with extreme violence and threats toward a messenger who brings news of Antony's marriage to Octavia.",
+      "quote": "",
+      "passage": 62
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra uses gold and pearls to bribe messengers with good news.",
+      "quote": "",
+      "passage": 61
+    },
+    {
+      "type": "desires",
+      "note": "Cleopatra desires to use an angling hook to catch fish that she will imagine are Antony.",
+      "quote": "My bended hook shall pierce Their slimy jaws, and as I draw them up I’ll think them every one an Antony",
+      "passage": 59
+    },
+    {
+      "type": "relationships",
+      "note": "Cleopatra expresses a lack of pleasure in the company of the eunuch Mardian.",
+      "quote": "I take no pleasure In aught an eunuch has.",
+      "passage": 33
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra expresses a desire to be called to the messenger despite her self-described madness.",
+      "quote": "Though I am mad, I will not bite him.",
+      "passage": 63
+    },
+    {
+      "type": "values",
+      "note": "Cleopatra believes that bad news should not be delivered in an honest manner.",
+      "quote": "Though it be honest, it is never good To bring bad news.",
+      "passage": 63
+    },
+    {
+      "type": "relationships",
+      "note": "Cleopatra expresses intense dislike for the messenger if he confirms Antony is married.",
+      "quote": "I cannot hate thee worser than I do If thou again say “Yes.”",
+      "passage": 63
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra reacts with anger and curses toward the messenger upon learning of Antony's marriage.",
+      "quote": "The gods confound thee!",
+      "passage": 64
+    },
+    {
+      "type": "relationships",
+      "note": "Cleopatra feels that her praise of Antony has disparaged Caesar.",
+      "quote": "In praising Antony I have dispraised Caesar.",
+      "passage": 64
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra experiences physical weakness and fainting upon receiving news.",
+      "quote": "Lead me from hence; I faint.",
+      "passage": 65
+    },
+    {
+      "type": "desires",
+      "note": "Cleopatra wants detailed physical descriptions of Octavia.",
+      "quote": "Bid him Report the feature of Octavia, her years, Her inclination; let him not leave out The colour of her hair.",
+      "passage": 65
+    },
+    {
+      "type": "relationships",
+      "note": "Cleopatra expresses a desire to possess the head of Herod.",
+      "quote": "That Herod’s head I’ll have!",
+      "passage": 89
+    },
+    {
+      "type": "appearance",
+      "note": "Cleopatra is described as appearing in the habiliments of the goddess Isis.",
+      "quote": "She In th’ habiliments of the goddess Isis That day appeared",
+      "passage": 96
+    },
+    {
+      "type": "values",
+      "note": "Cleopatra declares her intention to appear in the war as the president of her kingdom.",
+      "quote": "",
+      "passage": 102
+    },
+    {
+      "type": "events",
+      "note": "Cleopatra travels with Antony to prepare for a naval battle.",
+      "quote": "Exeunt Antony, Cleopatra and Enobarbus.",
+      "passage": 104
+    },
+    {
+      "type": "events",
+      "note": "Cleopatra enters accompanied by Charmian, Iras, and Eros.",
+      "quote": "Enter Cleopatra led by Charmian, Iras and Eros.",
+      "passage": 110
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra expresses a desire to sit down and calls upon Juno.",
+      "quote": "Let me sit down. O Juno!",
+      "passage": 111
+    },
+    {
+      "type": "relationships",
+      "note": "Cleopatra apologizes to Antony for her fearful sailing during battle.",
+      "quote": "O my lord, my lord, Forgive my fearful sails!",
+      "passage": 112
+    },
+    {
+      "type": "events",
+      "note": "Cleopatra is present in a room in Alexandria with Enobarbus, Charmian, and Iras.",
+      "quote": "Enter Cleopatra, Enobarbus, Charmian and Iras.",
+      "passage": 115
+    },
+    {
+      "type": "speech",
+      "note": "Cleopatra asks Enobarbus for direction on what they should do.",
+      "quote": "",
+      "passage": 115
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra tells Enobarbus to be quiet.",
+      "quote": "Prithee, peace.",
+      "passage": 116
+    },
+    {
+      "type": "values",
+      "note": "Cleopatra requests that Caesar's messenger be heard only by friends.",
+      "quote": "None but friends. Say boldly.",
+      "passage": 118
+    },
+    {
+      "type": "relationships",
+      "note": "Cleopatra claims her honor was conquered rather than surrendered.",
+      "quote": "Mine honour was not yielded, But conquered merely.",
+      "passage": 119
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra sends a message to Caesar professing to kiss his conquering hand and lay her crown at his feet.",
+      "quote": "",
+      "passage": 120
+    },
+    {
+      "type": "events",
+      "note": "Cleopatra mentions it is her birthday.",
+      "quote": "It is my birthday.",
+      "passage": 127
+    },
+    {
+      "type": "fears",
+      "note": "Cleopatra expresses a fear of death and a wish for her life to dissolve if her heart becomes cold to Antony.",
+      "quote": "Ah, dear, if I be so, From my cold heart let heaven engender hail And poison it in the source, and the first stone Drop in my neck; as it determines, so Dissolve my life!",
+      "passage": 125
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra attempts to assist Antony with his armour.",
+      "quote": "Nay, I’ll help too.",
+      "passage": 133
+    },
+    {
+      "type": "relationships",
+      "note": "Cleopatra expresses a desire for Antony and Caesar to settle their war in a single fight.",
+      "quote": "",
+      "passage": 135
+    },
+    {
+      "type": "events",
+      "note": "Cleopatra instructs her servant Mardian to spread the false news of her death.",
+      "quote": "Mardian, go tell him I have slain myself.",
+      "passage": 149
+    },
+    {
+      "type": "events",
+      "note": "Cleopatra dies by her own hand, with her last spoken words being 'Antony'.",
+      "quote": "",
+      "passage": 152
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra refuses comfort and embraces the magnitude of her sorrow.",
+      "quote": "",
+      "passage": 159
+    },
+    {
+      "type": "relationships",
+      "note": "Cleopatra calls out to Antony in distress.",
+      "quote": "O Antony, Antony, Antony!",
+      "passage": 160
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra attempts to assist Antony in being lifted by having her women help draw him up.",
+      "quote": "we must draw thee up. Assist, good friends.",
+      "passage": 161
+    },
+    {
+      "type": "relationships",
+      "note": "Cleopatra expresses deep grief and a sense of emptiness following the death of Antony.",
+      "quote": "",
+      "passage": 163
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra faints upon the death of Antony.",
+      "quote": "",
+      "passage": 163
+    },
+    {
+      "type": "values",
+      "note": "Cleopatra expresses a lack of trust in others, stating she relies only on her own hands and resolution.",
+      "quote": "My resolution and my hands I’ll trust; None about Caesar.",
+      "passage": 162
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra attempts to use a dagger on herself when surprised by Proculeius.",
+      "quote": "",
+      "passage": 172
+    },
+    {
+      "type": "desires",
+      "note": "Cleopatra expresses a desire for death to end her suffering.",
+      "quote": "Where art thou, Death? Come hither, come! Come, come, and take a queen",
+      "passage": 173
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra declares her intention to refuse food, drink, and sleep as a form of protest against Caesar.",
+      "quote": "Sir, I will eat no meat; I'll not drink, sir; If idle talk will once be necessary, I'll not sleep neither.",
+      "passage": 174
+    },
+    {
+      "type": "events",
+      "note": "Cleopatra kneels before Caesar.",
+      "quote": "",
+      "passage": 177
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra presents her entire wealth, including money, plate, and jewels, to Caesar.",
+      "quote": "This is the brief of money, plate, and jewels I am possessed of.",
+      "passage": 179
+    },
+    {
+      "type": "speech",
+      "note": "Cleopatra uses highly metaphorical and hyperbolic language to describe her dream of Antony.",
+      "quote": "",
+      "passage": 175
+    },
+    {
+      "type": "fears",
+      "note": "Cleopatra fears being paraded in a Roman triumph as a spectacle for the common people.",
+      "quote": "",
+      "passage": 174
+    },
+    {
+      "type": "desires",
+      "note": "Cleopatra desires to wear her crown and robe.",
+      "quote": "",
+      "passage": 188
+    },
+    {
+      "type": "desires",
+      "note": "Cleopatra possesses immortal longings.",
+      "quote": "I have Immortal longings in me.",
+      "passage": 188
+    },
+    {
+      "type": "relationships",
+      "note": "Cleopatra refers to Antony as her husband.",
+      "quote": "Husband, I come!",
+      "passage": 188
+    },
+    {
+      "type": "relationships",
+      "note": "Cleopatra bids farewell to her attendants Iras and Charmian.",
+      "quote": "Farewell, kind Charmian. Iras, long farewell.",
+      "passage": 188
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra kisses Iras as she dies.",
+      "quote": "Kisses them.",
+      "passage": 188
+    },
+    {
+      "type": "behavior",
+      "note": "Cleopatra applies an asp to her breast.",
+      "quote": "To an asp, which she applies to her breast.",
+      "passage": 188
+    },
+    {
+      "type": "desires",
+      "note": "Cleopatra desires the death to be quick and to untie the knot of life.",
+      "quote": "With thy sharp teeth this knot intrinsicate Of life at once untie.",
+      "passage": 188
+    },
+    {
+      "type": "events",
+      "note": "Cleopatra applies a second asp to her arm before dying.",
+      "quote": "Applying another asp to her arm.",
+      "passage": 188
+    },
+    {
+      "type": "events",
+      "note": "Cleopatra dies.",
+      "quote": "",
+      "passage": 188
+    }
+  ],
+  "quotes": [
+    "Excellent falsehood! Why did he marry Fulvia, and not love her? I’ll seem the fool I am not. Antony Will be himself.",
+    "Thou teachest like a fool: the way to lose him.",
+    "O most false love! Where be the sacred vials thou shouldst fill With sorrowful water? Now I see, I see, In Fulvia’s death how mine received shall be.",
+    "Not now to hear thee sing. I take no pleasure In aught an eunuch has. ’Tis well for thee That, being unseminared, thy freer thoughts May not fly forth of Egypt. Hast thou affections?",
+    "My salad days, When I was green in judgment, cold in blood, To say as I said then. But come, away, Get me ink and paper. He shall have every day a several greeting, Or I’ll unpeople Egypt.",
+    "I have a mind to strike thee ere thou speak’st. Yet if thou say Antony lives, is well, Or friends with Caesar, or not captive to him, I’ll set thee in a shower of gold and hail Rich pearls upon thee.",
+    "O, I would thou didst, So half my Egypt were submerged and made A cistern for scaled snakes! Go, get thee hence. Hadst thou Narcissus in thy face, to me Thou wouldst appear most ugly. He is married?",
+    "I think so, Charmian: dull of tongue and dwarfish! What majesty is in her gait? Remember, If e’er thou look’dst on majesty.",
+    "Indeed, he is so. I repent me much That so I harried him. Why, methinks, by him, This creature’s no such thing.",
+    "Is ’t not denounced against us? Why should not we Be there in person?",
+    "He is a god and knows What is most right. Mine honour was not yielded, But conquered merely.",
+    "I’ll give thee, friend, An armour all of gold. It was a king’s.",
+    "O sun, Burn the great sphere thou mov’st in! Darkling stand The varying shore o’ th’ world. O Antony, Antony, Antony! Help, Charmian! Help, Iras, help! Help, friends below! Let’s draw him hither.",
+    "Pray you tell him I am his fortune’s vassal and I send him The greatness he has got. I hourly learn A doctrine of obedience, and would gladly Look him i’ th’ face.",
+    "His face was as the heavens, and therein stuck A sun and moon, which kept their course, and lighted The little O, the earth.",
+    "And may, through all the world. ’Tis yours, and we, Your scutcheons and your signs of conquest, shall Hang in what place you please. Here, my good lord.",
+    "Hie thee again. I have spoke already, and it is provided. Go put it to the haste.",
+    "As sweet as balm, as soft as air, as gentle— O Antony!—Nay, I will take thee too."
+  ],
+  "generatedAt": "2026-08-21T03:51:40.132Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

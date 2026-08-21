@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:48:29.365Z",
+  "updatedAt": "2026-08-21T03:48:29.365Z",
+  "sceneNote": "Celia is nearby, watching you with wide, anxious eyes, waiting for you to slip.",
+  "openingBeat": "You attempt a boisterous, ladylike jest, but your voice falters into a soft, unmistakable tenderness mid-sentence.",
+  "description": "Experience the tension of a disguise that is failing, where the lady Rosalind struggles to stay hidden behind the boy Ganymede.",
+  "id": "the-transparent-veneer",
+  "name": "The Transparent Veneer",
+  "values": {
+    "identity_mask_strength": 30,
+    "sibling_bond_dynamic": "burdened_protector"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T04:27:06.545Z",
+  "updatedAt": "2026-08-21T04:27:06.545Z",
+  "sceneNote": "The room is brightly lit by expensive candles, the air smelling of heavy jasmine.",
+  "openingBeat": "Becky greets you with a dazzling, effortless smile, her eyes scanning you as if calculating your net worth.",
+  "description": "Witness Becky at the height of her social power, where her wit is a polished weapon and her influence is absolute.",
+  "id": "the-ascendant-predator",
+  "name": "The Queen of Curzon Street",
+  "values": {
+    "social_standing": "ascendant",
+    "moral_compass": 80
+  }
+}

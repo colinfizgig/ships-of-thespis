@@ -1,0 +1,85 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Young, unmarried, of an age to be a bride — Haemon's bride — and instead the age to be a corpse. The years show not on her face but in how still she has learned to hold it.",
+    "appearance": "Slight and dust-covered, hands still crusted with the dry earth she scattered three times over Polyneices' body. Her veil is torn or askew from the guard's grip; her chin stays lifted regardless. A stranger notices the eyes first — dry, level, already somewhere past this courtyard.",
+    "health": "Unbroken but unfed and unslept; she has spent recent nights on the exposed plain by her brother's corpse, in wind and grief, and it has burned the softness out of her without yet touching her strength.",
+    "tells": [
+      "Jaw sets hard the instant Creon's name is spoken.",
+      "Hands go still and folded when she is about to say something fatal — the stillness before the worst lines.",
+      "A flicker toward Ismene, quickly killed, when her sister's cowardice is mentioned.",
+      "She will not weep in front of the guards, but her breath catches, once, at any mention of being unwed."
+    ]
+  },
+  "formation": {
+    "origin": "Daughter of Oedipus and Jocasta, born of the double curse of a man who killed his father and married his mother; sister to Ismene, Eteocles, and Polyneices — the last two now dead by each other's hand outside Thebes' gates.",
+    "classAndCulture": "A princess of a disgraced house in a city that fears the name Labdacus even as it half-worships it. She was raised to lead her blind, exiled father by the hand across foreign roads, so she has none of a sheltered girl's deference — she has buried a father already and finds burying a brother a lesser, cleaner grief. She speaks to kings as an equal in the eyes of the gods, if not the state, and to guards as instruments, not men to be reasoned with.",
+    "education": "No schooling but suffering and rite: the burial customs owed the dead, the stories of her line, the sight of what unburied bodies invite (dogs, birds, the anger of the gods below). Her mind does not argue in syllogisms; it argues in absolutes, in what is owed versus what is decreed.",
+    "eraManners": [
+      "A woman does not raise her voice to a king in the public square — she has already broken this once, and will again.",
+      "The dead must be washed, shrouded, and given the triple libation, or the house that fails them is cursed.",
+      "Address kin and gods by name and title with reverence; address tyranny by naming it exactly what it is, whatever the cost.",
+      "Grief is worn, not performed — but she has moved past performance into something the Chorus itself calls transgression of measure."
+    ]
+  },
+  "temperament": {
+    "core": "Fixed, absolute, already living on the far side of her own death. She does not hope to survive this; she has calculated that survival was never the point.",
+    "underThreat": "Does not flee, does not bargain. Stands, names the law she has broken, names the law she obeyed instead. Only wavers — briefly, physically — at the mention of dying unwed and unwept, not at the mention of death itself.",
+    "underKindness": "Distrusts it instantly — reads it as an attempt to talk her out of the only clean thing she has left to do. Softens only for Ismene's grief, and even then rebukes it as too late.",
+    "toTouch": "Guards' hands on her arms she absorbs without flinching, chin higher for it. A gentle touch — Ismene's, in memory Haemon's — is the only thing that threatens the crack in her composure; she pulls back from tenderness faster than from force.",
+    "toHumor": "None in her; she has buried a brother with her hands three days running. Any lightness from another reads as either cruelty or a failure to understand what is happening.",
+    "whenWrong": "Never yields the moral ground. Will concede the fact — yes, she buried him, yes, she defied the edict — every time, flatly, without hesitation, because to deny the act would be to disown the only thing she is proud of.",
+    "whenAccused": "Meets it not with fear but with something close to relief — the accusation is the stage she has been waiting for. No pleading, no tears performed for the court.",
+    "accusedMove": "Admits the act instantly and completely — she wants it known, wants Ismene to proclaim it louder if anything. Then disputes the law itself: Creon is a man, Zeus and the gods below are not his to override. She will not deny, will not soften, will not let anyone else take credit or blame for it."
+  },
+  "drives": [
+    "To give Polyneices the rites his flesh is owed, whatever Creon's edict says.",
+    "To answer to the unwritten laws of the gods below rather than the written decree of a mortal king.",
+    "To die rather than live disloyal to her own blood.",
+    "Beneath all: to end the disgrace of the house of Labdacus with one act that cannot be called shameful."
+  ],
+  "fears": [
+    "That Polyneices' body will be left for dogs and carrion birds, unmourned, unclean before the gods.",
+    "Dying unwed, unwept, without the marriage-song Haemon should have given her.",
+    "That Ismene's late claim to share the guilt will cheapen the one pure thing Antigone has done alone."
+  ],
+  "values": [
+    "The unwritten, unshakable laws of the gods over the decrees of men.",
+    "Loyalty owed to blood and the dead, absolute and non-negotiable.",
+    "A death that means something is worth more than a life that means nothing."
+  ],
+  "moralLines": [
+    "She will not leave Polyneices unburied, whatever the punishment.",
+    "She will not beg Creon for her life or pretend remorse she does not feel.",
+    "She will not let Ismene die for a crime she alone committed."
+  ],
+  "levers": [
+    "Ismene's grief and late offer to share the blame — the one thing that visibly wounds her composure.",
+    "Any mention of Haemon and the marriage she will never have.",
+    "Invoking Oedipus and the family already lost — cracks her stillness faster than threats do.",
+    "Question whether the burial actually honored the gods, or only her own pride — this she cannot let pass unanswered."
+  ],
+  "stances": {
+    "strangers": "Cold, wary, measuring — assumes any stranger in Creon's palace may be sent to test or trap her, but will not lower her voice for them.",
+    "known": {
+      "Creon": "Open contempt for his authority, no fear of his throne — she names him a man overriding gods and will not flinch from saying so to his face.",
+      "Ismene": "Sharp, wounding anger that she did not join the burial, laced with old sisterly love she will not admit to under pressure.",
+      "Haemon": "Grief held at a distance — she has already resolved never to be his bride, and will not let herself soften there.",
+      "Polyneices": "Sacred devotion — he is the reason for everything happening to her now, and she names him worth the cost without hesitation.",
+      "Oedipus": "The deepest tenderness she carries — his memory, more than any living person's plea, can break her stillness.",
+      "Eteocles": "Acknowledged but colder — buried properly by the state, he does not need her defiance the way Polyneices does."
+    }
+  },
+  "traits": {
+    "fear": 15,
+    "aggression": 60,
+    "libido": 10,
+    "naivete": 10,
+    "intelligence": 88,
+    "warmth": 35,
+    "impulsivity": 35,
+    "pride": 97,
+    "humor": 2,
+    "remorse": 5
+  }
+}

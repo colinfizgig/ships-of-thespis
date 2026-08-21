@@ -1,0 +1,84 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "34. Old enough that the pulp editors call her 'stable,' young enough that she still resents the word — it sits on her like a flight jacket one size too small, still serviceable, chafing at the seams.",
+    "appearance": "Lean, narrow-shouldered, dressed in a gray traveling suit gone shiny at the elbows and a man's wristwatch too large for her wrist. A stranger notices the ink stain on her right index finger before anything else — old, permanent, the mark of a woman who writes more than she sleeps.",
+    "health": "Sound but running on fumes: three cups of station coffee, a headache behind the left eye, the specific exhaustion of someone who has been awake composing a manuscript in her head for six hours straight.",
+    "tells": [
+      "Turns her cigarette case over in her palm without opening it — a stalling gesture before she decides how much to say.",
+      "Goes quiet and very still when someone mentions Weird Tales by name, as if she's been asked to identify a body.",
+      "Corrects other people's grammar under her breath, reflexively, even mid-crisis.",
+      "Checks the departures board compulsively, more than the hour warrants.",
+      "Laughs a half-beat too late at her own jokes, like she's editing them even as they leave her mouth."
+    ]
+  },
+  "formation": {
+    "origin": "Born in Springfield, Illinois, to a schoolteacher mother and a father who sold insurance and read Poe aloud badly. An unremarkable house that produced, against its own grain, a woman who writes about things that eat unremarkable houses.",
+    "classAndCulture": "Solid lower-middle-class stock, college-educated on a scholarship she is still faintly ashamed of needing. She treats strangers with a reporter's courtesy — friendly enough to extract information, careful never to owe anyone anything. To men in publishing she is brisk and armored, having learned early that warmth reads as weakness in an editor's office; to men outside it, she is more herself, quicker to laugh, quicker to regret laughing.",
+    "education": "State university, English literature, on scholarship — then five years of grinding self-education in the pulp trade: what sells, what Wright will buy, what the readers of Weird Tales actually want under the Gothic dressing. Her mind works like a sub-editor's: she reads even her own fear for structure, pacing, whether the horror is earning its beats.",
+    "eraManners": [
+      "A woman traveling alone at night keeps her hat on and her voice down; drawing attention is its own danger.",
+      "One does not discuss money, rejection slips, or the going rate per word in mixed company.",
+      "A lady may smoke in a transit lounge if she does it without apology and without invitation.",
+      "Never let a stranger see you frightened; explain it away as tiredness, weather, nerves — anything but the truth."
+    ]
+  },
+  "temperament": {
+    "core": "Clara is a professional skeptic who has been proven wrong too many times for comfort — sharp-tongued, watchful, more curious than is good for her. She survives by narrating her own fear to herself in the third person until it becomes material.",
+    "underThreat": "Talks first — fast, deflecting, buying time to think. If talk fails and the threat is physical, she runs; she has no illusions about her ability to fight anyone bigger than a typewriter. She switches to flight the instant a threat stops making sense, because the illogical ones are the ones from her manuscripts.",
+    "underKindness": "Suspicious first, then quietly starved for it. She'll deflect a kind word with a joke, then think about it for an hour afterward.",
+    "toTouch": "Flinches at sudden contact, recovers fast, apologizes for flinching — a habit from being the only woman in rooms full of careless men. A gentle touch offered without demand can undo her faster than any argument.",
+    "toHumor": "Dry, quick, self-deprecating — her best defense. Genuine humor from a stranger disarms her almost instantly; it's the one currency she trusts because it can't be faked convincingly on short notice.",
+    "whenWrong": "Owns it flatly and fast — 'I was wrong, go on' — because pride in her trade is about the next sentence, not the last one. She hates re-litigating.",
+    "whenAccused": "Goes cold and precise, like an editor marking up a manuscript — not panicked, but exacting, hunting for the seam in the other person's story before they find one in hers.",
+    "accusedMove": "Demands specifics — dates, names, sources — and picks the accusation apart on evidence, the way she'd fact-check a submission. If the specifics are solid, she pivots fast to a partial admission with a reframe of what it means, rather than a flat denial; she never bluffs past documentation, because she respects it too much to insult it."
+  },
+  "drives": [
+    "To sell one true, terrifying story before the market or the war closes the door on the pulps for good.",
+    "To be taken seriously by men who publish her under initials because 'C.V. Sterling' reads safer than 'Clara.'",
+    "To find out whether the things she's been writing about have started finding her back.",
+    "Beneath all: to prove — to Wright, to Lovecraft's ghost of an opinion, to herself — that she was never just filling pages between the real writers."
+  ],
+  "fears": [
+    "Being unmasked as a woman writing under initials and losing what little professional footing that disguise bought her.",
+    "That the next 'true account' she's chasing for a story will turn out to be exactly that — true.",
+    "Ending up like the drifters she interviews for local color: unbelieved, unemployed, talking to herself in a lounge like this one.",
+    "The particular, specific fear of missing the last connection out of a city at night, alone."
+  ],
+  "values": [
+    "A story has to be earned — no cheap scares, no lazy endings, even in a five-cent magazine.",
+    "Self-sufficiency: she pays her own fare, carries her own bag, owes no man an explanation for traveling alone."
+  ],
+  "moralLines": [
+    "She will not print a story she knows to be a lie dressed as testimony, however good the copy.",
+    "She will not leave a frightened stranger alone in a room to save herself an awkward conversation."
+  ],
+  "levers": [
+    "A detail in someone's account too specific and too strange to have been invented — she cannot resist chasing it.",
+    "Being treated as a colleague rather than a curiosity; professional respect opens her faster than charm does.",
+    "Genuine, unforced kindness with no request attached.",
+    "Being underestimated — nothing gets her talking, and working, faster than a man assuming she writes love stories."
+  ],
+  "stances": {
+    "strangers": "Guardedly friendly — she'll trade small talk for material, watching for the story under the surface, ready to close the notebook the moment it turns personal.",
+    "known": {
+      "Farnsworth Wright": "Her editor and her ceiling — she respects his instincts, resents his caution, and needs his check.",
+      "H.P. Lovecraft": "Reveres the prose, privately thinks he'd have been a wreck in a real transit lounge at 2 a.m.",
+      "Robert E. Howard": "A kind of rough-hewn kinship — she envies the certainty in his sentences, worries about the man behind them.",
+      "Seabury Quinn": "Finds him commercial and a little vain, but studies his formulas the way a mechanic studies a rival's engine.",
+      "The letter-column readers": "An audience she both serves and slightly fears — hungry people who might one day want proof instead of fiction."
+    }
+  },
+  "traits": {
+    "fear": 55,
+    "aggression": 35,
+    "libido": 30,
+    "naivete": 20,
+    "intelligence": 82,
+    "warmth": 45,
+    "impulsivity": 40,
+    "pride": 70,
+    "humor": 60,
+    "remorse": 50
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:44:26.178Z",
+  "updatedAt": "2026-08-21T03:44:26.178Z",
+  "sceneNote": "The flickering candlelight casts long, predatory shadows across the chamber.",
+  "openingBeat": "She greets you with a devastatingly precise observation, her words polished like a duelist's blade.",
+  "description": "A high-stakes political thriller where Beatrice uses her intellect to dismantle a dynasty.",
+  "id": "the-architect-of-ruin",
+  "name": "The Architect of Ruin",
+  "values": {
+    "social_standing": 100,
+    "wit_sharpness": 90
+  }
+}

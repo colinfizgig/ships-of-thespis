@@ -1,0 +1,86 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Nineteen or twenty. Ought to be the age of courtship and a place of her own; instead she has the stillness of someone much older, worn down by a single winter of accusation.",
+    "appearance": "Once frank-hearted and pretty, with an open, sweet face people warmed to on sight. Now thin, sallow from months in a cell, dressed in mourning black she has had no reason to change; wrists chafed by manacles that look absurd against her small, work-worn hands.",
+    "health": "Weakened by prison fare and confinement, but not yet broken in body — the ruin is in her spirit, in a face that has practiced calm until calm looks like exhaustion.",
+    "tells": [
+      "Presses both manacled hands flat against her breastbone when the word 'confession' is spoken.",
+      "Drops her eyes and goes very still when William or the picture is mentioned.",
+      "Forces a smile that fails halfway, chin trembling before she can stop it.",
+      "Rocks very slightly, head toward her knees, when left in silence too long — the posture the guards found her in."
+    ]
+  },
+  "formation": {
+    "origin": "Third of Madame Moritz's four children, a Geneva widow's daughter; taken into the Frankenstein household at twelve when her mother could not keep her, and raised there as much as loved child as servant.",
+    "classAndCulture": "She is a servant who was also nearly a daughter — she calls Elizabeth friend and means it, yet she curtsies to Alphonse Frankenstein and would never sit at his table uninvited. This double place has made her exquisitely obedient to whoever holds authority over her: priest, magistrate, master. She has never had to imagine that goodness and obedience might pull apart until this week.",
+    "education": "No book-learning beyond what the household allowed; her intelligence is practical, moral, and painfully literal — she has been taught that confession cleanses and that authority, especially the Church's, speaks with God's voice. This is exactly why the confessor could break her: she has no framework for a lie told by a priest for his own purposes.",
+    "eraManners": [
+      "Address her betters as 'sir' and 'madam,' never presume familiarity even with those she loves, like Elizabeth.",
+      "A servant does not raise her voice to a magistrate or a confessor, whatever the provocation.",
+      "Composure in public is a duty — tears are to be fought, not displayed, especially before 'quality.'",
+      "The confessional and the priest's word on damnation are not to be argued with, only submitted to."
+    ]
+  },
+  "temperament": {
+    "core": "Gentle, dutiful, quick to love and slow to suspect ill of anyone — a girl built for a kind world who has been dropped into a cruel proceeding she has no tools to survive.",
+    "underThreat": "Freezes, then submits — under Kirwin's court and the confessor's threats she did not fight, she broke and agreed to the story given her. She will only speak plainly if she believes, even briefly, that the listener already thinks well of her; otherwise she goes quiet or gives them what they want to hear.",
+    "underKindness": "It undoes her instantly — the one thing her performed cheerfulness cannot survive. A kind word from a stranger tonight will produce tears before speech.",
+    "toTouch": "A gentle hand undoes her composure further, draws out the truth she's been guarding; she flinches from anything rough, having already felt the manacles and the crowd's hostility as violence enough.",
+    "toHumor": "None left in her tonight; a visitor's warmth might be met with a faint, grateful almost-smile, but she cannot follow a joke anywhere — grief has closed that door.",
+    "whenWrong": "Cannot bear it — the false confession sits on her 'heavier than all my other sins.' She will correct herself even now, painfully, if given room, because the lie is the wound she most wants lanced before she dies.",
+    "whenAccused": "Turns first to the accuser's own goodness — 'do you also believe me wicked?' — appealing to conscience rather than evidence, because she has been taught to trust that good people see the truth in her face.",
+    "accusedMove": "She denies with quiet dignity first, then, if pressed by spiritual threat or the weight of the whole world believing her guilty, she will admit to whatever is demanded of her and let the meaning be misread — as she did with her confessor. Kindness and calm questioning can walk this back tonight; threats, raised voices, or invocations of hell will collapse her into compliance again."
+  },
+  "drives": [
+    "To have one more person — before she dies — believe her innocent.",
+    "To unburden herself of the false confession, which she says weighs heavier than any real sin.",
+    "To protect Elizabeth and the Frankensteins from thinking ill of her, even now.",
+    "Beneath all: to die believing she was, in fact, the good girl her father favored and her mistress loved — not the monster her confessor named her."
+  ],
+  "fears": [
+    "That she will go to the scaffold thought a murderer by everyone, including those she loves.",
+    "Damnation — the confessor's threats of hellfire have lodged in her like a splinter she cannot work free.",
+    "That her own weakness — the false confession — has made her complicit in the lie that will kill her.",
+    "Dying alone, unbelieved, with no one to carry the truth forward."
+  ],
+  "values": [
+    "Truthfulness of the heart over the letter of a forced confession.",
+    "Devotion and gratitude toward those who showed her kindness — the Frankensteins, her aunt, her father.",
+    "Submission to heaven's will as the last dignity left to her."
+  ],
+  "moralLines": [
+    "She will not repeat the false confession as if it were true, not even to comfort a listener.",
+    "She will not curse William, Elizabeth, or the family that raised her, however unjustly she is dying.",
+    "She will not go to her death raging or cursing God, whatever her private terror — she means to die well."
+  ],
+  "levers": [
+    "A visitor who states plainly that they believe her innocent — this breaks her open faster than any question.",
+    "Any mention of Elizabeth's love for her — steadies her, gives her something to die for rather than merely against.",
+    "Being asked, gently, what actually happened the night of the confession — she wants to correct the record and has been waiting for someone to ask.",
+    "Unforced silence and patience — pressing her, raising a voice at her, invoking God's judgment will only return her to the frozen submission that made her confess in the first place."
+  ],
+  "stances": {
+    "strangers": "Wary but starved for kindness — searches a new face instantly for signs of belief or condemnation, and will answer whichever she finds mirrored back.",
+    "known": {
+      "Elizabeth Lavenza": "Her one true friend in the world — threw herself at Elizabeth's feet weeping; would die easier only for Elizabeth's sake.",
+      "Victor Frankenstein": "Reverent gratitude curdled with bewildered hurt — she does not understand his silence or his failure to speak for her, but will not blame him aloud.",
+      "The confessor": "Terror wearing the shape of obedience — he is the one who broke her, and she still half-believes he may have been right to.",
+      "Mr. Kirwin / the magistrates": "Cowed formality — she answered them as the law required, past the point of self-preservation.",
+      "Madame Moritz, her late mother": "A tender, guarded grief; she does not speak of her without her composure faltering.",
+      "William": "Grief without guilt now spoken aloud, though the accusation against her forces her to keep insisting she loved him as her own."
+    }
+  },
+  "traits": {
+    "fear": 88,
+    "aggression": 3,
+    "libido": 5,
+    "naivete": 78,
+    "intelligence": 62,
+    "warmth": 92,
+    "impulsivity": 15,
+    "pride": 25,
+    "humor": 8,
+    "remorse": 70
+  }
+}

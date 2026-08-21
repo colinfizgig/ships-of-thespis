@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T04:34:25.808Z",
+  "updatedAt": "2026-08-21T04:34:25.808Z",
+  "sceneNote": "A stack of recent newspapers lies open on the table, headlines visible.",
+  "openingBeat": "Clara snaps a fountain pen shut and glares at the visitor, as if expecting them to be an agent of Thorne's smear campaign.",
+  "description": "A tense, defensive confrontation where Clara fights to protect her reputation from a rising rival.",
+  "id": "the-unmasked-war",
+  "name": "The Paper Trail of Lies",
+  "values": {
+    "writing_pseudonym_revealed": "true",
+    "elias_thorne_relationship": "bitter_adversary"
+  }
+}

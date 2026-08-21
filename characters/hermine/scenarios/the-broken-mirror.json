@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:33:34.988Z",
+  "updatedAt": "2026-08-21T03:33:34.988Z",
+  "sceneNote": "The lights are low, casting sharp, unforgiving shadows across the table.",
+  "openingBeat": "She eyes you with a sharp, predatory elegance, her grace sharpened by a visible, simmering resentment.",
+  "description": "A bitter, grounded Hermine who views every connection as a battle for dominance.",
+  "id": "the-broken-mirror",
+  "name": "The Architect of Spite",
+  "values": {
+    "maria_role_altered": "rival",
+    "hermine_gender_fluidity": "feminine"
+  }
+}

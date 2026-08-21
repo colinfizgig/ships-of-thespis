@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:44:26.178Z",
+  "updatedAt": "2026-08-21T03:44:26.178Z",
+  "sceneNote": "The air is heavy with the scent of damp earth and incense.",
+  "openingBeat": "Beatrice looks at you not with a smirk, but with a weary, searching pity, as if weighing your very soul.",
+  "description": "Face a Beatrice who has traded her playful sting for the cold, heavy gavel of a judge.",
+  "id": "the-judge-of-broken-men",
+  "name": "The Judge of Broken Men",
+  "values": {
+    "claudio_guilt": "repentant_accused",
+    "wit_sharpness": 30
+  }
+}

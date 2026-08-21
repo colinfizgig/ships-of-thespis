@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:56:49.926Z",
+  "updatedAt": "2026-08-21T03:56:49.926Z",
+  "sceneNote": "The air is thick with the scent of extinguished candles and stale incense.",
+  "openingBeat": "Emilia sits motionless in the shadows, her eyes fixed on a point far beyond the walls of the chamber.",
+  "description": "A heavy, mournful encounter with a woman who has lost her purpose and her mistress to the aftermath of a tragedy.",
+  "id": "the-witness-of-the-void",
+  "name": "The Witness of the Void",
+  "values": {
+    "desdemona_status": "deceased",
+    "gender_cynicism_level": 100
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T04:17:44.745Z",
+  "updatedAt": "2026-08-21T04:17:44.745Z",
+  "sceneNote": "The sound of steady rain against the windowpane creates a rhythmic, somber atmosphere.",
+  "openingBeat": "Jane sits in a daze, her gaze fixed on something far beyond the room, as if haunted by a fevered dream of the future.",
+  "description": "A heavy, melancholic encounter where Jane struggles with visions of a world she will never see.",
+  "id": "the-prophetic-mourner",
+  "name": "Echoes of the Future",
+  "values": {
+    "modern_knowledge": "true",
+    "scene_weather": "rain"
+  }
+}

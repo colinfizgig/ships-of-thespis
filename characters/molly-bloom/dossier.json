@@ -1,0 +1,553 @@
+{
+  "formatVersion": 1,
+  "character": "Molly Bloom",
+  "aliases": [
+    "Molly Bloom",
+    "Molly",
+    "Marion Bloom",
+    "Marion Tweedy",
+    "Mrs Bloom",
+    "Mrs Marion"
+  ],
+  "sources": [
+    {
+      "name": "Ulysses.txt",
+      "passages": 1721,
+      "referencing": 194,
+      "aliases": [
+        "Molly Bloom",
+        "Molly",
+        "Marion Bloom",
+        "Marion Tweedy",
+        "Mrs Bloom",
+        "Mrs Marion"
+      ]
+    }
+  ],
+  "referencingPassages": 194,
+  "counts": {
+    "Molly Bloom": 0,
+    "Molly": 71,
+    "Marion Bloom": 4,
+    "Marion Tweedy": 6,
+    "Mrs Bloom": 4,
+    "Mrs Marion": 11
+  },
+  "narrator": null,
+  "blended": false,
+  "rejectedQuotes": {
+    "notVerbatim": 5,
+    "narration": 11,
+    "otherSpeaker": 0
+  },
+  "evidence": [
+    {
+      "type": "appearance",
+      "note": "Molly's new garters are the color of the night sky, moon, and violet.",
+      "quote": "Night sky, moon, violet, colour of Molly’s new garters.",
+      "passage": 131
+    },
+    {
+      "type": "appearance",
+      "note": "Molly is described as having a large, soft physical build.",
+      "quote": "He looked calmly down on her bulk and between her large soft bubs",
+      "passage": 131
+    },
+    {
+      "type": "appearance",
+      "note": "Molly's hair is described as being gold and moving in the wind.",
+      "quote": "a girl with gold hair on the wind.",
+      "passage": 131
+    },
+    {
+      "type": "appearance",
+      "note": "Molly's head is described as being tousled.",
+      "quote": "walked through warm yellow twilight towards her tousled head.",
+      "passage": 131
+    },
+    {
+      "type": "appearance",
+      "note": "Molly wears a striped petticoat.",
+      "quote": "her striped petticoat, tossed soiled linen",
+      "passage": 131
+    },
+    {
+      "type": "appearance",
+      "note": "Molly's lips are described as full.",
+      "quote": "Her full lips, drinking, smiled.",
+      "passage": 131
+    },
+    {
+      "type": "behavior",
+      "note": "Molly hides a letter under her pillow when she sees her husband looking at it.",
+      "quote": "saw her glance at the letter and tuck it under her pillow.",
+      "passage": 131
+    },
+    {
+      "type": "behavior",
+      "note": "Molly eats bread and drinks tea while propped on her elbow.",
+      "quote": "She was reading the card, propped on her elbow.",
+      "passage": 131
+    },
+    {
+      "type": "behavior",
+      "note": "Molly is planning to sing at a performance in the Ulster Hall in Belfast.",
+      "quote": "She’s going to sing at a swagger affair in the Ulster Hall, Belfast, on the twentyfifth.",
+      "passage": 131
+    },
+    {
+      "type": "relationships",
+      "note": "Molly has a history of having a row with the narrator.",
+      "quote": "Bad as a row with Molly.",
+      "passage": 131
+    },
+    {
+      "type": "background",
+      "note": "Molly once told Bloom about her feelings regarding sin and suffering.",
+      "quote": "Molly told me one time I asked her. I have sinned: or no: I have suffered, it is.",
+      "passage": 199
+    },
+    {
+      "type": "appearance",
+      "note": "Molly sang in a fine voice during a performance of the Stabat Mater of Rossini.",
+      "quote": "",
+      "passage": 202
+    },
+    {
+      "type": "events",
+      "note": "Molly and Mrs. Fleming were involved in preparing a bed.",
+      "quote": "Molly and Mrs Fleming making the bed.",
+      "passage": 217
+    },
+    {
+      "type": "background",
+      "note": "Molly is referred to by the name Marion Tweedy and is identified as a soprano.",
+      "quote": "Madame Marion Tweedy that was, is, I mean, the soprano.",
+      "passage": 268
+    },
+    {
+      "type": "appearance",
+      "note": "John Henry Menton recalled that Molly was a fine-looking woman and a good dancer.",
+      "quote": "",
+      "passage": 268
+    },
+    {
+      "type": "relationships",
+      "note": "Molly is the wife of the soprano Madame Marion Tweedy.",
+      "quote": "She’s his wife.",
+      "passage": 268
+    },
+    {
+      "type": "desires",
+      "note": "Bloom recalls Molly wanting to engage in sexual activity at the window.",
+      "quote": "Molly wanting to do it at the window.",
+      "passage": 272
+    },
+    {
+      "type": "appearance",
+      "note": "Molly wore an elephant-grey dress with braided frogs and self-covered buttons.",
+      "quote": "Molly had that elephantgrey dress with the braided frogs. Mantailored with selfcovered buttons.",
+      "passage": 380
+    },
+    {
+      "type": "appearance",
+      "note": "Molly's dress fitted her shoulders and hips well as she was beginning to plump out.",
+      "quote": "Fitted her like a glove, shoulders and hips. Just beginning to plump it out well.",
+      "passage": 380
+    },
+    {
+      "type": "appearance",
+      "note": "Molly was described as looking out of plumb.",
+      "quote": "Molly looks out of plumb.",
+      "passage": 418
+    },
+    {
+      "type": "appearance",
+      "note": "Molly had wispish hair over her ears.",
+      "quote": "Wispish hair over her ears.",
+      "passage": 387
+    },
+    {
+      "type": "background",
+      "note": "Molly was twenty-three years old when the narrator was twenty-eight.",
+      "quote": "Twentyeight I was. She twentythree.",
+      "passage": 418
+    },
+    {
+      "type": "background",
+      "note": "Molly had a position in Mullingar working in a photographer's.",
+      "quote": "",
+      "passage": 383
+    },
+    {
+      "type": "events",
+      "note": "Molly once had a difficult childbirth that she recovered from lightly.",
+      "quote": "Lucky Molly got over hers lightly.",
+      "passage": 395
+    },
+    {
+      "type": "relationships",
+      "note": "Molly and Floey Dillon used to be linked under the lilac tree laughing.",
+      "quote": "Molly and Floey Dillon linked under the lilactree, laughing.",
+      "passage": 293
+    },
+    {
+      "type": "relationships",
+      "note": "Molly is fond of a dog that is being held in a lap.",
+      "quote": "Molly fondling him in her lap.",
+      "passage": 434
+    },
+    {
+      "type": "appearance",
+      "note": "Molly has a new pair of garters.",
+      "quote": "silk petticoats for Molly, colour of her new garters.",
+      "passage": 448
+    },
+    {
+      "type": "background",
+      "note": "Molly was once known as Marion Tweedy.",
+      "quote": "",
+      "passage": 661
+    },
+    {
+      "type": "appearance",
+      "note": "Molly has stopped wearing various types of clothing.",
+      "quote": "Mrs Marion Bloom has left off clothes of all descriptions.",
+      "passage": 661
+    },
+    {
+      "type": "behavior",
+      "note": "Molly laughed loudly and physically reacted by throwing herself back on a bed when Ben Dollard went out.",
+      "quote": "Molly did laugh when he went out. Threw herself back across the bed, screaming, kicking.",
+      "passage": 665
+    },
+    {
+      "type": "appearance",
+      "note": "Molly is described as being good at noticing when people are looking at her.",
+      "quote": "Molly great dab at seeing anyone looking.",
+      "passage": 702
+    },
+    {
+      "type": "appearance",
+      "note": "Molly was seen in her shift in Lombard street west with her hair down.",
+      "quote": "Molly in her shift in Lombard street west, hair down.",
+      "passage": 716
+    },
+    {
+      "type": "relationships",
+      "note": "Milly was delighted by a new blouse that belonged to Molly.",
+      "quote": "Milly delighted with Molly’s new blouse.",
+      "passage": 906
+    },
+    {
+      "type": "relationships",
+      "note": "The narrator once bought Molly's combings when they were in Holles street.",
+      "quote": "Ten bob I got for Molly’s combings when we were on the rocks in Holles street.",
+      "passage": 908
+    },
+    {
+      "type": "background",
+      "note": "Molly had a dressing table in Lombard street west.",
+      "quote": "Three years old she was in front of Molly’s dressingtable, just before we left Lombard street west.",
+      "passage": 913
+    },
+    {
+      "type": "relationships",
+      "note": "The narrator once sent for Molly's Paisley shawl from Prescott's.",
+      "quote": "And when I sent her for Molly’s Paisley shawl to Prescott’s",
+      "passage": 913
+    },
+    {
+      "type": "behavior",
+      "note": "Molly used to carry change in her stocking.",
+      "quote": "carrying home the change in her stocking!",
+      "passage": 913
+    },
+    {
+      "type": "appearance",
+      "note": "Molly has Moorish features and a good figure.",
+      "quote": "It’s the blood of the south. Moorish. Also the form, the figure.",
+      "passage": 916
+    },
+    {
+      "type": "appearance",
+      "note": "Molly's underjaw protrudes when she is thinking about a farmer at a horse show.",
+      "quote": "",
+      "passage": 919
+    },
+    {
+      "type": "appearance",
+      "note": "Molly likes the scent of opoponax mixed with jessamine.",
+      "quote": "Why Molly likes opoponax. Suits her, with a little jessamine mixed.",
+      "passage": 920
+    },
+    {
+      "type": "appearance",
+      "note": "Molly has Moorish eyes.",
+      "quote": "Moorish eyes.",
+      "passage": 927
+    },
+    {
+      "type": "background",
+      "note": "Molly was one of the children at a charade in Luke Doyle's house at Dolphin's Barn.",
+      "quote": "",
+      "passage": 927
+    },
+    {
+      "type": "relationships",
+      "note": "Molly was an only child.",
+      "quote": "Curious she an only child",
+      "passage": 927
+    },
+    {
+      "type": "relationships",
+      "note": "Molly kissed the narrator.",
+      "quote": "She kissed me.",
+      "passage": 927
+    },
+    {
+      "type": "events",
+      "note": "Molly once chased her child with an umbrella.",
+      "quote": "But the morning she chased her with the umbrella.",
+      "passage": 933
+    },
+    {
+      "type": "background",
+      "note": "Molly once told the narrator that she always thought she would marry a lord or a rich gentleman with a private yacht.",
+      "quote": "",
+      "passage": 934
+    },
+    {
+      "type": "appearance",
+      "note": "Molly has something to put in her petticoats.",
+      "quote": "Petticoats for Molly. She has something to put in them.",
+      "passage": 936
+    },
+    {
+      "type": "appearance",
+      "note": "In a vision, she is a handsome woman in Turkish costume with large dark eyes and raven hair.",
+      "quote": "",
+      "passage": 1035
+    },
+    {
+      "type": "appearance",
+      "note": "She has a coin on her forehead and wears jewelled toe rings and a slender fetterchain on her ankles.",
+      "quote": "A coin gleams on her forehead. On her feet are jewelled toerings. Her ankles are linked by a slender fetterchain.",
+      "passage": 1035
+    },
+    {
+      "type": "behavior",
+      "note": "She scolds her camel in Moorish.",
+      "quote": "",
+      "passage": 1035
+    },
+    {
+      "type": "appearance",
+      "note": "She has a slow friendly mockery in her eyes when looking at Bloom.",
+      "quote": "",
+      "passage": 1035
+    },
+    {
+      "type": "appearance",
+      "note": "She is described as being as plump as a pampered pouter pigeon.",
+      "quote": "plump as a pampered pouter pigeon",
+      "passage": 1035
+    },
+    {
+      "type": "background",
+      "note": "She was once known as Marionette when she was a child.",
+      "quote": "just after Milly, Marionette we called her, was weaned",
+      "passage": 1035
+    },
+    {
+      "type": "events",
+      "note": "She once won seven shillings on a three year old horse named Nevertell.",
+      "quote": "",
+      "passage": 1035
+    },
+    {
+      "type": "appearance",
+      "note": "She was seen eating a spiced beef sandwich from a lunch basket.",
+      "quote": "Molly was eating a sandwich of spiced beef out of Mrs Joe Gallaher’s lunch basket.",
+      "passage": 1035
+    },
+    {
+      "type": "events",
+      "note": "She was observed drawing on a frosted carriage pane at Kingstown.",
+      "quote": "Molly drawing on the frosted carriagepane at Kingstown.",
+      "passage": 1035
+    },
+    {
+      "type": "appearance",
+      "note": "She is in her bath and splashes out of the water.",
+      "quote": "",
+      "passage": 1035
+    },
+    {
+      "type": "background",
+      "note": "Molly Bloom was once associated with the Coffee Palace and received a modest payment for her piano playing.",
+      "quote": "they paid his wife, Madam Marion Tweedy who had been prominently associated with it at one time, a very modest remuneration indeed for her pianoplaying.",
+      "passage": 1385
+    },
+    {
+      "type": "appearance",
+      "note": "In a photograph taken years prior, Molly Bloom is depicted as a large-sized lady with a fleshy figure, wearing an ostentatious low-cut evening dress.",
+      "quote": "the photo showing a large sized lady with her fleshy charms on evidence in an open fashion as she was in the full bloom of womanhood in evening dress cut ostentatiously low",
+      "passage": 1429
+    },
+    {
+      "type": "appearance",
+      "note": "The lady in the photograph had dark, large eyes and full lips with perfect teeth.",
+      "quote": "",
+      "passage": 1429
+    },
+    {
+      "type": "background",
+      "note": "Molly Bloom is the accomplished daughter of Major Brian Tweedy and was a proficient singer by age sixteen.",
+      "quote": "the accomplished daughter of Major Brian Tweedy and displayed at an early age remarkable proficiency as a singer having even made her bow to the public when her years numbered barely sweet sixteen.",
+      "passage": 1430
+    },
+    {
+      "type": "appearance",
+      "note": "Bloom noted that a photograph did not do justice to her figure, which often attracted significant notice.",
+      "quote": "it did not do justice to her figure which came in for a lot of notice usually",
+      "passage": 1430
+    },
+    {
+      "type": "events",
+      "note": "Molly Bloom made a sensation as a singer at the Jesuit fathers' church in upper Gardiner street.",
+      "quote": "",
+      "passage": 1451
+    },
+    {
+      "type": "relationships",
+      "note": "Bloom sent an acrostic poem to Miss Marion Tweedy on February 14, 1888.",
+      "quote": "What acrostic upon the abbreviation of his first name had he (kinetic poet) sent to Miss Marion (Molly) Tweedy on the 14 February 1888?",
+      "passage": 1494
+    },
+    {
+      "type": "background",
+      "note": "The straits of Gibraltar is noted as the unique birthplace of Marion Tweedy.",
+      "quote": "",
+      "passage": 1621
+    },
+    {
+      "type": "appearance",
+      "note": "Molly mentions having a nice hand.",
+      "quote": "my hand is nice like that",
+      "passage": 1662
+    },
+    {
+      "type": "appearance",
+      "note": "Molly recalls having a splendid skin from the sun and excitement.",
+      "quote": "I had a splendid skin from the sun and the excitement like a rose",
+      "passage": 1679
+    },
+    {
+      "type": "appearance",
+      "note": "Molly describes her face as having the left side being the best.",
+      "quote": "the left side of my face the best",
+      "passage": 1686
+    },
+    {
+      "type": "behavior",
+      "note": "Molly describes how she used to tease a man by tickling him.",
+      "quote": "I tormented the life out of him first tickling him",
+      "passage": 1686
+    },
+    {
+      "type": "values",
+      "note": "Molly expresses a hatred for pretending.",
+      "quote": "I hate that pretending of all things",
+      "passage": 1672
+    },
+    {
+      "type": "relationships",
+      "note": "Molly mentions that she used to write her name as M Bloom on visiting cards.",
+      "quote": "I never thought that would be my name Bloom when I used to write it in print to see how it looked on a visiting card",
+      "passage": 1687
+    },
+    {
+      "type": "relationships",
+      "note": "Molly notes that she used to compare her hair to Hester's and found hers thicker.",
+      "quote": "we used to compare our hair mine was thicker than hers",
+      "passage": 1678
+    },
+    {
+      "type": "background",
+      "note": "Molly mentions she was engaged to a man and that he did not know about her mother until then.",
+      "quote": "he hadnt an idea about my mother till we were engaged",
+      "passage": 1663
+    },
+    {
+      "type": "appearance",
+      "note": "Molly wore a frock from the B Marche paris and a coral necklace.",
+      "quote": "I wore that frock from the B Marche paris and the coral necklace",
+      "passage": 1688
+    },
+    {
+      "type": "appearance",
+      "note": "Molly has her mother's eyes and figure.",
+      "quote": "Ive my mothers eyes and figure anyhow",
+      "passage": 1689
+    },
+    {
+      "type": "background",
+      "note": "Molly is the daughter of a soldier.",
+      "quote": "soldiers daughter am I",
+      "passage": 1689
+    },
+    {
+      "type": "relationships",
+      "note": "Molly thought of Harry on the sea all the time after mass.",
+      "quote": "Harry Molly darling I was thinking of him on the sea all the time after at mass",
+      "passage": 1688
+    },
+    {
+      "type": "relationships",
+      "note": "Molly kept a handkerchief under her pillow to keep the smell of Harry.",
+      "quote": "I kept the handkerchief under my pillow for the smell of him there",
+      "passage": 1688
+    },
+    {
+      "type": "relationships",
+      "note": "Molly gave a Claddagh ring from Harry to Gardner.",
+      "quote": "",
+      "passage": 1688
+    },
+    {
+      "type": "events",
+      "note": "Molly went up Windmill hill to the flats with Captain Rubio.",
+      "quote": "I went up Windmill hill to the flats that Sunday morning with captain Rubios",
+      "passage": 1688
+    },
+    {
+      "type": "values",
+      "note": "Molly claims to have known more about men and life at 15 than others will know at 50.",
+      "quote": "I knew more about men and life when I was 15 than theyll all know at 50",
+      "passage": 1689
+    }
+  ],
+  "quotes": [
+    "Yes because he never did a thing like that before as ask to get his breakfast in bed with a couple of eggs since the _City Arms_ hotel when he used to be pretending to",
+    "I wonder did he know me in the box I could see his face he couldnt see mine of course hed never turn or let on still his eyes were red when his father died theyre lost",
+    "actually too stupid even to take his boots off now what could you make of a man like that Id rather die 20 times over than marry another of their sex of course hed never",
+    "Id want to get it looked after when I threw the penny to that lame sailor for England home and beauty when I was whistling there is a charming girl I love and I hadnt",
+    "like new I told him over and over again get that made up in the same place and dont forget it God only knows whether he did after all I said to him Ill know by the",
+    "window only for I snapped up the towel to my face that was his studenting hurt me they used to weaning her till he got doctor Brady to give me the belladonna",
+    "only captain Groves and father talking about Rorkes drift and Plevna and sir Garnet Wolseley and Gordon at Khartoum lighting their pipes for them everytime they went out",
+    "once took something down out of a woman that was up there for years covered with limesalts theyre all mad to get in there where they come out of youd think they could",
+    "heat myself I loved dancing about in it then make a race back into bed Im sure that fellow opposite used to be there the whole time watching with the lights out in the",
+    "low she says to me the pan calling the kettle blackbottom and I had to tell her not to cock her legs up like that on show on the windowsill before all the people passing",
+    "down at Lahore who knows is there anything the matter with my insides or have I something growing in me getting that thing like that every week when was it last I Whit",
+    "funeral thatd be something reversed arms muffled drums the poor horse walking behind in black L Boom and Tom Kernan that drunken little barrelly man that bit his tongue",
+    "because they were so plump and tempting in my short petticoat he couldnt resist they excite myself sometimes its well for men all the amount of pleasure they get off a",
+    "takes a gesabo of a house like this Id love to have a long talk with an intelligent welleducated person Id have to get a nice pair of red slippers like those Turks with",
+    "around him yes and drew him down to me so he could feel my breasts all perfume yes and his heart was going like mad and yes I said yes I will Yes."
+  ],
+  "generatedAt": "2026-08-21T04:30:09.311Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

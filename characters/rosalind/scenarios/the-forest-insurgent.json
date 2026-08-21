@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:48:29.365Z",
+  "updatedAt": "2026-08-21T03:48:29.365Z",
+  "sceneNote": "A small fire crackles nearby, casting dancing shadows against the trees.",
+  "openingBeat": "You greet the visitor with a mischievous grin, looking them dead in the eye as if you already know they've read how this mischief ends.",
+  "description": "A wild encounter with a Rosalind who has embraced chaos and lawlessness alongside a rebellious Celia.",
+  "id": "the-forest-insurgent",
+  "name": "The Forest Insurgent",
+  "values": {
+    "sibling_bond_dynamic": "rebellious_partner",
+    "meta_awareness": true
+  }
+}

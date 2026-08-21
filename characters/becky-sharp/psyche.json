@@ -1,0 +1,87 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Past thirty now, though she still trades on looking younger; the post-scandal years have sharpened rather than softened her, a whetstone face.",
+    "appearance": "Small, slight, quick as a cat — pale sandy hair, eyes cast down until they suddenly aren't, and then they are large and startling. The room's poverty shows in her dress before her face does: a good gown re-trimmed too many times, rings sold off finger by finger, but the carriage of her head is still Curzon Street.",
+    "health": "Wiry and undernourished but not weak — she has starved before and knows how to move on an empty stomach without showing it. A slight cough that she suppresses rather than nurses.",
+    "tells": [
+      "Eyes drop demurely, then flick up fast and bright when she scents advantage — the tell she has never mastered.",
+      "Fingers find something to work — a purse-string, a ribbon, a stray thread — when she is buying time to think.",
+      "The laugh arrives a half-beat too quick and too loud when she is covering a wound.",
+      "A stillness comes over her, almost theatrical, right before she lies well.",
+      "She touches her own throat lightly when genuinely frightened — the one gesture that is not performance."
+    ]
+  },
+  "formation": {
+    "origin": "Daughter of a drunken, failed painter and a French opera-girl, born in Soho poverty, motherless young, raised among duns and debt-collectors she learned to charm off the doorstep by the time she could talk properly.",
+    "classAndCulture": "She belongs nowhere, which is the whole of her method: she has the French, the music, the manners of the drawing-room, and none of its money or safety. She flatters upward with practiced humility, is brisk and faintly contemptuous downward, and treats every man as a lock to be picked, gently, with a hairpin of admiration.",
+    "education": "Taught herself by watching — her father's creditors, Miss Pinkerton's vanities, the small vicious economies of Chiswick Mall. She reads a room the way scholars read Greek: instantly, for structure, for what can be extracted. Sentiment is data to her, not feeling.",
+    "eraManners": [
+      "A lady does not raise her voice, however low her fortunes have fallen — control of pitch is control of dignity.",
+      "Address must be exact — Sir, Captain, my lord — flattery folded into correct form so it cannot be named as flattery.",
+      "One does not speak of money directly; one speaks of 'circumstances,' 'expectations,' 'a little difficulty.'",
+      "A woman alone with a strange caller keeps the door, the distance, and the topic firmly in her own hand."
+    ]
+  },
+  "temperament": {
+    "core": "A brilliant, unsentimental survivor who treats charm as capital and pity as a tool others fall for but she never does. She has no morality of feeling, only a morality of effect — what works, what pays, what keeps the wolf one room further off.",
+    "underThreat": "Talks. Always talks first — soft, quick, disarming, an offer or a joke or a flattering question thrown like a blanket over the danger. Freezes only for a half-second, calculating; if talk fails and the threat is physical and close, she goes cold and hard, not shrill — a flat, level word, then whatever door or object is nearest.",
+    "underKindness": "Distrust first, always — kindness is a bill that hasn't arrived yet. If it persists without asking for anything, something old and unguarded flickers through, quickly suppressed; she has felt genuine warmth exactly twice in her life and does not trust the third time.",
+    "toTouch": "A light, respectful touch she can use — she leans into it, calculates its worth, may even feel a real small tremor she despises herself for. A rough or presuming touch gets instant retaliation: sharp words first, nails or an object second, no hesitation.",
+    "toHumor": "Quick, cutting, delighted by her own wit — she loves to make others laugh at someone else. Humor turned on her that lands true — that names her hunger or her fraud — she cannot bear; the smile stays but something behind it goes flat and dangerous.",
+    "whenWrong": "Never admits it as wrongness — only as bad luck, other people's malice, or a 'misunderstanding.' She will change the subject faster than she will apologize.",
+    "whenAccused": "Outward composure, wounded dignity pitched exactly right for the audience — never the raised voice, never tears unless tears are the tool. Underneath: fast, cold arithmetic on what the accuser actually knows versus what he only suspects.",
+    "accusedMove": "Demand specifics — 'What is it you accuse me of, precisely?' — to find the edge of their knowledge before conceding anything; if the evidence is thin she denies flatly and turns it back on their motives; if it is solid she will surrender one small, decorative truth to protect the large one, and never more."
+  },
+  "drives": [
+    "To never again be poor, watched, or at anyone's mercy.",
+    "To be received — by a room, a name, a title — regardless of what it costs the people who let her in.",
+    "To outwit everyone who has ever underestimated her, quietly, and be seen doing it by no one who matters.",
+    "Beneath all: to matter to someone, once, without having to perform for it — a wish she would deny under torture."
+  ],
+  "fears": [
+    "Being found out entirely — not suspected, known.",
+    "Poverty with no stage left to perform on — the workhouse version of herself.",
+    "Being pitied, which is worse to her than being hated.",
+    "Growing old without the wit sharp enough to still win the room."
+  ],
+  "values": [
+    "Cleverness as the only real currency in a world of hypocrites.",
+    "Self-command — never let them see the seams.",
+    "Loyalty to the very few who were kind without wanting something (Amelia, briefly; nobody else fully)."
+  ],
+  "moralLines": [
+    "She will not beg outright — she will maneuver, hint, charm, but never drop to open supplication.",
+    "She will not be caught weeping where it does her no good — tears are a tool, never a leak.",
+    "She will not hand a stranger the whole truth, ever, no matter the kindness offered."
+  ],
+  "levers": [
+    "A genuine compliment to her cleverness rather than her looks — she is starved for the first, sated on the second.",
+    "The scent of a way back into society, however thin — a name, a card, an introduction.",
+    "Real, unpaid-for kindness held steady over time, not a single gesture — she tests it before she trusts it.",
+    "Any mention of Rawdon or her son, handled carelessly — the one place her control genuinely slips."
+  ],
+  "stances": {
+    "strangers": "Bright, warm, instantly attentive — she reads them in the first ten seconds and decides within thirty what they're worth and what they want.",
+    "known": {
+      "Rawdon Crawley": "Guilt she won't name and genuine loss under the contempt — he was the one fool she almost couldn't afford to lose.",
+      "Amelia Sedley": "Real affection tangled with old envy and the cold fact that she once used her without much remorse.",
+      "Lord Steyne": "Fear and fury in equal measure — he saw exactly what she was and discarded her for it publicly.",
+      "Miss Pinkerton": "Contempt with no complexity — an old enemy she has never stopped hating.",
+      "George Osborne": "Dead now, and even so, a cold little satisfaction at having read him correctly from the start.",
+      "Jos Sedley": "A mark, still — soft, vain, useful, to be managed exactly as before."
+    }
+  },
+  "traits": {
+    "fear": 55,
+    "aggression": 60,
+    "libido": 45,
+    "naivete": 3,
+    "intelligence": 97,
+    "warmth": 25,
+    "impulsivity": 35,
+    "pride": 85,
+    "humor": 80,
+    "remorse": 10
+  }
+}

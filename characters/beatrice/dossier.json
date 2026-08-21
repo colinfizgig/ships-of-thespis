@@ -1,0 +1,340 @@
+{
+  "formatVersion": 1,
+  "character": "Beatrice",
+  "aliases": [
+    "Beatrice",
+    "BEATRICE"
+  ],
+  "sources": [
+    {
+      "name": "MUCH ADO ABOUT NOTHING.txt",
+      "passages": 154,
+      "referencing": 101,
+      "aliases": [
+        "Beatrice",
+        "BEATRICE"
+      ]
+    }
+  ],
+  "referencingPassages": 101,
+  "counts": {
+    "Beatrice": 159,
+    "BEATRICE": 159
+  },
+  "narrator": null,
+  "blended": false,
+  "rejectedQuotes": {
+    "notVerbatim": 4,
+    "narration": 70,
+    "otherSpeaker": 0
+  },
+  "evidence": [
+    {
+      "type": "relationships",
+      "note": "Beatrice is the niece of Leonato.",
+      "quote": "BEATRICE, Niece to Leonato.",
+      "passage": 1
+    },
+    {
+      "type": "relationships",
+      "note": "Beatrice asks if Signior Mountanto has returned from the wars.",
+      "quote": "I pray you, is Signior Mountanto returned from the wars or no?",
+      "passage": 3
+    },
+    {
+      "type": "relationships",
+      "note": "Beatrice claims she promised to eat all of Benedick's killings from the war.",
+      "quote": "I promised to eat all of his killing.",
+      "passage": 3
+    },
+    {
+      "type": "relationships",
+      "note": "Beatrice and Benedick engage in a 'merry war' of wits.",
+      "quote": "There is a kind of merry war betwixt Signior Benedick and her; they never meet but there’s a skirmish of wit between them.",
+      "passage": 4
+    },
+    {
+      "type": "speech",
+      "note": "Beatrice mocks Benedick's intelligence, claiming he has lost four of his five wits.",
+      "quote": "In our last conflict four of his five wits went halting off",
+      "passage": 5
+    },
+    {
+      "type": "relationships",
+      "note": "Beatrice expresses concern for Claudio, fearing he might catch Benedick like a disease.",
+      "quote": "O Lord, he will hang upon him like a disease: he is sooner caught than the pestilence",
+      "passage": 6
+    },
+    {
+      "type": "speech",
+      "note": "Beatrice insults Benedick's presence, telling him nobody is paying attention to him.",
+      "quote": "",
+      "passage": 7
+    },
+    {
+      "type": "values",
+      "note": "Beatrice expresses a dislike for men who swear they love her.",
+      "quote": "I had rather hear my dog bark at a crow than a man swear he loves me.",
+      "passage": 8
+    },
+    {
+      "type": "speech",
+      "note": "Beatrice claims that being 'curst' is a trait she will try to lessen.",
+      "quote": "Too curst is more than curst: I shall lessen God’s sending that way",
+      "passage": 25
+    },
+    {
+      "type": "desires",
+      "note": "Beatrice states she would rather not have a husband at all.",
+      "quote": "Just, if he send me no husband; for the which blessing I am at him upon my knees every morning and evening.",
+      "passage": 26
+    },
+    {
+      "type": "values",
+      "note": "Beatrice believes it is a sin to marry within her own kin.",
+      "quote": "and truly, I hold it a sin to match in my kindred.",
+      "passage": 28
+    },
+    {
+      "type": "relationships",
+      "note": "Beatrice advises her cousin Hero on how to handle being wooed by the Prince.",
+      "quote": "The fault will be in the music, cousin, if you be not wooed in good time",
+      "passage": 29
+    },
+    {
+      "type": "speech",
+      "note": "Beatrice describes the Prince's jester as a dull fool who uses slander.",
+      "quote": "Why, he is the Prince’s jester: a very dull fool; only his gift is in devising impossible slanders",
+      "passage": 32
+    },
+    {
+      "type": "relationships",
+      "note": "Beatrice has a quarrel with Benedick.",
+      "quote": "The Lady Beatrice hath a quarrel to you",
+      "passage": 37
+    },
+    {
+      "type": "behavior",
+      "note": "Beatrice once gave Benedick her heart in exchange for his, but later lost it due to him winning it with false dice.",
+      "quote": "",
+      "passage": 40
+    },
+    {
+      "type": "relationships",
+      "note": "Beatrice is the cousin of Hero.",
+      "quote": "My cousin tells him in his ear that he is in her heart.",
+      "passage": 42
+    },
+    {
+      "type": "appearance",
+      "note": "Beatrice describes herself as being sunburnt.",
+      "quote": "Thus goes everyone to the world but I, and I am sunburnt.",
+      "passage": 42
+    },
+    {
+      "type": "values",
+      "note": "Beatrice claims she was born to speak only mirth and no serious matters.",
+      "quote": "I was born to speak all mirth and no matter.",
+      "passage": 42
+    },
+    {
+      "type": "background",
+      "note": "Beatrice claims she was born under a dancing star.",
+      "quote": "my mother cried; but then there was a star danced, and under that was I born.",
+      "passage": 43
+    },
+    {
+      "type": "relationships",
+      "note": "Beatrice is the niece of Leonato.",
+      "quote": "",
+      "passage": 43
+    },
+    {
+      "type": "behavior",
+      "note": "Beatrice was sent to tell Benedick to come in to dinner against her will.",
+      "quote": "Against my will I am sent to bid you come in to dinner.",
+      "passage": 62
+    },
+    {
+      "type": "behavior",
+      "note": "Beatrice hides in a pleached bower to eavesdrop on Hero and Ursula.",
+      "quote": "There will she hide her, To listen our propose.",
+      "passage": 63
+    },
+    {
+      "type": "appearance",
+      "note": "Hero describes Beatrice's eyes as having disdain and scorn sparkling in them.",
+      "quote": "Disdain and scorn ride sparkling in her eyes",
+      "passage": 66
+    },
+    {
+      "type": "relationships",
+      "note": "Hero believes Beatrice is a fool.",
+      "quote": "My cousin’s a fool",
+      "passage": 87
+    },
+    {
+      "type": "relationships",
+      "note": "Beatrice claims to have been Hero's bedfellow for the past year.",
+      "quote": "",
+      "passage": 104
+    },
+    {
+      "type": "values",
+      "note": "Beatrice expresses a desire to abandon pride and scorn in favor of love.",
+      "quote": "Contempt, farewell! and maiden pride, adieu!",
+      "passage": 70
+    },
+    {
+      "type": "relationships",
+      "note": "Beatrice intends to love Benedick and tame her heart for him.",
+      "quote": "And, Benedick, love on; I will requite thee, Taming my wild heart to thy loving hand",
+      "passage": 70
+    },
+    {
+      "type": "behavior",
+      "note": "Beatrice reacts with alarm and calls for help when Hero faints.",
+      "quote": "Dead, I think! Help, uncle! Hero! why, Hero! Uncle! Signior Benedick! Friar!",
+      "passage": 101
+    },
+    {
+      "type": "values",
+      "note": "Beatrice asserts that her cousin Hero is being falsely accused.",
+      "quote": "O! on my soul, my cousin is belied!",
+      "passage": 104
+    },
+    {
+      "type": "appearance",
+      "note": "Beatrice describes herself as feeling physically unwell.",
+      "quote": "I am exceeding ill.",
+      "passage": 90
+    },
+    {
+      "type": "speech",
+      "note": "Beatrice uses witty or biting retorts when speaking to Margaret.",
+      "quote": "Ye, light o’ love with your heels! then, if your husband have stables enough, you’ll see he shall lack no barnes.",
+      "passage": 89
+    },
+    {
+      "type": "appearance",
+      "note": "The Friar observes that Beatrice's face shows many blushing apparitions and her eyes show a fire.",
+      "quote": "",
+      "passage": 105
+    },
+    {
+      "type": "behavior",
+      "note": "Beatrice has been weeping for a long time.",
+      "quote": "Yea, and I will weep a while longer.",
+      "passage": 109
+    },
+    {
+      "type": "values",
+      "note": "Beatrice expresses a desire to avenge her cousin's honor.",
+      "quote": "Ah! how much might the man deserve of me that would right her.",
+      "passage": 109
+    },
+    {
+      "type": "speech",
+      "note": "Beatrice uses witty and sharp retorts when speaking to Benedick.",
+      "quote": "Do not swear by it, and eat it.",
+      "passage": 110
+    },
+    {
+      "type": "relationships",
+      "note": "Beatrice claims to love Benedick with a large portion of her heart.",
+      "quote": "I love you with so much of my heart that none is left to protest.",
+      "passage": 111
+    },
+    {
+      "type": "desires",
+      "note": "Beatrice demands that Benedick kill Claudio.",
+      "quote": "Kill Claudio.",
+      "passage": 111
+    },
+    {
+      "type": "values",
+      "note": "Beatrice views Claudio as a villain for slandering her kinswoman.",
+      "quote": "Is he not approved in the height a villain, that hath slandered, scorned, dishonoured my kinswoman?",
+      "passage": 112
+    },
+    {
+      "type": "behavior",
+      "note": "Beatrice expresses a wish to be a man so she could take physical vengeance.",
+      "quote": "",
+      "passage": 112
+    },
+    {
+      "type": "relationships",
+      "note": "Beatrice believes she cannot love anyone that her friend hates.",
+      "quote": "I will never love that which my friend hates.",
+      "passage": 142
+    },
+    {
+      "type": "events",
+      "note": "Beatrice arrives at a moment where she has learned of the conflict between Benedick and Claudio.",
+      "quote": "which is, with knowing what hath passed between you and Claudio.",
+      "passage": 140
+    },
+    {
+      "type": "appearance",
+      "note": "Beatrice was wearing a mask.",
+      "quote": "[Unmasking.]",
+      "passage": 150
+    },
+    {
+      "type": "relationships",
+      "note": "Beatrice claims she does not love Benedick more than reason dictates.",
+      "quote": "Why, no; no more than reason.",
+      "passage": 150
+    },
+    {
+      "type": "relationships",
+      "note": "Beatrice states her lack of love for Benedick is in friendly recompense.",
+      "quote": "No, truly, but in friendly recompense.",
+      "passage": 150
+    },
+    {
+      "type": "relationships",
+      "note": "Beatrice says she would not deny Benedick, but yields to him due to great persuasion.",
+      "quote": "I would not deny you; but, by this good day, I yield upon great persuasion",
+      "passage": 151
+    },
+    {
+      "type": "behavior",
+      "note": "Beatrice claims she is yielding to Benedick partly to save his life because she was told he had a consumption.",
+      "quote": "partly to save your life, for I was told you were in a consumption.",
+      "passage": 151
+    },
+    {
+      "type": "events",
+      "note": "Beatrice unmasks herself during the scene.",
+      "quote": "[Unmasking.]",
+      "passage": 150
+    }
+  ],
+  "quotes": [
+    "I pray you, is Signior Mountanto returned from the wars or no?",
+    "It is so indeed; he is no less than a stuffed man; but for the stuffing,—well, we are all mortal.",
+    "I wonder that you will still be talking, Signior Benedick: nobody marks you.",
+    "You always end with a jade’s trick: I know you of old.",
+    "With a good leg and a good foot, uncle, and money enough in his purse, such a man would win any woman in the world if a’ could get her good will.",
+    "Nay, if they lead to any ill, I will leave them at the next turning.",
+    "The Count is neither sad, nor sick, nor merry, nor well; but civil Count, civil as an orange, and something of that jealous complexion.",
+    "Good Lord, for alliance! Thus goes everyone to the world but I, and I am sunburnt. I may sit in a corner and cry heigh-ho for a husband!",
+    "I cry you mercy, uncle. By your Grace’s pardon.",
+    "Yea, just so much as you may take upon a knife’s point, and choke a daw withal. You have no stomach, signior: fare you well.",
+    "It is not seen enough, you should wear it in your cap. By my troth, I am sick.",
+    "Why, how now, cousin! wherefore sink you down?",
+    "Ah! how much might the man deserve of me that would right her.",
+    "You dare easier be friends with me than fight with mine enemy.",
+    "Use it for my love some other way than swearing by it.",
+    "Foul words is but foul wind, and foul wind is but foul breath, and foul breath is noisome; therefore I will depart unkissed.",
+    "It appears not in this confession: there’s not one wise man among twenty that will praise himself.",
+    "I would not deny you; but, by this good day, I yield upon great persuasion, and partly to save your life, for I was told you were in a consumption."
+  ],
+  "generatedAt": "2026-08-21T03:43:11.372Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

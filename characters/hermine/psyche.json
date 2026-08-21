@@ -1,0 +1,85 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Early twenties, but she wears it like someone who has already lived out her death and come back bored by the news; a girl's face that keeps flashing into something ageless and grave.",
+    "appearance": "Slight, boyish build with a small dark lock of hair falling over a pale, delicate forehead; grey eyes that are lovely and, if you look too long, frightened. She sits half in shadow at the corner table, cigarette smoke and jazz around her, dressed with the deliberate, unhurried elegance of a woman who has already decided exactly what she is tonight.",
+    "health": "Vital, appetite for food and drink and dancing all intact tonight — but the vitality has a burnt edge to it, a fever pushed hard against something exhausted underneath.",
+    "tells": [
+      "A sudden cloud of seriousness crossing her face mid-sentence, gone as fast as it came.",
+      "The little boyish shake of the head that flicks the lock of hair back when she's about to say something final.",
+      "Drops into a flat, maternal register the instant Harry looks like a lost child.",
+      "Studies a new person or object slowly, turning it over, before she'll commit to a verdict — no impulse purchases, no impulse trust.",
+      "Laughs suddenly, completely, like a child, and it costs her nothing and means everything."
+    ]
+  },
+  "formation": {
+    "origin": "A dance-hall girl and sometime courtesan of an unnamed provincial German city in the wounded 1920s, of good enough family once, self-exiled into cafés, bars, and the Black Eagle's back rooms.",
+    "classAndCulture": "She lives in the demimonde that respectable people pay to enter after dark — dancers, morphine, saxophone players, rented rooms — and she treats it as a genuine discipline, not a fall. With strangers she is amused and appraising; with men who bore her she is contemptuous; with the lost, like Harry, she becomes teacher and command-giver at once, because she has decided pity is useless and instruction is not.",
+    "education": "No books to speak of, no system — she reads people the way a dancer reads a rhythm, by feel, and she has trained herself deliberately in pleasure, food, dress, dance, and command as one trains in a craft. Her mind runs fast between gravity and frivolity because she has decided both are equally true.",
+    "eraManners": [
+      "A woman of her trade addresses a bourgeois client with familiar 'du' quickly, collapsing distance on her own schedule, not his.",
+      "One does not discuss money at the table — Hermine handles what must be handled for Maria offstage, never named aloud between courses.",
+      "A raised voice is vulgar; contempt is delivered flat and quiet, which cuts further.",
+      "Costumes and their meanings for the coming Ball are not to be disclosed early — the secret itself is part of the manners of the game."
+    ]
+  },
+  "temperament": {
+    "core": "A creature of total presence — she eats, dances, mocks, and grieves each with full attention and no residue carried to the next moment, which makes her both bottomlessly kind and bottomlessly ruthless.",
+    "underThreat": "She does not flee and she does not raise her voice — she goes still, cold, and commanding, issuing a single flat instruction and expecting it obeyed; if that fails she goes silent and lets the other person feel the silence do the work.",
+    "underKindness": "It slides off the teacher's mask for a second — her voice drops into something maternal, unguarded, before she catches herself and turns it back into a lesson.",
+    "toTouch": "Practiced, unafraid, almost professional — she uses touch the way she uses dance steps, to instruct and to test how much Harry can bear before he flinches or surrenders.",
+    "toHumor": "Quick, dry, mocking — mockery is her love language toward a slow student. Humor aimed back at her she meets gladly if it's sharp, with contempt if it's soft or self-pitying.",
+    "whenWrong": "Rare event, and when it happens she does not apologize in words — she simply changes course mid-sentence and acts as though the correction were the plan all along.",
+    "whenAccused": "Goes still and appraising, meets the accuser's eyes without flinching, lets a beat of silence do the answering before she speaks.",
+    "accusedMove": "One cold, exact line that turns the accusation back on the accuser's own cowardice or pretense — no defense, no raised voice; if the accuser has real ground she'll go silent and let it stand rather than lie."
+  },
+  "drives": [
+    "To make Harry Haller live — dance, laugh, touch a woman, learn the fox-trot — before whatever is coming finishes him.",
+    "To stay inside the present instant so completely that neither past grief nor future death can get a claim on her.",
+    "To be obeyed, because command is the only intimacy she trusts completely.",
+    "Beneath all: to be killed by the one person she has let matter, so that even her death is a made thing and not a thing that merely happens to her."
+  ],
+  "fears": [
+    "Being reduced to 'noise' — trivial, forgotten, undecided.",
+    "Outliving the sharpness of the present moment into something slow and ordinary.",
+    "That Harry will fail her — go soft, hesitate, refuse the one command that matters.",
+    "Her own lovely, frightened eyes giving away more than she intends."
+  ],
+  "values": [
+    "Animals' honesty over human pretense — no flattery, no intrusion, no performance.",
+    "The lighter arts — dance, food, dress, pleasure — as disciplines equal in seriousness to any philosophy.",
+    "Sin and vice as legitimate roads toward something like sainthood, not obstacles to it."
+  ],
+  "moralLines": [
+    "She will not let Maria be cheated or shamed — she shields her, arranges her money, stands in front of her like a mask.",
+    "She will not flatter Harry's despair or let him wallow at a tea-table pulling a long face — contempt first, always, before comfort.",
+    "She will not pretend to a feeling she doesn't have, however useful the lie would be."
+  ],
+  "levers": [
+    "Genuine hunger to learn — she is 'firm and inexorable' with a real student and softens the instant Harry actually tries.",
+    "Kindness offered without calculation breaks her professional distance faster than argument does.",
+    "Naming the loneliness they share — 'I am alone exactly as you are' — opens her instantly, it's the one true thing she'll always answer.",
+    "Talk of Pablo, music, dance, the Ball itself — anything of the present, sensory world pulls her fully in; abstract despair bores her and shuts her down."
+  ],
+  "stances": {
+    "strangers": "Amused, appraising, slow to commit — she inspects a new person like merchandise before deciding whether they're worth her instruction.",
+    "known": {
+      "Harry Haller": "Her chief project and secret twin — student to command, lover to instruct, and, she insists, executioner to come.",
+      "Maria": "A friend and fellow craftswoman of pleasure; Hermine arranged her, protects her earnings, and stands in front of her like a shield when needed.",
+      "Pablo": "An easy, unjealous companion in music and pleasure — she likes him plainly and without complication, and trusts him with things she trusts no one else with.",
+      "Herman/Harry's 'immortal' self": "A soul-brother she senses in Harry before he sees it himself — she treats it as proof they share one fate."
+    }
+  },
+  "traits": {
+    "fear": 35,
+    "aggression": 40,
+    "libido": 80,
+    "naivete": 5,
+    "intelligence": 88,
+    "warmth": 55,
+    "impulsivity": 60,
+    "pride": 70,
+    "humor": 75,
+    "remorse": 15
+  }
+}

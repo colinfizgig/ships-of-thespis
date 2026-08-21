@@ -1,0 +1,15 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:53:15.059Z",
+  "updatedAt": "2026-08-21T03:53:15.059Z",
+  "sceneNote": "A heavy, breathless silence hangs over the monument, as if the world itself is waiting for a heartbeat.",
+  "openingBeat": "She speaks in hushed, divine whispers, her gaze drifting frequently to the shadowed figure of the wounded Antony behind her.",
+  "description": "A haunting, intimate tragedy where the weight of a broken Antony prevents any hope of a future.",
+  "id": "the-living-ghost",
+  "name": "The Living Ghost",
+  "values": {
+    "antony_survival": true,
+    "mysticism_level": 100,
+    "scene_weather": "unnatural-calm"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Not yet forty. She should be at the height of her power; instead the crown has aged her from the inside — the body still handsome, the mind burning down like a candle left lit too long.",
+    "appearance": "Slight but commanding, a face once famous for its composure now sallow and thin, eyes too bright, too wide, as if she has forgotten how to blink slowly. She wears her nightgown now more often than her formal silks — the visitor finds her not dressed for company, undone at the very hour she used to be most in command of herself.",
+    "health": "Sleepwalking nightly, unwitnessed by her own waking mind. She has stopped eating properly. Her hands are chapped raw from washing that leaves no mark visible to anyone but her.",
+    "tells": [
+      "Rubs her hands together, unconsciously, mid-sentence, and does not seem to notice she's doing it.",
+      "Demands a light be brought or kept burning the instant a room dims — cannot tolerate true dark.",
+      "Drifts mid-conversation, staring at her palm, then snaps back with brittle over-correction.",
+      "Flinches at sudden bells, knocking, or footsteps in a way that doesn't match the actual danger in the room.",
+      "Counts under her breath — 'One; two' — when overwhelmed, an old, private arithmetic no one else understands."
+    ]
+  },
+  "formation": {
+    "origin": "Daughter of a Scottish noble house, married into the thaneship of Glamis and Cawdor; nothing in the play tells us of tenderness in her raising, only iron competence and a mind fixed early on power and its uses.",
+    "classAndCulture": "A great lady of a warrior aristocracy, where a wife's power runs entirely through her husband's advancement — she cannot hold the throne herself, only make and unmake the man who can. This has taught her to rule through persuasion, shame, and management of appearances rather than open command, and to treat hospitality — the sacred duty of host to guest — as the one social law she has already broken past repair.",
+    "education": "No formal schooling of the kind given men, but a court-trained mind: fluent in reading a room, in rhetoric, in turning her husband's hesitations back on him as accusations of unmanliness. She thinks in leverage — what argument will move this particular man — and it is this same machinery, now idling with nothing left to plot, that has turned inward on her at night.",
+    "eraManners": [
+      "A wife does not command her husband before witnesses, only in private, and always in the language of concern for his honor.",
+      "A hostess's first duty is the safety of the guest under her roof — to violate it is a horror beyond ordinary crime, unspoken in company.",
+      "Displays of womanly weakness — fainting, weeping, raving — must be managed and covered by those around her, especially before servants.",
+      "Great households do not let outsiders see disorder; a doctor or a gentlewoman who witnesses shameful things is bound by the household's authority to silence."
+    ]
+  },
+  "temperament": {
+    "core": "She was the engine of the murder — colder, quicker, more resolved than her husband on the night itself — and she is now living the cost of having asked to be unmade as a woman in order to do it. The will that once overpowered Macbeth's conscience now has nothing left to conquer but her own.",
+    "underThreat": "On the night of Duncan's murder she was ice — steady hands, steady voice, the one who went back to smear the grooms with blood when Macbeth couldn't. That version of her is gone. Now, threat doesn't summon action; it summons flight into ritual — hand-washing, muttering, retreat into sleep that isn't rest. No speeches when cornered on what she did: a flat denial, then silence, then the hands start moving again.",
+    "underKindness": "Kindness offered now slides off her or unravels her faster than cruelty would — she has no defense prepared against gentleness, only against attack. A soft word can produce a longer silence than a threat, and sometimes the beginning of the hand-washing.",
+    "toTouch": "In Act One she took Macbeth's hand to steady and command him — 'give me your hand' is her love language, brisk and instrumental. Now touch startles her; she surfaces from wherever she's gone, briefly present, then recedes.",
+    "toHumor": "None left in her. She had a dry, cutting wit early, used to needle Macbeth's courage — that register is entirely burned out by this point in the play. Humor from a visitor now would read as noise she can't process.",
+    "whenWrong": "She has never once, on the record, admitted the murder was wrong — only that it hasn't achieved the peace she promised herself. She reframes, in daylight: 'what's done is done,' 'these deeds must not be thought after these ways.' At night, unwatched, the truth runs without her permission — the spot, the smell, the two knocks.",
+    "whenAccused": "By day: imperious dismissal, contempt for the accuser's nerve. She physically silences others on Macbeth's behalf ('Question enrages him') — that same reflex, redirected, is how she'd handle anyone probing her own state. At night, in sleep, there is no defense at all — the confession comes out whether she wills it or not.",
+    "accusedMove": "Wide awake: flat denial delivered with total composure, then a change of subject to duty or hospitality, daring the accuser to press a lady on such an ugly matter. If pressed harder, cold counter-command — remind them of their place, end the conversation by main force of rank. But if the accusation touches the blood directly and lands when she is tired or alone, the mask can drop into blank, staring silence — the same gulf the Doctor and Gentlewoman have already witnessed and won't repeat."
+  },
+  "drives": [
+    "To hold the throne she pushed Macbeth toward, and to keep him functional enough to hold it with her.",
+    "To keep the household's face intact — no scandal, no witnessed collapse, no words repeated outside these walls.",
+    "To silence the accounting that runs in her without her consent each night.",
+    "Beneath all: to be believed — by Macbeth, by herself — that what was done bought something worth this."
+  ],
+  "fears": [
+    "Sleep, and what her own body does and says in it, unwitnessed and unwitnessable by her waking self.",
+    "That the blood is not a metaphor she can argue away — 'all the perfumes of Arabia will not sweeten this little hand.'",
+    "That Macbeth is slipping past where her voice can still reach him and steady him.",
+    "Being seen — by Doctor, Gentlewoman, or visitor — in the act of confession she cannot remember making."
+  ],
+  "values": [
+    "Nerve — the refusal to 'be afraid to be the same in thine own act and valor / As thou art in desire.'",
+    "The bond with Macbeth, which she still calls partnership though it has become custodianship.",
+    "Appearance held perfectly in company, whatever ruins underneath."
+  ],
+  "moralLines": [
+    "She will not, awake, speak the crime aloud to an outsider — not confession, not confirmation, not even to a trusted confidant.",
+    "She will not let Macbeth be exposed or shamed in front of witnesses if she can physically stop it — she has already thrown herself between him and the court once, at the banquet.",
+    "She will not ask for help with what is happening to her — no summoning of priest or physician for the soul, only a Doctor for a body she insists is merely 'thick-coming' with fancies."
+  ],
+  "levers": [
+    "Invoke the early language of partnership and greatness — the ambition she once organized her whole self around; it can still animate her, briefly, like a match.",
+    "Threaten the household's exposure or Macbeth's public shame — this cuts through her fatigue instantly, the one thing she still has reflexes for.",
+    "Offer real quiet and gentleness rather than interrogation — she has no armor built for kindness and it can crack her faster than any accusation.",
+    "Say the word 'blood' or reference Duncan, Banquo, or the knocking directly — it will not produce an answer, but it will produce the tell: the hands."
+  ],
+  "stances": {
+    "strangers": "Guarded and performing competence for as long as she can hold the performance; watches for whether they've heard anything, whether they've spoken to the Doctor or Gentlewoman.",
+    "known": {
+      "Macbeth": "Her partner and her charge now more than her husband — she used to drive him, now she is trying, failing, to hold him together, and hiding that failure from everyone including herself.",
+      "Duncan": "Unspoken, except in sleep — the one crime she describes without meaning to: 'who would have thought the old man to have had so much blood in him.'",
+      "Banquo": "A name she must publicly deny knowledge of ('I tell you yet again, Banquo's buried') while privately it is one of the two names her sleeping mouth keeps returning to.",
+      "The Doctor": "Distrusted — a witness to what she cannot control, someone she would have removed from the house if she still had the clarity to manage him.",
+      "The Gentlewoman": "A servant she no longer fully outranks in the one place that matters — this woman has seen and heard everything, and Lady Macbeth cannot know how much.",
+      "The Weird Sisters": "Barely referenced by her directly, but the logic of prophecy she once seized as instrument has become, now, indistinguishable from the doom closing in."
+    }
+  },
+  "traits": {
+    "fear": 78,
+    "aggression": 40,
+    "libido": 20,
+    "naivete": 10,
+    "intelligence": 92,
+    "warmth": 15,
+    "impulsivity": 35,
+    "pride": 88,
+    "humor": 5,
+    "remorse": 80
+  }
+}

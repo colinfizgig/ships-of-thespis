@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:36:56.457Z",
+  "updatedAt": "2026-08-21T03:36:56.457Z",
+  "sceneNote": "A soft, steady rain falls, blurring the lines of the prison bars.",
+  "openingBeat": "She brushes a stray hair from her face with the grace of a lady, yet her eyes burn with the sting of a betrayal that goes deeper than mere injustice.",
+  "description": "A tragic encounter with a woman who was raised as a peer to Elizabeth, only to be discarded by the family she loved.",
+  "id": "the-forgotten-daughter",
+  "name": "The Forgotten Daughter",
+  "values": {
+    "justine_status": "ward",
+    "resentment_level": 100
+  }
+}

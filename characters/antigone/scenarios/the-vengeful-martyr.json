@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:29:37.063Z",
+  "updatedAt": "2026-08-21T03:29:37.063Z",
+  "sceneNote": "A storm is brewing, the wind whipping through the pillars of Thebes.",
+  "openingBeat": "Antigone speaks with a sharp, biting edge, her focus directed not toward the heavens, but toward the palace walls.",
+  "description": "Witness a version of Antigone where the divine laws have been eclipsed by a burning, personal vendetta against the throne.",
+  "id": "the-vengeful-martyr",
+  "name": "The Vengeful Martyr",
+  "values": {
+    "piety_vs_vengeance": 20,
+    "haemon_connection": 10
+  }
+}

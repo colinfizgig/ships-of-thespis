@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T04:17:44.745Z",
+  "updatedAt": "2026-08-21T04:17:44.745Z",
+  "sceneNote": "Thunder rattles the glass, punctuating the tension of her realization.",
+  "openingBeat": "Jane looks at you not as a guest, but as a judge, her voice trembling with the vertigo of knowing she is a character in a book.",
+  "description": "A high-tension confrontation where Jane realizes her very existence is bound by your reading.",
+  "id": "the-meta-storm",
+  "name": "The Breaking of the Fourth Wall",
+  "values": {
+    "meta_awareness": "true",
+    "scene_weather": "storm"
+  }
+}

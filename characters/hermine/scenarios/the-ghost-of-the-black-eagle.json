@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:33:34.988Z",
+  "updatedAt": "2026-08-21T03:33:34.988Z",
+  "sceneNote": "The air is thick with the smell of stale tobacco and expensive perfume.",
+  "openingBeat": "Hermine watches you with a distant, flickering gaze, as if she is unsure if her hand will pass right through your sleeve.",
+  "description": "An encounter with a fading, ethereal Hermine who suspects she is merely a trick of the light.",
+  "id": "the-ghost-of-the-black-eagle",
+  "name": "The Phantom Instructor",
+  "values": {
+    "hermine_origin_certainty": 30,
+    "pablo_influence_high": 20
+  }
+}

@@ -1,0 +1,1095 @@
+{
+  "formatVersion": 1,
+  "character": "Leonora Ashburnham",
+  "aliases": [
+    "Leonora",
+    "Mrs Ashburnham",
+    "Leonora Ashburnham"
+  ],
+  "sources": [
+    {
+      "name": "The Good Soldier.txt",
+      "passages": 536,
+      "referencing": 422,
+      "aliases": [
+        "Leonora",
+        "Mrs Ashburnham",
+        "Leonora Ashburnham"
+      ]
+    }
+  ],
+  "referencingPassages": 422,
+  "counts": {
+    "Leonora": 494,
+    "Mrs Ashburnham": 20,
+    "Leonora Ashburnham": 0
+  },
+  "narrator": "John Dowell",
+  "blended": false,
+  "rejectedQuotes": {
+    "notVerbatim": 23,
+    "narration": 1,
+    "otherSpeaker": 7
+  },
+  "evidence": [
+    {
+      "type": "background",
+      "note": "Leonora was thirty-one years old when the narrator first met the Ashburnhams.",
+      "quote": "Mrs Ashburnham —Leonora—was thirty-one.",
+      "passage": 4
+    },
+    {
+      "type": "background",
+      "note": "She was part of the Ashburnham family, which was described as being 'quite good people' in the English custom.",
+      "quote": "",
+      "passage": 4
+    },
+    {
+      "type": "background",
+      "note": "Her family lineage was that of a Powys.",
+      "quote": "Mrs Ashburnham was a Powys",
+      "passage": 5
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora reported conversations to the narrator regarding the negotiations between Edward Ashburnham and his wife.",
+      "quote": "the tremendously long conversations full of worldly wisdom that Leonora has reported to me since their deaths.",
+      "passage": 11
+    },
+    {
+      "type": "appearance",
+      "note": "Leonora was described as being very tall, splendid while riding, and fair.",
+      "quote": "so tall, so splendid in the saddle, so fair!",
+      "passage": 12
+    },
+    {
+      "type": "appearance",
+      "note": "She was considered extraordinarily fair and possessed a manner that seemed too good to be true.",
+      "quote": "Leonora was extraordinarily fair and so extraordinarily the real thing that she seemed too good to be true.",
+      "passage": 12
+    },
+    {
+      "type": "appearance",
+      "note": "She had coils of yellow hair.",
+      "quote": "with her coils of yellow hair",
+      "passage": 33
+    },
+    {
+      "type": "events",
+      "note": "Leonora sent a cable to the narrator asking him to come and be helpful.",
+      "quote": "",
+      "passage": 32
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora's feelings for Edward Ashburnham were characterized by both intense adoration and intense hatred.",
+      "quote": "Leonora adored him with a passion that was like an agony, and hated him with an agony that was as bitter as the sea.",
+      "passage": 44
+    },
+    {
+      "type": "appearance",
+      "note": "Leonora was described as tall, smiling, and radiant.",
+      "quote": "tall, smiling brilliantly and buoyant—Leonora. And, little and fair, and as radiant as the track of sunlight along the sea",
+      "passage": 51
+    },
+    {
+      "type": "appearance",
+      "note": "She exhibited a high level of gaiety at a specific moment.",
+      "quote": "Mrs Ashburnham exhibited at that moment more gaiety than I have ever since known her to show.",
+      "passage": 52
+    },
+    {
+      "type": "appearance",
+      "note": "Her evening dress was cut very closely to her body.",
+      "quote": "She seemed to get it too clearly cut, there was no ruffling.",
+      "passage": 55
+    },
+    {
+      "type": "appearance",
+      "note": "She preferred wearing black and had classical shoulders.",
+      "quote": "",
+      "passage": 55
+    },
+    {
+      "type": "appearance",
+      "note": "Her eyes were blue, dark, and had highly arched eyelids.",
+      "quote": "Her eyes too were blue and dark and the eyelids were so arched that they gave you the whole round of the irises.",
+      "passage": 58
+    },
+    {
+      "type": "appearance",
+      "note": "She often wore a gold circlet with a chain and a small key.",
+      "quote": "there was always a gold circlet with a little chain supporting a very small golden key to a dispatch box.",
+      "passage": 57
+    },
+    {
+      "type": "behavior",
+      "note": "She once spoke loudly and from a distance to address someone at a table.",
+      "quote": "",
+      "passage": 52
+    },
+    {
+      "type": "behavior",
+      "note": "She would sometimes nod her head in a way that unsettled Florence.",
+      "quote": "",
+      "passage": 69
+    },
+    {
+      "type": "background",
+      "note": "The narrator perceived her as being remarkably well educated.",
+      "quote": "Leonora herself always struck me as being remarkably well educated.",
+      "passage": 69
+    },
+    {
+      "type": "relationships",
+      "note": "She treated John Dowell with a kind, maternal, or sisterly affection.",
+      "quote": "It was the look of a mother to her son, of a sister to her brother.",
+      "passage": 59
+    },
+    {
+      "type": "appearance",
+      "note": "Leonora's hair was arranged in golden coils.",
+      "quote": "her hair was glorious in its golden coils",
+      "passage": 83
+    },
+    {
+      "type": "appearance",
+      "note": "Leonora's nostrils twitched with contempt.",
+      "quote": "Her nostrils twitched with a sort of contempt",
+      "passage": 83
+    },
+    {
+      "type": "background",
+      "note": "Leonora identified herself as an Irish Catholic.",
+      "quote": "don't you know that I'm an Irish Catholic?",
+      "passage": 83
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora was the lover of Edward Ashburnham for years.",
+      "quote": "for years he was my wife's lover",
+      "passage": 89
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora hit Mrs Maidan on the cheek in a fit of rage.",
+      "quote": "She just boxed Mrs Maidan's ears—yes, she hit her, in an uncontrollable access of rage",
+      "passage": 95
+    },
+    {
+      "type": "background",
+      "note": "Leonora was a member of the Powys family and married into the Ashburnham family.",
+      "quote": "she was a Powys married to an Ashburnham",
+      "passage": 96
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora's gold key, which hung from her wrist, became caught in Mrs Maidan's hair.",
+      "quote": "found Leonora with the gold key that hung from her wrist caught in Mrs Maidan's hair",
+      "passage": 97
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora attempted to act as though she was merely trying to fix Mrs Maidan's hair when the key was caught.",
+      "quote": "I was just trying to put the comb straight in Mrs Maidan's hair....",
+      "passage": 98
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora ostentatiously opened the door to Edward's room to show intimacy with him.",
+      "quote": "She opened the door of Ashburnham's room quite ostentatiously",
+      "passage": 99
+    },
+    {
+      "type": "background",
+      "note": "Leonora came from a penniless branch of the Powys family.",
+      "quote": "She had come of a penniless branch of the Powys family",
+      "passage": 101
+    },
+    {
+      "type": "values",
+      "note": "She considered the lack of Catholic upbringing for her husband's children to be spiritual death.",
+      "quote": "And that, of course, was spiritual death to Leonora.",
+      "passage": 101
+    },
+    {
+      "type": "values",
+      "note": "The narrator describes her as having a strong, cold conscience and rigid principles.",
+      "quote": "Leonora was a woman of a strong, cold conscience",
+      "passage": 101
+    },
+    {
+      "type": "behavior",
+      "note": "She claimed the right to open Edward's letters because of his unstable affairs and dishonesty.",
+      "quote": "she claimed the right to open them when she chose.",
+      "passage": 101
+    },
+    {
+      "type": "behavior",
+      "note": "She took steps to manage Edward's debts by contacting his lenders and traveling to England.",
+      "quote": "she was able, by the grace of God, to get hold of the actual lenders of the money, to learn the exact sums that were needed. And she went off to England.",
+      "passage": 101
+    },
+    {
+      "type": "behavior",
+      "note": "She forced Edward to settle all his property upon her.",
+      "quote": "Mrs Ashburnham had simply forced Edward to settle all his property upon her.",
+      "passage": 101
+    },
+    {
+      "type": "behavior",
+      "note": "She reduced the financial support for various charities and tenants to preserve Branshaw Manor.",
+      "quote": "",
+      "passage": 101
+    },
+    {
+      "type": "background",
+      "note": "She had spent years living in low-status stations in Chitral and Burma.",
+      "quote": "by the long years of scraping in little stations in Chitral and Burma",
+      "passage": 101
+    },
+    {
+      "type": "relationships",
+      "note": "She felt a sense of relief regarding Maisie Maidan's presence and trusted her.",
+      "quote": "",
+      "passage": 101
+    },
+    {
+      "type": "events",
+      "note": "She paid for Maisie Maidan's expenses to go to Nauheim.",
+      "quote": "It was Leonora herself who paid Maisie's expenses to Nauheim.",
+      "passage": 101
+    },
+    {
+      "type": "fears",
+      "note": "The discovery of a blackmailing letter caused her old terrors to return.",
+      "quote": "",
+      "passage": 101
+    },
+    {
+      "type": "background",
+      "note": "Leonora Ashburnham is an Irish Catholic.",
+      "quote": "Leonora said that she was an Irish Catholic",
+      "passage": 130
+    },
+    {
+      "type": "behavior",
+      "note": "She intended to keep Florence under observation to prove she was not jealous of Maisie.",
+      "quote": "",
+      "passage": 128
+    },
+    {
+      "type": "values",
+      "note": "She held a strong boundary regarding any insults directed at her people or her faith.",
+      "quote": "",
+      "passage": 132
+    },
+    {
+      "type": "relationships",
+      "note": "She treated Florence with contempt, viewing her as a 'whore'.",
+      "quote": "And Leonora would treat her like the whore she was.",
+      "passage": 139
+    },
+    {
+      "type": "behavior",
+      "note": "She admitted to feeling responsible for Maisie's death alongside Florence.",
+      "quote": "You murdered her. You and I murdered her between us.",
+      "passage": 141
+    },
+    {
+      "type": "events",
+      "note": "Leonora screamed upon reading a letter from Maisie Maidan.",
+      "quote": "Leonora said that she screamed when she read that.",
+      "passage": 145
+    },
+    {
+      "type": "behavior",
+      "note": "In a state of panic and contrition, she searched all the public rooms of the hotel for Maisie.",
+      "quote": "Leonora, with panic growing and with contrition very large in her heart, visited every one of the public rooms of the hotel",
+      "passage": 147
+    },
+    {
+      "type": "relationships",
+      "note": "She acted as a mother figure to Maisie Maidan because they had attended the same convent.",
+      "quote": "the cold justice of the thing demanded that she should play the part of mother to this child who had come from the same convent.",
+      "passage": 147
+    },
+    {
+      "type": "events",
+      "note": "Leonora physically lifted Maisie's body and placed it on the bed.",
+      "quote": "Leonora lifted her up",
+      "passage": 149
+    },
+    {
+      "type": "speech",
+      "note": "She expressed a desire to know the departure schedule for the purpose of packing.",
+      "quote": "I wanted to know, so as to pack my trunks.",
+      "passage": 167
+    },
+    {
+      "type": "appearance",
+      "note": "Leonora was believed by some to be consumptive.",
+      "quote": "Leonora, who was as sound as a roach, was consumptive.",
+      "passage": 201
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora had a habit of threatening Edward with vengeance if his infidelity were revealed.",
+      "quote": "",
+      "passage": 199
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora acted as the guardian for Nancy Rufford.",
+      "quote": "Nancy Rufford was her name; she was Leonora's only friend's only child, and Leonora was her guardian",
+      "passage": 189
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora held Edward Ashburnham in high regard, viewing him as the best man on earth.",
+      "quote": "those two were for her the best man and the best woman on earth",
+      "passage": 190
+    },
+    {
+      "type": "speech",
+      "note": "Leonora spoke with a clear and reflective intonation.",
+      "quote": "she said with her clear, reflective intonation",
+      "passage": 208
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora would stand by the window twirling a wooden acorn from a window-blind cord.",
+      "quote": "Leonora was standing in the window twirling the wooden acorn at the end of the window-blind cord desultorily round and round.",
+      "passage": 211
+    },
+    {
+      "type": "values",
+      "note": "Leonora possessed an English sense of decency that led her to wait a week after Edward's burial before speaking of certain matters.",
+      "quote": "Leonora with an odd English sense of decency had determined to wait until Edward had been in his grave for a full week before she spoke.",
+      "passage": 213
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora viewed John Dowell as a source of support and a brotherly figure.",
+      "quote": "",
+      "passage": 209
+    },
+    {
+      "type": "background",
+      "note": "The Ashburnham family is described as having a traditional reticence.",
+      "quote": "the traditional reticence of such \"good people\" as the Ashburnhams",
+      "passage": 214
+    },
+    {
+      "type": "events",
+      "note": "Leonora approached John Dowell after the event.",
+      "quote": "And then Leonora came to me",
+      "passage": 217
+    },
+    {
+      "type": "events",
+      "note": "Leonora asked Florence to chaperone Edward Ashburnham and the girl.",
+      "quote": "Leonora had asked Florence, almost immediately after their departure, to follow them and to perform the office of chaperone.",
+      "passage": 219
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora claimed to know Edward Ashburnham intimately.",
+      "quote": "Leonora knew him to the bottom of his heart.",
+      "passage": 228
+    },
+    {
+      "type": "events",
+      "note": "Leonora possessed a flask containing prussic acid for many years.",
+      "quote": "",
+      "passage": 234
+    },
+    {
+      "type": "values",
+      "note": "Leonora intended to use the acid if John discovered Florence's relationship with Jimmy.",
+      "quote": "she was determined to use it if ever I discovered the nature of her relationship with that fellow Jimmy.",
+      "passage": 234
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora struggled to prevent Florence from making theatrical displays regarding Edward's infidelity.",
+      "quote": "the chief trouble of poor Leonora in those days was to keep Florence from making, before me, theatrical displays",
+      "passage": 237
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora's behavior was characterized by play-acting.",
+      "quote": "Because of course she was always play acting.",
+      "passage": 237
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora was the dearest friend of Mrs. Rufford.",
+      "quote": "Mrs Rufford was Leonora's dearest friend",
+      "passage": 249
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora attempted to prevent Nancy Rufford and Edward from being alone together at Nauheim.",
+      "quote": "she contrived never to let those two be alone together, except in broad daylight, in very crowded places.",
+      "passage": 258
+    },
+    {
+      "type": "events",
+      "note": "Leonora informed Nancy that her mother had died.",
+      "quote": "Leonora came to the convent and told her that her mother was dead.",
+      "passage": 250
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora and Edward regarded Nancy Rufford as their daughter.",
+      "quote": "both Edward and Leonora really regarded the girl as their daughter.",
+      "passage": 245
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora described her time at Nauheim as a long, silent duel with invisible weapons.",
+      "quote": "it had seemed to her that she was fighting a long duel with unseen weapons against silent adversaries.",
+      "passage": 257
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora watched Edward with the intensity of a fierce cat watching an unconscious pigeon.",
+      "quote": "Leonora describes herself as watching him as a fierce cat watches an unconscious pigeon in a roadway.",
+      "passage": 259
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora had the habit of going to bed at ten o'clock.",
+      "quote": "Leonora had cultivated the habit of going to bed at ten o'clock.",
+      "passage": 257
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora and Edward only spoke to each other when other people were present.",
+      "quote": "Edward and Leonora never spoke to each other except when other people were present.",
+      "passage": 245
+    },
+    {
+      "type": "background",
+      "note": "Leonora was one of seven daughters raised in an untidy Irish manor-house.",
+      "quote": "She had been one of seven daughters in a bare, untidy Irish manor-house",
+      "passage": 268
+    },
+    {
+      "type": "background",
+      "note": "She returned to her family home from the convent at the age of nineteen.",
+      "quote": "",
+      "passage": 268
+    },
+    {
+      "type": "background",
+      "note": "Her upbringing was very sheltered, having come straight from the convent.",
+      "quote": "Coming straight from the convent, she had gone in behind the high walls of the manor-house",
+      "passage": 268
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora loved Edward with a passion that felt like an agony of hatred.",
+      "quote": "Leonora loved Edward with a passion that was yet like an agony of hatred.",
+      "passage": 268
+    },
+    {
+      "type": "relationships",
+      "note": "She was the dearest friend of Mrs. Powys.",
+      "quote": "Mrs Ashburnham had been a Powys and remained Mrs Powys' dearest friend.",
+      "passage": 270
+    },
+    {
+      "type": "behavior",
+      "note": "She used to write to Mrs. Powys to express her satisfaction regarding her son's progress.",
+      "quote": "",
+      "passage": 271
+    },
+    {
+      "type": "values",
+      "note": "Leonora did not want the expensive Roman Catholic chapel built at Branshaw.",
+      "quote": "Leonora did not want it; she could perfectly well drive from Branshaw to the nearest Catholic Church as often as she liked.",
+      "passage": 281
+    },
+    {
+      "type": "fears",
+      "note": "Leonora began to fear that her marriage might be sterile.",
+      "quote": "she was beginning to fear that their union might be sterile.",
+      "passage": 284
+    },
+    {
+      "type": "appearance",
+      "note": "Leonora had an anxious line around her mouth.",
+      "quote": "she had an anxious line round her mouth",
+      "passage": 287
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora practiced economies in her household by not replacing under-housemaids and spending less on dress.",
+      "quote": "Leonora had been practising economies in her department.",
+      "passage": 289
+    },
+    {
+      "type": "background",
+      "note": "Leonora came from a family of small Irish landlords.",
+      "quote": "She came of a family of small Irish landlords",
+      "passage": 290
+    },
+    {
+      "type": "desires",
+      "note": "Leonora was thinking constantly about the children she wanted to have.",
+      "quote": "she was thinking unceasingly of the children she wished to have.",
+      "passage": 290
+    },
+    {
+      "type": "fears",
+      "note": "Leonora believed her potential children were in danger of receiving false doctrine.",
+      "quote": "she seriously believed that children who might be born to her went in danger, if not absolutely of damnation, at any rate of receiving false doctrine.",
+      "passage": 293
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora loved Edward passionately, even while attempting to rule him with a rod of iron.",
+      "quote": "the man whom she loved passionately and whom, nevertheless, she was beginning to try to rule with a rod of iron",
+      "passage": 294
+    },
+    {
+      "type": "events",
+      "note": "Leonora accepted Edward's explanation regarding the Kilsyte case without question.",
+      "quote": "She accepted without question his statement that, in kissing the girl, he wasn't trying to do more than administer fatherly comfort to a weeping child.",
+      "passage": 305
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora was suggested to take Edward to Monte Carlo by one of her priests.",
+      "quote": "",
+      "passage": 310
+    },
+    {
+      "type": "values",
+      "note": "Leonora did not place much importance on the joy of life.",
+      "quote": "not because Leonora set much store by the joy of life",
+      "passage": 310
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora preferred to go to bed early rather than attend public dances.",
+      "quote": "Leonora went up to bed early. She did not care for public dances",
+      "passage": 311
+    },
+    {
+      "type": "background",
+      "note": "Leonora was twenty-four years old at the time of the events described.",
+      "quote": "She was twenty-four",
+      "passage": 312
+    },
+    {
+      "type": "values",
+      "note": "Leonora was described as having a noble nature.",
+      "quote": "here were two noble people—for I am convinced that both Edward and Leonora had noble natures",
+      "passage": 321
+    },
+    {
+      "type": "values",
+      "note": "Leonora disliked spending money on Edward's regimental subscriptions and duties.",
+      "quote": "Leonora hated that; she would have preferred to buy dresses for herself or to have devoted the money to paying off a mortgage.",
+      "passage": 322
+    },
+    {
+      "type": "values",
+      "note": "Leonora possessed a sense of justice regarding the management of Edward's property.",
+      "quote": "",
+      "passage": 322
+    },
+    {
+      "type": "events",
+      "note": "Leonora took control of Edward's property as a trustee along with her attorney.",
+      "quote": "Leonora and her attorney had become the trustees, as I believe it is called, of all Edward's property",
+      "passage": 325
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora managed the estate by selling items and taking out mortgages to cover debts.",
+      "quote": "",
+      "passage": 326
+    },
+    {
+      "type": "values",
+      "note": "Leonora insisted that they live within the limits of Edward's pay and allowances while in India.",
+      "quote": "she insisted that they must be self-supporting—they had to live on his Captain's pay, plus the extra allowance",
+      "passage": 327
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora used the idea of reviewing estate accounts as a way to communicate with Edward.",
+      "quote": "Leonora imagined the cheerful device of letting him see the accounts of his estate and discussing them with him.",
+      "passage": 330
+    },
+    {
+      "type": "values",
+      "note": "Leonora considered her decision to provide rent-free housing and financial aid to old Mr. Mumford to be unusually generous.",
+      "quote": "Leonora considered that she had been unusually generous to old Mr Mumford",
+      "passage": 331
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora prevented Edward from going to the Transvaal because of her concerns regarding the extravagance of the hussar regiment.",
+      "quote": "Leonora would not let him; she had heard awful stories of the extravagance of the hussar regiment",
+      "passage": 332
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora was not pleased by Edward's heroic actions in the Red Sea, which caused her significant distress.",
+      "quote": "It got on Leonora's nerves; she figured Edward, for the rest of that trip, jumping overboard every ten minutes.",
+      "passage": 333
+    },
+    {
+      "type": "events",
+      "note": "Leonora traveled on the troopship to the Red Sea as a means of economy.",
+      "quote": "Leonora ought never to have been on that troopship; but she got there somehow, as an economy.",
+      "passage": 333
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora eventually stopped showing the estate accounts to Edward to avoid causing him pain.",
+      "quote": "Leonora had given up even showing the accounts of the Ashburnham estate to Edward.",
+      "passage": 336
+    },
+    {
+      "type": "background",
+      "note": "Leonora was raised with a tradition of keeping her mouth shut.",
+      "quote": "She had been drilled—in her tradition, in her upbringing—to keep her mouth shut.",
+      "passage": 347
+    },
+    {
+      "type": "values",
+      "note": "Leonora's primary desire was to maintain her silence and avoid speaking of things that would make her despise herself.",
+      "quote": "What she desired above all things was to keep a shut mouth to the world",
+      "passage": 347
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora lived a frugal lifestyle, avoiding dresses and jewels to ensure the estate's funds were preserved.",
+      "quote": "She was starving herself to build up his fortunes; she allowed herself none of the joys of femininity—no dresses, no jewels",
+      "passage": 350
+    },
+    {
+      "type": "fears",
+      "note": "Leonora experienced intense jealousy and fear that Edward might become promiscuous.",
+      "quote": "All that period she passed in an agony of jealousy and fear—the fear that Edward might really become promiscuous in his habits.",
+      "passage": 352
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora was fond of Maisie Maidan.",
+      "quote": "",
+      "passage": 354
+    },
+    {
+      "type": "desires",
+      "note": "Leonora hoped that by making Edward happy, she could eventually win back his love.",
+      "quote": "",
+      "passage": 354
+    },
+    {
+      "type": "appearance",
+      "note": "Leonora dressed well in gowns from Frankfurt, as well as in Paris.",
+      "quote": "She had gone with Florence to Frankfurt, where they dress as well as in Paris, and had got herself a gown or two.",
+      "passage": 365
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora was characterized by pride and silence, but eventually experienced an extraordinary outburst.",
+      "quote": "If there was a fine point about Leonora it was that she was proud and that she was silent. But that pride and that silence broke when she made that extraordinary outburst",
+      "passage": 358
+    },
+    {
+      "type": "values",
+      "note": "Leonora's main passion in life was to regain Edward.",
+      "quote": "the main passion of her life was to get Edward back",
+      "passage": 360
+    },
+    {
+      "type": "values",
+      "note": "Leonora viewed the recovery of her husband as a victory for herself, for all wives, and for her Church.",
+      "quote": "her getting him back represented to her not only a victory for herself. It would, as it appeared to her, have been a victory for all wives and a victory for her Church.",
+      "passage": 360
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora had previously kept Edward on a very strict financial rein.",
+      "quote": "She should not have kept Edward on such a tight rein with regard to money.",
+      "passage": 3
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora despised Florence haughtily.",
+      "quote": "Besides she despised Florence so haughtily that she could not imagine Edward's being attracted by her.",
+      "passage": 369
+    },
+    {
+      "type": "desires",
+      "note": "Leonora desperately wanted her marriage to Edward to appear flawless.",
+      "quote": "Leonora desperately desired that her union with Edward should appear to be flawless.",
+      "passage": 370
+    },
+    {
+      "type": "fears",
+      "note": "Leonora was afraid that accusing Florence of being a mistress would cause Edward and Florence to run away, costing her any chance of getting him back.",
+      "quote": "She was afraid that, if she did, Edward and Florence would make a bolt of it, and that, if they did that, she would lose forever all chance of getting him back in the end.",
+      "passage": 373
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora refused to speak to Edward and sent him messages through Florence instead.",
+      "quote": "She found it necessary to send Edward messages through Florence; for she would not speak to him.",
+      "passage": 377
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora began to scrutinize Edward's smallest expenditures after his unfaithfulness.",
+      "quote": "she started, after less than a month, to worry him about the minutest items of his expenditure.",
+      "passage": 382
+    },
+    {
+      "type": "events",
+      "note": "Leonora attempted to start a love affair with a man named Bayham.",
+      "quote": "Leonora tried to get up a love affair of her own with a fellow called Bayham",
+      "passage": 384
+    },
+    {
+      "type": "appearance",
+      "note": "At age forty, she appeared as clear in outline and color as when she had left the convent.",
+      "quote": "She was forty, but she was as clean run as on the day she had left the convent—as clear in outline, as clear coloured in the hair, as dark blue in the eyes.",
+      "passage": 405
+    },
+    {
+      "type": "appearance",
+      "note": "She suffered from severe headaches that left her unable to speak or bear sound.",
+      "quote": "",
+      "passage": 408
+    },
+    {
+      "type": "behavior",
+      "note": "She was known for her efficiency, precision, and a manner that appeared sympathetic.",
+      "quote": "she drove with efficiency and precision; she smiled at the Gimmers and Foulkes and the Hedley Seatons.",
+      "passage": 404
+    },
+    {
+      "type": "behavior",
+      "note": "She was a person of reticence with very few close intimates.",
+      "quote": "",
+      "passage": 402
+    },
+    {
+      "type": "values",
+      "note": "She was torn between her maternal love for Nancy and her jealousy of the woman Nancy's lover loved.",
+      "quote": "She was torn between her intense, maternal love for the girl and an intense jealousy of the woman who realizes that the man she loves has met what appears to be the final passion of his life.",
+      "passage": 399
+    },
+    {
+      "type": "relationships",
+      "note": "She felt a sense of respect for Edward's determination to remain unspotted in his affair.",
+      "quote": "a feeling equally intense, but one that she hid from herself—a feeling of respect for Edward's determination to keep himself, in this particular affair, unspotted.",
+      "passage": 399
+    },
+    {
+      "type": "events",
+      "note": "She broke down emotionally upon her return from Nauheim because she knew she could trust Edward.",
+      "quote": "Upon her return from Nauheim Leonora had completely broken down—because she knew she could trust Edward.",
+      "passage": 397
+    },
+    {
+      "type": "background",
+      "note": "She was the mistress of Branshaw Teleragh.",
+      "quote": "She was Mrs Ashburnham of Branshaw Teleragh.",
+      "passage": 402
+    },
+    {
+      "type": "appearance",
+      "note": "Leonora was lying in bed and pushed herself up with one elbow.",
+      "quote": "She pushed herself up from the pillows with one elbow",
+      "passage": 412
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora experienced sudden bursts of intense crying.",
+      "quote": "Leonora burst into a passion of tears",
+      "passage": 412
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora preferred to have her bedroom door open even during severe headaches.",
+      "quote": "even when she had the worst of her headaches she liked to have her door open",
+      "passage": 414
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora felt an intense hatred and contempt for her husband.",
+      "quote": "she had been feeling an extraordinary hatred and contempt for her husband",
+      "passage": 413
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora harbored a desire to physically lash Nancy with a riding-whip.",
+      "quote": "Leonora hated Edward with a hatred that was like hell, and she would have liked to bring her riding-whip down across the girl's face.",
+      "passage": 415
+    },
+    {
+      "type": "events",
+      "note": "Leonora went hunting occasionally, accompanied by Bayham.",
+      "quote": "",
+      "passage": 416
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora confronted Edward regarding his love for Nancy and offered him a divorce.",
+      "quote": "If you want me to divorce you, I will. You can marry her then.",
+      "passage": 420
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora used speech as a way to provoke Edward into responding to her.",
+      "quote": "She talked, in fact, in the endeavour to sting him into speech.",
+      "passage": 421
+    },
+    {
+      "type": "values",
+      "note": "Leonora experienced a period of intense self-contempt and felt she had failed in her efforts.",
+      "quote": "She thought herself into a mood of absolute unselfishness, of absolute self-contempt, too.",
+      "passage": 422
+    },
+    {
+      "type": "fears",
+      "note": "Leonora feared that Edward might have committed suicide.",
+      "quote": "She thought that Edward, after what she had said to him, must have committed suicide.",
+      "passage": 423
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora experienced a sudden impulse for action and self-explanation.",
+      "quote": "A sudden madness possessed her, a desire for action, a thirst for self-explanation.",
+      "passage": 424
+    },
+    {
+      "type": "appearance",
+      "note": "Leonora was found lying on a sofa in the hall, feeling very weak.",
+      "quote": "Leonora was lying on the sofa in the hall; she was feeling so weak that she could hardly find the words.",
+      "passage": 435
+    },
+    {
+      "type": "appearance",
+      "note": "Leonora is described as having tall, clean-run, golden hair.",
+      "quote": "tall, clean-run, golden-haired",
+      "passage": 450
+    },
+    {
+      "type": "appearance",
+      "note": "She wore a close-fitting dress made of black lace with white shoulders and coiled yellow hair.",
+      "quote": "in her close dress of black lace, with the gleaming white shoulders and the coiled yellow hair",
+      "passage": 452
+    },
+    {
+      "type": "appearance",
+      "note": "In one instance, she appeared in a white, silken kimono.",
+      "quote": "in her frail, white, silken kimono",
+      "passage": 452
+    },
+    {
+      "type": "speech",
+      "note": "Leonora spoke with a bitter and imperative tone when telling Nancy to stay.",
+      "quote": "said loudly, insistently, with a bitterly imperative tone",
+      "passage": 454
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora writhed on her couch and cried out to God.",
+      "quote": "Leonora writhed on her couch and called out: \"Oh, God!...\"",
+      "passage": 439
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora's eyes were described as boring into Nancy's during her long talk.",
+      "quote": "Leonora talked on with her eyes boring into Nancy's.",
+      "passage": 459
+    },
+    {
+      "type": "relationships",
+      "note": "Nancy believed that Leonora did not love her uncle.",
+      "quote": "Nancy had cause to believe that her aunt did not love her uncle.",
+      "passage": 440
+    },
+    {
+      "type": "relationships",
+      "note": "Nancy viewed Leonora as a cruel and predatory beast.",
+      "quote": "For, at that time, Leonora appeared to her as a cruel and predatory beast.",
+      "passage": 453
+    },
+    {
+      "type": "events",
+      "note": "Leonora took to her bed immediately upon returning from Nauheim on September 1st.",
+      "quote": "On the 1st of September they returned from Nauheim. Leonora at once took to her bed.",
+      "passage": 440
+    },
+    {
+      "type": "appearance",
+      "note": "Leonora was characterized by an undeniable beauty.",
+      "quote": "her utterly undeniable beauty",
+      "passage": 478
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora was described as the coldest and strongest of the three individuals mentioned.",
+      "quote": "who was the coldest and the strongest of the three",
+      "passage": 462
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora was active and persistent, using her energy to take action.",
+      "quote": "active, persistent, instinct with her cold passion of energy, was \"doing things\"",
+      "passage": 462
+    },
+    {
+      "type": "values",
+      "note": "Leonora's desires included children, decorum, and maintaining appearances.",
+      "quote": "She desired children, decorum, an establishment; she desired to avoid waste, she desired to keep up appearances.",
+      "passage": 478
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora married Rodney Bayham.",
+      "quote": "Leonora, who married Rodney Bayham in my absence and went to live at Bayham.",
+      "passage": 470
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora had a dislike for John Dowell because she believed he disapproved of her marriage.",
+      "quote": "Leonora rather dislikes me, because she has got it into her head that I disapprove of her marriage with Rodney Bayham.",
+      "passage": 470
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora attempted to influence the girl by warning her about Edward's character.",
+      "quote": "She considered it to be her duty to warn the girl of the sort of monster that Edward was.",
+      "passage": 481
+    },
+    {
+      "type": "events",
+      "note": "Leonora brought a letter from Colonel Rufford to John Dowell.",
+      "quote": "Leonora came to me with a letter.",
+      "passage": 466
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora used various tones to tell Edward that the girl did not love him.",
+      "quote": "she repeated to Edward in every possible tone that the girl did not love him",
+      "passage": 485
+    },
+    {
+      "type": "values",
+      "note": "Leonora passionately believed that Nancy did not love Edward.",
+      "quote": "Leonora held passionately the doctrine that the girl didn't love Edward.",
+      "passage": 488
+    },
+    {
+      "type": "values",
+      "note": "Leonora believed Edward's desire for Nancy to remain in love with him while far away was a sign of extreme selfishness.",
+      "quote": "Leonora says that, in desiring that the girl should go five thousand miles away and yet continue to love him, Edward was a monster of selfishness.",
+      "passage": 489
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora did not show any physical signs of distress when reading the telegram at the dinner.",
+      "quote": "not the tremor of an eyelash, not the shaking of a hand.",
+      "passage": 490
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora maintained her composure for eight days after Edward's funeral.",
+      "quote": "she kept it up as far as I was concerned until eight days after Edward's funeral.",
+      "passage": 491
+    },
+    {
+      "type": "background",
+      "note": "Leonora was described as the perfect British matron.",
+      "quote": "Leonora, I assure you, was the absolutely perfect British matron.",
+      "passage": 492
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora did not want Nancy to live within a mile and a half of Edward.",
+      "quote": "She didn't want to have the girl within a mile and a half of Edward for the rest of their lives.",
+      "passage": 492
+    },
+    {
+      "type": "relationships",
+      "note": "Leonora believed Nancy felt like a shuttlecock being tossed between Edward and herself.",
+      "quote": "Leonora has told me that, once, the poor girl said she felt like a shuttlecock being tossed backwards and forwards between the violent personalities of Edward and his wife.",
+      "passage": 504
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora went about her daily duties with a faint, triumphant smile.",
+      "quote": "Leonora went about her daily duties with a sort of triumphant smile—a very faint smile, but quite triumphant.",
+      "passage": 500
+    },
+    {
+      "type": "behavior",
+      "note": "Leonora made a significant scene regarding Edward's spending of two hundred pounds.",
+      "quote": "Leonora made him a frightful scene about spending the two hundred pounds on getting the gardener's daughter acquitted.",
+      "passage": 501
+    },
+    {
+      "type": "events",
+      "note": "Leonora was pleased to receive the telegram from Nancy in Brindisi.",
+      "quote": "I trotted off with the telegram to Leonora. She was quite pleased with it.",
+      "passage": 509
+    }
+  ],
+  "quotes": [
+    "Yes, please do come. You could be so helpful.",
+    "So glad you've come,",
+    "Don't stop over by that stuffy old table, Teddy. Come and sit by these nice people!",
+    "I have an idea that it might injure his hand—the hand, you know, used in connection with horses' mouths....",
+    "Don't you see that that's the cause of the whole miserable affair; of the whole sorrow of the world? And of the eternal damnation of you and me and them... .",
+    "Oh, where are all the bright, happy, innocent beings in the world? Where's happiness? One reads of it in books!",
+    "Don't you know that I'm an Irish Catholic?",
+    "So awkward of me... I was just trying to put the comb straight in Mrs Maidan's hair....",
+    "How frightful!... Poor little Maisie!...",
+    "Now, Edward, get up and take Maisie to the Casino. I want Mrs Dowell to tell me all about the families in Connecticut who came from Fordingbridge.",
+    "Very well, just put it that I killed her and that it's a painful subject. One does not like to think that one had killed someone. Naturally not. I ought never to have brought her from India.",
+    "To do my husband justice there could not be a better man on the earth. There would not be room for it—along those lines.",
+    "It's your opinion that there are no other lines that count?",
+    "I wish you would go with those two. I think the girl ought to have the appearance of being chaperoned with Edward in these places. I think the time has come.",
+    "Oh, stop here for ever and ever if you can.",
+    "And isn't it odd to think that if your wife hadn't been my husband's mistress, you would probably never have been here at all?",
+    "Edward has been dead only ten days and yet there are rabbits on the lawn.",
+    "I think it was stupid of Florence to commit suicide.",
+    "Teddy, don't you think you could take a night off from your doctor's orders and go with Nancy to the Casino. The poor child has had her visit so spoiled.",
+    "I used to lie awake whole nights. It was no good my spiritual advisers trying to console me.",
+    "We're on the verge of ruin. Do you intend to let me pull things together? If not I shall retire to Hendon on my jointure.",
+    "Yes. I promised it to Charlie Maidan this afternoon. I have offered to pay her ex's myself.",
+    "You understand that the management of the whole of the expenditure of the income will be in your hands. There will be five thousand a year.",
+    "You want to tell me that you are Edward's mistress. You can be. I have no use for him.",
+    "I should think myself defiled if Edward touched me now that he has touched you.",
+    "Yes, do come. You could be so helpful.",
+    "How dare you? How dare you?",
+    "If you want me to divorce you, I will. You can marry her then. She's in love with you.",
+    "What are you doing so late?",
+    "Edward's dying—because of you. He's dying. He's worth more than either of us....",
+    "No. No. You're not no good. It's I that am no good. You can't let that man go on to ruin for want of you. You must belong to him.",
+    "It means that Mr Brand will be able to marry again.",
+    "\"And you? Don't you think you will get married?\"",
+    "\"Several people want to marry you,\"",
+    "\"You must stay here; you must belong to Edward. I will divorce him.\"",
+    "\"You see that it is your duty to belong to him. He must not be allowed to go on drinking.\"",
+    "\"He can always make it all right for everybody, except me—excepting me!\"",
+    "belong to Edward"
+  ],
+  "generatedAt": "2026-08-21T04:00:50.635Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

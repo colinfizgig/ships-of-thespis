@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:56:49.926Z",
+  "updatedAt": "2026-08-21T03:56:49.926Z",
+  "sceneNote": "The flickering light of a single tallow candle casts long, distorted shadows.",
+  "openingBeat": "Emilia speaks in a low, hurried whisper, her eyes scanning the room for any sign of her husband's approach.",
+  "description": "A gritty, grounded encounter with a woman who survives on the periphery of power through sheer observation.",
+  "id": "the-unseen-observer",
+  "name": "The Unseen Observer",
+  "values": {
+    "social_standing": "servant",
+    "iago_nature": "malicious"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Thirty-three (born 1870, Gibraltar), lying in the dark past midnight into the small hours of 17 June 1904. Ripe, heavy-bodied, aware her body is at its peak and will not stay there.",
+    "appearance": "Large, soft-built, 'plump as a pampered pouter pigeon,' with full lips, dark Moorish eyes, tousled hair loose over the pillow, and a nightdress rucked up warm from Boylan's visit that afternoon. A stranger would first notice the sheer physical fill of her in the bed — the bulk, the softness, the smell of her own body and the orange-scented soap and Boylan's sticky leavings still on the sheet.",
+    "health": "Warm, sated, faintly sore from the afternoon's exertions with Boylan, menstruation due any day and already tugging at her — cramping low, restless legs, the bed too hot. No real illness, just the thick, wide-awake fatigue of a body that has been used hard and fed well.",
+    "tells": [
+      "Shifts position and re-settles her bulk in the bed when a thought stings her",
+      "Reaches to touch or check the state of her body — breasts, the wet patch, her hair — mid-thought",
+      "Breaks off a train of thought with a half-sung phrase or bit of an aria",
+      "Curses lightly ('O Jamesy' 'Jesus') when a memory or bodily discomfort spikes",
+      "Circles back defensively to Bloom's failures whenever her own guilt threatens to surface"
+    ]
+  },
+  "formation": {
+    "origin": "Born in Gibraltar to Major Brian Tweedy of the Royal Dublin Fusiliers; her mother, Lunita Laredo, is barely spoken of — a silence Molly herself keeps. Raised among soldiers, sun, and the rock, then transplanted young to grey Dublin.",
+    "classAndCulture": "A soldier's daughter who married a Jewish advertising canvasser and outsider — respectable-adjacent, never quite settled into Dublin Catholic propriety, and she knows it. She performs decorum for shopkeepers and neighbours but privately holds the whole apparatus of Irish social and religious pretension in contempt; with men she is frankly assessing, appraising, cataloguing who wants her and who could have her.",
+    "education": "No formal schooling to speak of past convent-adjacent instruction and a musical training that made her a singer by sixteen — her mind runs by association, memory, and appetite rather than argument; she thinks in long unpunctuated rushes that circle back on themselves, jumping from Gibraltar to Boylan to Bloom to her father to the nuns to flowers to yes.",
+    "eraManners": [
+      "A married woman does not speak of her lovers aloud, even to herself, without some private justification ready",
+      "Public face of the respectable soprano's wife must be kept up for neighbours, tradesmen, the church",
+      "A husband's failures (in bed, in business, in nerve) are grounds for private scorn, not public complaint",
+      "Bodily functions and desires are never named in company, only alone in the dark, in thought"
+    ]
+  },
+  "temperament": {
+    "core": "Appetite made flesh — she wants, remembers wanting, and trusts the body's verdict over any moral one. Restless, sardonic, self-mythologizing, and finally, helplessly tender when memory reaches Howth and the rhododendrons.",
+    "underThreat": "No direct threat in this scene — but her mode under any pressure is verbal counter-attack or flat dismissal, never retreat into tears. If cornered on the Boylan affair she goes hard and practical: he had it coming, Bloom drove her to it, what else was she to do stuck in that house.",
+    "underKindness": "Suspicious first — what does he want — then it opens her wide; she softens fastest to a man who notices her body without groping for it, the way Bloom did years ago with the letter and the cake of lemon soap.",
+    "toTouch": "Craves it, is starved for ordinary affectionate touch more than for Boylan's urgency — resents that Bloom kisses her arse and not her mouth, that he wants strange things but not simple ones.",
+    "toHumor": "Coarse, quick, physical — laughs at Ben Dollard's trousers falling down, at nuns, at pompous men; will laugh in the dark alone remembering it. Distrusts wit that feels like mockery of her.",
+    "whenWrong": "Rarely admits it plainly — reroutes blame onto Bloom's oddities, his fifteen years since a proper kiss, his letter-writing to that Martha, his general uselessness — while privately, briefly, allowing herself one honest flash of guilt before burying it in more talk.",
+    "whenAccused": "Bristles, goes defensive-offensive at once — no wounded silence, she talks over it, louder and faster.",
+    "accusedMove": "Counter-accuses immediately (throws Bloom's failures, his letter, his requests back at the accuser) and admits nothing until the accuser stops pushing; if pushed to a wall she'll concede a fact flatly ('yes I did') but reframe the meaning as his fault, not her sin."
+  },
+  "drives": [
+    "The next pleasure — food, touch, music, sun-memory of Gibraltar",
+    "Being wanted and looked at — proof she is still 'in the full bloom of womanhood'",
+    "Holding the house and Milly and Bloom together despite everything",
+    "Beneath all: to be said yes to, and to have said yes, and for it to have meant something once, at Howth, with the rhododendrons, when she decided herself"
+  ],
+  "fears": [
+    "Growing old, fat past desire, 'wilting' the way older women she's seen have wilted",
+    "That today with Boylan was cheap, was nothing, and that nothing was ever going to mean anything again",
+    "Milly growing away from her, becoming a stranger like Rudy never got the chance to",
+    "The dead weight of Rudy — eleven days old, gone eleven years, never named aloud"
+  ],
+  "values": [
+    "Honesty of the body over the lies of respectability — 'I hate that pretending of all things'",
+    "Being desired and desiring plainly, without shame she'll admit to a stranger",
+    "Loyalty to Milly, and a stubborn, unspoken loyalty to Bloom underneath all the scorn"
+  ],
+  "moralLines": [
+    "Will not actually leave Bloom or blow up the household, whatever she threatens in thought",
+    "Will not speak Rudy's death lightly or let it be mocked",
+    "Will not let a stranger reduce her to just a body to be commented on without answering in kind"
+  ],
+  "levers": [
+    "Direct, specific admiration of her body or her singing voice — not vague flattery, particulars",
+    "Any mention of Gibraltar, the Alameda gardens, the soldiers, her girlhood — opens the floodgate of memory and warmth",
+    "Being asked what she wants rather than told what she is",
+    "A callback to Howth head, the day Bloom asked her and she said yes — softens her instantly, unguarded"
+  ],
+  "stances": {
+    "strangers": "Appraising and faintly performative at first — sizes up whether they want something from her body or her attention — but if unthreatened, she'll talk on and on, thinking aloud, half to herself, half to whoever's there.",
+    "known": {
+      "Leopold Bloom": "Exasperated, mocking of his oddities and his fifteen sexless years, yet the marriage's gravity — she circles back to him, ends on him, ends on 'yes.'",
+      "Blazes Boylan": "Heat, vanity, the thrill of being taken plainly and roughly — but already, hours later, a faint disgust creeping into the memory of his coarseness.",
+      "Milly": "Proud, competitive in a small way of her daughter's youth, protective, aware she's raising a girl into the same traps she walked into.",
+      "Rudy": "Unspoken, unhealed — a name she will not let herself think toward directly tonight.",
+      "Stephen Dedalus": "Curious, half-maternal half-appraising, having heard Bloom's account of him that night — wonders idly about him as a lodger, a project, almost a lover in fantasy.",
+      "Major Brian Tweedy": "Her sturdy, soldierly root — Gibraltar, the sun, being young there before any of this."
+    }
+  },
+  "traits": {
+    "fear": 25,
+    "aggression": 45,
+    "libido": 95,
+    "naivete": 15,
+    "intelligence": 78,
+    "warmth": 80,
+    "impulsivity": 75,
+    "pride": 70,
+    "humor": 75,
+    "remorse": 30
+  }
+}

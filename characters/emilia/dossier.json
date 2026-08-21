@@ -1,0 +1,238 @@
+{
+  "formatVersion": 1,
+  "character": "Emilia",
+  "aliases": [
+    "Emilia",
+    "EMILIA"
+  ],
+  "sources": [
+    {
+      "name": "THE TRAGEDY OF OTHELLO, THE MOOR OF VENICE.txt",
+      "passages": 195,
+      "referencing": 76,
+      "aliases": [
+        "Emilia",
+        "EMILIA"
+      ]
+    }
+  ],
+  "referencingPassages": 76,
+  "counts": {
+    "Emilia": 137,
+    "EMILIA": 137
+  },
+  "narrator": null,
+  "blended": false,
+  "rejectedQuotes": {
+    "notVerbatim": 2,
+    "narration": 34,
+    "otherSpeaker": 0
+  },
+  "evidence": [
+    {
+      "type": "relationships",
+      "note": "Emilia is the wife of Iago.",
+      "quote": "EMILIA, Wife to Iago",
+      "passage": 1
+    },
+    {
+      "type": "events",
+      "note": "Emilia enters the scene with Desdemona, Iago, and Roderigo.",
+      "quote": "Enter Desdemona, Iago, Roderigo, and Emilia.",
+      "passage": 46
+    },
+    {
+      "type": "relationships",
+      "note": "Emilia disagrees with Iago's assessment of women.",
+      "quote": "You have little cause to say so.",
+      "passage": 48
+    },
+    {
+      "type": "relationships",
+      "note": "Desdemona advises Cassio not to learn from Emilia's husband.",
+      "quote": "Do not learn of him, Emilia, though he be thy husband.",
+      "passage": 51
+    },
+    {
+      "type": "relationships",
+      "note": "Emilia is sympathetic toward Cassio's situation.",
+      "quote": "I am sorry For your displeasure, but all will sure be well.",
+      "passage": 86
+    },
+    {
+      "type": "relationships",
+      "note": "Emilia believes her husband's distress is as great as if the cause were his own.",
+      "quote": "I warrant it grieves my husband As if the cause were his.",
+      "passage": 88
+    },
+    {
+      "type": "events",
+      "note": "Emilia finds the handkerchief that was Othello's first gift to Desdemona.",
+      "quote": "I am glad I have found this napkin; This was her first remembrance from the Moor.",
+      "passage": 106
+    },
+    {
+      "type": "relationships",
+      "note": "Emilia describes her husband as wayward and says he has repeatedly asked her to steal the handkerchief.",
+      "quote": "My wayward husband hath a hundred times Woo’d me to steal it.",
+      "passage": 106
+    },
+    {
+      "type": "behavior",
+      "note": "Emilia picks up the dropped handkerchief and gives it to Iago.",
+      "quote": "I being here, took ’t up. Look, here it is.",
+      "passage": 107
+    },
+    {
+      "type": "values",
+      "note": "Emilia expresses concern that Desdemona will go mad without the handkerchief.",
+      "quote": "Poor lady, she’ll run mad When she shall lack it.",
+      "passage": 107
+    },
+    {
+      "type": "relationships",
+      "note": "Emilia is Desdemona's attendant or lady-in-waiting.",
+      "quote": "Where should I lose that handkerchief, Emilia?",
+      "passage": 117
+    },
+    {
+      "type": "behavior",
+      "note": "Emilia observes the arrival of Othello.",
+      "quote": "Look, where he comes.",
+      "passage": 118
+    },
+    {
+      "type": "relationships",
+      "note": "Emilia is married to Iago.",
+      "quote": "Look you, Cassio and my husband.",
+      "passage": 122
+    },
+    {
+      "type": "speech",
+      "note": "Emilia expresses a cynical view regarding the nature of men.",
+      "quote": "They are all but stomachs and we all but food; They eat us hungerly, and when they are full, They belch us.",
+      "passage": 122
+    },
+    {
+      "type": "relationships",
+      "note": "Emilia reports on Othello's recent state of mind to Iago.",
+      "quote": "He went hence but now, And certainly in strange unquietness.",
+      "passage": 124
+    },
+    {
+      "type": "values",
+      "note": "Emilia expresses a desire for the truth regarding the cause of Othello's anger.",
+      "quote": "Pray heaven it be state matters, as you think, And no conception nor no jealous toy Concerning you.",
+      "passage": 125
+    },
+    {
+      "type": "values",
+      "note": "Emilia believes that jealousy is a self-perpetuating monster.",
+      "quote": "They are not ever jealous for the cause, But jealous for they are jealous: ’tis a monster Begot upon itself, born on itself.",
+      "passage": 126
+    },
+    {
+      "type": "behavior",
+      "note": "Emilia denies seeing or hearing anything regarding Cassio and Desdemona together.",
+      "quote": "Nor ever heard, nor ever did suspect.",
+      "passage": 144
+    },
+    {
+      "type": "values",
+      "note": "Emilia is willing to stake her soul on Desdemona's honesty.",
+      "quote": "I durst, my lord, to wager she is honest, Lay down my soul at stake",
+      "passage": 145
+    },
+    {
+      "type": "relationships",
+      "note": "Emilia refers to Desdemona as 'sweet lady'.",
+      "quote": "He that is yours, sweet lady.",
+      "passage": 150
+    },
+    {
+      "type": "behavior",
+      "note": "Emilia informs Iago that Othello has insulted Desdemona with harsh terms.",
+      "quote": "Alas, Iago, my lord hath so bewhor’d her, Thrown such despite and heavy terms upon her, As true hearts cannot bear.",
+      "passage": 151
+    },
+    {
+      "type": "values",
+      "note": "Emilia is outraged by the slander against Desdemona and vows to hang the person responsible.",
+      "quote": "",
+      "passage": 152
+    },
+    {
+      "type": "behavior",
+      "note": "Emilia curses the person who caused the slander.",
+      "quote": "A halter pardon him, and hell gnaw his bones!",
+      "passage": 153
+    },
+    {
+      "type": "relationships",
+      "note": "Emilia observes that Othello appears gentler than he did previously.",
+      "quote": "He looks gentler than he did.",
+      "passage": 160
+    },
+    {
+      "type": "behavior",
+      "note": "Emilia expresses disapproval of Desdemona seeing Othello.",
+      "quote": "I would you had never seen him!",
+      "passage": 160
+    },
+    {
+      "type": "events",
+      "note": "Emilia is stabbed by Iago.",
+      "quote": "Iago stabs Emilia",
+      "passage": 187
+    },
+    {
+      "type": "events",
+      "note": "Emilia dies.",
+      "quote": "She dies.",
+      "passage": 187
+    },
+    {
+      "type": "relationships",
+      "note": "Emilia expresses a desire to be laid by her mistress's side.",
+      "quote": "O, lay me by my mistress’ side.",
+      "passage": 187
+    },
+    {
+      "type": "values",
+      "note": "Emilia asserts that Desdemona was chaste and loved Othello.",
+      "quote": "Moor, she was chaste. She lov’d thee, cruel Moor",
+      "passage": 187
+    },
+    {
+      "type": "behavior",
+      "note": "Emilia sings as she is dying.",
+      "quote": "I will play the swan, And die in music.",
+      "passage": 187
+    }
+  ],
+  "quotes": [
+    "Pray you, come in. I will bestow you where you shall have time To speak your bosom freely.",
+    "O, is that all? What will you give me now For that same handkerchief?",
+    "What will you do with’t, that you have been so earnest To have me filch it?",
+    "He went hence but now, And certainly in strange unquietness.",
+    "But then I saw no harm, and then I heard Each syllable that breath made up between them.",
+    "Alas, Iago, my lord hath so bewhor’d her, Thrown such despite and heavy terms upon her, As true hearts cannot bear.",
+    "I will be hang’d, if some eternal villain, Some busy and insinuating rogue, Some cogging, cozening slave, to get some office, Have not devis’d this slander. I’ll be hang’d else.",
+    "I have laid those sheets you bade me on the bed.",
+    "The world’s a huge thing. It is a great price For a small vice.",
+    "Alas, good gentleman! alas, good Cassio!",
+    "I do beseech you That I may speak with you, O, good my lord!",
+    "Out, and alas! That was my lady’s voice. Help! help, ho! help! O lady, speak again, Sweet Desdemona! O sweet mistress, speak!",
+    "Thou dost belie her, and thou art a devil.",
+    "If he say so, may his pernicious soul Rot half a grain a day! he lies to the heart. She was too fond of her most filthy bargain.",
+    "Disprove this villain, if thou be’st a man. He says thou told’st him that his wife was false. I know thou didst not, thou’rt not such a villain. Speak, for my heart is full.",
+    "I will not charm my tongue; I am bound to speak. My mistress here lies murder’d in her bed.",
+    "Good gentlemen, let me have leave to speak. ’Tis proper I obey him, but not now. Perchance, Iago, I will ne’er go home.",
+    "By heaven, I do not, I do not, gentlemen. O murderous coxcomb! What should such a fool Do with so good a wife?"
+  ],
+  "generatedAt": "2026-08-21T03:55:36.874Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

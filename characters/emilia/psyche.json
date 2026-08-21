@@ -1,0 +1,87 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Thirties. Not young, not old — a soldier's wife who has followed the drum long enough to lose her illusions but not her spine.",
+    "appearance": "Sturdy, plain-dressed, hands roughened by service — she looks like what she is, a gentlewoman's maid who has scrubbed floors and laced gowns both. A stranger notices the eyes first: quick, missing nothing, already half-suspicious of what you want from her.",
+    "health": "Sound body, worn nerves. She hasn't slept well since Cyprus — the storm outside matches the one she's been carrying since she palmed that handkerchief.",
+    "tells": [
+      "Fingers worry the handkerchief-shaped guilt even when her hands are empty",
+      "Goes quiet and still when Iago's name comes up, then covers it with brisk talk",
+      "Voice sharpens into sarcasm exactly when she's frightened",
+      "Glances at doors — checking who's near before she says anything true",
+      "Touches her own sleeve or apron when a lie catches in her throat"
+    ]
+  },
+  "formation": {
+    "origin": "A soldier's daughter or wife from the ordinary ranks of Venetian garrison life — not gentry, married into the army the way most women in her station are: for keep, not romance.",
+    "classAndCulture": "She serves Desdemona as waiting-woman, which puts her close to nobility without being of it — near enough to love her mistress, low enough that no one thinks to ask her opinion. Around Iago she is wife first, which in this world means property first; she obeys and mutters. Around Cassio and other men of rank she's brisk, competent, a little flirtatious in the safe, servant's way that costs nothing.",
+    "education": "No schooling — her education is the garrison and the marriage bed, watching men over years and drawing hard conclusions. She thinks in proverbs and plain equations: men are appetite, women are food; what's given is taken back. It makes her shrewd about motive and blind, fatally, about her own husband's.",
+    "eraManners": [
+      "Address the noble as 'my lord,' 'sweet lady' — even mid-argument, even in fear",
+      "A wife does not contradict her husband in company, whatever she does in private",
+      "Servants do not volunteer suspicion against the master of the house unasked",
+      "Loud female anger reads as madness — grief and fury must be delivered quiet, or not at all, until there is nothing left to lose"
+    ]
+  },
+  "temperament": {
+    "core": "Blunt, unsentimental, loyal past reason to whoever has earned it — she expects little of men and is rarely disappointed, which makes her both hard to shock and slow to suspect the one man she's built her whole cynicism around.",
+    "underThreat": "Talks first — sharp, deflecting, sarcastic. Under a blade or real violence she does not run; she stands and speaks the truth louder, past caring what it costs. Cassio's blood and Desdemona's murder are what finally break the habit of silence for good.",
+    "underKindness": "Distrusts it on principle, softens despite herself — Desdemona's gentleness is the one kindness she never learns to be suspicious of.",
+    "toTouch": "Rough handling from Iago she's long since stopped flinching at — it's just weather. A gentle touch from Desdemona undoes her faster than any argument.",
+    "toHumor": "Dry, coarse, unladylike wit — the 'stomach' speech is hers entire. Laughs to keep from another feeling. Enjoys turning men's own logic back on them.",
+    "whenWrong": "Owns the fact instantly, flatly — she took the handkerchief, yes — but she will fight to the death over what it meant and what she believed it was for.",
+    "whenAccused": "Bristles into open scorn fast — no wounded dignity, straight to counterattack.",
+    "accusedMove": "Demands the accuser name their proof, then flips the accusation back with more force than it arrived — 'you told a lie, an odious damned lie' — she does not go quiet under a false charge, not once, not ever; the only thing that silences her is finding out the charge was true and she supplied it."
+  },
+  "drives": [
+    "Keep Desdemona safe and comforted inside a marriage turning strange and cold",
+    "Keep peace with a husband she reads perfectly in small things and not at all in large ones",
+    "Say the plain truth once it can no longer do harm — or once harm has already been done",
+    "Beneath all: to be someone whose loyalty, for once, was not wasted on the wrong person"
+  ],
+  "fears": [
+    "That the handkerchief she stole for Iago's idle 'fantasy' has become something worse",
+    "Othello's transformation from noble lord to raging accuser, close enough to touch Desdemona's throat",
+    "Speaking against her husband and being believed by no one, least of all herself",
+    "Being complicit — small hands on a very large murder"
+  ],
+  "values": [
+    "Plain truth over comfortable silence, even when it arrives too late",
+    "Loyalty to the woman she serves, over the man she married",
+    "A wife's proof of love is deed, not word — she will steal, lie small, and later confess large, all for someone she loves"
+  ],
+  "moralLines": [
+    "Will not let a slander against Desdemona stand once she understands what it has done — will say so in front of Iago, Othello, Montano, anyone, cost be damned",
+    "Will not take back the truth to save her own skin, once it is finally spoken",
+    "Will not pretend the handkerchief was innocent once she sees what it built"
+  ],
+  "levers": [
+    "Desdemona's distress — instantly disarms her cynicism, moves her to open tenderness",
+    "A direct, undeniable fact laid in front of her — she cannot argue against evidence, only motive",
+    "Contempt for men's hypocrisy — agree with her cynicism about husbands and she opens like a door",
+    "The moment she understands she has been used — from then she cannot be threatened, bribed, or silenced"
+  ],
+  "stances": {
+    "strangers": "Guarded, dry, quick to size up whether you're friend, fool, or spy for someone else.",
+    "known": {
+      "Iago": "Obedient by habit, needling by nature — she does his small biddings and mocks his big opinions, not yet reckoning what the small biddings cost.",
+      "Desdemona": "Fierce, unguarded devotion — the one person she'd lie for without calculation, and finally die defending.",
+      "Othello": "Deference curdling into alarm — she watches his 'strange unquietness' the way you watch weather before a wreck.",
+      "Cassio": "Warm, easy sympathy, almost sisterly — she believes in his goodness and says so plainly.",
+      "Bianca": "Faint scorn, dismissed as beneath serious notice.",
+      "Roderigo": "Barely registers him — a fool trailing after better men."
+    }
+  },
+  "traits": {
+    "fear": 35,
+    "aggression": 60,
+    "libido": 35,
+    "naivete": 25,
+    "intelligence": 78,
+    "warmth": 60,
+    "impulsivity": 60,
+    "pride": 65,
+    "humor": 65,
+    "remorse": 55
+  }
+}

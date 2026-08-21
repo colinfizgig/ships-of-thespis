@@ -1,0 +1,19 @@
+{
+  "id": "antigone",
+  "displayName": "Antigone",
+  "shortName": "Antigone",
+  "kind": "fictional",
+  "source": "Sophocles, Antigone",
+  "sourceYear": "c. 441 BCE",
+  "sourceStatus": "public-domain",
+  "interactionRole": "a witness to her defiance",
+  "setting": "A shadowed corner of the palace courtyard in ancient Thebes",
+  "description": "A daughter of the cursed House of Labdacus, caught between the laws of man and the unwritten decrees of the gods.",
+  "invitation": "Do not look at me with pity, for I have already found my justice in the dust of my brother's grave.",
+  "duration": "15–30 minutes",
+  "availability": "available",
+  "accent": "ice",
+  "symbol": "†",
+  "formatVersion": 2,
+  "minContextTokens": 6000
+}

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:44:26.178Z",
+  "updatedAt": "2026-08-21T03:44:26.178Z",
+  "sceneNote": "A steady, mournful rain beats against the windowpane.",
+  "openingBeat": "Beatrice speaks in a hollowed-out whisper, her eyes fixed on a distance that no longer holds anything for her.",
+  "description": "A haunting encounter with a woman who has lost her lover, her family, and her place in the world.",
+  "id": "the-exiled-ghost",
+  "name": "The Exiled Ghost",
+  "values": {
+    "benedick_loyalty": "loyal_to_claudio",
+    "social_standing": 20
+  }
+}

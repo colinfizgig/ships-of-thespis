@@ -1,0 +1,340 @@
+{
+  "formatVersion": 1,
+  "character": "Antigone",
+  "aliases": [
+    "Antigone",
+    "ANTIGONE"
+  ],
+  "sources": [
+    {
+      "name": "Plays of Sophocles_Antigone.txt",
+      "passages": 274,
+      "referencing": 103,
+      "aliases": [
+        "Antigone",
+        "ANTIGONE"
+      ]
+    }
+  ],
+  "referencingPassages": 103,
+  "counts": {
+    "Antigone": 154,
+    "ANTIGONE": 154
+  },
+  "narrator": null,
+  "blended": false,
+  "rejectedQuotes": {
+    "notVerbatim": 12,
+    "narration": 47,
+    "otherSpeaker": 0
+  },
+  "evidence": [
+    {
+      "type": "relationships",
+      "note": "Antigone is the daughter of Oedipus.",
+      "quote": "Oedipus, the blind and banished King of Thebes, has come in his wanderings to Colonus, a deme of Athens, led by his daughter Antigone.",
+      "passage": 88
+    },
+    {
+      "type": "events",
+      "note": "Antigone and Ismene were captured by Creon's armed guard.",
+      "quote": "Creon enters with an armed guard who seize Antigone and carry her off (Ismene, the other sister, they have already captured)",
+      "passage": 88
+    },
+    {
+      "type": "relationships",
+      "note": "Antigone is the sister of Ismene.",
+      "quote": "Ismene, the other sister, they have already captured",
+      "passage": 88
+    },
+    {
+      "type": "events",
+      "note": "Antigone leads the blind Oedipus into the grove.",
+      "quote": "Enter the blind OEDIPUS led by his daughter, ANTIGONE.",
+      "passage": 89
+    },
+    {
+      "type": "relationships",
+      "note": "Antigone refers to Oedipus as her father.",
+      "quote": "",
+      "passage": 90
+    },
+    {
+      "type": "behavior",
+      "note": "Antigone guides Oedipus's steps.",
+      "quote": "Guide these dark steps and seat me there secure.",
+      "passage": 91
+    },
+    {
+      "type": "behavior",
+      "note": "Antigone tells Oedipus he can speak freely now that they are alone.",
+      "quote": "now we are all alone, And thou may’st speak, dear father, without fear.",
+      "passage": 94
+    },
+    {
+      "type": "behavior",
+      "note": "Antigone warns Oedipus that people are coming to spy on them.",
+      "quote": "Hush! for I see some grey-beards on their way, Their errand to spy out our resting-place.",
+      "passage": 96
+    },
+    {
+      "type": "values",
+      "note": "Antigone believes they must obey the local customs and people.",
+      "quote": "We must obey and do as here they do.",
+      "passage": 98
+    },
+    {
+      "type": "behavior",
+      "note": "Antigone offers her hand to her father.",
+      "quote": "Here, O father, is my hand,",
+      "passage": 98
+    },
+    {
+      "type": "behavior",
+      "note": "Antigone leads her father by following his steps.",
+      "quote": "Follow with blind steps, father, as I lead.",
+      "passage": 99
+    },
+    {
+      "type": "behavior",
+      "note": "Antigone supports her father by having him lean on her.",
+      "quote": "Thy steps to my steps, lean thine aged frame on mine.",
+      "passage": 100
+    },
+    {
+      "type": "desires",
+      "note": "Antigone pleads with the Chorus to grant her father a boon and not drive them away.",
+      "quote": "",
+      "passage": 102
+    },
+    {
+      "type": "relationships",
+      "note": "Antigone recognizes her sister Ismene upon seeing her.",
+      "quote": "",
+      "passage": 105
+    },
+    {
+      "type": "relationships",
+      "note": "Antigone identifies herself as the daughter of Oedipus and sister to Ismene.",
+      "quote": "That I behold thy daughter and my sister",
+      "passage": 105
+    },
+    {
+      "type": "behavior",
+      "note": "Antigone listens to the advice given to Oedipus by the Chorus.",
+      "quote": "We listened, and attend thy bidding, father.",
+      "passage": 114
+    },
+    {
+      "type": "events",
+      "note": "Antigone is tasked by Ismene to guard their father.",
+      "quote": "Must guard our father.",
+      "passage": 115
+    },
+    {
+      "type": "events",
+      "note": "Antigone is forcibly taken away by Creon's men.",
+      "quote": "Ah, woe is me, they drag me hence, O friends.",
+      "passage": 134
+    },
+    {
+      "type": "relationships",
+      "note": "Antigone describes her father as being saved by Theseus.",
+      "quote": "",
+      "passage": 147
+    },
+    {
+      "type": "values",
+      "note": "Antigone believes that the prince should be allowed to follow his will if it serves the god.",
+      "quote": "",
+      "passage": 153
+    },
+    {
+      "type": "values",
+      "note": "Antigone believes that being born is a burden due to the inevitable pains of life.",
+      "quote": "",
+      "passage": 155
+    },
+    {
+      "type": "events",
+      "note": "Antigone observes Polyneices approaching alone and weeping.",
+      "quote": "",
+      "passage": 156
+    },
+    {
+      "type": "background",
+      "note": "Antigone is a daughter of Oedipus and a sister to Polyneices and Eteocles.",
+      "quote": "daughters of Oedipus and sisters of Polyneices and Eteocles",
+      "passage": 181
+    },
+    {
+      "type": "relationships",
+      "note": "Antigone considers Ismene to be her sister of blood and heart.",
+      "quote": "",
+      "passage": 181
+    },
+    {
+      "type": "values",
+      "note": "Antigone believes she is subject to Creon's edict which forbids the burial of Polyneices.",
+      "quote": "",
+      "passage": 183
+    },
+    {
+      "type": "events",
+      "note": "Antigone is subject to an edict where anyone who transgresses shall be stoned to death.",
+      "quote": "the edict says Whoe’er transgresses shall be stoned to death",
+      "passage": 183
+    },
+    {
+      "type": "desires",
+      "note": "Antigone desires to see her father's tomb with her own eyes.",
+      "quote": "With our own eyes we fain would see Our father’s tomb.",
+      "passage": 178
+    },
+    {
+      "type": "behavior",
+      "note": "Antigone expresses a willingness to be killed if it means reaching her father's grave.",
+      "quote": "Lead me thither; slay me there.",
+      "passage": 176
+    },
+    {
+      "type": "relationships",
+      "note": "Antigone feels a deep love for her deceased father.",
+      "quote": "Dear father, wrapt for aye in nether gloom, E’en in the tomb Never shalt thou lack of love repine, Her love and mine.",
+      "passage": 175
+    },
+    {
+      "type": "events",
+      "note": "Antigone is betrothed to Haemon, the son of Creon.",
+      "quote": "His son Haemon, to whom Antigone is betrothed",
+      "passage": 180
+    },
+    {
+      "type": "events",
+      "note": "Antigone dies by hanging herself.",
+      "quote": "he finds lying side by side Antigone who had hanged herself",
+      "passage": 180
+    },
+    {
+      "type": "values",
+      "note": "Antigone believes the unwritten laws of Heaven are more important than human laws.",
+      "quote": "Nor did I deem that thou, a mortal man, Could’st by a breath annul and override The immutable unwritten laws of Heaven.",
+      "passage": 205
+    },
+    {
+      "type": "relationships",
+      "note": "Antigone considers her brother her kin and feels a duty to bury him.",
+      "quote": "",
+      "passage": 184
+    },
+    {
+      "type": "behavior",
+      "note": "Antigone was caught by a guard in the act of burying a corpse.",
+      "quote": "Here is the culprit taken in the act Of giving burial.",
+      "passage": 201
+    },
+    {
+      "type": "background",
+      "note": "Antigone is described as the daughter of a disgraced father and part of the lineage of Labdacus.",
+      "quote": "My ill-starred father’s piteous disgrace, The taint of blood, the hereditary stain, That clings to all of Labdacus’ famed race.",
+      "passage": 226
+    },
+    {
+      "type": "events",
+      "note": "Antigone is sentenced to be buried alive in a remote, rock-hewn cave.",
+      "quote": "",
+      "passage": 222
+    },
+    {
+      "type": "appearance",
+      "note": "Antigone is described as a young and beautiful maiden.",
+      "quote": "Antigone, so young, so fair.",
+      "passage": 223
+    },
+    {
+      "type": "values",
+      "note": "Antigone views her death as a gain because her life has been full of misery.",
+      "quote": "I knew that I must die, E’en hadst thou not proclaimed it; and if death Is thereby hastened, I shall count it gain.",
+      "passage": 205
+    },
+    {
+      "type": "relationships",
+      "note": "Antigone expresses resentment toward her sister Ismene for not helping with the burial.",
+      "quote": "O tell it, sister; I shall hate thee more If thou proclaim it not to all the town.",
+      "passage": 186
+    },
+    {
+      "type": "background",
+      "note": "Antigone is the last remaining member of her royal house.",
+      "quote": "The last of all your royal house ye see.",
+      "passage": 227
+    },
+    {
+      "type": "relationships",
+      "note": "Antigone hopes to be welcomed in death by her father, mother, and brother.",
+      "quote": "",
+      "passage": 227
+    },
+    {
+      "type": "values",
+      "note": "Antigone believes she is justified by wisdom in performing burial rites for her brother.",
+      "quote": "Yet am I justified in wisdom’s eyes.",
+      "passage": 227
+    },
+    {
+      "type": "values",
+      "note": "Antigone follows the law of conscience to honor her brother.",
+      "quote": "",
+      "passage": 227
+    },
+    {
+      "type": "events",
+      "note": "Antigone performed burial rites and poured libations on the grave of her brother.",
+      "quote": "",
+      "passage": 227
+    },
+    {
+      "type": "events",
+      "note": "Antigone is being taken to a tomb to die.",
+      "quote": "unwept, unwed, unfriended, hence I go",
+      "passage": 227
+    },
+    {
+      "type": "behavior",
+      "note": "Antigone's will is described as ungovernable.",
+      "quote": "",
+      "passage": 227
+    },
+    {
+      "type": "fears",
+      "note": "Antigone expresses dread at hearing a word that brings death near.",
+      "quote": "",
+      "passage": 227
+    }
+  ],
+  "quotes": [
+    "I know ’twas so, and therefore summoned thee Beyond the gates to breathe it in thine ear.",
+    "My brother, and, though thou deny him, thine No man shall say that I betrayed a brother.",
+    "A specious pretext. I will go alone To lap my dearest brother in the grave.",
+    "O waste no fears on me; look to thyself.",
+    "I pleasure those whom I would liefest please.",
+    "When strength shall fail me, yes, but not before.",
+    "Would’st thou do more than slay thy prisoner?",
+    "These think as I, but bate their breath to thee.",
+    "One mother bare them and the self-same sire.",
+    "The dead man will not bear thee out in this.",
+    "Nathless the realms below these rites require.",
+    "Who knows if this world’s crimes are virtues there?",
+    "Who did the deed the under-world knows well: A friend in word is never friend of mine.",
+    "Claim not a work in which thou hadst no hand; One death sufficeth. Wherefore should’st thou die?",
+    "No, save thyself; I grudge not thy escape.",
+    "Yea, for thou chosed’st life, and I to die.",
+    "Fear not; thou livest, I died long ago Then when I gave my life to save the dead.",
+    "Ah, woe is me! This word I hear Brings death most near."
+  ],
+  "generatedAt": "2026-08-21T03:28:18.604Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

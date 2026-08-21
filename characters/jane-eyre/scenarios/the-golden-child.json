@@ -1,0 +1,13 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T04:17:44.745Z",
+  "updatedAt": "2026-08-21T04:17:44.745Z",
+  "sceneNote": "",
+  "openingBeat": "Jane greets you with a bright, unburdened curiosity, her eyes lacking the guarded flicker of a survivor.",
+  "description": "Witness a Jane who never knew the Red Room, possessing a spirit of warmth rather than iron.",
+  "id": "the-golden-child",
+  "name": "The Gilded Orphan",
+  "values": {
+    "gateshead_treatment": "cherished"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T04:31:21.826Z",
+  "updatedAt": "2026-08-21T04:31:21.826Z",
+  "sceneNote": "The room feels vast and hollow, as if the walls have receded.",
+  "openingBeat": "She stares out an invisible window, her voice trailing off as if she is listening for a sound from a distant shore.",
+  "description": "A lonely, introspective meeting with a woman adrift in her own mind, haunted by absence.",
+  "id": "the-ghost-of-the-sea",
+  "name": "The Ghost of the Sea",
+  "values": {
+    "harry_presence": false,
+    "bloom_connection": 20
+  }
+}

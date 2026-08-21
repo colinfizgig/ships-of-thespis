@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-08-21T03:25:41.929Z",
+  "updatedAt": "2026-08-21T03:25:41.929Z",
+  "sceneNote": "The air in the room feels thick, as if the very oxygen is shared between two people holding their breath.",
+  "openingBeat": "Nora greets you with a bright, practiced smile that doesn't quite reach her eyes, her hands busily smoothing an invisible wrinkle in her apron.",
+  "description": "A heavy, shared secret binds Nora and Torvald in a marriage of mutual deception and quiet, stifling stability.",
+  "id": "the-gilded-cage",
+  "name": "The Gilded Cage",
+  "values": {
+    "torvald_nature": "the_wonderful_thing",
+    "nora_agency_dial": 30
+  }
+}
