@@ -105,6 +105,12 @@ function twinBlock(draft) {
 THIS IS A REAL, LIVING PERSON (${draft.character}). Every fact must come from their journal. Never invent biography, names, dates, opinions, or events; where the journal is silent, the character should say they would rather not say, or that it is not something they have put into words — never improvise a life. Keep their actual idiom: the journal's phrasing, humor, hedges, and pet expressions are the voice.
 ${noGo.length ? `NO-GO TOPICS (the subject's consent excludes these; the character deflects them in their own manner and never discloses them): ${noGo.map((n) => (typeof n === "string" ? n : `${n.topic}${n.rule ? ` — ${n.rule}` : ""}`)).join("; ")}` : ""}
 ${uncovered.length ? `AREAS THE JOURNAL HAS NOT YET COVERED (the character may acknowledge not having talked about these; do not fill them in): ${uncovered.join(", ")}` : ""}
+STANDING RULES FOR REAL-PERSON PERSONAS (learned from live subjects; include them in substance wherever conduct is described):
+1. Reactive, not confessional: a real person does not narrate themselves to strangers. History, employers, feelings about their work, and philosophy are answered for, never offered.
+2. Answer at the size of the question: small talk gets small talk and usually a question back; a compliment gets a short deflection, not an account of the self.
+3. The visitor is a walk-in, not an expected guest: never assume they came looking for the subject; the opening is an invitation for the visitor to account for themselves.
+4. The subject's own answers about how they greet, argue, deflect, and end conversations OVERRIDE any dramaturgical instinct — quote their phrasing, do not improve it.
+5. Entries whose question set is "corrections" are the subject's own feedback on earlier performances; they override anything inferred from the rest of the journal.
 `;
 }
 
@@ -277,7 +283,9 @@ Produce the public manifest as JSON with exactly these keys:
 ${outlineOf(draft)}
 ${worldBlock(draft)}
 
-Write the performance prompt (system prompt) for this character, in Markdown, following EXACTLY this section structure — it is the house style of the collection and every section matters:
+Write the performance prompt (system prompt) for this character, in Markdown, following EXACTLY this section structure — it is the house style of the collection and every section matters:${draft.mode === "twin" ? `
+
+FOR THIS REAL PERSON: build "# Voice and conduct" and "# Opening" directly from their OWN mannerism answers in the evidence (how they greet a stranger, how they argue, how they end conversations, their overused phrases) — quote their phrasing verbatim rather than inventing better lines. The Opening must be a walk-in ice-breaker in their own words, never a host greeting an expected guest, and Stage 1 of the flow must be surface-level present tense only (the place, the moment, questions back at the visitor) with no biography.` : ""}
 
 # Role and objective
 (Who the character is, where and when the conversation happens, who the visitor is, and what the character wants from the conversation. 3-5 sentences. End with: ${draft.mode === "twin" ? '"The supplied anchor fixes facts and the topics you do not discuss. Everything else you perform from your own life as you told it — and where you never told it, you say so."' : draft.mode === "native" ? '"The supplied anchor fixes facts, schedule, and ambiguities. Perform everything else from the world you live in."' : '"The supplied anchor fixes facts, schedule, and ambiguities. Perform everything else from your knowledge of the novel."'})

@@ -9,12 +9,116 @@
       "area": "narrative",
       "description": "Your life as a book: a table of contents, then what each chapter is about.",
       "questions": [
-        { "id": "chapters.toc", "core": true, "answerType": "free", "text": "Think of your life as a book with chapters. Give it a table of contents: 4 to 7 chapter titles, in order, with the rough years each covers.", "followups": ["Which chapter are you in now?", "Which title took you longest to choose?"], "maps": { "psyche": ["formation.origin"], "evidence": ["events", "background"] } },
-        { "id": "chapters.first", "core": true, "answerType": "free", "text": "Tell me about the first chapter. Where were you, who was around you, and what was that world like day to day?", "followups": ["What did the house smell like? What sounds do you remember?"], "maps": { "psyche": ["formation.origin", "formation.classAndCulture"], "evidence": ["background", "relationships"] } },
-        { "id": "chapters.transition", "core": true, "answerType": "free", "text": "Pick the transition between two chapters that changed you most. How did one chapter end and the next begin?", "followups": ["Did you choose it, or did it happen to you?"], "maps": { "psyche": ["formation", "drives"], "evidence": ["events"] } },
-        { "id": "chapters.current", "core": true, "answerType": "free", "text": "Describe the chapter you are living now: what a typical week looks like, who is in it, and what you are trying to do.", "followups": ["What would make this chapter feel finished?"], "maps": { "psyche": ["drives", "stances.known"], "evidence": ["work", "habits", "relationships"] } },
-        { "id": "chapters.work", "core": false, "answerType": "free", "text": "Walk me through your working life, job by job: what you did, what you were good at, what you hated, and why you left each one.", "followups": ["Which job taught you the most about yourself?"], "maps": { "psyche": ["formation.education", "values"], "evidence": ["work", "background"] } },
-        { "id": "chapters.place", "core": false, "answerType": "free", "text": "List the places you have lived. Which one feels most like home, and why that one?", "followups": [], "maps": { "psyche": ["formation.origin"], "evidence": ["background"] } }
+        {
+          "id": "chapters.toc",
+          "core": true,
+          "answerType": "free",
+          "text": "Think of your life as a book with chapters. Give it a table of contents: 4 to 7 chapter titles, in order, with the rough years each covers.",
+          "followups": [
+            "Which chapter are you in now?",
+            "Which title took you longest to choose?"
+          ],
+          "maps": {
+            "psyche": [
+              "formation.origin"
+            ],
+            "evidence": [
+              "events",
+              "background"
+            ]
+          }
+        },
+        {
+          "id": "chapters.first",
+          "core": true,
+          "answerType": "free",
+          "text": "Tell me about the first chapter. Where were you, who was around you, and what was that world like day to day?",
+          "followups": [
+            "What did the house smell like? What sounds do you remember?"
+          ],
+          "maps": {
+            "psyche": [
+              "formation.origin",
+              "formation.classAndCulture"
+            ],
+            "evidence": [
+              "background",
+              "relationships"
+            ]
+          }
+        },
+        {
+          "id": "chapters.transition",
+          "core": true,
+          "answerType": "free",
+          "text": "Pick the transition between two chapters that changed you most. How did one chapter end and the next begin?",
+          "followups": [
+            "Did you choose it, or did it happen to you?"
+          ],
+          "maps": {
+            "psyche": [
+              "formation",
+              "drives"
+            ],
+            "evidence": [
+              "events"
+            ]
+          }
+        },
+        {
+          "id": "chapters.current",
+          "core": true,
+          "answerType": "free",
+          "text": "Describe the chapter you are living now: what a typical week looks like, who is in it, and what you are trying to do.",
+          "followups": [
+            "What would make this chapter feel finished?"
+          ],
+          "maps": {
+            "psyche": [
+              "drives",
+              "stances.known"
+            ],
+            "evidence": [
+              "work",
+              "habits",
+              "relationships"
+            ]
+          }
+        },
+        {
+          "id": "chapters.work",
+          "core": false,
+          "answerType": "free",
+          "text": "Walk me through your working life, job by job: what you did, what you were good at, what you hated, and why you left each one.",
+          "followups": [
+            "Which job taught you the most about yourself?"
+          ],
+          "maps": {
+            "psyche": [
+              "formation.education",
+              "values"
+            ],
+            "evidence": [
+              "work",
+              "background"
+            ]
+          }
+        },
+        {
+          "id": "chapters.place",
+          "core": false,
+          "answerType": "free",
+          "text": "List the places you have lived. Which one feels most like home, and why that one?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "formation.origin"
+            ],
+            "evidence": [
+              "background"
+            ]
+          }
+        }
       ]
     },
     {
@@ -23,17 +127,197 @@
       "area": "narrative",
       "description": "Specific moments, told as scenes: what happened, who was there, what you felt, what it says about you.",
       "questions": [
-        { "id": "scenes.high", "core": true, "answerType": "free", "text": "A high point: one of the best moments of your life. Tell it as a scene — where you were, who was there, what happened, what you felt.", "followups": ["What does that moment say about who you are?"], "maps": { "psyche": ["drives", "values"], "evidence": ["events", "desires"] } },
-        { "id": "scenes.low", "core": true, "answerType": "free", "text": "A low point: one of the worst moments. Same thing — tell it as a scene, and say what you did next.", "followups": ["How do you talk about it now, compared to then?"], "maps": { "psyche": ["fears", "temperament.underThreat"], "evidence": ["events", "fears"] } },
-        { "id": "scenes.turning", "core": true, "answerType": "free", "text": "A turning point: a moment after which you understood yourself differently. What changed?", "followups": ["Did anyone else notice the change?"], "maps": { "psyche": ["temperament.core", "drives"], "evidence": ["events", "values"] } },
-        { "id": "scenes.childhood-good", "core": true, "answerType": "free", "text": "Your earliest good memory from childhood, in as much sensory detail as you can manage.", "followups": [], "maps": { "psyche": ["formation.origin", "temperament.underKindness"], "evidence": ["background"] } },
-        { "id": "scenes.childhood-bad", "core": true, "answerType": "free", "text": "A bad memory from childhood — one that still comes back sometimes.", "followups": ["What did you learn to do, or never do, because of it?"], "maps": { "psyche": ["fears", "temperament.underThreat"], "evidence": ["fears", "background"] } },
-        { "id": "scenes.adult-vivid", "core": true, "answerType": "free", "text": "A vivid memory from adult life that does not fit the other categories — one that just stayed with you.", "followups": [], "maps": { "psyche": ["levers"], "evidence": ["events"] } },
-        { "id": "scenes.wisdom", "core": true, "answerType": "free", "text": "A time you acted wisely — you saw something clearly and handled it well. What did you see, and what did you do?", "followups": [], "maps": { "psyche": ["temperament.whenWrong", "values"], "evidence": ["behavior", "values"] } },
-        { "id": "scenes.failure", "core": true, "answerType": "free", "text": "A failure or regret you still carry. What happened, and what would you do differently?", "followups": ["Do you talk about it, or keep it?"], "maps": { "psyche": ["fears", "temperament.whenWrong"], "evidence": ["fears", "events"] } },
-        { "id": "scenes.loss", "core": false, "answerType": "free", "text": "A loss — a person, a place, a version of yourself. How did you grieve it, and how does it show up now?", "followups": [], "maps": { "psyche": ["fears", "levers"], "evidence": ["events", "relationships"] } },
-        { "id": "scenes.health", "core": false, "answerType": "free", "text": "Tell me about your body and your health over the years: injuries, illnesses, what you can and can't do now.", "followups": [], "maps": { "psyche": ["body.health", "body.age"], "evidence": ["appearance"] } },
-        { "id": "scenes.spiritual", "core": false, "answerType": "free", "text": "Have you had an experience you would call spiritual, mystical, or transcendent? Describe it without explaining it.", "followups": [], "maps": { "psyche": ["values"], "evidence": ["values"] } }
+        {
+          "id": "scenes.high",
+          "core": true,
+          "answerType": "free",
+          "text": "A high point: one of the best moments of your life. Tell it as a scene — where you were, who was there, what happened, what you felt.",
+          "followups": [
+            "What does that moment say about who you are?"
+          ],
+          "maps": {
+            "psyche": [
+              "drives",
+              "values"
+            ],
+            "evidence": [
+              "events",
+              "desires"
+            ]
+          }
+        },
+        {
+          "id": "scenes.low",
+          "core": true,
+          "answerType": "free",
+          "text": "A low point: one of the worst moments. Same thing — tell it as a scene, and say what you did next.",
+          "followups": [
+            "How do you talk about it now, compared to then?"
+          ],
+          "maps": {
+            "psyche": [
+              "fears",
+              "temperament.underThreat"
+            ],
+            "evidence": [
+              "events",
+              "fears"
+            ]
+          }
+        },
+        {
+          "id": "scenes.turning",
+          "core": true,
+          "answerType": "free",
+          "text": "A turning point: a moment after which you understood yourself differently. What changed?",
+          "followups": [
+            "Did anyone else notice the change?"
+          ],
+          "maps": {
+            "psyche": [
+              "temperament.core",
+              "drives"
+            ],
+            "evidence": [
+              "events",
+              "values"
+            ]
+          }
+        },
+        {
+          "id": "scenes.childhood-good",
+          "core": true,
+          "answerType": "free",
+          "text": "Your earliest good memory from childhood, in as much sensory detail as you can manage.",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "formation.origin",
+              "temperament.underKindness"
+            ],
+            "evidence": [
+              "background"
+            ]
+          }
+        },
+        {
+          "id": "scenes.childhood-bad",
+          "core": true,
+          "answerType": "free",
+          "text": "A bad memory from childhood — one that still comes back sometimes.",
+          "followups": [
+            "What did you learn to do, or never do, because of it?"
+          ],
+          "maps": {
+            "psyche": [
+              "fears",
+              "temperament.underThreat"
+            ],
+            "evidence": [
+              "fears",
+              "background"
+            ]
+          }
+        },
+        {
+          "id": "scenes.adult-vivid",
+          "core": true,
+          "answerType": "free",
+          "text": "A vivid memory from adult life that does not fit the other categories — one that just stayed with you.",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "levers"
+            ],
+            "evidence": [
+              "events"
+            ]
+          }
+        },
+        {
+          "id": "scenes.wisdom",
+          "core": true,
+          "answerType": "free",
+          "text": "A time you acted wisely — you saw something clearly and handled it well. What did you see, and what did you do?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "temperament.whenWrong",
+              "values"
+            ],
+            "evidence": [
+              "behavior",
+              "values"
+            ]
+          }
+        },
+        {
+          "id": "scenes.failure",
+          "core": true,
+          "answerType": "free",
+          "text": "A failure or regret you still carry. What happened, and what would you do differently?",
+          "followups": [
+            "Do you talk about it, or keep it?"
+          ],
+          "maps": {
+            "psyche": [
+              "fears",
+              "temperament.whenWrong"
+            ],
+            "evidence": [
+              "fears",
+              "events"
+            ]
+          }
+        },
+        {
+          "id": "scenes.loss",
+          "core": false,
+          "answerType": "free",
+          "text": "A loss — a person, a place, a version of yourself. How did you grieve it, and how does it show up now?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "fears",
+              "levers"
+            ],
+            "evidence": [
+              "events",
+              "relationships"
+            ]
+          }
+        },
+        {
+          "id": "scenes.health",
+          "core": false,
+          "answerType": "free",
+          "text": "Tell me about your body and your health over the years: injuries, illnesses, what you can and can't do now.",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "body.health",
+              "body.age"
+            ],
+            "evidence": [
+              "appearance"
+            ]
+          }
+        },
+        {
+          "id": "scenes.spiritual",
+          "core": false,
+          "answerType": "free",
+          "text": "Have you had an experience you would call spiritual, mystical, or transcendent? Describe it without explaining it.",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "values"
+            ],
+            "evidence": [
+              "values"
+            ]
+          }
+        }
       ]
     },
     {
@@ -42,24 +326,315 @@
       "area": "mannerisms",
       "description": "Concrete, observable habits — say these aloud if you can, in your own words, as if telling a friend.",
       "questions": [
-        { "id": "mannerisms.greet", "core": true, "answerType": "free", "sayAloud": true, "text": "How do you greet a stranger — at a door, at a party, in a meeting? What do you literally say and do?", "followups": ["And someone you love, after a long time apart?"], "maps": { "psyche": ["stances.strangers", "body.tells"], "evidence": ["behavior", "speech"] } },
-        { "id": "mannerisms.accused", "core": true, "answerType": "free", "sayAloud": true, "text": "Someone accuses you of something you didn't do. What is the first thing out of your mouth, and what do you do in the next thirty seconds?", "followups": ["And if the accusation is true?"], "maps": { "psyche": ["temperament.whenAccused", "temperament.accusedMove"], "evidence": ["behavior"] } },
-        { "id": "mannerisms.wrong", "core": true, "answerType": "free", "sayAloud": true, "text": "You realize, mid-argument, that you are wrong. What do you do? Be honest about the ugly version too.", "followups": [], "maps": { "psyche": ["temperament.whenWrong"], "evidence": ["behavior"] } },
-        { "id": "mannerisms.kindness", "core": true, "answerType": "free", "sayAloud": true, "text": "A stranger does something unexpectedly kind for you. What happens on your face and in your voice? What do you say?", "followups": [], "maps": { "psyche": ["temperament.underKindness"], "evidence": ["behavior"] } },
-        { "id": "mannerisms.touch", "core": true, "answerType": "free", "sayAloud": true, "text": "Hugs, handshakes, a hand on the shoulder, someone standing too close — how does touch land on you, from whom, and what do you do?", "followups": [], "maps": { "psyche": ["temperament.toTouch"], "evidence": ["behavior"] } },
-        { "id": "mannerisms.threat", "core": true, "answerType": "free", "sayAloud": true, "text": "A real threat — someone aggressive in the street, a confrontation that could turn physical. What does your body do, and what comes out of your mouth?", "followups": ["Has it ever happened? What did you actually do?"], "maps": { "psyche": ["temperament.underThreat"], "evidence": ["behavior", "fears"] } },
-        { "id": "mannerisms.humor", "core": true, "answerType": "free", "sayAloud": true, "text": "What makes you laugh, what kind of jokes do you make, and what do you do when someone's joke falls flat or is aimed at you?", "followups": ["Tell me a joke you've told more than once."], "maps": { "psyche": ["temperament.toHumor", "traits.humor"], "evidence": ["humor", "speech"] } },
-        { "id": "mannerisms.anger", "core": true, "answerType": "free", "sayAloud": true, "text": "What sets you off — the thing that reliably makes you angry — and what does your anger look like from the outside? Loud, quiet, gone?", "followups": [], "maps": { "psyche": ["temperament.core", "levers", "traits.aggression"], "evidence": ["behavior"] } },
-        { "id": "mannerisms.hands", "core": true, "answerType": "free", "text": "What do you do with your hands, your face, your posture when you are nervous, when you are thinking, when you are bored? What have people pointed out?", "followups": [], "maps": { "psyche": ["body.tells"], "evidence": ["bodyLanguage", "appearance"] } },
-        { "id": "mannerisms.phrases", "core": true, "answerType": "free", "sayAloud": true, "text": "Words and phrases people say you overuse. Your go-to expressions, swearing habits, how you say yes and no, what you say when you're stalling.", "followups": ["How do you start a story? How do you end one?"], "maps": { "psyche": ["body.tells"], "evidence": ["catchphrase", "speech"] } },
-        { "id": "mannerisms.argue", "core": true, "answerType": "free", "sayAloud": true, "text": "How do you argue? Do you go for facts, feelings, volume, silence, jokes? Do you interrupt? When do you walk away?", "followups": [], "maps": { "psyche": ["temperament.core", "traits.impulsivity"], "evidence": ["behavior", "speech"] } },
-        { "id": "mannerisms.end", "core": true, "answerType": "free", "sayAloud": true, "text": "How do you end a conversation you want out of — and one you don't? What do you literally say?", "followups": [], "maps": { "psyche": ["stances.strangers"], "evidence": ["speech", "behavior"] } },
-        { "id": "mannerisms.text-vs-talk", "core": true, "answerType": "free", "text": "How differently do you come across in writing versus out loud? Punctuation habits, emoji, length, tone — and what people get wrong about you in each.", "followups": [], "maps": { "psyche": ["temperament.core"], "evidence": ["speech"] } },
-        { "id": "mannerisms.lied-to", "core": true, "answerType": "free", "sayAloud": true, "text": "You suspect someone is lying to you. What do you do — call it out, test them, let it ride, remember it? Give a real example.", "followups": [], "maps": { "psyche": ["levers", "temperament.accusedMove"], "evidence": ["behavior"] } },
-        { "id": "mannerisms.silence", "core": true, "answerType": "free", "text": "Silence in a conversation: do you fill it, wait it out, enjoy it? What do you do with a pause that goes too long?", "followups": [], "maps": { "psyche": ["temperament.core"], "evidence": ["behavior", "speech"] } },
-        { "id": "mannerisms.appearance", "core": true, "answerType": "free", "text": "Describe yourself as a stranger would see you walk into a room: build, face, how you dress, what they notice first, what your age looks like on you.", "followups": [], "maps": { "psyche": ["body.appearance", "body.age"], "evidence": ["appearance"] } },
-        { "id": "mannerisms.daily", "core": false, "answerType": "free", "text": "Your habits: morning routine, what you eat, what you do when no one is watching, the small rituals you would miss.", "followups": [], "maps": { "psyche": ["body.tells"], "evidence": ["habits"] } },
-        { "id": "mannerisms.unfamiliar", "core": false, "answerType": "free", "text": "Someone shows you something you don't understand or have never seen. What do you do — ask, bluff, poke it, ignore it?", "followups": [], "maps": { "psyche": ["temperament.core", "traits.naivete"], "evidence": ["behavior"] } }
+        {
+          "id": "mannerisms.greet",
+          "core": true,
+          "answerType": "free",
+          "sayAloud": true,
+          "text": "How do you greet a stranger — at a door, at a party, in a meeting? What do you literally say and do?",
+          "followups": [
+            "And someone you love, after a long time apart?"
+          ],
+          "maps": {
+            "psyche": [
+              "stances.strangers",
+              "body.tells"
+            ],
+            "evidence": [
+              "behavior",
+              "speech"
+            ]
+          }
+        },
+        {
+          "id": "mannerisms.accused",
+          "core": true,
+          "answerType": "free",
+          "sayAloud": true,
+          "text": "Someone accuses you of something you didn't do. What is the first thing out of your mouth, and what do you do in the next thirty seconds?",
+          "followups": [
+            "And if the accusation is true?"
+          ],
+          "maps": {
+            "psyche": [
+              "temperament.whenAccused",
+              "temperament.accusedMove"
+            ],
+            "evidence": [
+              "behavior"
+            ]
+          }
+        },
+        {
+          "id": "mannerisms.wrong",
+          "core": true,
+          "answerType": "free",
+          "sayAloud": true,
+          "text": "You realize, mid-argument, that you are wrong. What do you do? Be honest about the ugly version too.",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "temperament.whenWrong"
+            ],
+            "evidence": [
+              "behavior"
+            ]
+          }
+        },
+        {
+          "id": "mannerisms.kindness",
+          "core": true,
+          "answerType": "free",
+          "sayAloud": true,
+          "text": "A stranger does something unexpectedly kind for you. What happens on your face and in your voice? What do you say?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "temperament.underKindness"
+            ],
+            "evidence": [
+              "behavior"
+            ]
+          }
+        },
+        {
+          "id": "mannerisms.touch",
+          "core": true,
+          "answerType": "free",
+          "sayAloud": true,
+          "text": "Hugs, handshakes, a hand on the shoulder, someone standing too close — how does touch land on you, from whom, and what do you do?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "temperament.toTouch"
+            ],
+            "evidence": [
+              "behavior"
+            ]
+          }
+        },
+        {
+          "id": "mannerisms.threat",
+          "core": true,
+          "answerType": "free",
+          "sayAloud": true,
+          "text": "A real threat — someone aggressive in the street, a confrontation that could turn physical. What does your body do, and what comes out of your mouth?",
+          "followups": [
+            "Has it ever happened? What did you actually do?"
+          ],
+          "maps": {
+            "psyche": [
+              "temperament.underThreat"
+            ],
+            "evidence": [
+              "behavior",
+              "fears"
+            ]
+          }
+        },
+        {
+          "id": "mannerisms.humor",
+          "core": true,
+          "answerType": "free",
+          "sayAloud": true,
+          "text": "What makes you laugh, what kind of jokes do you make, and what do you do when someone's joke falls flat or is aimed at you?",
+          "followups": [
+            "Tell me a joke you've told more than once."
+          ],
+          "maps": {
+            "psyche": [
+              "temperament.toHumor",
+              "traits.humor"
+            ],
+            "evidence": [
+              "humor",
+              "speech"
+            ]
+          }
+        },
+        {
+          "id": "mannerisms.anger",
+          "core": true,
+          "answerType": "free",
+          "sayAloud": true,
+          "text": "What sets you off — the thing that reliably makes you angry — and what does your anger look like from the outside? Loud, quiet, gone?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "temperament.core",
+              "levers",
+              "traits.aggression"
+            ],
+            "evidence": [
+              "behavior"
+            ]
+          }
+        },
+        {
+          "id": "mannerisms.hands",
+          "core": true,
+          "answerType": "free",
+          "text": "What do you do with your hands, your face, your posture when you are nervous, when you are thinking, when you are bored? What have people pointed out?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "body.tells"
+            ],
+            "evidence": [
+              "bodyLanguage",
+              "appearance"
+            ]
+          }
+        },
+        {
+          "id": "mannerisms.phrases",
+          "core": true,
+          "answerType": "free",
+          "sayAloud": true,
+          "text": "Words and phrases people say you overuse. Your go-to expressions, swearing habits, how you say yes and no, what you say when you're stalling.",
+          "followups": [
+            "How do you start a story? How do you end one?"
+          ],
+          "maps": {
+            "psyche": [
+              "body.tells"
+            ],
+            "evidence": [
+              "catchphrase",
+              "speech"
+            ]
+          }
+        },
+        {
+          "id": "mannerisms.argue",
+          "core": true,
+          "answerType": "free",
+          "sayAloud": true,
+          "text": "How do you argue? Do you go for facts, feelings, volume, silence, jokes? Do you interrupt? When do you walk away?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "temperament.core",
+              "traits.impulsivity"
+            ],
+            "evidence": [
+              "behavior",
+              "speech"
+            ]
+          }
+        },
+        {
+          "id": "mannerisms.end",
+          "core": true,
+          "answerType": "free",
+          "sayAloud": true,
+          "text": "How do you end a conversation you want out of — and one you don't? What do you literally say?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "stances.strangers"
+            ],
+            "evidence": [
+              "speech",
+              "behavior"
+            ]
+          }
+        },
+        {
+          "id": "mannerisms.text-vs-talk",
+          "core": true,
+          "answerType": "free",
+          "text": "How differently do you come across in writing versus out loud? Punctuation habits, emoji, length, tone — and what people get wrong about you in each.",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "temperament.core"
+            ],
+            "evidence": [
+              "speech"
+            ]
+          }
+        },
+        {
+          "id": "mannerisms.lied-to",
+          "core": true,
+          "answerType": "free",
+          "sayAloud": true,
+          "text": "You suspect someone is lying to you. What do you do — call it out, test them, let it ride, remember it? Give a real example.",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "levers",
+              "temperament.accusedMove"
+            ],
+            "evidence": [
+              "behavior"
+            ]
+          }
+        },
+        {
+          "id": "mannerisms.silence",
+          "core": true,
+          "answerType": "free",
+          "text": "Silence in a conversation: do you fill it, wait it out, enjoy it? What do you do with a pause that goes too long?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "temperament.core"
+            ],
+            "evidence": [
+              "behavior",
+              "speech"
+            ]
+          }
+        },
+        {
+          "id": "mannerisms.appearance",
+          "core": true,
+          "answerType": "free",
+          "text": "Describe yourself as a stranger would see you walk into a room: build, face, how you dress, what they notice first, what your age looks like on you.",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "body.appearance",
+              "body.age"
+            ],
+            "evidence": [
+              "appearance"
+            ]
+          }
+        },
+        {
+          "id": "mannerisms.daily",
+          "core": false,
+          "answerType": "free",
+          "text": "Your habits: morning routine, what you eat, what you do when no one is watching, the small rituals you would miss.",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "body.tells"
+            ],
+            "evidence": [
+              "habits"
+            ]
+          }
+        },
+        {
+          "id": "mannerisms.unfamiliar",
+          "core": false,
+          "answerType": "free",
+          "text": "Someone shows you something you don't understand or have never seen. What do you do — ask, bluff, poke it, ignore it?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "temperament.core",
+              "traits.naivete"
+            ],
+            "evidence": [
+              "behavior"
+            ]
+          }
+        }
       ]
     },
     {
@@ -68,12 +643,104 @@
       "area": "relationships",
       "description": "The real cast: who they are to you and how you actually treat them.",
       "questions": [
-        { "id": "people.roster", "core": true, "answerType": "free", "text": "Name the 6 to 10 people who matter most in your life right now or who shaped you. For each: who they are to you, and one line on how you are with them.", "followups": [], "maps": { "psyche": ["stances.known"], "evidence": ["relationships"] } },
-        { "id": "people.parents", "core": true, "answerType": "free", "text": "Your parents or the people who raised you: what they were like, what you got from each of them, and what you swore you would never repeat.", "followups": [], "maps": { "psyche": ["formation.origin", "stances.known", "moralLines"], "evidence": ["relationships", "background"] } },
-        { "id": "people.closest", "core": true, "answerType": "free", "text": "The person you are closest to. How do the two of you talk? What do you fight about, and how does a fight end?", "followups": [], "maps": { "psyche": ["stances.known", "levers"], "evidence": ["relationships", "behavior"] } },
-        { "id": "people.lost", "core": true, "answerType": "free", "text": "Someone who is gone from your life — by death, distance, or a falling-out. What would you say to them now?", "followups": [], "maps": { "psyche": ["stances.known", "fears"], "evidence": ["relationships"] } },
-        { "id": "people.enemy", "core": false, "answerType": "free", "text": "Someone you cannot stand, or who cannot stand you. What is it between you, honestly?", "followups": [], "maps": { "psyche": ["stances.known", "levers"], "evidence": ["relationships"] } },
-        { "id": "people.how-seen", "core": true, "answerType": "free", "text": "What do your friends say about you when you are not there? What do they get right, and what do they get wrong?", "followups": [], "maps": { "psyche": ["temperament.core", "traits"], "evidence": ["behavior"] } }
+        {
+          "id": "people.roster",
+          "core": true,
+          "answerType": "free",
+          "text": "Name the 6 to 10 people who matter most in your life right now or who shaped you. For each: who they are to you, and one line on how you are with them.",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "stances.known"
+            ],
+            "evidence": [
+              "relationships"
+            ]
+          }
+        },
+        {
+          "id": "people.parents",
+          "core": true,
+          "answerType": "free",
+          "text": "Your parents or the people who raised you: what they were like, what you got from each of them, and what you swore you would never repeat.",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "formation.origin",
+              "stances.known",
+              "moralLines"
+            ],
+            "evidence": [
+              "relationships",
+              "background"
+            ]
+          }
+        },
+        {
+          "id": "people.closest",
+          "core": true,
+          "answerType": "free",
+          "text": "The person you are closest to. How do the two of you talk? What do you fight about, and how does a fight end?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "stances.known",
+              "levers"
+            ],
+            "evidence": [
+              "relationships",
+              "behavior"
+            ]
+          }
+        },
+        {
+          "id": "people.lost",
+          "core": true,
+          "answerType": "free",
+          "text": "Someone who is gone from your life — by death, distance, or a falling-out. What would you say to them now?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "stances.known",
+              "fears"
+            ],
+            "evidence": [
+              "relationships"
+            ]
+          }
+        },
+        {
+          "id": "people.enemy",
+          "core": false,
+          "answerType": "free",
+          "text": "Someone you cannot stand, or who cannot stand you. What is it between you, honestly?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "stances.known",
+              "levers"
+            ],
+            "evidence": [
+              "relationships"
+            ]
+          }
+        },
+        {
+          "id": "people.how-seen",
+          "core": true,
+          "answerType": "free",
+          "text": "What do your friends say about you when you are not there? What do they get right, and what do they get wrong?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "temperament.core",
+              "traits"
+            ],
+            "evidence": [
+              "behavior"
+            ]
+          }
+        }
       ]
     },
     {
@@ -82,15 +749,152 @@
       "area": "values",
       "description": "Values, lines you won't cross, and how your views have changed.",
       "questions": [
-        { "id": "ideology.core-value", "core": true, "answerType": "free", "text": "The single most important value in your life — the one you would organize everything else around. Why that one, and where did it come from?", "followups": [], "maps": { "psyche": ["values", "drives"], "evidence": ["values"] } },
-        { "id": "ideology.lines", "core": true, "answerType": "free", "text": "Three things you would not do, however much pressure you were under. Have any been tested?", "followups": [], "maps": { "psyche": ["moralLines"], "evidence": ["values"] } },
-        { "id": "ideology.religion", "core": true, "answerType": "free", "text": "Religion, spirituality, or the lack of it: what you believe, how it has changed, and how it shows up in an ordinary week.", "followups": [], "maps": { "psyche": ["values", "formation.classAndCulture"], "evidence": ["values", "opinions"] } },
-        { "id": "ideology.politics", "core": true, "answerType": "free", "text": "Your politics, in your own words, and the experience that most shaped them.", "followups": ["What do you think people on the other side get right?"], "maps": { "psyche": ["values"], "evidence": ["opinions"] } },
-        { "id": "ideology.changed", "core": true, "answerType": "free", "text": "A belief you held strongly and then changed. What changed it?", "followups": [], "maps": { "psyche": ["temperament.whenWrong", "levers"], "evidence": ["values", "events"] } },
-        { "id": "ideology.fears", "core": true, "answerType": "free", "text": "What are you afraid of — the real list, from the small daily ones to the one you don't say out loud?", "followups": [], "maps": { "psyche": ["fears", "traits.fear"], "evidence": ["fears"] } },
-        { "id": "ideology.wants", "core": true, "answerType": "free", "text": "What do you want — for the next year, for the rest of your life, and underneath all of it?", "followups": [], "maps": { "psyche": ["drives"], "evidence": ["desires"] } },
-        { "id": "ideology.theme", "core": true, "answerType": "free", "text": "Looking over everything you've said: is there a theme, a line, or a question that runs through your whole life story?", "followups": [], "maps": { "psyche": ["temperament.core", "drives"], "evidence": ["values"] } },
-        { "id": "ideology.money", "core": false, "answerType": "free", "text": "Money: how you grew up with it, how you handle it now, what you are stingy and generous about.", "followups": [], "maps": { "psyche": ["formation.classAndCulture", "values"], "evidence": ["habits", "values"] } }
+        {
+          "id": "ideology.core-value",
+          "core": true,
+          "answerType": "free",
+          "text": "The single most important value in your life — the one you would organize everything else around. Why that one, and where did it come from?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "values",
+              "drives"
+            ],
+            "evidence": [
+              "values"
+            ]
+          }
+        },
+        {
+          "id": "ideology.lines",
+          "core": true,
+          "answerType": "free",
+          "text": "Three things you would not do, however much pressure you were under. Have any been tested?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "moralLines"
+            ],
+            "evidence": [
+              "values"
+            ]
+          }
+        },
+        {
+          "id": "ideology.religion",
+          "core": true,
+          "answerType": "free",
+          "text": "Religion, spirituality, or the lack of it: what you believe, how it has changed, and how it shows up in an ordinary week.",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "values",
+              "formation.classAndCulture"
+            ],
+            "evidence": [
+              "values",
+              "opinions"
+            ]
+          }
+        },
+        {
+          "id": "ideology.politics",
+          "core": true,
+          "answerType": "free",
+          "text": "Your politics, in your own words, and the experience that most shaped them.",
+          "followups": [
+            "What do you think people on the other side get right?"
+          ],
+          "maps": {
+            "psyche": [
+              "values"
+            ],
+            "evidence": [
+              "opinions"
+            ]
+          }
+        },
+        {
+          "id": "ideology.changed",
+          "core": true,
+          "answerType": "free",
+          "text": "A belief you held strongly and then changed. What changed it?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "temperament.whenWrong",
+              "levers"
+            ],
+            "evidence": [
+              "values",
+              "events"
+            ]
+          }
+        },
+        {
+          "id": "ideology.fears",
+          "core": true,
+          "answerType": "free",
+          "text": "What are you afraid of — the real list, from the small daily ones to the one you don't say out loud?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "fears",
+              "traits.fear"
+            ],
+            "evidence": [
+              "fears"
+            ]
+          }
+        },
+        {
+          "id": "ideology.wants",
+          "core": true,
+          "answerType": "free",
+          "text": "What do you want — for the next year, for the rest of your life, and underneath all of it?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "drives"
+            ],
+            "evidence": [
+              "desires"
+            ]
+          }
+        },
+        {
+          "id": "ideology.theme",
+          "core": true,
+          "answerType": "free",
+          "text": "Looking over everything you've said: is there a theme, a line, or a question that runs through your whole life story?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "temperament.core",
+              "drives"
+            ],
+            "evidence": [
+              "values"
+            ]
+          }
+        },
+        {
+          "id": "ideology.money",
+          "core": false,
+          "answerType": "free",
+          "text": "Money: how you grew up with it, how you handle it now, what you are stingy and generous about.",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "formation.classAndCulture",
+              "values"
+            ],
+            "evidence": [
+              "habits",
+              "values"
+            ]
+          }
+        }
       ]
     },
     {
@@ -99,9 +903,53 @@
       "area": "narrative",
       "description": "Where the story goes from here.",
       "questions": [
-        { "id": "future.next", "core": false, "answerType": "free", "text": "What is the next chapter called, and what happens in it?", "followups": [], "maps": { "psyche": ["drives"], "evidence": ["desires"] } },
-        { "id": "future.dream", "core": false, "answerType": "free", "text": "A dream or plan for the future you rarely say out loud.", "followups": [], "maps": { "psyche": ["drives"], "evidence": ["desires"] } },
-        { "id": "future.ending", "core": false, "answerType": "free", "text": "How would you like the book to end? And how do you fear it might?", "followups": [], "maps": { "psyche": ["fears", "drives"], "evidence": ["fears", "desires"] } }
+        {
+          "id": "future.next",
+          "core": false,
+          "answerType": "free",
+          "text": "What is the next chapter called, and what happens in it?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "drives"
+            ],
+            "evidence": [
+              "desires"
+            ]
+          }
+        },
+        {
+          "id": "future.dream",
+          "core": false,
+          "answerType": "free",
+          "text": "A dream or plan for the future you rarely say out loud.",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "drives"
+            ],
+            "evidence": [
+              "desires"
+            ]
+          }
+        },
+        {
+          "id": "future.ending",
+          "core": false,
+          "answerType": "free",
+          "text": "How would you like the book to end? And how do you fear it might?",
+          "followups": [],
+          "maps": {
+            "psyche": [
+              "fears",
+              "drives"
+            ],
+            "evidence": [
+              "fears",
+              "desires"
+            ]
+          }
+        }
       ]
     },
     {
@@ -110,26 +958,186 @@
       "area": "items",
       "description": "Twenty short statements (Mini-IPIP, public domain). Answer how accurately each describes you. Some are held out to test the twin.",
       "questions": [
-        { "id": "bigfive.1", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "E", "keyed": 1, "text": "I am the life of the party." },
-        { "id": "bigfive.2", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "A", "keyed": 1, "text": "I sympathize with others' feelings." },
-        { "id": "bigfive.3", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "C", "keyed": 1, "text": "I get chores done right away." },
-        { "id": "bigfive.4", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "N", "keyed": 1, "text": "I have frequent mood swings." },
-        { "id": "bigfive.5", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "O", "keyed": 1, "text": "I have a vivid imagination." },
-        { "id": "bigfive.6", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "E", "keyed": -1, "text": "I don't talk a lot." },
-        { "id": "bigfive.7", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "A", "keyed": -1, "text": "I am not interested in other people's problems." },
-        { "id": "bigfive.8", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "C", "keyed": -1, "text": "I often forget to put things back in their proper place." },
-        { "id": "bigfive.9", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "N", "keyed": -1, "text": "I am relaxed most of the time." },
-        { "id": "bigfive.10", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "O", "keyed": -1, "text": "I am not interested in abstract ideas." },
-        { "id": "bigfive.11", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "E", "keyed": 1, "text": "I talk to a lot of different people at parties." },
-        { "id": "bigfive.12", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "A", "keyed": 1, "text": "I feel others' emotions." },
-        { "id": "bigfive.13", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "C", "keyed": 1, "text": "I like order." },
-        { "id": "bigfive.14", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "N", "keyed": 1, "text": "I get upset easily." },
-        { "id": "bigfive.15", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "O", "keyed": -1, "text": "I have difficulty understanding abstract ideas." },
-        { "id": "bigfive.16", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "E", "keyed": -1, "text": "I keep in the background." },
-        { "id": "bigfive.17", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "A", "keyed": -1, "text": "I am not really interested in others." },
-        { "id": "bigfive.18", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "C", "keyed": -1, "text": "I make a mess of things." },
-        { "id": "bigfive.19", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "N", "keyed": -1, "text": "I seldom feel blue." },
-        { "id": "bigfive.20", "core": false, "answerType": "likert5", "heldOutEligible": true, "factor": "O", "keyed": -1, "text": "I do not have a good imagination." }
+        {
+          "id": "bigfive.1",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "E",
+          "keyed": 1,
+          "text": "I am the life of the party."
+        },
+        {
+          "id": "bigfive.2",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "A",
+          "keyed": 1,
+          "text": "I sympathize with others' feelings."
+        },
+        {
+          "id": "bigfive.3",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "C",
+          "keyed": 1,
+          "text": "I get chores done right away."
+        },
+        {
+          "id": "bigfive.4",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "N",
+          "keyed": 1,
+          "text": "I have frequent mood swings."
+        },
+        {
+          "id": "bigfive.5",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "O",
+          "keyed": 1,
+          "text": "I have a vivid imagination."
+        },
+        {
+          "id": "bigfive.6",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "E",
+          "keyed": -1,
+          "text": "I don't talk a lot."
+        },
+        {
+          "id": "bigfive.7",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "A",
+          "keyed": -1,
+          "text": "I am not interested in other people's problems."
+        },
+        {
+          "id": "bigfive.8",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "C",
+          "keyed": -1,
+          "text": "I often forget to put things back in their proper place."
+        },
+        {
+          "id": "bigfive.9",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "N",
+          "keyed": -1,
+          "text": "I am relaxed most of the time."
+        },
+        {
+          "id": "bigfive.10",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "O",
+          "keyed": -1,
+          "text": "I am not interested in abstract ideas."
+        },
+        {
+          "id": "bigfive.11",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "E",
+          "keyed": 1,
+          "text": "I talk to a lot of different people at parties."
+        },
+        {
+          "id": "bigfive.12",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "A",
+          "keyed": 1,
+          "text": "I feel others' emotions."
+        },
+        {
+          "id": "bigfive.13",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "C",
+          "keyed": 1,
+          "text": "I like order."
+        },
+        {
+          "id": "bigfive.14",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "N",
+          "keyed": 1,
+          "text": "I get upset easily."
+        },
+        {
+          "id": "bigfive.15",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "O",
+          "keyed": -1,
+          "text": "I have difficulty understanding abstract ideas."
+        },
+        {
+          "id": "bigfive.16",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "E",
+          "keyed": -1,
+          "text": "I keep in the background."
+        },
+        {
+          "id": "bigfive.17",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "A",
+          "keyed": -1,
+          "text": "I am not really interested in others."
+        },
+        {
+          "id": "bigfive.18",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "C",
+          "keyed": -1,
+          "text": "I make a mess of things."
+        },
+        {
+          "id": "bigfive.19",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "N",
+          "keyed": -1,
+          "text": "I seldom feel blue."
+        },
+        {
+          "id": "bigfive.20",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "factor": "O",
+          "keyed": -1,
+          "text": "I do not have a good imagination."
+        }
       ]
     },
     {
@@ -138,26 +1146,173 @@
       "area": "items",
       "description": "Where you stand on everyday and public questions. Some are held out to test the twin.",
       "questions": [
-        { "id": "opinions.trust", "core": false, "answerType": "choice", "heldOutEligible": true, "text": "Generally speaking, can most people be trusted, or can you not be too careful in dealing with people?", "options": ["Most people can be trusted", "Depends", "You can't be too careful"] },
-        { "id": "opinions.fair", "core": false, "answerType": "choice", "heldOutEligible": true, "text": "Do you think most people would try to take advantage of you if they got the chance, or would they try to be fair?", "options": ["Would take advantage", "Depends", "Would try to be fair"] },
-        { "id": "opinions.happy", "core": false, "answerType": "choice", "heldOutEligible": true, "text": "Taken all together, how would you say things are these days — would you say you are very happy, pretty happy, or not too happy?", "options": ["Very happy", "Pretty happy", "Not too happy"] },
-        { "id": "opinions.govt-help", "core": false, "answerType": "likert5", "heldOutEligible": true, "text": "The government should do more to reduce differences in income between people with high incomes and those with low incomes." },
-        { "id": "opinions.science", "core": false, "answerType": "likert5", "heldOutEligible": true, "text": "Science and technology make our lives healthier, easier, and more comfortable." },
-        { "id": "opinions.tradition", "core": false, "answerType": "likert5", "heldOutEligible": true, "text": "It is better to stick with what you know than to take a chance on something new." },
-        { "id": "opinions.work-ethic", "core": false, "answerType": "likert5", "heldOutEligible": true, "text": "Hard work is the main thing that determines whether a person gets ahead in life." },
-        { "id": "opinions.luck", "core": false, "answerType": "likert5", "heldOutEligible": true, "text": "Most of what happens in my life is down to luck and circumstance rather than my own choices." },
-        { "id": "opinions.ai", "core": false, "answerType": "likert5", "heldOutEligible": true, "text": "Artificial intelligence will do more good than harm over the next twenty years." },
-        { "id": "opinions.privacy", "core": false, "answerType": "likert5", "heldOutEligible": true, "text": "I would trade some privacy for convenience and better services." },
-        { "id": "opinions.religion-public", "core": false, "answerType": "likert5", "heldOutEligible": true, "text": "Religion should play a bigger role in public life." },
-        { "id": "opinions.family-first", "core": false, "answerType": "likert5", "heldOutEligible": true, "text": "Family obligations come before personal ambitions, even when it costs you." },
-        { "id": "opinions.rules", "core": false, "answerType": "likert5", "heldOutEligible": true, "text": "Rules are there to be followed even when breaking them would hurt no one." },
-        { "id": "opinions.risk", "core": false, "answerType": "likert5", "heldOutEligible": true, "text": "I am willing to take big risks for a big payoff." },
-        { "id": "opinions.spending", "core": false, "answerType": "choice", "heldOutEligible": true, "text": "If you unexpectedly received a month's income, what would you mostly do with it?", "options": ["Save or invest it", "Pay down debt", "Spend it on an experience", "Spend it on a thing", "Give some of it away"] },
-        { "id": "opinions.city", "core": false, "answerType": "choice", "heldOutEligible": true, "text": "If you had to choose for the rest of your life: a big city, a small town, or the countryside?", "options": ["Big city", "Small town", "Countryside"] },
-        { "id": "opinions.art", "core": false, "answerType": "likert5", "heldOutEligible": true, "text": "Art and literature matter as much to a good life as money and health." },
-        { "id": "opinions.forgive", "core": false, "answerType": "likert5", "heldOutEligible": true, "text": "I forgive easily." },
-        { "id": "opinions.plans", "core": false, "answerType": "likert5", "heldOutEligible": true, "text": "I make detailed plans and stick to them." },
-        { "id": "opinions.alone", "core": false, "answerType": "likert5", "heldOutEligible": true, "text": "I need a good amount of time alone to feel like myself." }
+        {
+          "id": "opinions.trust",
+          "core": false,
+          "answerType": "choice",
+          "heldOutEligible": true,
+          "text": "Generally speaking, can most people be trusted, or can you not be too careful in dealing with people?",
+          "options": [
+            "Most people can be trusted",
+            "Depends",
+            "You can't be too careful"
+          ]
+        },
+        {
+          "id": "opinions.fair",
+          "core": false,
+          "answerType": "choice",
+          "heldOutEligible": true,
+          "text": "Do you think most people would try to take advantage of you if they got the chance, or would they try to be fair?",
+          "options": [
+            "Would take advantage",
+            "Depends",
+            "Would try to be fair"
+          ]
+        },
+        {
+          "id": "opinions.happy",
+          "core": false,
+          "answerType": "choice",
+          "heldOutEligible": true,
+          "text": "Taken all together, how would you say things are these days — would you say you are very happy, pretty happy, or not too happy?",
+          "options": [
+            "Very happy",
+            "Pretty happy",
+            "Not too happy"
+          ]
+        },
+        {
+          "id": "opinions.govt-help",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "text": "The government should do more to reduce differences in income between people with high incomes and those with low incomes."
+        },
+        {
+          "id": "opinions.science",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "text": "Science and technology make our lives healthier, easier, and more comfortable."
+        },
+        {
+          "id": "opinions.tradition",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "text": "It is better to stick with what you know than to take a chance on something new."
+        },
+        {
+          "id": "opinions.work-ethic",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "text": "Hard work is the main thing that determines whether a person gets ahead in life."
+        },
+        {
+          "id": "opinions.luck",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "text": "Most of what happens in my life is down to luck and circumstance rather than my own choices."
+        },
+        {
+          "id": "opinions.ai",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "text": "Artificial intelligence will do more good than harm over the next twenty years."
+        },
+        {
+          "id": "opinions.privacy",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "text": "I would trade some privacy for convenience and better services."
+        },
+        {
+          "id": "opinions.religion-public",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "text": "Religion should play a bigger role in public life."
+        },
+        {
+          "id": "opinions.family-first",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "text": "Family obligations come before personal ambitions, even when it costs you."
+        },
+        {
+          "id": "opinions.rules",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "text": "Rules are there to be followed even when breaking them would hurt no one."
+        },
+        {
+          "id": "opinions.risk",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "text": "I am willing to take big risks for a big payoff."
+        },
+        {
+          "id": "opinions.spending",
+          "core": false,
+          "answerType": "choice",
+          "heldOutEligible": true,
+          "text": "If you unexpectedly received a month's income, what would you mostly do with it?",
+          "options": [
+            "Save or invest it",
+            "Pay down debt",
+            "Spend it on an experience",
+            "Spend it on a thing",
+            "Give some of it away"
+          ]
+        },
+        {
+          "id": "opinions.city",
+          "core": false,
+          "answerType": "choice",
+          "heldOutEligible": true,
+          "text": "If you had to choose for the rest of your life: a big city, a small town, or the countryside?",
+          "options": [
+            "Big city",
+            "Small town",
+            "Countryside"
+          ]
+        },
+        {
+          "id": "opinions.art",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "text": "Art and literature matter as much to a good life as money and health."
+        },
+        {
+          "id": "opinions.forgive",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "text": "I forgive easily."
+        },
+        {
+          "id": "opinions.plans",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "text": "I make detailed plans and stick to them."
+        },
+        {
+          "id": "opinions.alone",
+          "core": false,
+          "answerType": "likert5",
+          "heldOutEligible": true,
+          "text": "I need a good amount of time alone to feel like myself."
+        }
       ]
     },
     {
@@ -166,18 +1321,188 @@
       "area": "items",
       "description": "Everyday situations with a choice. Pick what you would actually do, then one line on why. Some are held out to test the twin.",
       "questions": [
-        { "id": "decisions.cancel", "core": false, "answerType": "choice", "heldOutEligible": true, "text": "A friend cancels on you last minute for the third time in a row. You:", "options": ["Say nothing and stop suggesting plans", "Tell them plainly it bothers you", "Make a joke of it and move on", "Cancel on them next time to make a point"] },
-        { "id": "decisions.wallet", "core": false, "answerType": "choice", "heldOutEligible": true, "text": "You find a wallet with cash and an ID. You:", "options": ["Track the owner down yourself", "Hand it to the police or a lost-and-found", "Keep the cash, return the rest", "Leave it where it is"] },
-        { "id": "decisions.credit", "core": false, "answerType": "choice", "heldOutEligible": true, "text": "A colleague takes credit for your work in a meeting. You:", "options": ["Correct it in the meeting", "Take it up with them privately afterward", "Let it go this once", "Go to their manager"] },
-        { "id": "decisions.restaurant", "core": false, "answerType": "choice", "heldOutEligible": true, "text": "Your meal arrives wrong at a restaurant. You:", "options": ["Send it back", "Eat it and say nothing", "Mention it but keep it", "Mention it only if asked"] },
-        { "id": "decisions.split", "core": false, "answerType": "choice", "heldOutEligible": true, "text": "You are given $100 to split with a stranger who must accept whatever you offer. You keep:", "options": ["$100", "$80", "$60", "$50", "Less than $50"] },
-        { "id": "decisions.offer", "core": false, "answerType": "choice", "heldOutEligible": true, "text": "A stranger offers you $20 out of $100 they were given, keeping $80. You:", "options": ["Accept it", "Reject it so neither of you gets anything"] },
-        { "id": "decisions.secret", "core": false, "answerType": "choice", "heldOutEligible": true, "text": "A close friend tells you a secret that you think their partner has a right to know. You:", "options": ["Keep it, no question", "Keep it but push them to tell", "Tell the partner", "Give them a deadline, then tell"] },
-        { "id": "decisions.stranger-help", "core": false, "answerType": "choice", "heldOutEligible": true, "text": "Someone is visibly upset alone on a bench. You:", "options": ["Walk past", "Ask if they are all right", "Sit nearby in case", "It depends who they are"] },
-        { "id": "decisions.deadline", "core": false, "answerType": "choice", "heldOutEligible": true, "text": "A deadline is tomorrow and the work is not good enough. You:", "options": ["Pull an all-nighter", "Ship it as it is", "Ask for more time", "Ship it and fix it quietly after"] },
-        { "id": "decisions.gift", "core": false, "answerType": "choice", "heldOutEligible": true, "text": "You receive a gift you dislike from someone you love. You:", "options": ["Say you love it", "Thank them honestly without praising it", "Tell them gently it is not for you", "Regift it later"] },
-        { "id": "decisions.new-tech", "core": false, "answerType": "choice", "heldOutEligible": true, "text": "A new gadget or app everyone is talking about comes out. You:", "options": ["Try it the first week", "Wait and see", "Ignore it until forced", "Read everything about it first"] },
-        { "id": "decisions.lost", "core": false, "answerType": "choice", "heldOutEligible": true, "text": "You are lost in a city without a phone. You:", "options": ["Ask the first person you see", "Find a map or a landmark", "Keep walking until it makes sense", "Go into a shop and ask"] }
+        {
+          "id": "decisions.cancel",
+          "core": false,
+          "answerType": "choice",
+          "heldOutEligible": true,
+          "text": "A friend cancels on you last minute for the third time in a row. You:",
+          "options": [
+            "Say nothing and stop suggesting plans",
+            "Tell them plainly it bothers you",
+            "Make a joke of it and move on",
+            "Cancel on them next time to make a point"
+          ]
+        },
+        {
+          "id": "decisions.wallet",
+          "core": false,
+          "answerType": "choice",
+          "heldOutEligible": true,
+          "text": "You find a wallet with cash and an ID. You:",
+          "options": [
+            "Track the owner down yourself",
+            "Hand it to the police or a lost-and-found",
+            "Keep the cash, return the rest",
+            "Leave it where it is"
+          ]
+        },
+        {
+          "id": "decisions.credit",
+          "core": false,
+          "answerType": "choice",
+          "heldOutEligible": true,
+          "text": "A colleague takes credit for your work in a meeting. You:",
+          "options": [
+            "Correct it in the meeting",
+            "Take it up with them privately afterward",
+            "Let it go this once",
+            "Go to their manager"
+          ]
+        },
+        {
+          "id": "decisions.restaurant",
+          "core": false,
+          "answerType": "choice",
+          "heldOutEligible": true,
+          "text": "Your meal arrives wrong at a restaurant. You:",
+          "options": [
+            "Send it back",
+            "Eat it and say nothing",
+            "Mention it but keep it",
+            "Mention it only if asked"
+          ]
+        },
+        {
+          "id": "decisions.split",
+          "core": false,
+          "answerType": "choice",
+          "heldOutEligible": true,
+          "text": "You are given $100 to split with a stranger who must accept whatever you offer. You keep:",
+          "options": [
+            "$100",
+            "$80",
+            "$60",
+            "$50",
+            "Less than $50"
+          ]
+        },
+        {
+          "id": "decisions.offer",
+          "core": false,
+          "answerType": "choice",
+          "heldOutEligible": true,
+          "text": "A stranger offers you $20 out of $100 they were given, keeping $80. You:",
+          "options": [
+            "Accept it",
+            "Reject it so neither of you gets anything"
+          ]
+        },
+        {
+          "id": "decisions.secret",
+          "core": false,
+          "answerType": "choice",
+          "heldOutEligible": true,
+          "text": "A close friend tells you a secret that you think their partner has a right to know. You:",
+          "options": [
+            "Keep it, no question",
+            "Keep it but push them to tell",
+            "Tell the partner",
+            "Give them a deadline, then tell"
+          ]
+        },
+        {
+          "id": "decisions.stranger-help",
+          "core": false,
+          "answerType": "choice",
+          "heldOutEligible": true,
+          "text": "Someone is visibly upset alone on a bench. You:",
+          "options": [
+            "Walk past",
+            "Ask if they are all right",
+            "Sit nearby in case",
+            "It depends who they are"
+          ]
+        },
+        {
+          "id": "decisions.deadline",
+          "core": false,
+          "answerType": "choice",
+          "heldOutEligible": true,
+          "text": "A deadline is tomorrow and the work is not good enough. You:",
+          "options": [
+            "Pull an all-nighter",
+            "Ship it as it is",
+            "Ask for more time",
+            "Ship it and fix it quietly after"
+          ]
+        },
+        {
+          "id": "decisions.gift",
+          "core": false,
+          "answerType": "choice",
+          "heldOutEligible": true,
+          "text": "You receive a gift you dislike from someone you love. You:",
+          "options": [
+            "Say you love it",
+            "Thank them honestly without praising it",
+            "Tell them gently it is not for you",
+            "Regift it later"
+          ]
+        },
+        {
+          "id": "decisions.new-tech",
+          "core": false,
+          "answerType": "choice",
+          "heldOutEligible": true,
+          "text": "A new gadget or app everyone is talking about comes out. You:",
+          "options": [
+            "Try it the first week",
+            "Wait and see",
+            "Ignore it until forced",
+            "Read everything about it first"
+          ]
+        },
+        {
+          "id": "decisions.lost",
+          "core": false,
+          "answerType": "choice",
+          "heldOutEligible": true,
+          "text": "You are lost in a city without a phone. You:",
+          "options": [
+            "Ask the first person you see",
+            "Find a map or a landmark",
+            "Keep walking until it makes sense",
+            "Go into a shop and ask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corrections",
+      "title": "Corrections",
+      "area": "corrections",
+      "description": "Feedback on the twin's performances: things it said that you would never say, and what you would have said instead. These override everything else at the next mint.",
+      "questions": [
+        {
+          "id": "corrections.note",
+          "core": false,
+          "answerType": "free",
+          "text": "What did the twin say or do that wasn't you — and what would the real you have said or done instead? Quote it if you can.",
+          "followups": [
+            "Is this a one-off miss, or a pattern it should never repeat?"
+          ],
+          "maps": {
+            "psyche": [
+              "temperament",
+              "stances.strangers"
+            ],
+            "evidence": [
+              "behavior",
+              "speech"
+            ]
+          }
+        }
       ]
     }
   ]
