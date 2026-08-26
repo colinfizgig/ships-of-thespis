@@ -48,6 +48,10 @@ import {
   handleListEntries,
   handleListTwins,
   handleRecompute,
+  handleStartInterview,
+  handleInterviewTurn,
+  handleEndInterview,
+  handleListLenses,
   handleSaveWave,
   handleUpdateConsent,
 } from "./routes/twins.js";
@@ -111,6 +115,7 @@ app.put("/api/sessions/:id", handleSaveSession);
 app.delete("/api/sessions/:id", handleDeleteSession);
 app.get("/api/twins", handleListTwins);
 app.post("/api/twins", handleCreateTwin);
+app.get("/api/twins/lenses", handleListLenses);
 app.get("/api/twins/:id", handleGetTwin);
 app.put("/api/twins/:id/consent", handleUpdateConsent);
 app.get("/api/twins/:id/entries", handleListEntries);
@@ -120,6 +125,9 @@ app.delete("/api/twins/:id/entries/:entryId", handleDeleteEntry);
 app.get("/api/twins/:id/items", handleGetItems);
 app.put("/api/twins/:id/items/:wave", handleSaveWave);
 app.post("/api/twins/:id/world", handleBuildLifeWorld);
+app.post("/api/twins/:id/interview", handleStartInterview);
+app.post("/api/twins/:id/interview/:sessionId/turn", handleInterviewTurn);
+app.post("/api/twins/:id/interview/:sessionId/end", handleEndInterview);
 app.post("/api/twins/:id/coverage", handleRecompute);
 app.delete("/api/twins/:id/everything", handleDeleteEverything);
 app.get("/api/wizard", handleListDrafts);

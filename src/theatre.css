@@ -874,3 +874,11 @@ html[data-theme-inline] .theme-toggle.fixed {
 .twin-steps { margin: 12px 0; }
 .twin-danger { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
 .twin-danger input { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); background: transparent; color: inherit; }
+
+/* --- Twin interviewer ------------------------------------------------- */
+.twin-interview { max-width: 760px; }
+.twin-chat-log { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; max-height: 55vh; overflow: auto; padding-right: 6px; }
+.twin-chat-q { align-self: flex-start; max-width: 85%; padding: 10px 14px; border-radius: 12px 12px 12px 4px; background: color-mix(in srgb, var(--ink) 8%, transparent); margin: 0; }
+.twin-chat-a { align-self: flex-end; max-width: 85%; padding: 10px 14px; border-radius: 12px 12px 4px 12px; background: color-mix(in srgb, var(--curtain) 22%, transparent); margin: 0; white-space: pre-wrap; }
+.twin-chat-busy { opacity: 0.6; }
+.twin-interview textarea { width: 100%; font: inherit; font-size: 1rem; line-height: 1.5; padding: 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); background: color-mix(in srgb, var(--paper) 92%, var(--ink) 8%); color: inherit; }

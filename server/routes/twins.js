@@ -13,6 +13,7 @@ import { TWIN_ID_PATTERN, normalizeConsent, readConsent, requireConsent, twinDir
 import { addEntry, deleteEntry, editEntry, ensureJournal, listEntries, readIndex, recomputeCoverage } from "../lib/twin/journal.js";
 import { bankForJournal, heldOutEligible } from "../lib/twin/bank.js";
 import { ensureSplit, heldOutIds, readSplit, readWave, waveStatus, writeWave } from "../lib/twin/split.js";
+import { LENSES, endInterview, interviewTurn, startInterview } from "../lib/twin/interviewer.js";
 
 const CHARACTERS_ROOT = path.join(process.cwd(), "characters");
 
@@ -246,6 +247,41 @@ export async function handleBuildLifeWorld(req, res) {
       sendApiError(res, error, "Unable to build the life-world");
     }
   }
+}
+
+export async function handleStartInterview(req, res) {
+  noStore(res);
+  try {
+    const result = await startInterview(req.params.id, req.body?.lens);
+    res.status(200).json(result);
+  } catch (error) {
+    sendApiError(res, error, "Unable to start the interview");
+  }
+}
+
+export async function handleInterviewTurn(req, res) {
+  noStore(res);
+  try {
+    const result = await interviewTurn(req.params.id, req.params.sessionId, req.body?.text);
+    res.status(200).json(result);
+  } catch (error) {
+    sendApiError(res, error, "The interviewer stumbled");
+  }
+}
+
+export async function handleEndInterview(req, res) {
+  noStore(res);
+  try {
+    const result = await endInterview(req.params.id, req.params.sessionId);
+    res.status(200).json(result);
+  } catch (error) {
+    sendApiError(res, error, "Unable to end the interview");
+  }
+}
+
+export function handleListLenses(req, res) {
+  noStore(res);
+  res.status(200).json({ lenses: Object.entries(LENSES).map(([id, l]) => ({ id, label: l.label, areas: l.areas })) });
 }
 
 // DELETE /api/twins/:id/everything { confirm: "<id>" } — the whole footprint.

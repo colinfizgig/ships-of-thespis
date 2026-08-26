@@ -180,7 +180,7 @@ function TwinList({ twins, onOpen, onCreated, onError }: { twins: TwinSummary[];
 // ---------------------------------------------------------------------------
 
 function Studio({ id, onError, onMinted, onDeleted }: { id: string; onError: (e: string | null) => void; onMinted: (id: string) => void; onDeleted: () => void }) {
-  const [tab, setTab] = useState<"journal" | "items" | "mint">("journal");
+  const [tab, setTab] = useState<"journal" | "interview" | "items" | "mint">("journal");
   const [consent, setConsent] = useState<Consent | null>(null);
   const [index, setIndex] = useState<JournalIndex | null>(null);
   const [bank, setBank] = useState<QuestionSet[]>([]);
@@ -207,10 +207,12 @@ function Studio({ id, onError, onMinted, onDeleted }: { id: string; onError: (e:
     <section className="twin-studio-body">
       <nav className="wizard-tabs twin-tabs">
         <button className={tab === "journal" ? "active" : ""} onClick={() => setTab("journal")}>Journal</button>
+        <button className={tab === "interview" ? "active" : ""} onClick={() => setTab("interview")}>Interviewer</button>
         <button className={tab === "items" ? "active" : ""} onClick={() => setTab("items")}>Held-out test {waves ? `· ${waves.wave1.answered}/${waves.total}` : ""}</button>
         <button className={tab === "mint" ? "active" : ""} onClick={() => setTab("mint")}>Mint {summary?.minted ? "· minted" : ""}</button>
       </nav>
       {tab === "journal" && <Journal id={id} bank={bank} index={index} onChange={load} onError={onError} />}
+      {tab === "interview" && <Interviewer id={id} onChange={load} onError={onError} />}
       {tab === "items" && <HeldOut id={id} onError={onError} onSaved={load} />}
       {tab === "mint" && <Mint id={id} consent={consent} summary={summary} index={index} onError={onError} onMinted={onMinted} onChange={load} onDeleted={onDeleted} />}
     </section>
@@ -552,6 +554,112 @@ function Mint({ id, consent, summary, index, onError, onMinted, onChange, onDele
           <button className="text-button" disabled={confirm !== id} onClick={() => void deleteEverything()}>Delete this twin and all its data</button>
         </div>
       </section>
+    </div>
+  );
+}
+
+
+// ---------------------------------------------------------------------------
+
+interface Lens { id: string; label: string; areas: string[] }
+interface ChatMsg { role: "interviewer" | "subject"; text: string }
+
+function Interviewer({ id, onChange, onError }: { id: string; onChange: () => Promise<void>; onError: (e: string | null) => void }) {
+  const [lenses, setLenses] = useState<Lens[]>([]);
+  const [lens, setLens] = useState("biographer");
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [messages, setMessages] = useState<ChatMsg[]>([]);
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [entries, setEntries] = useState(0);
+
+  useEffect(() => {
+    void api<{ lenses: Lens[] }>("/api/twins/lenses").then((d) => setLenses(d.lenses)).catch(() => {});
+  }, []);
+
+  const start = async () => {
+    setBusy(true);
+    onError(null);
+    try {
+      const d = await api<{ sessionId: string; say: string }>(`/api/twins/${id}/interview`, { method: "POST", body: JSON.stringify({ lens }) });
+      setSessionId(d.sessionId);
+      setMessages([{ role: "interviewer", text: d.say }]);
+      setEntries(0);
+    } catch (e) {
+      onError(e instanceof Error ? e.message : "Unable to start");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const send = async () => {
+    if (!sessionId || !text.trim() || busy) return;
+    const said = text.trim();
+    setText("");
+    setMessages((m) => [...m, { role: "subject", text: said }]);
+    setBusy(true);
+    onError(null);
+    try {
+      const d = await api<{ say: string; entries: number }>(`/api/twins/${id}/interview/${sessionId}/turn`, { method: "POST", body: JSON.stringify({ text: said }) });
+      setMessages((m) => [...m, { role: "interviewer", text: d.say }]);
+      setEntries(d.entries);
+      await onChange();
+    } catch (e) {
+      onError(e instanceof Error ? e.message : "The interviewer stumbled");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const end = async () => {
+    if (!sessionId) return;
+    try {
+      await api(`/api/twins/${id}/interview/${sessionId}/end`, { method: "POST", body: JSON.stringify({}) });
+    } catch {
+      // session already closed is fine
+    }
+    setSessionId(null);
+    setMessages([]);
+    setEntries(0);
+    await onChange();
+  };
+
+  return (
+    <div className="twin-interview">
+      {!sessionId ? (
+        <div className="twin-interview-start">
+          <p className="wizard-caveat">A conversation instead of a form: the interviewer works toward whatever the journal is thinnest on, one question at a time, chasing specific scenes in your own words. Every answer becomes a normal journal entry. Answer as long or as short as feels natural — short answers are information too.</p>
+          <div className="sandbox-segments" role="radiogroup" aria-label="Interviewer lens">
+            {lenses.map((l) => (
+              <button key={l.id} className={lens === l.id ? "active" : ""} onClick={() => setLens(l.id)}>{l.label}</button>
+            ))}
+          </div>
+          <div className="wizard-actions">
+            <button className="wizard-primary" disabled={busy} onClick={() => void start()}>{busy ? "Starting…" : "Start a session"}</button>
+          </div>
+        </div>
+      ) : (
+        <div className="twin-interview-chat">
+          <p className="twin-progress">{entries} answer{entries === 1 ? "" : "s"} captured this session · lens: {lenses.find((l) => l.id === lens)?.label || lens}</p>
+          <div className="twin-chat-log">
+            {messages.map((m, i) => (
+              <p key={i} className={m.role === "interviewer" ? "twin-chat-q" : "twin-chat-a"}>{m.text}</p>
+            ))}
+            {busy && <p className="twin-chat-q twin-chat-busy">…</p>}
+          </div>
+          <textarea
+            rows={3}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(); } }}
+            placeholder="Answer in your own words — Enter to send, Shift+Enter for a new line"
+          />
+          <div className="wizard-actions">
+            <button className="wizard-primary" disabled={busy || !text.trim()} onClick={() => void send()}>Send</button>
+            <button className="text-button" onClick={() => void end()}>End session</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
