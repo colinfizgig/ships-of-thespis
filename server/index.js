@@ -49,6 +49,8 @@ import {
   handleListTwins,
   handleRecompute,
   handleStartInterview,
+  handleListInterviewSessions,
+  handleGetInterviewSession,
   handleInterviewTurn,
   handleEndInterview,
   handleListLenses,
@@ -126,6 +128,8 @@ app.get("/api/twins/:id/items", handleGetItems);
 app.put("/api/twins/:id/items/:wave", handleSaveWave);
 app.post("/api/twins/:id/world", handleBuildLifeWorld);
 app.post("/api/twins/:id/interview", handleStartInterview);
+app.get("/api/twins/:id/interview/sessions", handleListInterviewSessions);
+app.get("/api/twins/:id/interview/:sessionId", handleGetInterviewSession);
 app.post("/api/twins/:id/interview/:sessionId/turn", handleInterviewTurn);
 app.post("/api/twins/:id/interview/:sessionId/end", handleEndInterview);
 app.post("/api/twins/:id/coverage", handleRecompute);

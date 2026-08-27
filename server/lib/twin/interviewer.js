@@ -5,7 +5,7 @@
 // unchanged. Runs on the utility provider, local-only unless the twin's
 // consent opts in, always inside a private trace.
 import { randomUUID } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { apiError } from "../http.js";
 import { parseWithRepair } from "../json-repair.js";
@@ -184,6 +184,35 @@ export async function interviewTurn(id, sessionId, text) {
   session.lastTarget = turn.target;
   await writeSession(id, session);
   return { say: turn.say, windDown: turn.windDown, entryId: entry.id, entries: session.entryIds.length, coverage: index.coverage };
+}
+
+/** Session summaries, newest first — for the resume picker. */
+export async function listInterviewSessions(id) {
+  await requireConsent(id);
+  const dir = path.join(journalDir(id), "sessions");
+  let names = [];
+  try {
+    names = (await readdir(dir)).filter((n) => n.endsWith(".json"));
+  } catch {
+    return [];
+  }
+  const sessions = [];
+  for (const name of names) {
+    try {
+      const s = JSON.parse(await readFile(path.join(dir, name), "utf8"));
+      sessions.push({ id: s.id, lens: s.lens, startedAt: s.startedAt, endedAt: s.endedAt || null, entries: (s.entryIds || []).length, lastAt: s.messages.at(-1)?.at || s.startedAt });
+    } catch {
+      // skip malformed
+    }
+  }
+  return sessions.sort((a, b) => String(b.lastAt).localeCompare(String(a.lastAt)));
+}
+
+/** Full session transcript, for resuming in the UI. */
+export async function getInterviewSession(id, sessionId) {
+  await requireConsent(id);
+  const session = await readSession(id, sessionId);
+  return { id: session.id, lens: session.lens, endedAt: session.endedAt || null, entries: (session.entryIds || []).length, messages: session.messages.map((m) => ({ role: m.role, text: m.text })) };
 }
 
 export async function endInterview(id, sessionId) {

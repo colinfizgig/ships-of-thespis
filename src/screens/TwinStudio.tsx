@@ -563,6 +563,7 @@ function Mint({ id, consent, summary, index, onError, onMinted, onChange, onDele
 
 interface Lens { id: string; label: string; areas: string[] }
 interface ChatMsg { role: "interviewer" | "subject"; text: string }
+interface SessionSummary { id: string; lens: string; startedAt: string; endedAt: string | null; entries: number; lastAt: string }
 
 function Interviewer({ id, onChange, onError }: { id: string; onChange: () => Promise<void>; onError: (e: string | null) => void }) {
   const [lenses, setLenses] = useState<Lens[]>([]);
@@ -573,9 +574,31 @@ function Interviewer({ id, onChange, onError }: { id: string; onChange: () => Pr
   const [busy, setBusy] = useState(false);
   const [entries, setEntries] = useState(0);
 
+  const [resumable, setResumable] = useState<SessionSummary | null>(null);
+
   useEffect(() => {
     void api<{ lenses: Lens[] }>("/api/twins/lenses").then((d) => setLenses(d.lenses)).catch(() => {});
-  }, []);
+    void api<{ sessions: SessionSummary[] }>(`/api/twins/${id}/interview/sessions`)
+      .then((d) => setResumable(d.sessions.find((s) => !s.endedAt) || null))
+      .catch(() => {});
+  }, [id]);
+
+  const resume = async (summary: SessionSummary) => {
+    setBusy(true);
+    onError(null);
+    try {
+      const d = await api<{ session: { id: string; lens: string; entries: number; messages: ChatMsg[] } }>(`/api/twins/${id}/interview/${summary.id}`);
+      setLens(d.session.lens);
+      setSessionId(d.session.id);
+      setMessages(d.session.messages);
+      setEntries(d.session.entries);
+      setResumable(null);
+    } catch (e) {
+      onError(e instanceof Error ? e.message : "Unable to resume");
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const start = async () => {
     setBusy(true);
@@ -628,6 +651,14 @@ function Interviewer({ id, onChange, onError }: { id: string; onChange: () => Pr
     <div className="twin-interview">
       {!sessionId ? (
         <div className="twin-interview-start">
+          {resumable && (
+            <div className="notice twin-resume-notice">
+              You left a {resumable.lens} session open on {new Date(resumable.lastAt).toLocaleString()} ({resumable.entries} answer{resumable.entries === 1 ? "" : "s"} captured — all safely in the journal).
+              {" "}
+              <button className="text-button" disabled={busy} onClick={() => void resume(resumable)}>Continue it</button>
+              {" or start fresh below."}
+            </div>
+          )}
           <p className="wizard-caveat">A conversation instead of a form: the interviewer works toward whatever the journal is thinnest on, one question at a time, chasing specific scenes in your own words. Every answer becomes a normal journal entry. Answer as long or as short as feels natural — short answers are information too.</p>
           <div className="sandbox-segments" role="radiogroup" aria-label="Interviewer lens">
             {lenses.map((l) => (

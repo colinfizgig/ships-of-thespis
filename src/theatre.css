@@ -882,3 +882,5 @@ html[data-theme-inline] .theme-toggle.fixed {
 .twin-chat-a { align-self: flex-end; max-width: 85%; padding: 10px 14px; border-radius: 12px 12px 4px 12px; background: color-mix(in srgb, var(--curtain) 22%, transparent); margin: 0; white-space: pre-wrap; }
 .twin-chat-busy { opacity: 0.6; }
 .twin-interview textarea { width: 100%; font: inherit; font-size: 1rem; line-height: 1.5; padding: 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); background: color-mix(in srgb, var(--paper) 92%, var(--ink) 8%); color: inherit; }
+
+.twin-resume-notice { margin-bottom: 14px; }

@@ -13,7 +13,7 @@ import { TWIN_ID_PATTERN, normalizeConsent, readConsent, requireConsent, twinDir
 import { addEntry, deleteEntry, editEntry, ensureJournal, listEntries, readIndex, recomputeCoverage } from "../lib/twin/journal.js";
 import { bankForJournal, heldOutEligible } from "../lib/twin/bank.js";
 import { ensureSplit, heldOutIds, readSplit, readWave, waveStatus, writeWave } from "../lib/twin/split.js";
-import { LENSES, endInterview, interviewTurn, startInterview } from "../lib/twin/interviewer.js";
+import { LENSES, endInterview, getInterviewSession, interviewTurn, listInterviewSessions, startInterview } from "../lib/twin/interviewer.js";
 
 const CHARACTERS_ROOT = path.join(process.cwd(), "characters");
 
@@ -256,6 +256,24 @@ export async function handleStartInterview(req, res) {
     res.status(200).json(result);
   } catch (error) {
     sendApiError(res, error, "Unable to start the interview");
+  }
+}
+
+export async function handleListInterviewSessions(req, res) {
+  noStore(res);
+  try {
+    res.status(200).json({ sessions: await listInterviewSessions(req.params.id) });
+  } catch (error) {
+    sendApiError(res, error, "Unable to list interview sessions");
+  }
+}
+
+export async function handleGetInterviewSession(req, res) {
+  noStore(res);
+  try {
+    res.status(200).json({ session: await getInterviewSession(req.params.id, req.params.sessionId) });
+  } catch (error) {
+    sendApiError(res, error, "Unable to load the interview session");
   }
 }
 
