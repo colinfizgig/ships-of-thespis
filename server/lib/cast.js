@@ -260,6 +260,14 @@ export async function directRound({ provider, aiCast, nameOf, recentMessages, vi
 
   const window = renderWindow(recentMessages, nameOf, visitorName);
   const roster = aiCast.map((figure) => `- id "${figure.id}": ${displayName(figure)} — ${figure.manifest?.description || ""}`).join("\n");
+  // A virtual twin is directed for FIDELITY, never for theatrical effect: the
+  // dramaturg's instincts (manufactured tension, agendas, guarded edges, prop
+  // business) are exactly what makes a twin feel like a character instead of
+  // the person.
+  const twins = aiCast.filter((figure) => figure.manifest?.kind === "twin");
+  const twinBlock = twins.length
+    ? `\nFIDELITY, NOT DRAMA — ${twins.map((figure) => displayName(figure)).join(", ")} ${twins.length === 1 ? "is a VIRTUAL TWIN of a real, living person" : "are VIRTUAL TWINS of real, living people"}. Direct them for fidelity to who they actually are, never for theatrical effect. NEVER invent tension, stakes, agendas, or subtext for them: no sales or business angles, no "professional boundaries", no edges to protect, no ego traps, no wounds or weights their record does not hold. Do not steer them toward their work, tools, or props to make a beat playable. Their default beat is curious, receptive listening: follow the other speaker's thread wherever it goes (including the philosophical), ask about the other person's idea, and concede plainly when the other person is right — calm agreement, delight, and being taught something are complete beats. Prefer "short", "line", or "silence" for them.\n`
+    : "";
   const seeding = opening && Boolean(briefText);
   const innerText = appraise
     ? inner.map(({ figure, summary }) => `- ${figure.id} (${displayName(figure)}): ${psycheDigest(figure)}. ${seeding ? `Resting baseline from nature alone (the brief overrides this — do NOT copy these numbers back): ${summary}` : summary}`).join("\n")
@@ -282,7 +290,7 @@ export async function directRound({ provider, aiCast, nameOf, recentMessages, vi
           role: "user",
           content: `Characters who may react (use their ids):
 ${roster}
-${direction?.trim() ? `\nWHERE THE STORY SHOULD GO (the director's intent): ${direction.trim()}\n` : ""}${boundaries ? `\nKNOWLEDGE BOUNDARIES (what each character must not know or must not reveal — enforce these):\n${boundaries}\n` : ""}${briefText ? `\nSCENE BRIEF (the situation as the scene opens; on the opening round, set each character's mood and intention to match it):\n${briefText}\n` : ""}${innerText ? `\nINNER LIFE of each character (private; nature, and where their feelings stand right now):\n${innerText}\n` : ""}
+${twinBlock}${direction?.trim() ? `\nWHERE THE STORY SHOULD GO (the director's intent): ${direction.trim()}\n` : ""}${boundaries ? `\nKNOWLEDGE BOUNDARIES (what each character must not know or must not reveal — enforce these):\n${boundaries}\n` : ""}${briefText ? `\nSCENE BRIEF (the situation as the scene opens; on the opening round, set each character's mood and intention to match it):\n${briefText}\n` : ""}${innerText ? `\nINNER LIFE of each character (private; nature, and where their feelings stand right now):\n${innerText}\n` : ""}
 ${ledger ? `Scene so far: ${JSON.stringify(ledger)}\n\n` : ""}${window ? `Latest beats:\n${window}` : "Nothing has been said yet."}
 
 ${decideText} ${hasGuidance || beat || opening ? `For each ${beat || opening ? "acting" : "reacting"} character write a private note of one or two sentences: a PLAYABLE BEAT in plain, concrete language — what they want in this moment, what they do or say next, what to steer toward or away from — that answers what just happened${beat ? " (or, since nothing was said, that pursues what they want)" : ""} and serves the story's direction while honoring any boundary (e.g. "you do not know X; if pressed, deflect as someone genuinely ignorant would"). Never dictate exact words. Never write atmosphere or interior description ("she senses something unspoken") — that is not a beat and the character will only paraphrase it. Never reuse the characters' own phrasing. Notes must be things the character could act on without knowing they were directed.` : "Notes may be left empty."}
