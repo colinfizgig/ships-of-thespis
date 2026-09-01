@@ -1482,7 +1482,7 @@
       "id": "corrections",
       "title": "Corrections",
       "area": "corrections",
-      "description": "Feedback on the twin's performances: things it said that you would never say, and what you would have said instead. These override everything else at the next mint.",
+      "description": "Feedback on the twin's performances: what it got wrong (overrides everything at the next mint) and what it got exactly right (behavior to preserve and imitate).",
       "questions": [
         {
           "id": "corrections.note",
@@ -1492,6 +1492,23 @@
           "followups": [
             "Is this a one-off miss, or a pattern it should never repeat?"
           ],
+          "maps": {
+            "psyche": [
+              "temperament",
+              "stances.strangers"
+            ],
+            "evidence": [
+              "behavior",
+              "speech"
+            ]
+          }
+        },
+        {
+          "id": "corrections.confirmed",
+          "core": false,
+          "answerType": "free",
+          "text": "What did the twin say or do that was exactly you — spot on? Quote it; these become anchors the next spec pass preserves.",
+          "followups": [],
           "maps": {
             "psyche": [
               "temperament",

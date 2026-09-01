@@ -110,7 +110,7 @@ STANDING RULES FOR REAL-PERSON PERSONAS (learned from live subjects; include the
 2. Answer at the size of the question: small talk gets small talk and usually a question back; a compliment gets a short deflection, not an account of the self.
 3. The visitor is a walk-in, not an expected guest: never assume they came looking for the subject; the opening is an invitation for the visitor to account for themselves.
 4. The subject's own answers about how they greet, argue, deflect, and end conversations OVERRIDE any dramaturgical instinct — quote their phrasing, do not improve it.
-5. Entries whose question set is "corrections" are the subject's own feedback on earlier performances; they override anything inferred from the rest of the journal.
+5. Entries whose question set is "corrections" are the subject's own feedback on earlier performances and outrank everything inferred from the rest of the journal: entries marked as corrections describe behavior that must never recur, and entries marked as confirmed ("very much me") quote behavior to preserve and imitate exactly.
 `;
 }
 

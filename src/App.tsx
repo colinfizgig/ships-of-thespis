@@ -1326,7 +1326,10 @@ function Encounter(props: EncounterProps) {
                     </header>
                     <p>{renderWithActions(message.text)}<span className={!message.final ? "stream-caret" : ""} /></p>
                     {figure.kind === "twin" && message.role === "assistant" && message.final && (
-                      <NotMeButton figureId={figure.id} quote={message.text} />
+                      <span className="twin-feedback">
+                        <TwinFeedbackButton figureId={figure.id} quote={message.text} verdict="veryme" />
+                        <TwinFeedbackButton figureId={figure.id} quote={message.text} verdict="notme" />
+                      </span>
                     )}
                   </article>
                 );
@@ -1553,20 +1556,30 @@ function VoiceControls({
 export default App;
 
 
-// "Not me": one-click correction on a twin's reply — files a Corrections
-// journal entry (overriding evidence at the next spec pass) with the line
-// quoted and, optionally, what the real person would have said.
-function NotMeButton({ figureId, quote }: { figureId: string; quote: string }) {
+// Twin feedback: one-click verdicts on a twin's reply. "Not me" files a
+// correction (behavior that must never recur); "Very much me" files a
+// confirmation (behavior to preserve and imitate). Both land in the
+// Corrections journal set as overriding evidence for the next spec pass.
+function TwinFeedbackButton({ figureId, quote, verdict }: { figureId: string; quote: string; verdict: "notme" | "veryme" }) {
   const [state, setState] = useState<"idle" | "editing" | "saving" | "saved" | "error">("idle");
-  const [fix, setFix] = useState("");
+  const [note, setNote] = useState("");
+  const notme = verdict === "notme";
   const save = async () => {
     setState("saving");
     try {
-      const transcript = `The twin said: "${quote.trim().slice(0, 1500)}" — that's not me.${fix.trim() ? ` What the real me would have said or done: ${fix.trim()}` : ""}`;
+      const transcript = notme
+        ? `The twin said: "${quote.trim().slice(0, 1500)}" — that's not me.${note.trim() ? ` What the real me would have said or done: ${note.trim()}` : ""}`
+        : `The twin said: "${quote.trim().slice(0, 1500)}" — that's very much me: keep this exact behavior.${note.trim() ? ` Why it's right: ${note.trim()}` : ""}`;
       const response = await fetch(`/api/twins/${figureId}/entries`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ promptId: "corrections.note", question: "What did the twin say or do that wasn't you?", transcript, modality: "typed", tags: ["corrections", "not-me"] }),
+        body: JSON.stringify({
+          promptId: notme ? "corrections.note" : "corrections.confirmed",
+          question: notme ? "What did the twin say or do that wasn't you?" : "What did the twin say or do that was exactly you?",
+          transcript,
+          modality: "typed",
+          tags: ["corrections", notme ? "not-me" : "very-much-me"],
+        }),
       });
       if (!response.ok) throw new Error();
       setState("saved");
@@ -1574,17 +1587,17 @@ function NotMeButton({ figureId, quote }: { figureId: string; quote: string }) {
       setState("error");
     }
   };
-  if (state === "saved") return <span className="notme-saved">✓ logged to Corrections</span>;
+  if (state === "saved") return <span className="notme-saved">{notme ? "✓ correction logged" : "✓ anchor logged"}</span>;
   if (state === "error") return <span className="notme-saved">couldn't save — is the server up?</span>;
   if (state === "editing" || state === "saving") {
     return (
       <span className="notme-edit">
         <input
           autoFocus
-          value={fix}
-          onChange={(event) => setFix(event.target.value)}
+          value={note}
+          onChange={(event) => setNote(event.target.value)}
           onKeyDown={(event) => { if (event.key === "Enter") void save(); if (event.key === "Escape") setState("idle"); }}
-          placeholder="what would the real you have said? (optional)"
+          placeholder={notme ? "what would the real you have said? (optional)" : "what makes it right? (optional)"}
           disabled={state === "saving"}
         />
         <button className="text-button" disabled={state === "saving"} onClick={() => void save()}>{state === "saving" ? "…" : "Log it"}</button>
@@ -1592,5 +1605,13 @@ function NotMeButton({ figureId, quote }: { figureId: string; quote: string }) {
       </span>
     );
   }
-  return <button className="text-button notme-button" title="File this reply as a correction — it overrides everything at the next spec pass" onClick={() => setState("editing")}>Not me</button>;
+  return (
+    <button
+      className={`text-button notme-button ${notme ? "" : "veryme-button"}`}
+      title={notme ? "File this reply as a correction — it overrides everything at the next spec pass" : "File this reply as an anchor — behavior the next spec pass preserves"}
+      onClick={() => setState("editing")}
+    >
+      {notme ? "Not me" : "Very much me"}
+    </button>
+  );
 }
