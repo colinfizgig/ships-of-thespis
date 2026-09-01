@@ -884,3 +884,11 @@ html[data-theme-inline] .theme-toggle.fixed {
 .twin-interview textarea { width: 100%; font: inherit; font-size: 1rem; line-height: 1.5; padding: 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); background: color-mix(in srgb, var(--paper) 92%, var(--ink) 8%); color: inherit; }
 
 .twin-resume-notice { margin-bottom: 14px; }
+
+/* --- "Not me" corrections ---------------------------------------------- */
+.notme-button { opacity: 0; font-size: 0.78rem; letter-spacing: 0.04em; transition: opacity 0.15s; }
+.message.assistant:hover .notme-button, .notme-button:focus { opacity: 0.75; }
+.notme-button:hover { opacity: 1; }
+.notme-saved { font-size: 0.78rem; opacity: 0.7; }
+.notme-edit { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+.notme-edit input { flex: 1; font: inherit; font-size: 0.85rem; padding: 5px 9px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); background: transparent; color: inherit; }

@@ -1325,6 +1325,9 @@ function Encounter(props: EncounterProps) {
                           : "You"}
                     </header>
                     <p>{renderWithActions(message.text)}<span className={!message.final ? "stream-caret" : ""} /></p>
+                    {figure.kind === "twin" && message.role === "assistant" && message.final && (
+                      <NotMeButton figureId={figure.id} quote={message.text} />
+                    )}
                   </article>
                 );
               })}
@@ -1548,3 +1551,46 @@ function VoiceControls({
 }
 
 export default App;
+
+
+// "Not me": one-click correction on a twin's reply — files a Corrections
+// journal entry (overriding evidence at the next spec pass) with the line
+// quoted and, optionally, what the real person would have said.
+function NotMeButton({ figureId, quote }: { figureId: string; quote: string }) {
+  const [state, setState] = useState<"idle" | "editing" | "saving" | "saved" | "error">("idle");
+  const [fix, setFix] = useState("");
+  const save = async () => {
+    setState("saving");
+    try {
+      const transcript = `The twin said: "${quote.trim().slice(0, 1500)}" — that's not me.${fix.trim() ? ` What the real me would have said or done: ${fix.trim()}` : ""}`;
+      const response = await fetch(`/api/twins/${figureId}/entries`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ promptId: "corrections.note", question: "What did the twin say or do that wasn't you?", transcript, modality: "typed", tags: ["corrections", "not-me"] }),
+      });
+      if (!response.ok) throw new Error();
+      setState("saved");
+    } catch {
+      setState("error");
+    }
+  };
+  if (state === "saved") return <span className="notme-saved">✓ logged to Corrections</span>;
+  if (state === "error") return <span className="notme-saved">couldn't save — is the server up?</span>;
+  if (state === "editing" || state === "saving") {
+    return (
+      <span className="notme-edit">
+        <input
+          autoFocus
+          value={fix}
+          onChange={(event) => setFix(event.target.value)}
+          onKeyDown={(event) => { if (event.key === "Enter") void save(); if (event.key === "Escape") setState("idle"); }}
+          placeholder="what would the real you have said? (optional)"
+          disabled={state === "saving"}
+        />
+        <button className="text-button" disabled={state === "saving"} onClick={() => void save()}>{state === "saving" ? "…" : "Log it"}</button>
+        <button className="text-button" disabled={state === "saving"} onClick={() => setState("idle")}>×</button>
+      </span>
+    );
+  }
+  return <button className="text-button notme-button" title="File this reply as a correction — it overrides everything at the next spec pass" onClick={() => setState("editing")}>Not me</button>;
+}
