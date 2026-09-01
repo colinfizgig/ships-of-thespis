@@ -45,6 +45,8 @@ export interface FigureManifest {
   displayName: string;
   shortName: string;
   kind: "fictional" | "historical" | "original" | "twin";
+  /** Twin metadata: spec version shown in the UI so a rework is visibly loaded. */
+  twin?: { subject?: string; specVersion?: string; specUpdatedAt?: string; mintedAt?: string };
   source: string;
   sourceYear: string;
   sourceStatus?: string;

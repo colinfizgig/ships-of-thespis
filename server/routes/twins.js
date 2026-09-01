@@ -39,6 +39,7 @@ async function summary(id) {
     coverage: index.coverage || {},
     minted: Boolean(manifest),
     mintedAt: manifest?.twin?.mintedAt || null,
+    specVersion: manifest?.twin?.specVersion || null,
     world: Boolean(await getWorldOrNull(`${id}-life`)),
     updatedAt: index.updatedAt || consent.updatedAt,
   };

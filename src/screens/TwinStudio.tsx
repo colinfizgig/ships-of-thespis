@@ -17,6 +17,7 @@ interface TwinSummary {
   coverage: Record<string, { answered: number; target: number; coreAnswered: number; coreTarget: number }>;
   minted: boolean;
   mintedAt: string | null;
+  specVersion: string | null;
   world: boolean;
   updatedAt: string | null;
 }
@@ -143,7 +144,7 @@ function TwinList({ twins, onOpen, onCreated, onError }: { twins: TwinSummary[];
             const target = areas.reduce((n, c) => n + c.coreTarget, 0);
             return (
               <button key={t.id} className="figure-card twin-card" onClick={() => onOpen(t.id)}>
-                <span className="card-status">{t.minted ? "minted" : "journal in progress"}</span>
+                <span className="card-status">{t.minted ? `minted${t.specVersion ? ` · spec ${t.specVersion}` : ""}` : "journal in progress"}</span>
                 <strong>{t.subject}</strong>
                 <span className="card-description">{t.entries} entr{t.entries === 1 ? "y" : "ies"} · core coverage {target ? Math.round((100 * answered) / target) : 0}% · {t.world ? "life-world built" : "no life-world yet"}{t.cloudOptIn ? " · cloud opt-in" : " · local only"}</span>
                 <span className="card-footer"><span>{t.id}</span><span className="card-arrow" aria-hidden="true">↗</span></span>

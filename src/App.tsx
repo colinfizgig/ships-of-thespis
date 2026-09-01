@@ -1242,7 +1242,7 @@ function Encounter(props: EncounterProps) {
           <span>{figure.symbol || figure.displayName.charAt(0)}</span>
           <i />
         </div>
-        <p className="panel-kind">{figure.kind === "twin" ? "virtual twin" : `${figure.kind} figure`}</p>
+        <p className="panel-kind">{figure.kind === "twin" ? `virtual twin${figure.twin?.specVersion ? ` · spec ${figure.twin.specVersion}` : ""}` : `${figure.kind} figure`}</p>
         <h1>{figure.displayName}</h1>
         <p className="panel-source">{figure.source}<br />{figure.sourceYear}</p>
         <div className="panel-context">
