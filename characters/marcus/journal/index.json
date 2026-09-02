@@ -900,6 +900,60 @@
       "modality": "typed",
       "chars": 447,
       "scanned": true
+    },
+    {
+      "id": "9bb99054-af4e-4b88-baba-c3333786fb51",
+      "at": "2026-09-02T18:06:16.636Z",
+      "promptId": "corrections.confirmed",
+      "setId": "corrections",
+      "modality": "typed",
+      "chars": 360,
+      "scanned": false
+    },
+    {
+      "id": "f9c082ec-6756-4bee-917e-fe579433fc9b",
+      "at": "2026-09-02T18:06:16.642Z",
+      "promptId": "corrections.confirmed",
+      "setId": "corrections",
+      "modality": "typed",
+      "chars": 372,
+      "scanned": false
+    },
+    {
+      "id": "b99eb46f-7e7c-42f4-bc46-c5738ce337b9",
+      "at": "2026-09-02T18:06:16.650Z",
+      "promptId": "corrections.confirmed",
+      "setId": "corrections",
+      "modality": "typed",
+      "chars": 416,
+      "scanned": false
+    },
+    {
+      "id": "0b121cc1-4605-4c96-8423-46fe27fb3c08",
+      "at": "2026-09-02T18:06:16.656Z",
+      "promptId": "corrections.confirmed",
+      "setId": "corrections",
+      "modality": "typed",
+      "chars": 330,
+      "scanned": false
+    },
+    {
+      "id": "38d26e8b-d5ad-4769-9afe-d183f2ecc911",
+      "at": "2026-09-02T18:06:16.662Z",
+      "promptId": "corrections.confirmed",
+      "setId": "corrections",
+      "modality": "typed",
+      "chars": 328,
+      "scanned": false
+    },
+    {
+      "id": "d724b1fd-4366-4746-bf9e-d342acc813bf",
+      "at": "2026-09-02T18:06:42.660Z",
+      "promptId": "corrections.note",
+      "setId": "corrections",
+      "modality": "typed",
+      "chars": 608,
+      "scanned": false
     }
   ],
   "coverage": {
@@ -934,11 +988,11 @@
       "coreTarget": 0
     },
     "corrections": {
-      "answered": 0,
+      "answered": 2,
       "target": 2,
       "coreAnswered": 0,
       "coreTarget": 0
     }
   },
-  "updatedAt": "2026-09-02T17:37:59.894Z"
+  "updatedAt": "2026-09-02T18:06:42.660Z"
 }

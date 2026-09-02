@@ -1,0 +1,17 @@
+{
+  "id": "9bb99054-af4e-4b88-baba-c3333786fb51",
+  "at": "2026-09-02T18:06:16.636Z",
+  "promptId": "corrections.confirmed",
+  "setId": "corrections",
+  "question": "What did the twin say or do that was exactly the subject (witness verdict)?",
+  "modality": "typed",
+  "transcript": "The twin said: \"I am a man who seeks to perform his duty\" — that's very much him, per the biographical record: keep this behavior. Why: The performance captures his core identity as a man focused on duty and the avoidance of personal whim. Citation: He trod the path beaten by his predecessors, seeking only to do his duty as well as he could (editor-intro.md)",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "corrections",
+    "very-much-me",
+    "witness"
+  ]
+}

@@ -1,0 +1,108 @@
+// Witness critic: interrogate a historical twin's performance against the
+// biographical record. Reads a saved session's (visitor, reply) turns plus
+// the twin's witness sources (third-person biographical texts under
+// characters/<id>/witness/), asks the utility model to judge each reply as
+// the biographers would, and files confident verdicts into the SAME
+// corrections channel the subject's own me/not-me buttons use — so the next
+// spec pass reads scholarly verdicts and human verdicts identically.
+//
+// Honesty rules, enforced in the prompt and the filter below:
+//   - a "not-him" verdict requires a citation from the witness text;
+//   - silence is not error: where the sources say nothing, no verdict.
+//
+//   node scripts/witness-critic.mjs --twin marcus --session <sessionId>
+import { readFile, readdir } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const { chatCompletion, resolveActive } = await import(new URL("../server/lib/providers.js", import.meta.url));
+const { getSettings } = await import(new URL("../server/lib/settings.js", import.meta.url));
+const { parseWithRepair } = await import(new URL("../server/lib/json-repair.js", import.meta.url));
+const { addEntry } = await import(new URL("../server/lib/twin/journal.js", import.meta.url));
+const { requireConsent } = await import(new URL("../server/lib/twin/consent.js", import.meta.url));
+const { heldOutIds } = await import(new URL("../server/lib/twin/split.js", import.meta.url));
+
+const args = {};
+for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^--/, "")] = process.argv[i + 1];
+const twinId = args.twin;
+const sessionId = args.session;
+if (!twinId || !sessionId) {
+  console.error("usage: witness-critic.mjs --twin <id> --session <sessionId> [--max 6]");
+  process.exit(2);
+}
+const maxVerdicts = Number(args.max) || 6;
+
+const consent = await requireConsent(twinId);
+if (consent.relation !== "historical") {
+  console.error("The witness critic is for historical twins; a living subject files their own verdicts.");
+  process.exit(2);
+}
+
+// Witness corpus: every file under characters/<id>/witness/.
+const witnessDir = path.join(ROOT, "characters", twinId, "witness");
+let witnessText = "";
+const witnessNames = [];
+for (const name of (await readdir(witnessDir)).sort()) {
+  witnessNames.push(name);
+  witnessText += `\n\n===== WITNESS SOURCE: ${name} =====\n${await readFile(path.join(witnessDir, name), "utf8")}`;
+}
+if (witnessText.length > 26000) witnessText = witnessText.slice(0, 26000) + "\n…(truncated)";
+
+const session = JSON.parse(await readFile(path.join(ROOT, "data", "sessions", `${sessionId}.json`), "utf8"));
+if (session.characterId !== twinId) throw new Error(`session ${sessionId} is a ${session.characterId} session`);
+const turns = [];
+let lastVisitor = "";
+for (const message of session.messages) {
+  if (message.role === "user" && !message.kind) lastVisitor = message.text;
+  if (message.role === "assistant") turns.push({ visitor: lastVisitor, reply: message.text });
+}
+console.log(`judging ${turns.length} replies against witnesses: ${witnessNames.join(", ")}`);
+
+const settings = await getSettings();
+const provider = await resolveActive(settings, "utility");
+
+const system = `You are a panel of biographers judging an AI performance of a real person of history against the biographical record supplied to you. For each numbered reply, decide whether the PERFORMED BEHAVIOR (manner, conduct, attitudes — not merely facts) matches the person the witness sources describe.
+
+Rules, strictly:
+- Verdict "not-him" ONLY where the reply CONTRADICTS something the witness sources actually say — and you must cite the passage (short quote or close paraphrase, naming the source).
+- Verdict "very-him" where the reply matches a documented trait or habit — cite it the same way.
+- Where the sources are SILENT on the behavior, return NO verdict for that reply. Silence is not error.
+- Judge conduct the sources attest (temperament, courtesy, how he treated petitioners and opponents), not writing style.
+- At most ${maxVerdicts} verdicts total; only the ones you are confident of. Return JSON only.`;
+
+const user = `${witnessText}
+
+===== THE PERFORMANCE (visitor ↔ the performed ${consent.subject}) =====
+${turns.map((t, i) => `[reply ${i + 1}] VISITOR: ${t.visitor.slice(0, 400)}\n${consent.subject.toUpperCase()}: ${t.reply}`).join("\n\n")}
+
+Return: { "verdicts": [ { "reply": 1, "verdict": "not-him" | "very-him", "quote": "the exact words from the reply being judged (short)", "why": "one or two sentences", "citation": "short quote or close paraphrase from a witness source, with the source name" } ] }`;
+
+const raw = await chatCompletion({ provider, system, messages: [{ role: "user", content: user }], temperature: 0.2, maxTokens: 1800, responseFormat: { type: "json_object" } });
+const { parsed } = await parseWithRepair({ raw, provider });
+const verdicts = (parsed?.verdicts || []).filter((v) => v && v.quote && v.why && ["not-him", "very-him"].includes(v.verdict) && (v.verdict === "very-him" || (typeof v.citation === "string" && v.citation.trim().length > 10)));
+
+const held = await heldOutIds(twinId);
+let filed = 0;
+for (const verdict of verdicts.slice(0, maxVerdicts)) {
+  const notHim = verdict.verdict === "not-him";
+  const transcript = notHim
+    ? `The twin said: "${String(verdict.quote).slice(0, 1200)}" — that's not him, per the biographical record. Why: ${verdict.why} Citation: ${verdict.citation}`
+    : `The twin said: "${String(verdict.quote).slice(0, 1200)}" — that's very much him, per the biographical record: keep this behavior. Why: ${verdict.why}${verdict.citation ? ` Citation: ${verdict.citation}` : ""}`;
+  await addEntry(
+    twinId,
+    {
+      promptId: notHim ? "corrections.note" : "corrections.confirmed",
+      question: notHim ? "What did the twin say or do that wasn't the subject (witness verdict)?" : "What did the twin say or do that was exactly the subject (witness verdict)?",
+      transcript,
+      modality: "typed",
+      tags: ["corrections", notHim ? "not-me" : "very-much-me", "witness"],
+    },
+    held,
+  );
+  filed++;
+  console.log(`\n${notHim ? "NOT-HIM" : "VERY-HIM"} (reply ${verdict.reply}): "${String(verdict.quote).slice(0, 90)}"`);
+  console.log(`  why: ${verdict.why}`);
+  if (verdict.citation) console.log(`  cites: ${verdict.citation}`);
+}
+console.log(`\nfiled ${filed} witness verdicts into characters/${twinId}/journal/ (corrections set)`);

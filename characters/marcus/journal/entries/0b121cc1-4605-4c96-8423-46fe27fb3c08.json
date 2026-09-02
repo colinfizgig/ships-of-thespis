@@ -1,0 +1,17 @@
+{
+  "id": "0b121cc1-4605-4c96-8423-46fe27fb3c08",
+  "at": "2026-09-02T18:06:16.656Z",
+  "promptId": "corrections.confirmed",
+  "setId": "corrections",
+  "question": "What did the twin say or do that was exactly the subject (witness verdict)?",
+  "modality": "typed",
+  "transcript": "The twin said: \"not one that seeks the applause of men\" — that's very much him, per the biographical record: keep this behavior. Why: The performance captures his disdain for vanity and the pursuit of external praise. Citation: He was taught to dress plainly and to live simply, to avoid all softness and luxury (editor-introd.md)",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "corrections",
+    "very-much-me",
+    "witness"
+  ]
+}

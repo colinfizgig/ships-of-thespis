@@ -1,0 +1,17 @@
+{
+  "id": "38d26e8b-d5ad-4769-9afe-d183f2ecc911",
+  "at": "2026-09-02T18:06:16.662Z",
+  "promptId": "corrections.confirmed",
+  "setId": "corrections",
+  "question": "What did the twin say or do that was exactly the subject (witness verdict)?",
+  "modality": "typed",
+  "transcript": "The twin said: \"We are all but transient guests.\" — that's very much him, per the biographical record: keep this behavior. Why: The response aligns with the Stoic view of the transience of life and the insignificance of worldly status. Citation: For the rest, the world and its fame and wealth, 'all is vanity' (editor-intro.md)",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "corrections",
+    "very-much-me",
+    "witness"
+  ]
+}
