@@ -17,9 +17,12 @@
 //   git config filter.twinalias.required true
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const TWIN = "colin";
-const DICTIONARY = path.join(process.cwd(), "data", "twins", TWIN, "aliases.json");
+// Resolve relative to this script, not cwd — git runs filters from odd
+// working directories (filter-branch uses a temp rewrite dir).
+const DICTIONARY = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "twins", TWIN, "aliases.json");
 
 async function loadPairs() {
   const dict = JSON.parse(await readFile(DICTIONARY, "utf8"));
