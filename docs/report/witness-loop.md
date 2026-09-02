@@ -567,7 +567,58 @@ artifacts, a full retranslation would sharpen register, not correct substance
 finding is registered (`casaubon-register` in claims.json) with guidance that
 judges never file verdicts on register alone.
 
-## 12. What this sets up
+## 12. Addendum V: two lenses — the translator as a variable
+
+The experiment: a complete purpose-built translation of the Meditations from
+the Farquharson Greek (all twelve books, one frontier call each — plain and
+speakable, notebook texture preserved, stable technical vocabulary, concrete
+metaphors kept concrete, XI.3's disputed clause marked inline; committed as
+`resources/Meditations Fable translation.txt`). Then **marcus-v2**: a second
+twin identical in every respect — same Fronto letters, same witness corpus,
+same claims register, same local voice model, same mint — except the
+Meditations lens. Fresh v2.0 was measured under the standard C battery
+(3 runs, fully guarded, register-armed judge): **14 not-him / 7 very-him**.
+
+The rate (67% vs v1's fresh-lens 42%) is **not directly comparable** — v2.0
+was measured under the stricter evolved protocol and with truly zero prior
+passes — but the themes are, and they are the result:
+
+**Finding 1 — self-portrait bias replicates across independent translations.**
+Fresh v2.0's not-hims are the same strata fresh v1 showed: serenity armor on
+the revolt and on Verus (5 verdicts — "I did not allow the weight of the
+betrayal to shake my judgment" against Dio's documented lament and alarm);
+disavowal of outward honors and of his own gratitude specifics; deflection of
+particulars ("I do not provide accounts of coin…" from the emperor who held
+his auction in the Forum). A completely different English rendering produced
+the same idealized-self performance — because the bias lives in what the
+*Meditations is* (a discipline practiced against feeling), not in how any
+translator worded it. The corpus's structure, not the lens, writes the twin's
+character errors.
+
+**Finding 2 — even a corpus-level fix does not immunize against a
+content-level bias.** The Fable translation restores the daimon-clause at
+VIII.45 ("I am indifferent" was Casaubon's) — yet fresh v2.0 still performed
+*indifference* toward the fates of Cassius's family. Indifference-language
+pervades Stoic doctrine (the ἀδιάφορα are a core category); fixing one
+phrase cannot outweigh a book's worth of it. Only the witness loop corrects
+performance-level bias.
+
+**Finding 3 — the translation delivers exactly what it was built for:
+register.** v2's voice samples are speakable and plain where v1's were
+Casaubon's music: "One must stand straight, not be held straight" · "Whatever
+this is that I am, it is a bit of flesh, a little breath, and the ruling
+part" · "While you live, while you can, become good" · "life is war and a
+stranger's stay." The lens choice governs the twin's *sound*; the witness
+loop governs its *truth*; the two levers are orthogonal, and both are now
+measured.
+
+marcus-v2 stays frozen at v2.0 as the experimental control. The practical
+conclusion for the twin program: invest in the witness loop first, the
+corpus lens second — and for a living twin, whose "translation" is their own
+self-presentation, there is no better lens to buy: witness mode is the only
+corrective.
+
+## 13. What this sets up
 
 - **Immediate hygiene:** guard follow-up questions like openings; fix the
   Verus-elevation fact; re-run the battery for tighter error bars.
