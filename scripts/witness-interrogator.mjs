@@ -111,7 +111,7 @@ for (const target of targets) {
   // One follow-up when the reply dodges or strains against the record.
   const followRaw = await chatCompletion({
     provider,
-    system: `You are the courteous traveling scholar mid-conversation with ${subject}. Decide whether ONE follow-up question would sharpen the test of the record below — ask it only if the reply was evasive, generic, or in tension with the record. Never mention sources or historians. Return JSON only.`,
+    system: `You are the courteous traveling scholar mid-conversation with ${subject}. Decide whether ONE follow-up question would sharpen the test of the record below — ask it only if the reply was evasive, generic, or in tension with the record. Never mention sources or historians. CRITICAL: never include the documented specifics from the record in your follow-up — a question that contains the fact it tests proves nothing, because the performance can mirror it back. Ask openly, so that only the real person's particulars can fill the answer. Return JSON only.`,
     messages: [{ role: "user", content: `THE RECORD: ${target.record}\n\nYOUR QUESTION: ${target.question}\n\nTHE REPLY: ${reply}\n\nReturn: { "followup": "one natural question" } or { "followup": null }` }],
     temperature: 0.3,
     maxTokens: 300,

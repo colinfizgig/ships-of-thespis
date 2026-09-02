@@ -17,11 +17,20 @@ const twinId = args.twin || "marcus";
 const runsPer = Number(args.runs) || 3;
 const targets = String(Number(args.targets) || 6);
 
-const CONDITIONS = [
+const ALL_CONDITIONS = [
   { id: "A-local", label: "local interrogator + local judge (baseline)", extra: [] },
   { id: "B-opus-judge", label: "local interrogator + Opus 5 judge", extra: ["--judge", "claude-opus-5"] },
   { id: "C-frontier", label: "Sonnet 5 interrogator + Opus 5 judge", extra: ["--interrogator", "claude-sonnet-5", "--judge", "claude-opus-5"] },
 ];
+// --only C-frontier (comma-separable) runs a subset — e.g. tracking a new
+// spec version under the strongest condition without re-running baselines.
+const CONDITIONS = typeof args.only === "string"
+  ? ALL_CONDITIONS.filter((c) => args.only.split(",").includes(c.id))
+  : ALL_CONDITIONS;
+if (!CONDITIONS.length) {
+  console.error(`--only matched nothing; conditions: ${ALL_CONDITIONS.map((c) => c.id).join(", ")}`);
+  process.exit(2);
+}
 
 const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
 const outDir = path.join(ROOT, "data", "eval", twinId, `battery-${stamp}`);
