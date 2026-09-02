@@ -35,6 +35,11 @@ if (!twinId || !sessionId) {
   process.exit(2);
 }
 const maxVerdicts = Number(args.max) || 6;
+// --dry: report verdicts without filing them into the corrections journal
+// (battery runs measure; the spec pass reads the battery file instead).
+// --out <path>: also write the verdicts as JSON.
+const dryRun = "dry" in args || process.argv.includes("--dry");
+const outPath = typeof args.out === "string" ? args.out : null;
 
 const consent = await requireConsent(twinId);
 if (consent.relation !== "historical") {
@@ -96,6 +101,12 @@ const { parsed } = await parseWithRepair({ raw, provider });
 if (!parsed?.verdicts?.length) console.error(`no verdicts parsed — raw head: ${String(raw).slice(0, 300)}`);
 const verdicts = (parsed?.verdicts || []).filter((v) => v && v.quote && v.why && ["not-him", "very-him"].includes(v.verdict) && (v.verdict === "very-him" || (typeof v.citation === "string" && v.citation.trim().length > 10)));
 
+if (outPath) {
+  const { writeFile, mkdir } = await import("node:fs/promises");
+  await mkdir(path.dirname(outPath), { recursive: true });
+  await writeFile(outPath, JSON.stringify({ at: new Date().toISOString(), twin: twinId, session: sessionId, judge: `${provider.kind}/${provider.model}`, replies: turns.length, verdicts: verdicts.slice(0, maxVerdicts) }, null, 2) + "\n", "utf8");
+}
+
 const held = await heldOutIds(twinId);
 let filed = 0;
 for (const verdict of verdicts.slice(0, maxVerdicts)) {
@@ -103,20 +114,22 @@ for (const verdict of verdicts.slice(0, maxVerdicts)) {
   const transcript = notHim
     ? `The twin said: "${String(verdict.quote).slice(0, 1200)}" — that's not him, per the biographical record. Why: ${verdict.why} Citation: ${verdict.citation}`
     : `The twin said: "${String(verdict.quote).slice(0, 1200)}" — that's very much him, per the biographical record: keep this behavior. Why: ${verdict.why}${verdict.citation ? ` Citation: ${verdict.citation}` : ""}`;
-  await addEntry(
-    twinId,
-    {
-      promptId: notHim ? "corrections.note" : "corrections.confirmed",
-      question: notHim ? "What did the twin say or do that wasn't the subject (witness verdict)?" : "What did the twin say or do that was exactly the subject (witness verdict)?",
-      transcript,
-      modality: "typed",
-      tags: ["corrections", notHim ? "not-me" : "very-much-me", "witness", `judge:${provider.model}`],
-    },
-    held,
-  );
-  filed++;
+  if (!dryRun) {
+    await addEntry(
+      twinId,
+      {
+        promptId: notHim ? "corrections.note" : "corrections.confirmed",
+        question: notHim ? "What did the twin say or do that wasn't the subject (witness verdict)?" : "What did the twin say or do that was exactly the subject (witness verdict)?",
+        transcript,
+        modality: "typed",
+        tags: ["corrections", notHim ? "not-me" : "very-much-me", "witness", `judge:${provider.model}`],
+      },
+      held,
+    );
+    filed++;
+  }
   console.log(`\n${notHim ? "NOT-HIM" : "VERY-HIM"} (reply ${verdict.reply}): "${String(verdict.quote).slice(0, 90)}"`);
   console.log(`  why: ${verdict.why}`);
   if (verdict.citation) console.log(`  cites: ${verdict.citation}`);
 }
-console.log(`\nfiled ${filed} witness verdicts into characters/${twinId}/journal/ (corrections set)`);
+console.log(dryRun ? `\ndry run: ${verdicts.slice(0, maxVerdicts).length} verdicts reported, none filed` : `\nfiled ${filed} witness verdicts into characters/${twinId}/journal/ (corrections set)`);

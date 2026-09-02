@@ -141,6 +141,8 @@ log("saved session:", saved.error || saveId);
 log("handing the transcript to the witness critic…");
 const criticArgs = [path.join(ROOT, "scripts", "witness-critic.mjs"), "--twin", twinId, "--session", saveId, "--max", "8"];
 if (typeof args.judge === "string" && args.judge.trim()) criticArgs.push("--judge", args.judge.trim());
+if (typeof args.dry === "string") criticArgs.push("--dry", args.dry);
+if (typeof args.out === "string") criticArgs.push("--out", args.out);
 const criticOut = execFileSync("node", criticArgs, { encoding: "utf8" });
 console.log(criticOut);
 log("done — verdicts are in the corrections journal; session in 'Return to a scene'.");
