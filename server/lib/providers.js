@@ -313,6 +313,31 @@ async function chatCompletionInner({
     return browserChat({ provider, system, messages, temperature, maxTokens, stream, onDelta, responseFormat, signal });
   }
 
+  // First-class Anthropic (frontier) provider via the official SDK — used for
+  // frontier judge/interrogator seats and frontier-voice experiment arms.
+  // Lazily imported so the demo bundle never pulls the SDK in. Note: Claude 5
+  // models reject `temperature`, run adaptive thinking by default, and return
+  // content as typed blocks; JSON needs ride on the prompt + parseWithRepair
+  // (supportsJsonMode should be false on these providers).
+  if (provider.kind === "anthropic") {
+    const { default: Anthropic } = await import("@anthropic-ai/sdk");
+    const client = new Anthropic({ apiKey: provider.apiKey || process.env.ANTHROPIC_API_KEY });
+    const request = {
+      model: provider.model,
+      max_tokens: Math.min(Math.max(maxTokens || 4096, 256), 32000),
+      system,
+      messages: messages.map((m) => ({ role: m.role, content: m.content })),
+    };
+    if (!stream) {
+      const response = await client.messages.create(request, { signal });
+      return response.content.filter((b) => b.type === "text").map((b) => b.text).join("").trim();
+    }
+    const streaming = client.messages.stream(request, { signal });
+    streaming.on("text", (delta) => onDelta?.(delta));
+    const final = await streaming.finalMessage();
+    return final.content.filter((b) => b.type === "text").map((b) => b.text).join("").trim();
+  }
+
   const headers = { "Content-Type": "application/json" };
   if (provider.apiKey) headers.Authorization = `Bearer ${provider.apiKey}`;
 

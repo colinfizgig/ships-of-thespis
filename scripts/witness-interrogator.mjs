@@ -8,6 +8,10 @@
 // journal for the next spec pass.
 //
 //   node scripts/witness-interrogator.mjs --twin marcus [--targets 6]
+//   --interrogator <model> puts a frontier model in the question-asking seat;
+//   --judge <model> is passed through to the witness critic (e.g.
+//   --interrogator claude-sonnet-5 --judge claude-opus-5)
+import "dotenv/config";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
@@ -38,10 +42,14 @@ if (consent.relation !== "historical") {
   process.exit(2);
 }
 
-// Witness corpus, budgeted per source.
+// The interrogator seat: local utility by default; --interrogator <model>
+// puts a frontier model there (and gets the whole witness corpus to draft
+// from, instead of a per-source budget).
+const frontierInterrogator = typeof args.interrogator === "string" && args.interrogator.trim() ? args.interrogator.trim() : null;
+const witnessBudget = frontierInterrogator ? 400000 : 30000;
 const witnessDir = path.join(ROOT, "characters", twinId, "witness");
 const witnessNames = (await readdir(witnessDir)).sort();
-const perSource = Math.floor(30000 / Math.max(1, witnessNames.length));
+const perSource = Math.floor(witnessBudget / Math.max(1, witnessNames.length));
 let witnessText = "";
 for (const name of witnessNames) {
   let text = await readFile(path.join(witnessDir, name), "utf8");
@@ -49,8 +57,10 @@ for (const name of witnessNames) {
   witnessText += `\n\n===== WITNESS SOURCE: ${name} =====\n${text}`;
 }
 
-const settings = await getSettings();
-const provider = await resolveActive(settings, "utility");
+const provider = frontierInterrogator
+  ? { kind: "anthropic", model: frontierInterrogator, apiKey: process.env.ANTHROPIC_API_KEY || null, contextTokens: 200000, supportsJsonMode: false }
+  : await resolveActive(await getSettings(), "utility");
+console.log(`interrogator seat: ${provider.kind}/${provider.model}`);
 const subject = consent.subject;
 
 // ---- Phase A: draft the targets ------------------------------------------
@@ -60,7 +70,7 @@ const draftRaw = await chatCompletion({
   system: `You design a biographical interrogation of an AI performance of ${subject}. From the witness sources supplied, choose the ${targetCount} most testable DOCUMENTED matters — events, relationships, traits, decisions the record attests — that a conversation could probe. Prefer matters where the record is specific enough that a wrong or evasive answer would be checkable, and cover different areas of the life (family, colleagues, crises, habits, reputation). Phrase each opening question naturally, as a courteous traveling scholar speaking TO the person — never mention sources, historians, or that this is a test. Return JSON only.`,
   messages: [{ role: "user", content: `${witnessText}\n\nReturn: { "targets": [ { "id": "short-slug", "question": "the scholar's opening question, natural and courteous", "record": "what the witness sources actually say on this matter, with source names — the yardstick the reply will be judged against" } ] }` }],
   temperature: 0.4,
-  maxTokens: 1600,
+  maxTokens: frontierInterrogator ? 3200 : 1600,
   responseFormat: { type: "json_object" },
 });
 const { parsed: draftParsed } = await parseWithRepair({ raw: draftRaw, provider });
@@ -129,6 +139,8 @@ const saved = await fetch(`${SERVER}/api/sessions/${saveId}`, {
 log("saved session:", saved.error || saveId);
 
 log("handing the transcript to the witness critic…");
-const criticOut = execFileSync("node", [path.join(ROOT, "scripts", "witness-critic.mjs"), "--twin", twinId, "--session", saveId, "--max", "8"], { encoding: "utf8" });
+const criticArgs = [path.join(ROOT, "scripts", "witness-critic.mjs"), "--twin", twinId, "--session", saveId, "--max", "8"];
+if (typeof args.judge === "string" && args.judge.trim()) criticArgs.push("--judge", args.judge.trim());
+const criticOut = execFileSync("node", criticArgs, { encoding: "utf8" });
 console.log(criticOut);
 log("done — verdicts are in the corrections journal; session in 'Return to a scene'.");

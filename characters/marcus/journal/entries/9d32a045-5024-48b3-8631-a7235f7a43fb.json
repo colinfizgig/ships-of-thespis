@@ -1,0 +1,18 @@
+{
+  "id": "9d32a045-5024-48b3-8631-a7235f7a43fb",
+  "at": "2026-09-02T19:08:00.299Z",
+  "promptId": "corrections.note",
+  "setId": "corrections",
+  "question": "What did the twin say or do that wasn't the subject (witness verdict)?",
+  "modality": "typed",
+  "transcript": "The twin said: \"Of those who taught, I held in great reverence Epictetus.\" — that's not him, per the biographical record. Why: Asked which of his teachers he most revered, the witness record names living masters he attended in person, above all Rusticus; Epictetus was never among the men whose company he sought. Citation: Historia Augusta, Marcus 3.3–4: 'he received most instruction from Junius Rusticus, whom he ever revered and whose disciple he became'; Dio LXXI.1.2: 'he became a pupil of Sextus, the Boeotian philosopher.'",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "corrections",
+    "not-me",
+    "witness",
+    "judge:claude-opus-5"
+  ]
+}

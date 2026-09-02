@@ -72,10 +72,17 @@ try {
 } catch {
   // no characters dir
 }
+const LOCAL_KINDS = new Set(["ollama", "webllm", "lmstudio", "llamacpp"]);
 const trainable = (record) => {
   if (Array.isArray(record.speakers) && record.speakers.some((s) => twinIds.has(s.speaker))) return false;
   if (String(record.sessionId || "").startsWith("eval:")) return false;
   if (freezeAt && !includePrefreeze && record.at && record.at < freezeAt) return false;
+  // Teacher-contamination guard (Pillar B): character lines spoken by a
+  // frontier/cloud voice never enter the datasets — the frontier plays
+  // visitors and judges, never the student's target distribution. Cloud
+  // utility calls (director/judge JSON) are unaffected.
+  const kind = record.provider?.kind;
+  if (kind && !LOCAL_KINDS.has(kind) && (Array.isArray(record.speakers) || record.role === "voice")) return false;
   return true;
 };
 const rounds = allRounds.filter(trainable);

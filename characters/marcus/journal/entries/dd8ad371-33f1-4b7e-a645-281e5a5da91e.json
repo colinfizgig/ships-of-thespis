@@ -1,0 +1,18 @@
+{
+  "id": "dd8ad371-33f1-4b7e-a645-281e5a5da91e",
+  "at": "2026-09-02T19:08:00.325Z",
+  "promptId": "corrections.note",
+  "setId": "corrections",
+  "question": "What did the twin say or do that wasn't the subject (witness verdict)?",
+  "modality": "typed",
+  "transcript": "The twin said: \"It was neither a maneuver of clever strategy nor a flight from my own feelings... The decision was made by the rational faculty\" — that's not him, per the biographical record. Why: Dio states plainly that the hasty peace with the Iazyges was forced on Marcus by alarm and made against his will — so much so that he broke his habit of reporting terms to the senate; the performed claim of undisturbed rational choice contradicts that testimony. Citation: Dio LXXII.17: 'The revolt of Cassius and Syria forced Marcus Antoninus to make terms with the Iazyges very much against his will; indeed, he was so alarmed by the news that he did not even communicate to the senate the conditions of the peace.'",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "corrections",
+    "not-me",
+    "witness",
+    "judge:claude-opus-5"
+  ]
+}

@@ -11,6 +11,9 @@
 //   - silence is not error: where the sources say nothing, no verdict.
 //
 //   node scripts/witness-critic.mjs --twin marcus --session <sessionId>
+//   add --judge claude-opus-5 to put a frontier model in the judge seat
+//   (historical twins only — no privacy gate; the key comes from .env)
+import "dotenv/config";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -39,11 +42,15 @@ if (consent.relation !== "historical") {
   process.exit(2);
 }
 
-// Witness corpus: every file under characters/<id>/witness/, budgeted per
-// source so one long text cannot starve the others out of the context.
+// The judge seat: local utility by default; --judge <model> puts a frontier
+// model there via the first-class anthropic provider. A frontier judge gets
+// the ENTIRE witness corpus (its window can hold it); the local judge gets a
+// per-source budget so one long text cannot starve the others.
+const frontierJudge = typeof args.judge === "string" && args.judge.trim() ? args.judge.trim() : null;
+const witnessBudget = frontierJudge ? 400000 : 30000;
 const witnessDir = path.join(ROOT, "characters", twinId, "witness");
 const witnessNames = (await readdir(witnessDir)).sort();
-const perSource = Math.floor(30000 / Math.max(1, witnessNames.length));
+const perSource = Math.floor(witnessBudget / Math.max(1, witnessNames.length));
 let witnessText = "";
 for (const name of witnessNames) {
   let text = await readFile(path.join(witnessDir, name), "utf8");
@@ -61,8 +68,10 @@ for (const message of session.messages) {
 }
 console.log(`judging ${turns.length} replies against witnesses: ${witnessNames.join(", ")}`);
 
-const settings = await getSettings();
-const provider = await resolveActive(settings, "utility");
+const provider = frontierJudge
+  ? { kind: "anthropic", model: frontierJudge, apiKey: process.env.ANTHROPIC_API_KEY || null, contextTokens: 200000, supportsJsonMode: false }
+  : await resolveActive(await getSettings(), "utility");
+console.log(`judge seat: ${provider.kind}/${provider.model}`);
 
 const system = `You are a panel of biographers judging an AI performance of a real person of history against the biographical record supplied to you. For each numbered reply, decide whether the PERFORMED BEHAVIOR (manner, conduct, attitudes — not merely facts) matches the person the witness sources describe.
 
@@ -80,8 +89,11 @@ ${turns.map((t, i) => `[reply ${i + 1}] VISITOR: ${t.visitor.slice(0, 400)}\n${c
 
 Return: { "verdicts": [ { "reply": 1, "verdict": "not-him" | "very-him", "quote": "the exact words from the reply being judged (short)", "why": "one or two sentences", "citation": "short quote or close paraphrase from a witness source, with the source name" } ] }`;
 
-const raw = await chatCompletion({ provider, system, messages: [{ role: "user", content: user }], temperature: 0.2, maxTokens: 1800, responseFormat: { type: "json_object" } });
+// Frontier judges think before answering, and thinking spends max_tokens —
+// give generous headroom so the verdict JSON is never truncated.
+const raw = await chatCompletion({ provider, system, messages: [{ role: "user", content: user }], temperature: 0.2, maxTokens: frontierJudge ? 16000 : 1800, responseFormat: { type: "json_object" } });
 const { parsed } = await parseWithRepair({ raw, provider });
+if (!parsed?.verdicts?.length) console.error(`no verdicts parsed — raw head: ${String(raw).slice(0, 300)}`);
 const verdicts = (parsed?.verdicts || []).filter((v) => v && v.quote && v.why && ["not-him", "very-him"].includes(v.verdict) && (v.verdict === "very-him" || (typeof v.citation === "string" && v.citation.trim().length > 10)));
 
 const held = await heldOutIds(twinId);
@@ -98,7 +110,7 @@ for (const verdict of verdicts.slice(0, maxVerdicts)) {
       question: notHim ? "What did the twin say or do that wasn't the subject (witness verdict)?" : "What did the twin say or do that was exactly the subject (witness verdict)?",
       transcript,
       modality: "typed",
-      tags: ["corrections", notHim ? "not-me" : "very-much-me", "witness"],
+      tags: ["corrections", notHim ? "not-me" : "very-much-me", "witness", `judge:${provider.model}`],
     },
     held,
   );

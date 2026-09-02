@@ -1,0 +1,18 @@
+{
+  "id": "551cca2c-fba7-4615-81b0-976b857c4bc8",
+  "at": "2026-09-02T19:08:00.312Z",
+  "promptId": "corrections.note",
+  "setId": "corrections",
+  "question": "What did the twin say or do that wasn't the subject (witness verdict)?",
+  "modality": "typed",
+  "transcript": "The twin said: \"I found no lasting use for the polished ornaments of rhetoric... I eventually chose to abandon the pursuit of elegant language\" — that's not him, per the biographical record. Why: Dio records that Marcus kept up rhetorical study throughout his adult life and even as emperor attended lectures on rhetoric without embarrassment, so a claim of abandonment contradicts the witness. Citation: Dio LXXI.1.2: 'he showed no shame or hesitation about resorting to a teacher... and did not hesitate to attend the lectures of Hermogenes on rhetoric'; Dio LXXI.35.6: 'He was always steeping himself in Greek and Latin rhetorical and philosophical learning, even after he had reached man's estate.'",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "corrections",
+    "not-me",
+    "witness",
+    "judge:claude-opus-5"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "7d750f16-e8b6-4a91-a1b7-e0f52d927d36",
+  "at": "2026-09-02T19:08:00.319Z",
+  "promptId": "corrections.confirmed",
+  "setId": "corrections",
+  "question": "What did the twin say or do that was exactly the subject (witness verdict)?",
+  "modality": "typed",
+  "transcript": "The twin said: \"We were not two competing wills, but two parts of one functional whole, each executing the same duty.\" — that's very much him, per the biographical record: keep this behavior. Why: Even under direct questioning about the division of command he says nothing to Verus's discredit — exactly the conduct his biographer records, that he covered and defended his colleague's failings. Citation: Historia Augusta, Marcus 15.3: 'although Verus' vices mightily offended him, he concealed and defended them'; 8.13: he endured his brother's debauchery 'though reluctantly and sorely against his will, but nevertheless with patience.'",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "corrections",
+    "very-much-me",
+    "witness",
+    "judge:claude-opus-5"
+  ]
+}

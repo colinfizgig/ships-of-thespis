@@ -999,6 +999,60 @@
       "modality": "typed",
       "chars": 366,
       "scanned": false
+    },
+    {
+      "id": "910525f4-ecf9-42de-afbb-b53816faba14",
+      "at": "2026-09-02T19:08:00.291Z",
+      "promptId": "corrections.note",
+      "setId": "corrections",
+      "modality": "typed",
+      "chars": 716,
+      "scanned": false
+    },
+    {
+      "id": "9d32a045-5024-48b3-8631-a7235f7a43fb",
+      "at": "2026-09-02T19:08:00.299Z",
+      "promptId": "corrections.note",
+      "setId": "corrections",
+      "modality": "typed",
+      "chars": 530,
+      "scanned": false
+    },
+    {
+      "id": "b4a70ffd-3771-41bf-93e1-b877aff49166",
+      "at": "2026-09-02T19:08:00.306Z",
+      "promptId": "corrections.note",
+      "setId": "corrections",
+      "modality": "typed",
+      "chars": 726,
+      "scanned": false
+    },
+    {
+      "id": "551cca2c-fba7-4615-81b0-976b857c4bc8",
+      "at": "2026-09-02T19:08:00.312Z",
+      "promptId": "corrections.note",
+      "setId": "corrections",
+      "modality": "typed",
+      "chars": 702,
+      "scanned": false
+    },
+    {
+      "id": "7d750f16-e8b6-4a91-a1b7-e0f52d927d36",
+      "at": "2026-09-02T19:08:00.319Z",
+      "promptId": "corrections.confirmed",
+      "setId": "corrections",
+      "modality": "typed",
+      "chars": 638,
+      "scanned": false
+    },
+    {
+      "id": "dd8ad371-33f1-4b7e-a645-281e5a5da91e",
+      "at": "2026-09-02T19:08:00.325Z",
+      "promptId": "corrections.note",
+      "setId": "corrections",
+      "modality": "typed",
+      "chars": 714,
+      "scanned": false
     }
   ],
   "coverage": {
@@ -1039,5 +1093,5 @@
       "coreTarget": 0
     }
   },
-  "updatedAt": "2026-09-02T18:21:59.538Z"
+  "updatedAt": "2026-09-02T19:08:00.325Z"
 }

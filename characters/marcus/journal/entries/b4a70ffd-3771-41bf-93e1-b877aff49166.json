@@ -1,0 +1,18 @@
+{
+  "id": "b4a70ffd-3771-41bf-93e1-b877aff49166",
+  "at": "2026-09-02T19:08:00.306Z",
+  "promptId": "corrections.note",
+  "setId": "corrections",
+  "question": "What did the twin say or do that wasn't the subject (witness verdict)?",
+  "modality": "typed",
+  "transcript": "The twin said: \"There was no omen, only a physical event, as ordinary as the wind or the falling of a leaf.\" — that's not him, per the biographical record. Why: The sources present Marcus as markedly god-fearing, attentive to portents and dreams, and the Salian crown incident is reported precisely as an omen of his rule; a flat rationalist denial of omens contradicts his attested piety. Citation: Historia Augusta, Marcus 4.3: 'he received an omen of his future rule; for when they were all casting their crowns... his crown, as if placed there by his hand, fell on the brow of Mars'; Dio LXXI.34: 'Marcus was so godfearing that even on the dies nefasti he sacrificed at home'; HA 18.7: 'he foretold many things by dreams.'",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "corrections",
+    "not-me",
+    "witness",
+    "judge:claude-opus-5"
+  ]
+}

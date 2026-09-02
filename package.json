@@ -17,6 +17,7 @@
     "arc": "node scripts/arc-runner.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.123.0",
     "@huggingface/transformers": "^3.8.1",
     "@mlc-ai/web-llm": "^0.2.84",
     "dotenv": "^17.2.0",
