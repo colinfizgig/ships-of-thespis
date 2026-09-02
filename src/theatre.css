@@ -904,8 +904,9 @@ html[data-theme-inline] .theme-toggle.fixed {
 .twin-voice-note { font-size: 0.85em; opacity: 0.8; margin: 4px 0 0; }
 .twin-entry audio { width: 100%; margin-top: 6px; height: 32px; }
 
-/* Twin kind accents: living twins read amber (a living person), historical
-   twins verdigris (aged bronze); the literary cast keeps the neutral look. */
-.kind-twin-living { color: #d4a24e !important; }
+/* Twin kind accents: living twins read warm rose (a living person),
+   historical twins verdigris (aged bronze); the literary cast keeps the
+   theatre's gold. */
+.kind-twin-living { color: #d98a7e !important; }
 .kind-twin-historical { color: #5fa58c !important; }
 .panel-kind.kind-twin-living, .panel-kind.kind-twin-historical { opacity: 0.95; }
