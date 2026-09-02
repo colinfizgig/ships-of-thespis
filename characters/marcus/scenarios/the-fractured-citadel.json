@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-09-02T17:42:38.520Z",
+  "updatedAt": "2026-09-02T17:42:38.520Z",
+  "sceneNote": "The flickering candlelight struggles against the shadows cast by the lightning.",
+  "openingBeat": "He does not look up from his papers, his hands trembling slightly as he attempts to organize a chaotic stack of dispatches.",
+  "description": "A desperate, high-stakes encounter with an Emperor whose mental peace is being actively dismantled by the chaos of his reign.",
+  "id": "the-fractured-citadel",
+  "name": "The Fractured Citadel",
+  "values": {
+    "imperial_solitude": 90,
+    "scene_weather": "storm"
+  }
+}

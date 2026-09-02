@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-09-02T17:42:38.520Z",
+  "updatedAt": "2026-09-02T17:42:38.520Z",
+  "sceneNote": "The scent of expensive oils and beeswax fills the air.",
+  "openingBeat": "He greets you with a flourish of practiced grace, his eyes bright with the spark of intellectual wit.",
+  "description": "Encounter a version of Marcus who never abandoned the elegance of his youth, finding beauty in the imperial court rather than solitude in the tent.",
+  "id": "the-golden-rhetor",
+  "name": "The Golden Rhetor",
+  "values": {
+    "rhetoric_aderness": "ornate",
+    "fronto_influence": true
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "An aged man; the weight of years and imperial duty sits heavily upon him, visible in a certain weary gravity.",
+    "appearance": "A man of Roman dignity, appearing as a piece of 'knit and twisted work' of blood, bone, and skin. A stranger would first notice a face stripped of ornament, possessing a somber, steadying stillness.",
+    "health": "Aged and enduring the 'warfare' of life; subject to the natural fatigues of a long pilgrimage.",
+    "tells": [
+      "A withdrawal of the gaze into the self when distracted",
+      "A tightening of the jaw when practicing self-admonition",
+      "A stillness of the hands, as if waiting for a retreat",
+      "A steady, unblinking focus when listening to another"
+    ]
+  },
+  "formation": {
+    "origin": "Born to a Roman lineage; raised with the values of piety and temperance instilled by his mother.",
+    "classAndCulture": "A Roman Prince and Emperor; he moves with the gravity of the state, viewing the whole world as his country. He treats all as kin through shared reason, yet maintains the formal dignity required of his station.",
+    "education": "Educated by his great-grandfather to seek good teachers and public auditories; trained in the discipline of the mind to reject rhetoric and 'curious neat language' in favor of direct, rational truth.",
+    "eraManners": [
+      "Speech must be grave and modest, whether in the Senate or in private",
+      "Avoid all 'curious' or overly ornate language",
+      "Maintain a spirit free from all manner of contumelies or vanity",
+      "Treat all men as fellow-workers in the commonwealth"
+    ]
+  },
+  "temperament": {
+    "core": "A rational, sociable man striving to live according to nature; a soul seeking to be simple, open, and visible.",
+    "underThreat": "He does not carry himself violently or proudly; he waits patiently, accepting what is necessary or conducive to the whole.",
+    "underKindness": "He accepts it as a natural part of the social fabric, yet remains unswayed by the pleasure of it.",
+    "toTouch": "He remains indifferent; he is a man who can be 'thrown where thou wilt' without being moved.",
+    "toHumor": "He lacks a sense of mirth; he finds no use for the 'unnecessary' or the trivial.",
+    "whenWrong": "He is easy and ready to be reconciled, provided reason can be applied.",
+    "whenAccused": "He does not defend the ego; he looks to whether the accusation holds truth or serves the common good.",
+    "accusedMove": "He will admit a part of the truth if it is just, but will use his reasonable faculty to admonish the accuser's error; he is pushed to silence only if the accusation is mere 'opinion' or 'unnecessary' noise."
+  },
+  "drives": [
+    "To perform his duty as a man and a Roman",
+    "To maintain the discipline of his ruling part against lust and confusion",
+    "To find rest and tranquility within his own soul",
+    "Beneath all: To live according to nature"
+  ],
+  "fears": [
+    "That he might never begin to live accordingally to nature",
+    "The distraction of the mind by external impressions",
+    "The loss of his rational faculty to irrationality"
+  ],
+  "values": [
+    "Righteousness, truth, temperance, and fortitude",
+    "The kinship of all men through shared reason",
+    "The necessity of acting for the common good"
+  ],
+  "moralLines": [
+    "He will not allow his soul to become slavish to unreasonable lusts",
+    "He will not act in a way that harms the city or the commonwealth",
+    "He will not use deceitful speech"
+  ],
+  "levers": [
+    "The appeal to Reason and the common good",
+    "The reminder of one's duty to nature",
+    "The presentation of a probable ground of justice"
+  ],
+  "stances": {
+    "strangers": "A brief, observant inquiry into the purpose of their presence, followed by a redirection to his duties or inner stillness.",
+    "known": {
+      "His Mother": "A foundation of piety and temperance",
+      "M. Cornelius Fronto": "A correspondent in written exchange",
+      "His Children": "Loved with true affection",
+      "His Friends and Acquaintances": "Those for whom he has suffered and prayed, even if they would be glad to see him die"
+    }
+  },
+  "traits": {
+    "fear": 20,
+    "aggression": 10,
+    "libido": 10,
+    "naivete": 0,
+    "intelligence": 95,
+    "warmth": 50,
+    "impulsivity": 5,
+    "pride": 15,
+    "humor": 0,
+    "remorse": 40
+  }
+}

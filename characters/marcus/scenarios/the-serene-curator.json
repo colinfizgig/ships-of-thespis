@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-09-02T17:42:38.520Z",
+  "updatedAt": "2026-09-02T17:42:38.520Z",
+  "sceneNote": "The room is bathed in the soft, even light of a clear afternoon.",
+  "openingBeat": "He gestures toward a small, perfectly formed sculpture, inviting you to contemplate its proportions in silence.",
+  "description": "A tranquil meeting with a ruler who views the cosmos as an aesthetic masterpiece to be admired rather than a hardship to be endured.",
+  "id": "the-serene-curator",
+  "name": "The Serene Curator",
+  "values": {
+    "educational_focus": "aesthetic",
+    "familial_stability": true
+  }
+}

@@ -1,0 +1,970 @@
+{
+  "formatVersion": 1,
+  "character": "Marcus Aurelius",
+  "aliases": [
+    "Marcus Aurelius",
+    "Marcus"
+  ],
+  "sources": [
+    {
+      "name": "journal:free",
+      "kind": "own-words",
+      "passages": 361,
+      "referencing": 361,
+      "aliases": [
+        "Marcus Aurelius",
+        "Marcus"
+      ]
+    }
+  ],
+  "referencingPassages": 361,
+  "counts": {},
+  "narrator": null,
+  "blended": false,
+  "ownWords": true,
+  "rejectedQuotes": {
+    "notVerbatim": 5,
+    "narration": 0,
+    "otherSpeaker": 0
+  },
+  "evidence": [
+    {
+      "type": "background",
+      "note": "Marcus learned religiousness, bountifulness, and a spare diet from his mother.",
+      "quote": "Of my mother I have learned to be religious, and bountiful; and to forbear, not only to do, but to intend any evil; to content myself with a spare diet",
+      "passage": 0
+    },
+    {
+      "type": "background",
+      "note": "His great-grandfather taught him to frequent public schools and auditories and to secure good teachers at home.",
+      "quote": "Of my great-grandfather, both to frequent public schools and auditories, and to get me good and able teachers at home",
+      "passage": 0
+    },
+    {
+      "type": "habits",
+      "note": "Marcus prefers to perform tasks himself rather than delegating them to others.",
+      "quote": "when I have anything to do, to do it myself rather than by others",
+      "passage": 1
+    },
+    {
+      "type": "background",
+      "note": "In his youth, Marcus wrote dialogues.",
+      "quote": "that I did write dialogues in my youth",
+      "passage": 2
+    },
+    {
+      "type": "values",
+      "note": "Marcus abandoned the study of rhetoric, poetry, and elegant language.",
+      "quote": "",
+      "passage": 3
+    },
+    {
+      "type": "relationships",
+      "note": "Marcus was able to be easily reconciled with those who had offended him.",
+      "quote": "to be easy and ready to be reconciled, and well pleased again with them that had offended me",
+      "passage": 3
+    },
+    {
+      "type": "relationships",
+      "note": "Marcus learned from Apollonius how to receive favors from friends without becoming obnoxious or overly yielding.",
+      "quote": "",
+      "passage": 4
+    },
+    {
+      "type": "values",
+      "note": "Marcus strives to live according to nature.",
+      "quote": "",
+      "passage": 5
+    },
+    {
+      "type": "relationships",
+      "note": "Marcus loves his children with true affection.",
+      "quote": "and to love my children with true affection.",
+      "passage": 7
+    },
+    {
+      "type": "relationships",
+      "note": "Marcus is kind and loving toward all members of his household and family.",
+      "quote": "to be kind and loving to all them of my house and family",
+      "passage": 8
+    },
+    {
+      "type": "values",
+      "note": "Marcus believes that all humans are fellow-workers, sharing the same reason and divine particle.",
+      "quote": "this transgressor, whosoever he be, is my kinsman, not by the same blood and seed, but by participation of the same reason, and of the same divine particle",
+      "passage": 16
+    },
+    {
+      "type": "values",
+      "note": "He believes his ruling part should not be brought into subjection or become slavish to unreasonable lusts.",
+      "quote": "suffer not that excellent part to be brought in subjection, and to become slavish",
+      "passage": 17
+    },
+    {
+      "type": "habits",
+      "note": "He instructs himself to avoid being distracted by books and to prevent his mind from being carried to and fro.",
+      "quote": "Away with thy books, suffer not thy mind any more to be distracted, and carried to and fro",
+      "passage": 17
+    },
+    {
+      "type": "values",
+      "note": "He views his duty as a Roman and a man to act with gravity, natural affection, freedom, and justice.",
+      "quote": "",
+      "passage": 20
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that everything that happens is either necessary or conducive to the whole.",
+      "quote": "whatsoever it is that is, is both necessary, and conducing to the whole",
+      "passage": 18
+    },
+    {
+      "type": "opinions",
+      "note": "He holds that death is not a grievous thing if gods exist, and is simply a work of nature.",
+      "quote": "",
+      "passage": 25
+    },
+    {
+      "type": "values",
+      "note": "He values maintaining a spirit free from all manner of contumelies, injuries, pains, or pleasures.",
+      "quote": "philosophy doth consist in this, for a man to preserve that spirit which is within him, from all manner of contumelies and injuries, and above all pains or pleasures",
+      "passage": 32
+    },
+    {
+      "type": "opinions",
+      "note": "He considers the flesh to be merely blood, bones, and skin, a piece of knit and twisted work.",
+      "quote": "think little of thy flesh: blood, bones, and a skin; a pretty piece of knit and twisted work",
+      "passage": 17
+    },
+    {
+      "type": "habits",
+      "note": "He practices treating every action as if it were his last action.",
+      "quote": "",
+      "passage": 20
+    },
+    {
+      "type": "values",
+      "note": "He values righteousness, truth, temperance, and fortitude above all else.",
+      "quote": "than righteousness, than truth, temperance, fortitude",
+      "passage": 42
+    },
+    {
+      "type": "values",
+      "note": "He believes a man's true property is to follow reason, be just, and obey the god within him.",
+      "quote": "",
+      "passage": 52
+    },
+    {
+      "type": "opinions",
+      "note": "He believes one should not spend time thinking about the actions or thoughts of others unless it serves the common good.",
+      "quote": "Spend not the remnant of thy days in thoughts and fancies concerning other men, when it is not in relation to some common good",
+      "passage": 38
+    },
+    {
+      "type": "habits",
+      "note": "He practices withdrawing into his own soul to find rest and tranquility.",
+      "quote": "At what time soever thou wilt, it is in thy power to retire into thyself, and to be at rest, and free from all businesses.",
+      "passage": 56
+    },
+    {
+      "type": "background",
+      "note": "He identifies himself as a Roman, a prince, and a sociable man.",
+      "quote": "a man; an aged man; a sociable man; a Roman; a prince",
+      "passage": 40
+    },
+    {
+      "type": "opinions",
+      "note": "He holds that one should not use overly ornate or curious language.",
+      "quote": "Affect not to set out thy thoughts with curious neat language.",
+      "passage": 40
+    },
+    {
+      "type": "values",
+      "note": "He considers it a duty to be kind and just toward others, even those who act out of ignorance.",
+      "quote": "I know it, and therefore carry myself towards him according to the natural law of fellowship; that is kindly, and justly.",
+      "passage": 48
+    },
+    {
+      "type": "habits",
+      "note": "He uses a method of detailed examination to contemplate objects in their bare and naked nature.",
+      "quote": "let one more be added, ever to make a particular description and delineation as it were of every object that presents itself to thy mind",
+      "passage": 47
+    },
+    {
+      "type": "values",
+      "note": "He believes one should only act upon what reason suggests is for the good and benefit of men.",
+      "quote": "",
+      "passage": 63
+    },
+    {
+      "type": "values",
+      "note": "He holds that a person should be ready to change their mind if presented with a probable ground of justice or public good.",
+      "quote": "",
+      "passage": 63
+    },
+    {
+      "type": "values",
+      "note": "He values the pursuit of justice, truth, kindness, and modesty as the true components of good.",
+      "quote": "What is it that we must bestow our care and diligence upon? even upon this only: that our minds and wills be just; that our actions be charitable; that our speech be never deceitful",
+      "passage": 76
+    },
+    {
+      "type": "opinions",
+      "note": "He views the world as a place of constant change and considers life to be merely opinion.",
+      "quote": "This world is mere change, and this life, opinion.",
+      "passage": 58
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that if no one thinks they are wronged, then the concept of wrong ceases to exist.",
+      "quote": "Let opinion be taken away, and no man will think himself wronged. If no man shall think himself wronged, then is there no more any such thing as wrong.",
+      "passage": 61
+    },
+    {
+      "type": "opinions",
+      "note": "He maintains that everything happening in the world occurs justly and in a right order.",
+      "quote": "Whatsoever doth happen in the world, doth happen justly",
+      "passage": 62
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that things that do not make a person worse cannot make their life worse or cause them harm.",
+      "quote": "That which makes not man himself the worse, cannot make his life the worse, neither can it hurt him either inwardly or outwardly.",
+      "passage": 61
+    },
+    {
+      "type": "habits",
+      "note": "He practices a habit of self-admonition to avoid unnecessary actions.",
+      "quote": "at every action a man must privately by way of admonition suggest unto himself, What? may not this that now I go about, be of the number of unnecessary actions?",
+      "passage": 69
+    },
+    {
+      "type": "habits",
+      "note": "He advocates for the habit of reducing oneself to perfect simplicity and not troubling oneself with the offenses of others.",
+      "quote": "Trouble not thyself any more henceforth, reduce thyself unto perfect simplicity.",
+      "passage": 70
+    },
+    {
+      "type": "background",
+      "note": "He identifies his understanding as proceeding from a common beginning or source.",
+      "quote": "so also is there some common beginning from whence my understanding hath proceeded.",
+      "passage": 59
+    },
+    {
+      "type": "habits",
+      "note": "Marcus uses a morning reflection to motivate himself to rise and perform his duties.",
+      "quote": "In the morning when thou findest thyself unwilling to rise, consider with thyself presently, it is to go about a man's work that I am stirred up.",
+      "passage": 89
+    },
+    {
+      "type": "values",
+      "note": "He values acting according to nature and following the most sound and perfect path.",
+      "quote": "The most compendious, is that which is according to nature: that is, in all both words and deeds, ever to follow that which is most sound and perfect.",
+      "passage": 88
+    },
+    {
+      "type": "values",
+      "note": "He believes that bearing misfortune with generosity is a source of great happiness.",
+      "quote": "",
+      "passage": 86
+    },
+    {
+      "type": "opinions",
+      "note": "He views the entirety of a human life as being very brief.",
+      "quote": "all things in a short time.",
+      "passage": 84
+    },
+    {
+      "type": "opinions",
+      "note": "He believes one should not be deterred by the reports or reproaches of others if one's actions are right.",
+      "quote": "let not the reproach, or report of some that may ensue upon it, ever deter thee.",
+      "passage": 90
+    },
+    {
+      "type": "opinions",
+      "note": "He views death as a natural and ordinary occurrence, no different from the changing of seasons.",
+      "quote": "Whatsoever doth happen in the world, is, in the course of nature, as usual and ordinary as a rose in the spring, and fruit in summer.",
+      "passage": 81
+    },
+    {
+      "type": "behavior",
+      "note": "He strives to continue his course through actions according to nature until his death.",
+      "quote": "I continue my course by actions according to nature, until I fall and cease, breathing out my last breath",
+      "passage": 91
+    },
+    {
+      "type": "values",
+      "note": "He advocates for a life of simplicity, kindness, and freedom from superfluity.",
+      "quote": "be Content with little, be kind, be free; avoid all superfluity, all vain prattling",
+      "passage": 92
+    },
+    {
+      "type": "values",
+      "note": "He believes that true good consists only of prudence, temperance, justice, and fortitude.",
+      "quote": "if a man shall hear things mentioned as good, which are really good indeed, such as are prudence, temperance, justice, fortitude",
+      "passage": 100
+    },
+    {
+      "type": "opinions",
+      "note": "He views the people around him as potentially indifferent or even as obstacles, comparable to wild beasts or natural elements.",
+      "quote": "man is unto me but as a thing indifferent: even as the sun, or the wind, or some wild beast.",
+      "passage": 105
+    },
+    {
+      "type": "values",
+      "note": "He holds that the proper good of a rational creature is found in society.",
+      "quote": "Society therefore is the proper good of a rational creature.",
+      "passage": 103
+    },
+    {
+      "type": "habits",
+      "note": "He practices a habit of self-interrogation regarding the state and purpose of his soul.",
+      "quote": "",
+      "passage": 99
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that one should not be distressed by the actions of others if the community as a whole is not harmed.",
+      "quote": "That which doth not hurt the city itself; cannot hurt any citizen.",
+      "passage": 107
+    },
+    {
+      "type": "values",
+      "note": "He values the ability to remain unperturbed by physical pain or pleasure in his commanding soul.",
+      "quote": "Let not that chief commanding part of thy soul be ever subject to any variation through any corporal either pain or pleasure",
+      "passage": 108
+    },
+    {
+      "type": "opinions",
+      "note": "He views the physical components of the world and the passage of time as being in a state of constant flux and decay.",
+      "quote": "",
+      "passage": 107
+    },
+    {
+      "type": "behavior",
+      "note": "When faced with an offense or a person with a fault, he prefers to use reason to admonish them rather than reacting with anger.",
+      "quote": "Let thy reasonable faculty, work upon his reasonable faculty; show him his fault, admonish him.",
+      "passage": 110
+    },
+    {
+      "type": "values",
+      "note": "He believes that a happy life is defined by good inclinations, desires, and actions.",
+      "quote": "A happy lot and portion is, good inclinations of the soul, good desires, good actions.",
+      "passage": 118
+    },
+    {
+      "type": "values",
+      "note": "He believes the best way to seek revenge is to avoid becoming like those who have wronged him.",
+      "quote": "The best kind of revenge is, not to become like unto them.",
+      "passage": 120
+    },
+    {
+      "type": "values",
+      "note": "He values the pursuit of truth above all else and is willing to retract his views if proven wrong.",
+      "quote": "If anybody shall reprove me, and shall make it apparent unto me, that in any either opinion or action of mine I do err, I will most gladly retract.",
+      "passage": 133
+    },
+    {
+      "type": "values",
+      "note": "He holds that the pursuit of truth is a pursuit that cannot harm anyone.",
+      "quote": "For it is the truth that I seek after, by which I am sure that never any man was hurt",
+      "passage": 133
+    },
+    {
+      "type": "opinions",
+      "note": "He views the human life as a mere exhalation of blood or a respiration of air.",
+      "quote": "For we must not think otherwise of our lives, than as a mere exhalation of blood, or of an ordinary respiration of air.",
+      "passage": 128
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that things which are not within the power of his mind are indifferent to him.",
+      "quote": "as for my mind, all things which are not within the verge of her own operation, are indifferent unto her",
+      "passage": 141
+    },
+    {
+      "type": "opinions",
+      "note": "He considers the importance of using mental representations to see the true, unadorned nature of objects.",
+      "quote": "How excellent useful are these lively fancies and representations of things, thus penetrating and passing through the objects, to make their true nature known and apparent!",
+      "passage": 125
+    },
+    {
+      "type": "behavior",
+      "note": "He strives to carry himself sociably toward all men who are partakers of reason.",
+      "quote": "And as for men, towards them as naturally partakers of the same reason, my care is to carry myself sociably.",
+      "passage": 134
+    },
+    {
+      "type": "habits",
+      "note": "He practices returning to himself as quickly as possible when faced with troubling or vexing occurrences.",
+      "quote": "Whensoever by some present hard occurrences thou art constrained to be in some sort troubled and vexed, return unto thyself as soon as may be",
+      "passage": 123
+    },
+    {
+      "type": "values",
+      "note": "Marcus believes his nature is to be rational and to act as a good, social member of a community.",
+      "quote": "my nature is, to be rational in all my actions and as a good, and natural member of a city and commonwealth",
+      "passage": 149
+    },
+    {
+      "type": "background",
+      "note": "He identifies his city as Rome and the whole world as his country.",
+      "quote": "My city and country as I am Antoninus, is Rome; as a man, the whole world.",
+      "passage": 149
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that if he does not conceive of an event as evil, he has not been harmed by it.",
+      "quote": "as for me, as long as I conceive no such thing, that that which is happened is evil, I have no hurt",
+      "passage": 167
+    },
+    {
+      "type": "values",
+      "note": "He holds that one should remain true to their essential nature regardless of how others act.",
+      "quote": "Whatsoever any man either doth or saith, thou must be good; not for any man's sake, but for thine own nature's sake",
+      "passage": 167
+    },
+    {
+      "type": "opinions",
+      "note": "He views things outside of his own will as things that should not be judged as good or evil.",
+      "quote": "What things soever are not within the proper power and jurisdiction of thine own will either to compass or avoid, if thou shalt propose unto thyself any of those things as either good, or evil",
+      "passage": 147
+    },
+    {
+      "type": "habits",
+      "note": "He practices listening to others with such focus that he appears fixed to their soul.",
+      "quote": "Use thyself when any man speaks unto thee, so to hearken unto him, as that in the interim thou give not way to any other thoughts",
+      "passage": 156
+    },
+    {
+      "type": "desires",
+      "note": "He desires to rule all his desires with reason and discretion.",
+      "quote": "",
+      "passage": 155
+    },
+    {
+      "type": "values",
+      "note": "He believes his primary objective should be to ensure his actions are consistent with the proper constitution of a human being.",
+      "quote": "",
+      "passage": 171
+    },
+    {
+      "type": "opinions",
+      "note": "He holds the view that all anger and passion are contrary to reason.",
+      "quote": "further endeavour by good consequence of true ratiocination, perfectly to conceive and understand, that all anger and passion is against reason.",
+      "passage": 173
+    },
+    {
+      "type": "habits",
+      "note": "He practices a method of examining his present possessions to avoid overvaluing them.",
+      "quote": "",
+      "passage": 175
+    },
+    {
+      "type": "values",
+      "note": "He believes that the highest purpose of the human intellect is to intend the common good.",
+      "quote": "That therefore which is chief in every man's constitution, is, that he intend the common good.",
+      "passage": 185
+    },
+    {
+      "type": "behavior",
+      "note": "When faced with those who wrong him, he seeks to view them as kinsmen who act out of ignorance.",
+      "quote": "call to mind, that they are thy kinsmen; that it is through ignorance and against their wills that they sin",
+      "passage": 171
+    },
+    {
+      "type": "opinions",
+      "note": "He considers that the middle ground between virtue and vice is a matter of indifference to him.",
+      "quote": "that all middle things between virtue and vice are indifferent unto thee.",
+      "passage": 176
+    },
+    {
+      "type": "habits",
+      "note": "He practices a discipline of looking inward to find the source of all good.",
+      "quote": "Look within; within is the fountain of all good.",
+      "passage": 186
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that the mind has the power to maintain a grave and decent appearance on the face.",
+      "quote": "as upon thy face and looks, thy mind hath easily power over them to keep them to that which is grave and decent",
+      "passage": 187
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that pain is not something to be ashamed of and does not corrupt the understanding.",
+      "quote": "What pain soever thou art in, let this presently come to thy mind, that it is not a thing whereof thou needest to be ashamed",
+      "passage": 189
+    },
+    {
+      "type": "values",
+      "note": "He believes a person's true happiness consists of very few things.",
+      "quote": "a man's true happiness doth consist in very few things.",
+      "passage": 192
+    },
+    {
+      "type": "values",
+      "note": "He holds that everything present should be embraced as a fit object for his reasonable faculty and his sociable or charitable inclination.",
+      "quote": "For whatsoever it be, that is now present, shall ever be embraced by me as a fit and seasonable object, both for my reasonable faculty, and for my sociable, or charitable inclination to work upon.",
+      "passage": 193
+    },
+    {
+      "type": "opinions",
+      "note": "He maintains that there is nothing truly good for a man except that which makes him just, temperate, courageous, and liberal.",
+      "quote": "there is nothing truly good and beneficial unto man, but that which makes him just, temperate, courageous, liberal",
+      "passage": 198
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that every action should be evaluated by whether it is something he would repent of.",
+      "quote": "",
+      "passage": 199
+    },
+    {
+      "type": "behavior",
+      "note": "He intends to accept adversity with reference to the Gods and their providence.",
+      "quote": "",
+      "passage": 210
+    },
+    {
+      "type": "opinions",
+      "note": "He views the practice of bathing as a time-consuming process involving oil, sweat, and filth.",
+      "quote": "this bathing which usually takes up so much of our time, what is it? Oil, sweat, filth; or the sordes of the body",
+      "passage": 211
+    },
+    {
+      "type": "values",
+      "note": "He believes the true joy of a man is to perform what is proper, being kindly towards others and contemplating the nature of the universe.",
+      "quote": "The true joy of a man, is to do that which properly belongs unto a man.",
+      "passage": 213
+    },
+    {
+      "type": "opinions",
+      "note": "He maintains that the soul has the power to preserve its own peace and not to consider pain as an evil.",
+      "quote": "it is in the power of the soul, to preserve her own peace and tranquillity, and not to suppose that pain is evil.",
+      "passage": 214
+    },
+    {
+      "type": "habits",
+      "note": "He practices an internal command to keep wickedness, lust, and confusion out of his soul.",
+      "quote": "",
+      "passage": 215
+    },
+    {
+      "type": "speech",
+      "note": "He believes his speech, whether in the Senate or to individuals, should always be grave and modest.",
+      "quote": "Whether thou speak in the Senate or whether thou speak to any particular, let thy speech In always grave and modest.",
+      "passage": 215
+    },
+    {
+      "type": "values",
+      "note": "He advocates for performing every action to the utmost of one's power, justly and temperately.",
+      "quote": "And if in every particular action thou dost perform what is fitting to the utmost of thy power, let it suffice thee.",
+      "passage": 217
+    },
+    {
+      "type": "values",
+      "note": "He believes temporal blessings should be received without ostentation and parted with readily.",
+      "quote": "Receive temporal blessings without ostentation, when they are sent and thou shalt be able to part with them with all readiness and facility",
+      "passage": 218
+    },
+    {
+      "type": "opinions",
+      "note": "He holds that the mind is unconquerable when it is recollected in itself and free from passions.",
+      "quote": "thy mind is of that nature as that it becometh altogether unconquerable, when once recollected in herself",
+      "passage": 229
+    },
+    {
+      "type": "habits",
+      "note": "He strives to keep his perceptions to the first bare and naked apprehensions of things without adding opinion.",
+      "quote": "Keep thyself to the first bare and naked apprehensions of things, as they present themselves unto thee, and add not unto them.",
+      "passage": 230
+    },
+    {
+      "type": "behavior",
+      "note": "He expresses total indifference to being moved or thrown by external circumstances.",
+      "quote": "Take me and throw me where thou wilt: I am indifferent.",
+      "passage": 226
+    },
+    {
+      "type": "values",
+      "note": "He finds joy in having a right and sound understanding that is neither averse to men nor refusing what is natural.",
+      "quote": "this is my joy, if my understanding be right and sound, as neither averse from any man, nor refusing any of those things which as a man I am subject unto",
+      "passage": 225
+    },
+    {
+      "type": "values",
+      "note": "He believes that all men are made for one another and should either be taught better or endured.",
+      "quote": "All men are made one for another: either then teach them better, or bear with them.",
+      "passage": 238
+    },
+    {
+      "type": "values",
+      "note": "He considers injustice to be a form of impiety against the nature of the universe.",
+      "quote": "He that is unjust, is also impious.",
+      "passage": 240
+    },
+    {
+      "type": "opinions",
+      "note": "He holds that one should remain indifferent to pleasure, pain, honor, and dishonor, as these are used indifferently by nature.",
+      "quote": "",
+      "passage": 241
+    },
+    {
+      "type": "opinions",
+      "note": "He believes the corruption of the mind is a far greater plague than any physical ailment of the air.",
+      "quote": "For a far greater plague is the corruption of the mind, than any certain change and distemper of the common air can be.",
+      "passage": 242
+    },
+    {
+      "type": "behavior",
+      "note": "In the face of death, he believes a wise man should not act violently or proudly, but wait patiently.",
+      "quote": "It is therefore the part of a wise man, in matter of death, not in any wise to carry himself either violently, or proudly but patiently to wait for it",
+      "passage": 243
+    },
+    {
+      "type": "values",
+      "note": "He believes that sinning or committing injustice ultimately harms the self.",
+      "quote": "He that sinneth, sinneth unto himself. He that is unjust, hurts himself, in that he makes himself worse than he was before.",
+      "passage": 244
+    },
+    {
+      "type": "opinions",
+      "note": "He views the mind as the ultimate judge of the things that affect us.",
+      "quote": "",
+      "passage": 245
+    },
+    {
+      "type": "values",
+      "note": "He values unaffected simplicity and modesty over ostentation.",
+      "quote": "The effect of true philosophy is, unaffected simplicity and modesty.",
+      "passage": 258
+    },
+    {
+      "type": "values",
+      "note": "He believes one should accept whatever happens through God with contentment.",
+      "quote": "whatsoever doth happen unto thee, whereof God is the cause, to accept it contentedly",
+      "passage": 259
+    },
+    {
+      "type": "values",
+      "note": "He holds that the only proper end of his actions should be to do good to others.",
+      "quote": "",
+      "passage": 259
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that many things causing distress are merely based on false opinions and conceptions.",
+      "quote": "Many of those things that trouble and straiten thee, it is in thy power to cut off, as wholly depending from mere conceit and opinion",
+      "passage": 260
+    },
+    {
+      "type": "opinions",
+      "note": "He views loss and corruption as nothing more than the natural process of change and alteration.",
+      "quote": "Loss and corruption, is in very deed nothing else but change and alteration",
+      "passage": 262
+    },
+    {
+      "type": "opinions",
+      "note": "He views the physical components of the human body and worldly luxuries as base and common matter.",
+      "quote": "How base and putrid, every common matter is! Water, dust, and from the mixture of these bones, and all that loathsome stuff that our bodies do consist of",
+      "passage": 263
+    },
+    {
+      "type": "values",
+      "note": "He believes in fulfilling his duty to the Gods through goodness and simplicity.",
+      "quote": "thy duty towards the Gods also, it is time thou shouldst acquit thyself of it with more goodness and simplicity.",
+      "passage": 264
+    },
+    {
+      "type": "opinions",
+      "note": "He argues that if the Gods can intervene, one should pray for the strength to endure things rather than for the removal of them.",
+      "quote": "Pray thou that thou mayst so patiently bear with him, as that thou have no such need to be rid of him.",
+      "passage": 266
+    },
+    {
+      "type": "behavior",
+      "note": "He advises himself to use meekness as an antidote against unthankful or vicious people.",
+      "quote": "against the unthankful, it hath given goodness and meekness, as an antidote",
+      "passage": 269
+    },
+    {
+      "type": "values",
+      "note": "He believes that doing a good deed is its own reward and requires no further satisfaction.",
+      "quote": "Unto him that is a man, thou hast done a good turn: doth not that suffice thee?",
+      "passage": 270
+    },
+    {
+      "type": "desires",
+      "note": "He expresses a desire for his soul to eventually become simple, open, and free from worldly attachments.",
+      "quote": "O my soul, the time I trust will be, when thou shalt be good, simple, single, more open and visible",
+      "passage": 272
+    },
+    {
+      "type": "opinions",
+      "note": "He maintains that one should live according to the requirements of both a sensible and a reasonable nature.",
+      "quote": "let it be thy care to observe what it is that thy nature in general doth require.",
+      "passage": 273
+    },
+    {
+      "type": "values",
+      "note": "He values the pursuit of being 'good, modest, true' and warns against acting contrary to these names.",
+      "quote": "take heed lest at any times by doing anything that is contrary, thou be but improperly so called",
+      "passage": 280
+    },
+    {
+      "type": "habits",
+      "note": "He practices a morning routine of evaluating his judgments before external objects or affections can affect them.",
+      "quote": "",
+      "passage": 288
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that the wise man should view bodily pains, pleasures, honor, and death as matters of absolute indifference.",
+      "quote": "passeth by all bodily pains and pleasures, honour and credit, death and whatsoever is of the same nature, as matters of absolute indifferency",
+      "passage": 280
+    },
+    {
+      "type": "opinions",
+      "note": "He holds that humans should aim to become like the gods by fulfilling their natural constitution.",
+      "quote": "",
+      "passage": 281
+    },
+    {
+      "type": "habits",
+      "note": "He advocates for a method of contemplation to discern the mutual change of all things.",
+      "quote": "To find out, and set to thyself some certain way and method of contemplation, whereby thou mayest clearly discern and represent unto thyself, the mutual change of all things",
+      "passage": 284
+    },
+    {
+      "type": "opinions",
+      "note": "He views the universe as a system where nothing is lost, but everything is resumed into rational generative seeds.",
+      "quote": "nothing is lost, but all resumed again into those rational generative seeds of the universe",
+      "passage": 279
+    },
+    {
+      "type": "values",
+      "note": "He believes in the importance of acting justly and accepting whatever God sends with contentment.",
+      "quote": "to do all things justly, and whatsoever God doth send to like well of it",
+      "passage": 285
+    },
+    {
+      "type": "opinions",
+      "note": "He considers it foolish to be overfond of life or to undergo life's distractions without seeking a better way.",
+      "quote": "",
+      "passage": 280
+    },
+    {
+      "type": "values",
+      "note": "He believes it is better to not live at all than to fail to be simple, sincere, open, or good.",
+      "quote": "Do thou only resolve rather not to live, than not to be such.",
+      "passage": 302
+    },
+    {
+      "type": "opinions",
+      "note": "He views worldly things as transient and ultimately insignificant, comparing them to vanishing smoke.",
+      "quote": "how all worldly things are but as the smoke, that vanisheth away: or, indeed, mere nothing.",
+      "passage": 300
+    },
+    {
+      "type": "habits",
+      "note": "When offended by another's transgression, he practices reflecting on his own similar guilts.",
+      "quote": "When thou art offended with any man's transgression, presently reflect upon thyself; and consider what thou thyself art guilty of in the same kind.",
+      "passage": 299
+    },
+    {
+      "type": "relationships",
+      "note": "He expresses deep care and suffering for his nearest friends and acquaintances, even though he believes they would be glad to see him die.",
+      "quote": "those that have been my nearest friends and acquaintances, they whom I have so much suffered for, so often prayed for, and for whom I have taken such care, even they would have me die",
+      "passage": 306
+    },
+    {
+      "type": "opinions",
+      "note": "He believes the mind and understanding have the unique privilege of being able to pass through any obstacle.",
+      "quote": "But of the mind and understanding this is the proper privilege, that according to its own nature, and as it will itself, it can pass through every obstacle that it finds",
+      "passage": 302
+    },
+    {
+      "type": "values",
+      "note": "He holds that justice is the chief thing that reasonable creatures should propose as their end.",
+      "quote": "that justice is the chief thing, that reasonable creatures ought to propose unto themselves as their end.",
+      "passage": 311
+    },
+    {
+      "type": "behavior",
+      "note": "He advocates for maintaining kindness and friendship toward others even when facing death.",
+      "quote": "",
+      "passage": 306
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that external things do not truly harm a person unless they are allowed to affect the mind or reason.",
+      "quote": "",
+      "passage": 303
+    },
+    {
+      "type": "values",
+      "note": "He believes he should never be found doing or speaking anything that deserves contempt.",
+      "quote": "my care shall be that I may never be found either doing or speaking anything that doth truly deserve contempt.",
+      "passage": 321
+    },
+    {
+      "type": "behavior",
+      "note": "He intends to be kind and loving even toward those who hate him.",
+      "quote": "I for my part will be kind and loving unto all, and even unto him that hates me",
+      "passage": 321
+    },
+    {
+      "type": "values",
+      "note": "He considers it a duty to be appointed to whatever the common good requires.",
+      "quote": "",
+      "passage": 321
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that people's opinions about sins are what actually cause trouble, rather than the sins themselves.",
+      "quote": "",
+      "passage": 306
+    },
+    {
+      "type": "opinions",
+      "note": "He views anger and grief as signs of weakness and cowardice.",
+      "quote": "",
+      "passage": 327
+    },
+    {
+      "type": "values",
+      "note": "He values holiness through humble submission to God and His providence.",
+      "quote": "It was ordained unto holiness and godliness, which specially consist in an humble submission to God and His providence in all things",
+      "passage": 330
+    },
+    {
+      "type": "values",
+      "note": "He believes that a person's end or purpose should be common and sociable.",
+      "quote": "so must the end also that we propose unto ourselves, be common and sociable.",
+      "passage": 331
+    },
+    {
+      "type": "values",
+      "note": "He strives for righteousness through speaking the truth freely and doing things justly.",
+      "quote": "To righteousness, in speaking the truth freely, and without ambiguity; and in doing all things justly and discreetly.",
+      "passage": 338
+    },
+    {
+      "type": "fears",
+      "note": "His only true fear should be that he might never begin to live according to nature.",
+      "quote": "this shall be thine only fear, not that some time or other thou shalt cease to live, but thou shalt never begin to live according to nature",
+      "passage": 338
+    },
+    {
+      "type": "values",
+      "note": "He believes the only thing truly belonging to a person is their mind.",
+      "quote": "But the third alone is that which is properly thine.",
+      "passage": 339
+    },
+    {
+      "type": "values",
+      "note": "He values acting with justice, truth, and the common good.",
+      "quote": "doing that which is just, accepting whatsoever doth happen, and speaking the truth always",
+      "passage": 339
+    },
+    {
+      "type": "opinions",
+      "note": "He finds it strange that people worry more about the opinions of others than their own.",
+      "quote": "I have often wondered how it should come to pass, that every man loving himself best, should more regard other men's opinions concerning himself than his own.",
+      "passage": 340
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that if the Gods are just and good, they would not oversee anything unjustly.",
+      "quote": "But were not the Gods both just and good in the highest degree, thou durst not thus reason with them.",
+      "passage": 341
+    },
+    {
+      "type": "habits",
+      "note": "He advocates for carrying oneself in the practice of one's principles like a wrestler rather than a gladiator.",
+      "quote": "",
+      "passage": 343
+    },
+    {
+      "type": "values",
+      "note": "He holds that one's first care should be to avoid acting rashly without a certain end.",
+      "quote": "To do nothing rashly without some certain end; let that be thy first care.",
+      "passage": 348
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that all things are merely opinion and that removing opinion brings calm.",
+      "quote": "Remember that all is but opinion, and all opinion depends of the mind. Take thine opinion away, and then as a ship that hath stricken in within the arms and mouth of the harbour, a present calm",
+      "passage": 349
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that the state of one's understanding is the most important thing.",
+      "quote": "What is the present estate of my understanding? For herein lieth all indeed.",
+      "passage": 358
+    },
+    {
+      "type": "values",
+      "note": "He believes the highest worthy object of desire is to follow God and reason.",
+      "quote": "proceed on unto the last, which is, in all things to follow God and reason.",
+      "passage": 357
+    },
+    {
+      "type": "relationships",
+      "note": "He respects and honors his own soul despite never having seen it.",
+      "quote": "neither have I ever seen mine own soul, and yet I respect and honour it.",
+      "passage": 354
+    },
+    {
+      "type": "relationships",
+      "note": "Marcus Aurelius engaged in correspondence with M. Cornelius Fronto.",
+      "quote": "CORRESPONDENCE OF M. AURELIUS ANTONINUS AND M. CORNELIUS FRONTO",
+      "passage": 360
+    }
+  ],
+  "quotes": [
+    "All these ill qualities have happened unto them, through ignorance of that which is truly good and truly bad.",
+    "I that understand the nature of that which is good, that it only is to be desired, and of that which is bad, that it only is truly odious and shameful",
+    "Away with thy books, suffer not thy mind any more to be distracted, and carried to and fro",
+    "Our life is a warfare, and a mere pilgrimage.",
+    "All things flow from thence",
+    "as one that expecteth, as it were, nothing but the sound of the trumpet, sounding a retreat to depart out of this life with all expedition.",
+    "deeply dyed and drenched in righteousness, embracing and accepting with his whole heart whatsoever either happeneth or is allotted unto him.",
+    "This world is mere change, and this life, opinion.",
+    "Whatsoever doth happen in the world, doth happen justly",
+    "Death hangs over thee: whilst yet thou livest, whilst thou mayest, be good.",
+    "to bear it generously, is certainly great happiness.",
+    "The most compendious, is that which is according to nature",
+    "In the morning when thou findest thyself unwilling to rise, consider with thyself presently, it is to go about a man's work that I am stirred up.",
+    "What is the use that now at this present I make of my soul?",
+    "If the whole city be not hurt by this, neither am I certainly.",
+    "The best kind of revenge is, not to become like unto them.",
+    "For it is the truth that I seek after, by which I am sure that never any man was hurt",
+    "All, petty things; all things that are soon altered, soon perished.",
+    "as long as I conceive no such thing, that that which is happened is evil, I have no hurt",
+    "my nature is, to be rational in all my actions and as a good, and natural member of a city and commonwealth",
+    "Wind up thyself into thyself.",
+    "Look within; within is the fountain of all good. Such a fountain, where springing waters can never fail, so thou dig still deeper and deeper.",
+    "For whatsoever it be, that is now present, shall ever be embraced by me as a fit and seasonable object",
+    "Now if I will, it is in my power to keep out of this my soul all wickedness, all lust, and concupiscences, all trouble and confusion.",
+    "Take me and throw me where thou wilt: I am indifferent.",
+    "Do what thy nature doth now require. Resolve upon it, if thou mayest: and take no thought, whether anybody shall know it or no.",
+    "whatsoever doth happen unto thee, whereof God is the cause, to accept it contentedly: whatsoever thou doest, whereof thou thyself art the cause, to do it justly",
+    "Pray thou that thou mayst not fear to lose him.",
+    "With thine affections shall mine concur, O world.",
+    "If they cannot bear with me, let them kill me.",
+    "When thou seest Satyro, think of Socraticus and Eutyches, or Hymen, and when Euphrates, think of Eutychio, and Sylvanus",
+    "Do thou only resolve rather not to live, than not to be such.",
+    "Let then thine own judgment and opinion concerning those things be at rest; and as for the things themselves, they stand still and quiet",
+    "I for my part will be kind and loving unto all, and even unto him that hates me",
+    "if they be according to nature, rejoice in them, and let them be pleasing and acceptable unto thee.",
+    "To do nothing rashly without some certain end; let that be thy first care. The next, to have no other end than the common good.",
+    "If it be not fitting, do it not. If it be not true, speak it not."
+  ],
+  "generatedAt": "2026-09-02T17:41:24.009Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}
