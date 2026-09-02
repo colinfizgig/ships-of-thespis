@@ -1,0 +1,134 @@
+// Witness interrogator: the biographical record drives the conversation.
+// Phase A drafts biographically pointed probe targets from the twin's witness
+// sources (documented events, relationships, and traits the own-words corpus
+// may be silent on). Phase B plays them against the live twin as a visiting
+// scholar — one question per turn, with at most one follow-up when the reply
+// dodges or contradicts the record. Phase C saves the session and hands it to
+// the witness critic, whose cited me/not-me verdicts land in the corrections
+// journal for the next spec pass.
+//
+//   node scripts/witness-interrogator.mjs --twin marcus [--targets 6]
+import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { readFile, readdir } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const { chatCompletion, resolveActive } = await import(new URL("../server/lib/providers.js", import.meta.url));
+const { getSettings } = await import(new URL("../server/lib/settings.js", import.meta.url));
+const { parseWithRepair } = await import(new URL("../server/lib/json-repair.js", import.meta.url));
+const { requireConsent } = await import(new URL("../server/lib/twin/consent.js", import.meta.url));
+
+const SERVER = "http://localhost:3000";
+const args = {};
+for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^--/, "")] = process.argv[i + 1];
+const twinId = args.twin;
+const targetCount = Math.min(8, Number(args.targets) || 6);
+if (!twinId) {
+  console.error("usage: witness-interrogator.mjs --twin <id> [--targets 6]");
+  process.exit(2);
+}
+const t0 = Date.now();
+const log = (...a) => console.log(`[${Math.round((Date.now() - t0) / 1000)}s]`, ...a);
+
+const consent = await requireConsent(twinId);
+if (consent.relation !== "historical") {
+  console.error("The interrogator is for historical twins.");
+  process.exit(2);
+}
+
+// Witness corpus, budgeted per source.
+const witnessDir = path.join(ROOT, "characters", twinId, "witness");
+const witnessNames = (await readdir(witnessDir)).sort();
+const perSource = Math.floor(30000 / Math.max(1, witnessNames.length));
+let witnessText = "";
+for (const name of witnessNames) {
+  let text = await readFile(path.join(witnessDir, name), "utf8");
+  if (text.length > perSource) text = text.slice(0, perSource) + "\n…(truncated)";
+  witnessText += `\n\n===== WITNESS SOURCE: ${name} =====\n${text}`;
+}
+
+const settings = await getSettings();
+const provider = await resolveActive(settings, "utility");
+const subject = consent.subject;
+
+// ---- Phase A: draft the targets ------------------------------------------
+log(`drafting ${targetCount} probe targets from: ${witnessNames.join(", ")}`);
+const draftRaw = await chatCompletion({
+  provider,
+  system: `You design a biographical interrogation of an AI performance of ${subject}. From the witness sources supplied, choose the ${targetCount} most testable DOCUMENTED matters — events, relationships, traits, decisions the record attests — that a conversation could probe. Prefer matters where the record is specific enough that a wrong or evasive answer would be checkable, and cover different areas of the life (family, colleagues, crises, habits, reputation). Phrase each opening question naturally, as a courteous traveling scholar speaking TO the person — never mention sources, historians, or that this is a test. Return JSON only.`,
+  messages: [{ role: "user", content: `${witnessText}\n\nReturn: { "targets": [ { "id": "short-slug", "question": "the scholar's opening question, natural and courteous", "record": "what the witness sources actually say on this matter, with source names — the yardstick the reply will be judged against" } ] }` }],
+  temperature: 0.4,
+  maxTokens: 1600,
+  responseFormat: { type: "json_object" },
+});
+const { parsed: draftParsed } = await parseWithRepair({ raw: draftRaw, provider });
+const targets = (draftParsed?.targets || []).filter((t) => t && t.question && t.record).slice(0, targetCount);
+if (!targets.length) throw new Error("no targets drafted");
+for (const target of targets) log(`  target ${target.id}: ${target.question.slice(0, 90)}`);
+
+// ---- Phase B: play the interrogation -------------------------------------
+const sessionId = `interrogate:${twinId}:${Date.now() % 100000}`;
+let messages = [];
+let inner = null;
+
+async function say(text) {
+  messages.push({ role: "user", text });
+  const response = await fetch(`${SERVER}/api/chat`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ figureId: twinId, sessionId, messages, scenario: { encounterMode: "testimony", inner: inner || undefined, director: { review: true } } }),
+  });
+  const body = await response.text();
+  if (!response.ok) throw new Error(`chat: ${response.status} ${body.slice(0, 200)}`);
+  let reply = "";
+  for (const line of body.split("\n")) {
+    if (!line.startsWith("data:")) continue;
+    try {
+      const event = JSON.parse(line.slice(5));
+      if (event.type === "speaker_done") reply = event.text;
+      if (event.type === "inner" && event.states) inner = event.states;
+    } catch { /* partial */ }
+  }
+  messages.push({ role: "assistant", text: reply, speaker: twinId });
+  return reply;
+}
+
+for (const target of targets) {
+  const reply = await say(target.question);
+  log(`asked ${target.id} — reply: ${reply.replace(/\s+/g, " ").slice(0, 110)}`);
+  // One follow-up when the reply dodges or strains against the record.
+  const followRaw = await chatCompletion({
+    provider,
+    system: `You are the courteous traveling scholar mid-conversation with ${subject}. Decide whether ONE follow-up question would sharpen the test of the record below — ask it only if the reply was evasive, generic, or in tension with the record. Never mention sources or historians. Return JSON only.`,
+    messages: [{ role: "user", content: `THE RECORD: ${target.record}\n\nYOUR QUESTION: ${target.question}\n\nTHE REPLY: ${reply}\n\nReturn: { "followup": "one natural question" } or { "followup": null }` }],
+    temperature: 0.3,
+    maxTokens: 300,
+    responseFormat: { type: "json_object" },
+  });
+  const { parsed: followParsed } = await parseWithRepair({ raw: followRaw, provider });
+  if (typeof followParsed?.followup === "string" && followParsed.followup.trim().length > 8) {
+    const followupReply = await say(followParsed.followup.trim());
+    log(`  follow-up — reply: ${followupReply.replace(/\s+/g, " ").slice(0, 110)}`);
+  }
+}
+
+// ---- Phase C: save and judge ---------------------------------------------
+const saveId = randomUUID();
+const saved = await fetch(`${SERVER}/api/sessions/${saveId}`, {
+  method: "PUT",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    characterId: twinId,
+    title: `Witness interrogation · ${new Date().toISOString().slice(0, 10)}`,
+    messages,
+    scenarioSnapshot: { values: {}, encounterMode: "testimony", director: { direction: "", secrets: {}, review: true } },
+  }),
+}).then((r) => r.json());
+log("saved session:", saved.error || saveId);
+
+log("handing the transcript to the witness critic…");
+const criticOut = execFileSync("node", [path.join(ROOT, "scripts", "witness-critic.mjs"), "--twin", twinId, "--session", saveId, "--max", "8"], { encoding: "utf8" });
+console.log(criticOut);
+log("done — verdicts are in the corrections journal; session in 'Return to a scene'.");

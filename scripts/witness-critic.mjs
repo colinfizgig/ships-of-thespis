@@ -39,15 +39,17 @@ if (consent.relation !== "historical") {
   process.exit(2);
 }
 
-// Witness corpus: every file under characters/<id>/witness/.
+// Witness corpus: every file under characters/<id>/witness/, budgeted per
+// source so one long text cannot starve the others out of the context.
 const witnessDir = path.join(ROOT, "characters", twinId, "witness");
+const witnessNames = (await readdir(witnessDir)).sort();
+const perSource = Math.floor(30000 / Math.max(1, witnessNames.length));
 let witnessText = "";
-const witnessNames = [];
-for (const name of (await readdir(witnessDir)).sort()) {
-  witnessNames.push(name);
-  witnessText += `\n\n===== WITNESS SOURCE: ${name} =====\n${await readFile(path.join(witnessDir, name), "utf8")}`;
+for (const name of witnessNames) {
+  let text = await readFile(path.join(witnessDir, name), "utf8");
+  if (text.length > perSource) text = text.slice(0, perSource) + "\n…(truncated)";
+  witnessText += `\n\n===== WITNESS SOURCE: ${name} =====\n${text}`;
 }
-if (witnessText.length > 26000) witnessText = witnessText.slice(0, 26000) + "\n…(truncated)";
 
 const session = JSON.parse(await readFile(path.join(ROOT, "data", "sessions", `${sessionId}.json`), "utf8"));
 if (session.characterId !== twinId) throw new Error(`session ${sessionId} is a ${session.characterId} session`);
