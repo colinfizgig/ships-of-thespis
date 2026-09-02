@@ -432,7 +432,57 @@ single day.** Each turn of the loop corrects at a finer granularity than the
 last. Fresh-probe batteries make the ratchet turn (they find new territory);
 each spec pass banks it.
 
-## 9. What this sets up
+## 9. Addendum II: the adversarial ratchet — does the gradient hold?
+
+The falsification test: a new interrogator mode (`--mode adversarial`) that
+*hunts* for targets the performance is most likely to fail — philosophy-vs-
+record traps, obscure attested particulars, counterintuitive truths within
+the record, off-angle variants of famous episodes. Judge, citation rules, and
+question guards unchanged.
+
+| Spec under test | Probe mode | not-him rate |
+|---|---|---|
+| v1.5 | standard fresh | 12.5% |
+| v1.5 | **adversarial** | **53%** |
+| v1.6 | **adversarial** | **12.5%** |
+
+Verdict on the gradient: **it holds for corrected material, with a discovery
+more valuable than a clean pass.** The adversarial probes did *not* reopen a
+single corrected theme — the serenity armor, the piety, the warmth, the
+gratitude all survived hostile targeting. What they found instead was a **new
+bias class** the standard probes never touched:
+
+1. **Hagiography bias.** Where the corpus is silent and the record is ugly,
+   the performance defaults to virtue. The v1.5 twin gave the Christians an
+   open-minded hearing the man never gave (the record calls his treatment of
+   them "the great blot on his name" — contempt drawn from calumny, no
+   measures for a fair hearing), and denied in principle the promotion of
+   Faustina's reputed lovers to offices of honour, which he in fact made.
+   This is self-portrait bias's dark twin: the earlier corrections restored
+   the man's *feelings* to the philosopher; this one restores his *failings*.
+   Fidelity means keeping the blot. v1.6's rule is titled exactly that:
+   THE BLOT STAYS — and its validation produced, as a cited very-him, a
+   Marcus who answers "I have seen no reason to grant them a fair hearing."
+2. **Prompt-pinned facts generalize imperfectly.** Several v1.5 anchor facts
+   failed to deploy when questions arrived at a new angle (the arena
+   interventions, the invariable daytime fast), and one flipped under
+   pressure (the crowd demanded the lion-trainer's *freedom*, not his
+   death). A spec recites; it does not internalize. This is the cleanest
+   motivation yet for the distillation pillar: fine-tuned weights are where
+   episodic knowledge stops being a recitation.
+3. The remaining v1.6 not-him is self-portrait bias in miniature: the twin
+   claimed Stoic endurance of cold; Dio has him too frail to bear it —
+   retiring from an assembled parade — and Fronto has him complaining from
+   under the bedclothes. The body doesn't read the *Meditations*.
+
+Revised statement of the gradient: **within a probe regime, failure
+granularity decreases monotonically as the loop turns; escalating the probe
+regime opens a new stratum rather than reopening closed ones.** Standard
+probes exhausted the idealized-self stratum; adversarial probes opened the
+sanitized-record stratum; each closed within one fold. The open question the
+next escalation would answer: what stratum lies under that.
+
+## 10. What this sets up
 
 - **Immediate hygiene:** guard follow-up questions like openings; fix the
   Verus-elevation fact; re-run the battery for tighter error bars.
