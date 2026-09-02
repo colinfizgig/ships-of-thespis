@@ -4,10 +4,12 @@ import { fileURLToPath } from "node:url";
 import { assertValidCharacterId } from "./characters.js";
 import { displayName, repetitionScore } from "./cast.js";
 import { getFigureLive } from "./drift.js";
+import { runWithTrace } from "./flywheel.js";
 import { parseWithRepair } from "./json-repair.js";
 import { chatCompletion, resolveActive } from "./providers.js";
 import { getSettings } from "./settings.js";
 import { TRAIT_DEFS } from "./traits.js";
+import { readConsent } from "./twin/consent.js";
 
 // ---------------------------------------------------------------------------
 // Evaluation harness.
@@ -286,11 +288,20 @@ export async function getRun(figureId, runId) {
 }
 
 // Run every (or the chosen) probe, judge, save, and diff against the previous run.
-export async function runEvaluation({ figureId, values = {}, probeIds = null, label = "", serverUrl = "http://localhost:3000", onEvent = () => {}, signal }) {
+// A twin's probes carry real personal material: every model call in the run
+// (the in-process judge included) stays out of the flywheel, and non-local
+// providers are refused unless the twin's consent opts in.
+export async function runEvaluation(options) {
+  const consent = await readConsent(options.figureId);
+  return runWithTrace({ private: Boolean(consent) }, () => runEvaluationImpl(options, consent));
+}
+
+async function runEvaluationImpl({ figureId, values = {}, probeIds = null, label = "", serverUrl = "http://localhost:3000", onEvent = () => {}, signal }, consent) {
   const figure = await getFigureLive(figureId);
   const settings = await getSettings();
-  const judge = await resolveActive(settings, "utility");
-  const voice = await resolveActive(settings, "voice");
+  const requireLocal = consent ? !consent.cloudOptIn : false;
+  const judge = await resolveActive(settings, "utility", { requireLocal });
+  const voice = await resolveActive(settings, "voice", { requireLocal });
   const all = await loadProbes(figureId);
   const probes = probeIds?.length ? all.filter((probe) => probeIds.includes(probe.id)) : all;
   if (!probes.length) throw new Error("No probes to run");

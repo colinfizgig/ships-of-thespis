@@ -181,6 +181,8 @@ try {
 }
 installCallTee();
 
-app.listen(port, () => {
+// Loopback only: the API is unauthenticated and twin journals are on it —
+// never expose it to the LAN (Express would otherwise bind every interface).
+app.listen(port, "127.0.0.1", () => {
   console.log(`Figures server listening on http://localhost:${port}`);
 });
