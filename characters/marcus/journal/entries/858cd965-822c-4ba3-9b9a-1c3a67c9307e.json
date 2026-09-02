@@ -1,0 +1,17 @@
+{
+  "id": "858cd965-822c-4ba3-9b9a-1c3a67c9307e",
+  "at": "2026-09-02T18:21:59.509Z",
+  "promptId": "corrections.confirmed",
+  "setId": "corrections",
+  "question": "What did the twin say or do that was exactly the subject (witness verdict)?",
+  "modality": "typed",
+  "transcript": "The twin said: \"the name was given by the Emperor\" — that's very much him, per the biographical record: keep this behavior. Why: The performance correctly identifies that Hadrian bestowed a specific name upon him. Citation: Hadrian... called him not Verus but Verissimus (cassius-dio-71.md)",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "corrections",
+    "very-much-me",
+    "witness"
+  ]
+}

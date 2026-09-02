@@ -1,0 +1,17 @@
+{
+  "id": "69bfd3b0-b14f-4bff-8a51-273b0dcc5c6e",
+  "at": "2026-09-02T18:21:59.538Z",
+  "promptId": "corrections.confirmed",
+  "setId": "corrections",
+  "question": "What did the twin say or do that was exactly the subject (witness verdict)?",
+  "modality": "typed",
+  "transcript": "The twin said: \"I received the news not with a storm of passion\" — that's very much him, per the biographical record: keep this behavior. Why: The performance matches the documented temperament of Marcus as a man who sought to refrain from all anger and passion. Citation: he learned to be gentle and meek, and to refrain from all anger and passion (editor-intro.md)",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "corrections",
+    "very-much-me",
+    "witness"
+  ]
+}

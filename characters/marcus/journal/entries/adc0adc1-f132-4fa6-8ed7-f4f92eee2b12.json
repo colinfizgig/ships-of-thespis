@@ -1,0 +1,17 @@
+{
+  "id": "adc0adc1-f132-4fa6-8ed7-f4f92eee2b12",
+  "at": "2026-09-02T18:21:59.525Z",
+  "promptId": "corrections.confirmed",
+  "setId": "corrections",
+  "question": "What did the twin say or do that was exactly the subject (witness verdict)?",
+  "modality": "typed",
+  "transcript": "The twin said: \"I saw only a crown falling... no omen\" — that's very much him, per the biographical record: keep this behavior. Why: The performance's dismissal of the omen aligns with the Stoic philosophy and the character of a man who viewed events through the lens of nature and reason. Citation: his crown, as if placed there by his hand, fell on the brow of Mars (historia-augusta.md)",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "corrections",
+    "very-much-me",
+    "witness"
+  ]
+}

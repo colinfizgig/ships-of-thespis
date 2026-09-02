@@ -1,0 +1,17 @@
+{
+  "id": "aff2d224-1f5a-49f6-ac9b-464b17ae7179",
+  "at": "2026-09-02T18:21:59.519Z",
+  "promptId": "corrections.note",
+  "setId": "corrections",
+  "question": "What did the twin say or do that wasn't the subject (witness verdict)?",
+  "modality": "typed",
+  "transcript": "The twin said: \"I held in great reverence Epictetus\" — that's not him, per the biographical record. Why: The performance claims Epictetus was his teacher, but the sources list other specific Stoics like Junius Rusticus and Apollonius of Chalcedon. Citation: he received most instruction from Junius Rusticus... [and] Apollonius of Chalcedon, the Stoic (historia-augusta.md)",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "corrections",
+    "not-me",
+    "witness"
+  ]
+}

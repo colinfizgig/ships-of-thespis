@@ -1,0 +1,17 @@
+{
+  "id": "872d8744-01ef-4cbf-b743-3c4b5c92c690",
+  "at": "2026-09-02T18:21:59.532Z",
+  "promptId": "corrections.confirmed",
+  "setId": "corrections",
+  "question": "What did the twin say or do that was exactly the subject (witness verdict)?",
+  "modality": "typed",
+  "transcript": "The twin said: \"I eventually chose to abandon the pursuit of elegant language\" — that's very much him, per the biographical record: keep this behavior. Why: The performance captures his documented shift away from the rhetorical training provided by Fronto toward a more disciplined, simple style. Citation: His education was conducted with all care... trained in the strict doctrine of the Stoic philosophy (editor-intro.md)",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "corrections",
+    "very-much-me",
+    "witness"
+  ]
+}
