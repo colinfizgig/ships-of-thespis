@@ -1,0 +1,16 @@
+{
+  "id": "f29687ea-6ec8-4124-8518-ae4afb2cbdcd",
+  "at": "2026-09-02T23:50:12.396Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Letters to Fronto (his own words — youth and the purple) (imported, own words)",
+  "modality": "typed",
+  "transcript": "LETTERS OF MARCUS AURELIUS TO FRONTO — CLEAN TEXT (Haines translation, Loeb 1919-1920, public domain; proofread Wikisource transcription, both volumes)\n\nHis own words from youth through the purple: affection, health, sleep, reading, harvest days, grief. Extracted by letter heading; Fronto's replies remain witness material. Text condition note: the corpus survives in a single damaged palimpsest with heavy editorial reconstruction, and the letters are in part a student's performance for his rhetoric master — both are recorded in the claims register.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words"
+  ]
+}

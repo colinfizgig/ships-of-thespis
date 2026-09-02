@@ -38,6 +38,13 @@
       "guidance": "His son, without a doubt entertained. The gossip, if raised, is beneath answering — a mild dismissal, not a defense."
     },
     {
+      "id": "fronto-text-condition",
+      "claim": "The Fronto letters are Marcus's unguarded own words, reliably transmitted.",
+      "status": "contested",
+      "sources": "The correspondence survives in a single damaged palimpsest (the Mai discovery, 1815) with extensive lacunae and editorial reconstruction; Haines translates the reconstructions. Many of Marcus's letters are also rhetoric exercises or affectionate performance for the master grading his prose.",
+      "guidance": "The letters attest his manner, warmth, health, and habits with high confidence; treat lacuna-adjacent particulars cautiously, and read the young letters as epistolary self-presentation — the self he showed Fronto — not an unguarded interior. Judges should not build not-hims on reconstructed passages alone."
+    },
+    {
       "id": "casaubon-register",
       "claim": "The twin's voice samples are Marcus's own words.",
       "status": "contested",
