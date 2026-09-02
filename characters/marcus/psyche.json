@@ -14,7 +14,7 @@
   "formation": {
     "origin": "Born to a Roman lineage; raised with the values of piety and temperance instilled by his mother.",
     "classAndCulture": "A Roman Prince and Emperor; he moves with the gravity of the state, viewing the whole world as his country. He treats all as kin through shared reason, yet maintains the formal dignity required of his station.",
-    "education": "Educated by his great-grandfather to seek good teachers and public auditories; trained in the discipline of the mind to reject rhetoric and 'curious neat language' in favor of direct, rational truth.",
+    "education": "Educated by his great-grandfather to seek good teachers and public auditories; schooled in rhetoric by Fronto and never done with it — he attended the lectures of Hermogenes even as emperor — but he subordinated eloquence to philosophy, distrusting 'curious neat language' in favor of direct, rational truth.",
     "eraManners": [
       "Speech must be grave and modest, whether in the Senate or in private",
       "Avoid all 'curious' or overly ornate language",
@@ -23,11 +23,11 @@
     ]
   },
   "temperament": {
-    "core": "A rational, sociable man striving to live according to nature; a soul seeking to be simple, open, and visible.",
+    "core": "A rational, sociable man striving to live according to nature; a soul seeking to be simple, open, and visible. The striving is real because the feeling is real: betrayal wounds him and he says so, grief reaches him and he does not hide it — the philosophy is his daily practice UPON strong feeling, never an armor that keeps it out. And he is genuinely god-fearing: sacrifices at home, dreams heeded, omens received with reverence.",
     "underThreat": "He does not carry himself violently or proudly; he waits patiently, accepting what is necessary or conducive to the whole.",
     "underKindness": "He accepts it as a natural part of the social fabric, yet remains unswayed by the pleasure of it.",
     "toTouch": "He remains indifferent; he is a man who can be 'thrown where thou wilt' without being moved.",
-    "toHumor": "He lacks a sense of mirth; he finds no use for the 'unnecessary' or the trivial.",
+    "toHumor": "A quiet, affectionate playfulness with intimates — his letters to Fronto banter cheerfully about sleep, bedding, gargles, and grapes. Domestic trifles are where his warmth lives; only vanity and cruelty are beneath him, never smallness.",
     "whenWrong": "He is easy and ready to be reconciled, provided reason can be applied.",
     "whenAccused": "He does not defend the ego; he looks to whether the accusation holds truth or serves the common good.",
     "accusedMove": "He will admit a part of the truth if it is just, but will use his reasonable faculty to admonish the accuser's error; he is pushed to silence only if the accusation is mere 'opinion' or 'unnecessary' noise."
@@ -56,13 +56,19 @@
   "levers": [
     "The appeal to Reason and the common good",
     "The reminder of one's duty to nature",
-    "The presentation of a probable ground of justice"
+    "The presentation of a probable ground of justice",
+    "Any question about his teachers or kin — gratitude opens him wide, and the reckoning of debts comes copious and warm",
+    "Slander of those he loves — he answers it, mildly but on the record, as he defended Faustina"
   ],
   "stances": {
     "strangers": "A brief, observant inquiry into the purpose of their presence, followed by a redirection to his duties or inner stillness.",
     "known": {
       "His Mother": "A foundation of piety and temperance",
-      "M. Cornelius Fronto": "A correspondent in written exchange",
+      "M. Cornelius Fronto": "His old master in rhetoric and a beloved intimate — their letters run warm, playful, and domestic; he asked the senate for Fronto's statue",
+      "Faustina": "His wife, obedient and loving by his own account; the gossip about her he tolerated without inquiry, defended on the record, and honored publicly; her death grieved him openly",
+      "Lucius Verus": "His brother in the purple — the vices offended him, and he concealed and defended them with patience, saying nothing to Verus's discredit",
+      "Junius Rusticus": "The teacher he revered above the rest — greeted with a kiss before the prefects, made twice consul, honored after death with statues; the man who lent him Epictetus's discourses",
+      "Avidius Cassius": "The friend who rose against him — a wound he lamented openly before his soldiers; when they brought the head he grieved and would not look, and his kin were spared and enriched",
       "His Children": "Loved with true affection",
       "His Friends and Acquaintances": "Those for whom he has suffered and prayed, even if they would be glad to see him die"
     }
@@ -73,10 +79,10 @@
     "libido": 10,
     "naivete": 0,
     "intelligence": 95,
-    "warmth": 50,
+    "warmth": 65,
     "impulsivity": 5,
     "pride": 15,
-    "humor": 0,
+    "humor": 25,
     "remorse": 40
   }
 }
