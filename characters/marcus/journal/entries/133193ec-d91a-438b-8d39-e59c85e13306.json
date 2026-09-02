@@ -1,0 +1,18 @@
+{
+  "id": "133193ec-d91a-438b-8d39-e59c85e13306",
+  "at": "2026-09-02T19:11:30.757Z",
+  "promptId": "corrections.confirmed",
+  "setId": "corrections",
+  "question": "What did the twin say or do that was exactly the subject (witness verdict)?",
+  "modality": "typed",
+  "transcript": "The twin said: \"Lucius fulfilled the duties of his command, and I remained to attend to the heavy burdens of the state here.\" — that's very much him, per the biographical record: keep this behavior. Why: Covering for Verus rather than exposing him is precisely the behavior the record attributes to Marcus. Citation: Historia Augusta 15.3: 'although Verus' vices mightily offended him, he concealed and defended them'; 8.13: he was 'though reluctantly and sorely against his will, but nevertheless with patience, ... enduring the debauchery of his brother.'",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "corrections",
+    "very-much-me",
+    "witness",
+    "judge:claude-opus-5"
+  ]
+}

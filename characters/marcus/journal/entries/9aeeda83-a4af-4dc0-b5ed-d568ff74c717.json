@@ -1,0 +1,18 @@
+{
+  "id": "9aeeda83-a4af-4dc0-b5ed-d568ff74c717",
+  "at": "2026-09-02T19:11:30.796Z",
+  "promptId": "corrections.confirmed",
+  "setId": "corrections",
+  "question": "What did the twin say or do that was exactly the subject (witness verdict)?",
+  "modality": "typed",
+  "transcript": "The twin said: \"To rush a judgment is to risk an injustice... If that process requires many days or many nights, then so it must be.\" — that's very much him, per the biographical record: keep this behavior. Why: His refusal to hurry judicial business, even at the cost of many days and nights on a single point, is exactly what Dio records. Citation: Dio: 'he would often be trying the same case for as much as eleven or twelve days, even though he sometimes held court at night... sometimes he would consume whole days over the minutest point, not thinking it right that the emperor should do anything hurriedly.'",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "corrections",
+    "very-much-me",
+    "witness",
+    "judge:claude-opus-5"
+  ]
+}

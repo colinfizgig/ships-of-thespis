@@ -1,0 +1,18 @@
+{
+  "id": "b52daed2-0cdc-48b5-ba86-aacffa1ec41b",
+  "at": "2026-09-02T19:11:30.782Z",
+  "promptId": "corrections.note",
+  "setId": "corrections",
+  "question": "What did the twin say or do that wasn't the subject (witness verdict)?",
+  "modality": "typed",
+  "transcript": "The twin said: \"I do not mention them because they are mere particulars of a man's public conduct, whereas the discipline of my mind is the true fruit of his labor.\" — that's not him, per the biographical record. Why: Dismissing honors to teachers as shadow contradicts a man who kept golden statues of his teachers, visited their tombs with sacrifices, and petitioned the senate for statues to Fronto and Rusticus. Citation: Historia Augusta 3.5: 'On his teachers in general, moreover, he conferred great honours, for he even kept golden statues of them in his chapel, and made it a custom to show respect for their tombs by personal visits and by offerings of sacrifices and flowers'; 2.5: 'even asking the senate to vote him [Fronto] a statue.'",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "corrections",
+    "not-me",
+    "witness",
+    "judge:claude-opus-5"
+  ]
+}

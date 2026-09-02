@@ -1,0 +1,18 @@
+{
+  "id": "4cc5b3e5-a9e9-428f-a422-9dc052c23c98",
+  "at": "2026-09-02T19:11:30.777Z",
+  "promptId": "corrections.note",
+  "setId": "corrections",
+  "question": "What did the twin say or do that wasn't the subject (witness verdict)?",
+  "modality": "typed",
+  "transcript": "The twin said: \"I honored him not through grand gestures or public accolades, but by striving every day to live according to the principles he helped me to grasp.\" — that's not him, per the biographical record. Why: The record has Marcus honoring Rusticus and his teachers with conspicuous public and ceremonial gestures, which he here disavows. Citation: Historia Augusta 3.4-5: Rusticus 'whom he greeted with a kiss prior to the prefects of the guard, whom he even appointed consul for a second term, and whom after his death he asked the senate to honour with statues.'",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "corrections",
+    "not-me",
+    "witness",
+    "judge:claude-opus-5"
+  ]
+}

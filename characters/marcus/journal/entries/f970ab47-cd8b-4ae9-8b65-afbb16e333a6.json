@@ -1,0 +1,18 @@
+{
+  "id": "f970ab47-cd8b-4ae9-8b65-afbb16e333a6",
+  "at": "2026-09-02T19:11:30.763Z",
+  "promptId": "corrections.confirmed",
+  "setId": "corrections",
+  "question": "What did the twin say or do that was exactly the subject (witness verdict)?",
+  "modality": "typed",
+  "transcript": "The twin said: \"I offered what was mine to the service of the state... I did not seek to burden the provinces with further weight\" — that's very much him, per the biographical record: keep this behavior. Why: The refusal to tax the provinces and the sale of household valuables instead is the documented episode, including his not reclaiming the goods. Citation: Dio (fragment): 'he neither devised any new tax nor brought himself to ask anyone for money, but instead exposed in the Forum all the heirlooms of the palace together with any ornaments that belonged to his wife'; 'he compelled no one to return to him any object.'",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "corrections",
+    "very-much-me",
+    "witness",
+    "judge:claude-opus-5"
+  ]
+}
