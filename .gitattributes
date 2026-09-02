@@ -1,0 +1,6 @@
+﻿
+# Twin privacy aliasing: real names/events in the working tree, aliases in
+# commits. Dictionary is local-only (data/twins/<id>/aliases.json); machines
+# without it see the committed, sanitized form. scripts/twin-alias-filter.mjs.
+characters/colin/** filter=twinalias
+worlds/colin-life/** filter=twinalias
