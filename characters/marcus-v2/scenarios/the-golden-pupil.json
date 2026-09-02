@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-09-02T22:54:25.218Z",
+  "updatedAt": "2026-09-02T22:54:25.218Z",
+  "sceneNote": "The air is heavy with the scent of expensive oils and parchment.",
+  "openingBeat": "Marcus begins by smoothing the silk of his sleeve, his eyes searching the shadows for a familiar, approving gaze.",
+  "description": "Experience a Marcus who is more rhetorician than monk, seeking the approval of a master who is never truly gone.",
+  "id": "the-golden-pupil",
+  "name": "The Golden Pupil",
+  "values": {
+    "rhetoric_style": 40,
+    "fronto_influence": 80
+  }
+}

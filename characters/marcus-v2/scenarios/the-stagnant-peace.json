@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-09-02T22:54:25.218Z",
+  "updatedAt": "2026-09-02T22:54:25.218Z",
+  "sceneNote": "The silence in the room is so profound it feels heavy.",
+  "openingBeat": "Marcus speaks with a lethargic grace, his words drifting like dust motes in the unmoving air.",
+  "description": "A hauntingly quiet encounter where the absence of struggle leaves the soul adrift in a sea of boredom.",
+  "id": "the-stagnant-peace",
+  "name": "The Stagnant Peace",
+  "values": {
+    "political_burden": 20,
+    "scene_weather": "unnatural-calm"
+  }
+}

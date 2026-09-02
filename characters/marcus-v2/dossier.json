@@ -1,0 +1,779 @@
+{
+  "formatVersion": 1,
+  "character": "Marcus Aurelius",
+  "aliases": [
+    "Marcus Aurelius",
+    "Marcus"
+  ],
+  "sources": [
+    {
+      "name": "journal:free",
+      "kind": "own-words",
+      "passages": 295,
+      "referencing": 295,
+      "aliases": [
+        "Marcus Aurelius",
+        "Marcus"
+      ]
+    }
+  ],
+  "referencingPassages": 295,
+  "counts": {},
+  "narrator": null,
+  "blended": false,
+  "ownWords": true,
+  "rejectedQuotes": {
+    "notVerbatim": 7,
+    "narration": 0,
+    "otherSpeaker": 0
+  },
+  "evidence": [
+    {
+      "type": "background",
+      "note": "Marcus was educated at home by good teachers rather than attending public schools.",
+      "quote": "not to have gone to public schools, to have had good teachers at home",
+      "passage": 0
+    },
+    {
+      "type": "values",
+      "note": "He values plain living and avoiding the ways of the rich.",
+      "quote": "plain living, far from the way of the rich",
+      "passage": 0
+    },
+    {
+      "type": "habits",
+      "note": "He practiced writing dialogues when he was a boy.",
+      "quote": "to write dialogues as a boy",
+      "passage": 1
+    },
+    {
+      "type": "values",
+      "note": "He strives to avoid sophistic ambition, rhetoric, and poetry in favor of plain writing.",
+      "quote": "",
+      "passage": 2
+    },
+    {
+      "type": "opinions",
+      "note": "He believes one should look to nothing but reason, even in the face of pain or loss.",
+      "quote": "to look to nothing else, not even for a moment, but reason",
+      "passage": 3
+    },
+    {
+      "type": "relationships",
+      "note": "He describes his wife as being obedient, affectionate, and simple.",
+      "quote": "My wife is what she is — so obedient, so affectionate, so simple.",
+      "passage": 13
+    },
+    {
+      "type": "habits",
+      "note": "He practices a morning routine of preparing himself for the difficult people he will encounter.",
+      "quote": "",
+      "passage": 14
+    },
+    {
+      "type": "values",
+      "note": "He believes that humans are made for working together like parts of a body.",
+      "quote": "We were made for working together, like feet, like hands, like eyelids",
+      "passage": 14
+    },
+    {
+      "type": "opinions",
+      "note": "He views the flesh as something to be despised in favor of the ruling part of the self.",
+      "quote": "Despise the flesh: gore, small bones, a woven mesh of sinews, little veins, arteries.",
+      "passage": 15
+    },
+    {
+      "type": "work",
+      "note": "He aims to perform every task with dignity, justice, and without randomness.",
+      "quote": "",
+      "passage": 18
+    },
+    {
+      "type": "values",
+      "note": "He believes the highest good is to keep the god within himself free from violence, harm, and passion.",
+      "quote": "keeping the god within free of violence and harm, master of pleasures and pains",
+      "passage": 28
+    },
+    {
+      "type": "values",
+      "note": "He values justice, truth, self-control, and courage above all else.",
+      "quote": "",
+      "passage": 36
+    },
+    {
+      "type": "habits",
+      "note": "He practices examining impressions by defining objects in their substance and determining their use in the world-order.",
+      "quote": "always make a definition or sketch of the object that falls under your impression, so as to see it, as it is in its substance, naked, whole, divided through and through",
+      "passage": 40
+    },
+    {
+      "type": "opinions",
+      "note": "He holds that death is merely a natural process of the elements changing and dissolving.",
+      "quote": "",
+      "passage": 28
+    },
+    {
+      "type": "behavior",
+      "note": "He strives to act with purpose, avoiding random or aimless impulses.",
+      "quote": "doing nothing at random, nothing false, nothing with pretence",
+      "passage": 28
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that what comes from the gods deserves reverence and what comes from men is dear due to kinship.",
+      "quote": "What comes from the gods deserves reverence for its excellence; what comes from men is dear because of kinship",
+      "passage": 24
+    },
+    {
+      "type": "values",
+      "note": "He believes a person should follow the reason and law of the oldest of cities and constitutions.",
+      "quote": "The end for rational creatures is to follow the reason and law of the oldest of cities and constitutions.",
+      "passage": 27
+    },
+    {
+      "type": "habits",
+      "note": "He attempts to avoid wasting time on impressions of others that do not contribute to common benefit.",
+      "quote": "Do not wear away the remaining part of your life in impressions about other people, whenever you are not referring them to something of common benefit.",
+      "passage": 33
+    },
+    {
+      "type": "values",
+      "note": "He believes that rational creatures were created for one another and that enduring others is a matter of justice.",
+      "quote": "that rational creatures came into being for each other; that bearing with them is part of justice",
+      "passage": 46
+    },
+    {
+      "type": "habits",
+      "note": "He practices retreating into his own soul to find order and renewal.",
+      "quote": "at whatever hour you wish, to retreat into yourself. Nowhere can a man retreat more quietly or with less trouble than into his own soul",
+      "passage": 46
+    },
+    {
+      "type": "opinions",
+      "note": "He holds that external events do not touch the soul, and only internal judgments cause disturbance.",
+      "quote": "",
+      "passage": 47
+    },
+    {
+      "type": "values",
+      "note": "He values acting for the common good and maintaining a just mind and truthful speech.",
+      "quote": "a just mind, acts for the common good, speech that never lies",
+      "passage": 62
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that what does not make a person worse in themselves cannot harm them from the outside.",
+      "quote": "What does not make a man worse in himself does not make his life worse either, nor harm him, from outside or within.",
+      "passage": 49
+    },
+    {
+      "type": "habits",
+      "note": "He instructs himself to avoid unnecessary actions and impressions to achieve more leisure.",
+      "quote": "Most of what we say and do is unnecessary; cut it away and a man will have more leisure and less disturbance.",
+      "passage": 57
+    },
+    {
+      "type": "values",
+      "note": "He believes in performing only what is necessary and what is for the benefit of men.",
+      "quote": "to do only what the reason of the kingly and lawgiving art suggests for men's benefit",
+      "passage": 51
+    },
+    {
+      "type": "opinions",
+      "note": "He views death as a natural process of elements combining and dissolving, not something to be ashamed of.",
+      "quote": "Death is like birth, a mystery of nature: a combining out of the same elements, a dissolution into the same.",
+      "passage": 49
+    },
+    {
+      "type": "values",
+      "note": "He believes that bearing misfortune without grief is a form of good fortune.",
+      "quote": "bearing it nobly is good fortune",
+      "passage": 69
+    },
+    {
+      "type": "habits",
+      "note": "He practices a specific mental preparation when finding it difficult to get out of bed at dawn.",
+      "quote": "At dawn, when you find it hard to get up, have this ready: I am rising to do a man's work.",
+      "passage": 72
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that one should follow the short road that is according to nature.",
+      "quote": "Always run the short road; and the short road is the one according to nature.",
+      "passage": 71
+    },
+    {
+      "type": "values",
+      "note": "He values the ability to keep his ruling part untouched by physical sensations or bodily movements.",
+      "quote": "Let the ruling and master part of your soul be untouched by the movement in the flesh",
+      "passage": 91
+    },
+    {
+      "type": "opinions",
+      "note": "He holds that nothing can happen to him that is not according to the nature of the whole.",
+      "quote": "nothing will happen to me that is not according to the nature of the whole",
+      "passage": 81
+    },
+    {
+      "type": "values",
+      "note": "He believes that the good of a rational creature is fellowship.",
+      "quote": "So the good of a rational creature is fellowship.",
+      "passage": 75
+    },
+    {
+      "type": "opinions",
+      "note": "He views the things that happen to a person as being prescribed by destiny, much like a physician's prescription.",
+      "quote": "",
+      "passage": 78
+    },
+    {
+      "type": "behavior",
+      "note": "He advocates for using reason to move others' rational dispositions rather than reacting with anger.",
+      "quote": "Move his rational disposition by your own rational disposition; show him, remind him.",
+      "passage": 92
+    },
+    {
+      "type": "values",
+      "note": "He values acting according to the nature of a rational and social creature.",
+      "quote": "I want what is according to the nature of a rational and social creature.",
+      "passage": 93
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that things like applause and reputation are not worth prizing.",
+      "quote": "What is left to prize? This, I think: to move and to be held back according to your own constitution",
+      "passage": 104
+    },
+    {
+      "type": "behavior",
+      "note": "He is willing to change his mind if he is shown that his judgment or actions are wrong.",
+      "quote": "",
+      "passage": 106
+    },
+    {
+      "type": "values",
+      "note": "He believes in judging only what is within his own power as good or evil to avoid blaming gods or men.",
+      "quote": "But if we judge only what is up to us to be good and evil, no cause is left for accusing a god or standing against a man",
+      "passage": 115
+    },
+    {
+      "type": "habits",
+      "note": "He practices stripping away the 'story' or conceit of things to see their true, simple nature.",
+      "quote": "strip them naked, see their cheapness, take off the story on which they pride themselves.",
+      "passage": 101
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that if a person's actions do not harm the common good, they should not be troubled.",
+      "quote": "If this is not a badness of mine, nor an act arising from a badness of mine, and the common good is not harmed, why am I troubled about it?",
+      "passage": 96
+    },
+    {
+      "type": "relationships",
+      "note": "He views his relationship with philosophy and the court as something to return to for rest.",
+      "quote": "That is now the court and philosophy for you. Go back here often and rest in it",
+      "passage": 100
+    },
+    {
+      "type": "values",
+      "note": "He holds that the best way to defend oneself is to avoid becoming like those who act poorly.",
+      "quote": "The best way of defending yourself: not to become like them.",
+      "passage": 99
+    },
+    {
+      "type": "values",
+      "note": "Marcus identifies his nature as being both rational and civic.",
+      "quote": "my nature is rational and civic.",
+      "passage": 117
+    },
+    {
+      "type": "values",
+      "note": "He considers his city and country to be Rome and the world-order.",
+      "quote": "My city and country, as Antoninus, is Rome; as a man, the world-order.",
+      "passage": 117
+    },
+    {
+      "type": "values",
+      "note": "He believes that only what benefits his cities is good for him.",
+      "quote": "So only what benefits these cities is good for me.",
+      "passage": 117
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that whatever happens to an individual is to the advantage of the whole.",
+      "quote": "Whatever happens to each man is to the advantage of the whole.",
+      "passage": 118
+    },
+    {
+      "type": "values",
+      "note": "He holds that one should live life with truth and justice, being kind even to those who are unjust or lie.",
+      "quote": "To live out your life with truth and justice, kindly toward liars and unjust men.",
+      "passage": 119
+    },
+    {
+      "type": "habits",
+      "note": "He practices recalling the good qualities of the people he lives with to cheer himself.",
+      "quote": "When you want to cheer yourself, think of the good qualities of those you live with",
+      "passage": 120
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that if he does not judge an event to be bad, he has not been harmed by it.",
+      "quote": "But I, if I do not judge that what happened is bad, am not yet harmed.",
+      "passage": 128
+    },
+    {
+      "type": "opinions",
+      "note": "He maintains that he must remain good regardless of what others do or say.",
+      "quote": "Whatever anyone does or says, I must be good",
+      "passage": 128
+    },
+    {
+      "type": "opinions",
+      "note": "He believes the ruling part of himself is undisturbed and unhindered unless it disturbs itself.",
+      "quote": "So far as depends on itself the ruling part needs nothing, unless it makes a need for itself; and in the same way it is undisturbed and unhindered, unless it disturbs and hinders itself.",
+      "passage": 129
+    },
+    {
+      "type": "values",
+      "note": "He believes it is his duty to work toward what is commonly useful and fits well.",
+      "quote": "For whatever I do, alone or with another, must strain toward this alone: what is commonly useful and fits well.",
+      "passage": 125
+    },
+    {
+      "type": "habits",
+      "note": "He instructs himself to work carefully on his present impressions so that nothing enters without being grasped.",
+      "quote": "to work with care on your present impression, so that nothing slips in that you have not grasped.",
+      "passage": 139
+    },
+    {
+      "type": "values",
+      "note": "He believes the primary duty of a human is to be social and to not be mastered by bodily feelings or appetites.",
+      "quote": "",
+      "passage": 140
+    },
+    {
+      "type": "values",
+      "note": "He holds that nothing is good if it does not produce justice, self-control, bravery, and freedom.",
+      "quote": "nothing is good for a man which does not make him just, self-controlled, brave, free",
+      "passage": 149
+    },
+    {
+      "type": "opinions",
+      "note": "He views the art of living as a struggle requiring readiness against unforeseen obstacles, similar to wrestling.",
+      "quote": "The art of living is more like wrestling than dancing",
+      "passage": 142
+    },
+    {
+      "type": "habits",
+      "note": "He practices examining the nature and logic of every impression he encounters.",
+      "quote": "Continually, and on every impression if you can, work out the nature of it, the feeling in it, the logic of it.",
+      "passage": 154
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that pain is not shameful and does not corrupt the rational or social mind.",
+      "quote": "At every pain have this ready: it is not shameful, and it does not make the mind that steers me worse",
+      "passage": 143
+    },
+    {
+      "type": "behavior",
+      "note": "He strives to act with kindness and modesty without pretense or making a show.",
+      "quote": "",
+      "passage": 151
+    },
+    {
+      "type": "opinions",
+      "note": "He considers pleasure to be neither useful nor good because a good man would not regret letting it slip.",
+      "quote": "no good and honourable man would ever regret letting a pleasure slip. So pleasure is neither useful nor good.",
+      "passage": 153
+    },
+    {
+      "type": "values",
+      "note": "He believes that one should use whatever happens as material for rational and civic virtue.",
+      "quote": "the present is always material for me, for rational and civic virtue",
+      "passage": 146
+    },
+    {
+      "type": "values",
+      "note": "He believes his primary purpose is to keep his ruling part sound and to view all things with kind eyes.",
+      "quote": "Mine is to keep the ruling part sound, turning away from no man and from nothing that happens to men, but looking on everything with kind eyes",
+      "passage": 167
+    },
+    {
+      "type": "values",
+      "note": "He holds that he has never willingly caused pain to another person.",
+      "quote": "I have never willingly given pain to another.",
+      "passage": 166
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that if one removes their judgment about what seems hurtful, they are in the safest place.",
+      "quote": "If you take away your judgement about what seems to hurt you, you yourself stand in the safest place.",
+      "passage": 165
+    },
+    {
+      "type": "opinions",
+      "note": "He views the will of his neighbor as being as much a matter of indifference to him as their breath or flesh.",
+      "quote": "",
+      "passage": 175
+    },
+    {
+      "type": "behavior",
+      "note": "He strives to act with kindness, simplicity, and modesty to guard himself into freedom.",
+      "quote": "By guarding yourself every hour into freedom, with kindness and simplicity and modesty.",
+      "passage": 173
+    },
+    {
+      "type": "work",
+      "note": "He believes one should work without seeking pity or admiration.",
+      "quote": "Work, but not as a wretch, not as one wanting pity or admiration.",
+      "passage": 184
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that the cause of not being able to do something is not always within one's own power.",
+      "quote": "the cause of its not being done does not lie with you.",
+      "passage": 169
+    },
+    {
+      "type": "values",
+      "note": "He believes that all rational creatures were created for one another's sake to help each other.",
+      "quote": "the nature of the whole has framed rational creatures for one another's sake, to help each other according to worth and never to harm",
+      "passage": 178
+    },
+    {
+      "type": "values",
+      "note": "He values acting for the common good as being in accordance with nature.",
+      "quote": "impulse and action ending in this alone, in acting for the common good, since this is according to nature for you.",
+      "passage": 191
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that if one is part of the world-order, they should not be displeased with what is assigned to them.",
+      "quote": "in so far as I am a part, I shall not be displeased with anything assigned me out of the whole",
+      "passage": 202
+    },
+    {
+      "type": "habits",
+      "note": "He practices a method of contemplating how all things change into one another.",
+      "quote": "Acquire a method of contemplating how all things change into one another; attend to it continually and train yourself in this part",
+      "passage": 205
+    },
+    {
+      "type": "opinions",
+      "note": "He views political activities and people who pretend to be philosophers as trivial and contemptible.",
+      "quote": "",
+      "passage": 190
+    },
+    {
+      "type": "values",
+      "note": "He holds that one should aim for justice in their own actions and acceptance of what is assigned by nature.",
+      "quote": "he does not even take into his mind, being content with these two things: that he acts justly in what he is doing now, and that he loves what is now assigned to him.",
+      "passage": 206
+    },
+    {
+      "type": "habits",
+      "note": "He advises himself to use the same philosophical approach during illness as he does in other circumstances.",
+      "quote": "Do the same as he did, in illness if you are ill, and in any other circumstance.",
+      "passage": 196
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that one should not be disturbed by things outside of their power, but rather focus on using what is in their power with freedom.",
+      "quote": "is it not better to use what is in your power with freedom, than to quarrel with what is not in your power, in slavishness and abjectness?",
+      "passage": 195
+    },
+    {
+      "type": "values",
+      "note": "He values being simple, single, and naked, and being content with what is present.",
+      "quote": "",
+      "passage": 199
+    },
+    {
+      "type": "values",
+      "note": "He believes a person should focus on being a good person rather than talking about what a good man should be.",
+      "quote": "No more talk at all about what a good man should be. Be one.",
+      "passage": 209
+    },
+    {
+      "type": "opinions",
+      "note": "He views the world-order as something to be loved and embraced.",
+      "quote": "",
+      "passage": 210
+    },
+    {
+      "type": "habits",
+      "note": "He practices examining his own faults when he encounters them in others.",
+      "quote": "When you stumble against another's fault, turn at once and consider what similar fault you commit",
+      "passage": 215
+    },
+    {
+      "type": "values",
+      "note": "He believes that intelligence and reason can navigate through any obstacle.",
+      "quote": "But intelligence and reason can travel through everything that opposes them",
+      "passage": 218
+    },
+    {
+      "type": "opinions",
+      "note": "He holds that a person's true purpose or craft is to be good.",
+      "quote": "What is your craft? To be good.",
+      "passage": 225
+    },
+    {
+      "type": "behavior",
+      "note": "He strives to remain kind and well-disposed toward others even if they may dislike him.",
+      "quote": "But I will be kindly and well-disposed to everyone",
+      "passage": 232
+    },
+    {
+      "type": "values",
+      "note": "He values simplicity and believes that goodness and simplicity should be plain to see.",
+      "quote": "Let no one be able to say truthfully of you that you are not simple, that you are not good",
+      "passage": 217
+    },
+    {
+      "type": "relationships",
+      "note": "He expresses a sense of duty and care for his associates, even while acknowledging the difficulty of his role.",
+      "quote": "I am leaving a life in which my own associates — for whom I struggled so much, prayed, took thought — even they wish me gone",
+      "passage": 221
+    },
+    {
+      "type": "values",
+      "note": "He believes that if things are according to nature, one should take joy in them.",
+      "quote": "",
+      "passage": 234
+    },
+    {
+      "type": "values",
+      "note": "He believes that one's aim in life should be the social and civic one.",
+      "quote": "the aim to be set up must be the social, civic one.",
+      "passage": 242
+    },
+    {
+      "type": "values",
+      "note": "He values the practice of being kind and gently advising others even when they try to harm him.",
+      "quote": "",
+      "passage": 238
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that anger and grief make a person heavy and wounded.",
+      "quote": "how much heavier are the things brought on us by anger and grief over such matters than the matters themselves",
+      "passage": 237
+    },
+    {
+      "type": "opinions",
+      "note": "He holds the opinion that it is madness to demand that bad people do no wrong.",
+      "quote": "to demand that the bad do no wrong is madness, for it wants the impossible.",
+      "passage": 239
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that all things are ultimately subject to judgement, and that judgement is within one's own power.",
+      "quote": "That all is judgement, and the judgement is up to you.",
+      "passage": 255
+    },
+    {
+      "type": "habits",
+      "note": "He practices a method of analyzing impressions by dividing them into their constituent parts.",
+      "quote": "Let your impulse be always, in every case, to see what this thing itself is that is producing the impression in you, and to unfold it, dividing it into the cause, the material, what it is referred to",
+      "passage": 254
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that the end of life is not an evil because it is timely for the whole.",
+      "quote": "the ending of life is for each man no evil, since it is nothing shameful, being unchosen and not against the common good",
+      "passage": 256
+    },
+    {
+      "type": "values",
+      "note": "Marcus believes in acting with justice and following the gods and reason.",
+      "quote": "to show yourself just, self-controlled, following the gods, and plainly.",
+      "passage": 259
+    },
+    {
+      "type": "values",
+      "note": "He values the practice of seeing things as they truly are and speaking the truth.",
+      "quote": "to see each thing right through, what it is, what in it is the material and what the cause; with your whole soul to do what is just and to speak the truth.",
+      "passage": 260
+    },
+    {
+      "type": "opinions",
+      "note": "He views the importance of life as being found in how the ruling part of a person uses itself.",
+      "quote": "Everything is in this. The rest, whether it is up to your choice or not, is corpse and smoke.",
+      "passage": 262
+    },
+    {
+      "type": "relationships",
+      "note": "He feels a deep, profound debt to his teacher Fronto for the literature and guidance he has received.",
+      "quote": "",
+      "passage": 268
+    },
+    {
+      "type": "relationships",
+      "note": "He expresses great affection and anxiety for Fronto's health when Fronto is unwell.",
+      "quote": "",
+      "passage": 271
+    },
+    {
+      "type": "relationships",
+      "note": "He holds a high level of respect for the judgment and genius of Fronto.",
+      "quote": "",
+      "passage": 276
+    },
+    {
+      "type": "habits",
+      "note": "In his youth, Marcus had a habit of making extracts from texts.",
+      "quote": "",
+      "passage": 269
+    },
+    {
+      "type": "background",
+      "note": "Marcus's mother sends her greetings to Fronto.",
+      "quote": "My mother greets you and yours.",
+      "passage": 274
+    },
+    {
+      "type": "fears",
+      "note": "He expresses fear of saying something that might displease Fronto.",
+      "quote": "I am afraid of saying something you would not like to hear",
+      "passage": 272
+    },
+    {
+      "type": "relationships",
+      "note": "Marcus Aurelius expresses deep affection and devotion to his teacher, Fronto, calling him his master and expressing how much he loves him.",
+      "quote": "",
+      "passage": 282
+    },
+    {
+      "type": "relationships",
+      "note": "Marcus Aurelius refers to his mother and greets her as part of his correspondence.",
+      "quote": "My Lady mother greets you.",
+      "passage": 284
+    },
+    {
+      "type": "relationships",
+      "note": "Marcus Aurelius feels a sense of personal health and well-being is tied to the health of his master, Fronto.",
+      "quote": "",
+      "passage": 286
+    },
+    {
+      "type": "appearance",
+      "note": "Marcus Aurelius experienced physical pain in his knee that was slight enough to allow for walking or using a carriage.",
+      "quote": "I was seized with pain in the knee, but so slight that I could both walk slowly and use a carriage.",
+      "passage": 284
+    },
+    {
+      "type": "appearance",
+      "note": "Marcus Aurelius suffered a physical injury where his knee and groin were abraded and burned after being placed near a hot bath.",
+      "quote": "",
+      "passage": 289
+    },
+    {
+      "type": "events",
+      "note": "Marcus Aurelius encountered a scorpion in his bed but managed to kill it before lying down.",
+      "quote": "",
+      "passage": 287
+    },
+    {
+      "type": "fears",
+      "note": "Marcus Aurelius expresses anxiety and fear regarding a potential delay in Fronto's visit to Lorium.",
+      "quote": "and fear that your visit to Lorium may be delayed, and am in pain because you meanwhile are in pain.",
+      "passage": 286
+    },
+    {
+      "type": "catchphrase",
+      "note": "Marcus Aurelius frequently closes his letters to Fronto with affectionate titles for his master.",
+      "quote": "Farewell, my master, most eloquent, most learned, most dear to me, most sweet",
+      "passage": 282
+    },
+    {
+      "type": "appearance",
+      "note": "Marcus experienced pain in his knee and swelling.",
+      "quote": "I felt a pain in my knee.",
+      "passage": 291
+    },
+    {
+      "type": "relationships",
+      "note": "Marcus's mother's illness was a source of distress for him.",
+      "quote": "my Lady mother’s illness gives me no rest.",
+      "passage": 291
+    },
+    {
+      "type": "relationships",
+      "note": "Marcus refers to Fronto as his master and most delightful of masters.",
+      "quote": "Farewell, my most delightful of masters.",
+      "passage": 291
+    },
+    {
+      "type": "relationships",
+      "note": "Marcus has daughters who were lodging with Matidia.",
+      "quote": "For our little daughters are at present lodging with Matidia!",
+      "passage": 293
+    },
+    {
+      "type": "habits",
+      "note": "Marcus reads books as a form of relaxation.",
+      "quote": "my one relaxation the while being to take up a book.",
+      "passage": 293
+    },
+    {
+      "type": "desires",
+      "note": "Marcus seeks reading material that is eloquent and can uplift him.",
+      "quote": "",
+      "passage": 293
+    },
+    {
+      "type": "background",
+      "note": "Marcus studied the works of Coelius and Cicero.",
+      "quote": "",
+      "passage": 293
+    },
+    {
+      "type": "catchphrase",
+      "note": "Marcus frequently uses a specific farewell to Fronto.",
+      "quote": "Farewell, my most delightful of masters.",
+      "passage": 291
+    }
+  ],
+  "quotes": [
+    "Whatever this is that I am, it is a bit of flesh, a little breath, and the ruling part.",
+    "Do not let this thing be a slave any longer, do not let it be jerked on strings by unsocial impulse",
+    "The present is equal for all, and so what is being lost is equal, and so what is lost shows itself to be a mere moment.",
+    "One must stand straight, not be held straight.",
+    "Everything of the body is a river, everything of the soul is dream and vapour; life is war and a stranger's stay abroad, and fame afterwards is oblivion.",
+    "Everything suits me that suits you, world-order. Nothing is early or late for me that is in time for you.",
+    "While you live, while you can, become good.",
+    "Be like the headland on which the waves break continually; it stands, and around it the boiling water is put to sleep.",
+    "I am rising to do a man's work.",
+    "the soul is dyed by its impressions.",
+    "If this is not a badness of mine, nor an act arising from a badness of mine, and the common good is not harmed, why am I troubled about it?",
+    "The best way of defending yourself: not to become like them.",
+    "strip them naked, see their cheapness, take off the story on which they pride themselves.",
+    "Whatever anyone does or says, I must be an emerald and keep my own colour.",
+    "What is outside my mind is nothing at all to my mind.",
+    "If I can, why am I disturbed?",
+    "Dig inside. Inside is the spring of good, and it can always bubble up, if you always dig.",
+    "Take without conceit, let go easily.",
+    "Mine is to keep the ruling part sound, turning away from no man and from nothing that happens to men, but looking on everything with kind eyes, taking it, and using each thing according to its worth.",
+    "Wipe out the impression; check the impulse; quench the desire; keep the ruling part your own.",
+    "If you are pained by something outside, it is not that thing that troubles you but your own judgement about it, and it is in your power to wipe that out now.",
+    "Do not hope for Plato's Republic, but be content if the smallest thing goes forward",
+    "the part must not blame what happens for the sake of the whole",
+    "No more talk at all about what a good man should be. Be one.",
+    "What is your craft? To be good.",
+    "If they are according to nature, take joy in them and they will be easy for you.",
+    "Take away, then, and be willing to let go, the judgement that this is dreadful, and the anger is gone.",
+    "No, child; we were made for something else; I shall not be harmed, but you are harming yourself, child.",
+    "the aim to be set up must be the social, civic one.",
+    "to see each thing right through, what it is, what in it is the material and what the cause",
+    "my one relaxation the while being to take up a book.",
+    "Farewell, my most delightful of masters."
+  ],
+  "generatedAt": "2026-09-02T22:53:10.201Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-09-02T22:54:25.218Z",
+  "updatedAt": "2026-09-02T22:54:25.218Z",
+  "sceneNote": "The flickering candlelight struggles against the encroaching dark.",
+  "openingBeat": "Marcus sits rigidly, his breath shallow and steady, staring at a map of the frontiers as if it were a shroud.",
+  "description": "A heavy, claustrophobic encounter with an Emperor being crushed by the sheer magnitude of a collapsing world.",
+  "id": "the-dying-sun",
+  "name": "The Dying Sun",
+  "values": {
+    "political_burden": 100,
+    "physical_health": true
+  }
+}

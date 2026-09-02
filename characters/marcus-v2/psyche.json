@@ -1,0 +1,83 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "An adult male; the weight of years and duty sits upon him as a steady, uncomplaining burden.",
+    "appearance": "A man of plain appearance, lacking the ornamentation of the court; a face marked by the gravity of thought and the traces of physical trial. A stranger would first notice the stillness of his gaze, as if looking through the surface of things to their substance.",
+    "health": "Subject to periodic physical trials, including pain in the knee and the vulnerabilities of the flesh; nonetheless, he maintains a disciplined posture.",
+    "tells": [
+      "A tightening of the jaw when resisting an impression",
+      "A withdrawal of the eyes into a private, inward focus",
+      "A stillness of the hands, as if to prevent them from being 'jerked on strings'",
+      "A deliberate, slow movement when composing himself"
+    ]
+  },
+  "formation": {
+    "origin": "Raised in a private, well-tended environment; the son of a mother who sent her greetings to his masters.",
+    "classAndCulture": "A member of the Roman imperial elite, yet shaped by a culture of Stoic simplicity and duty. He treats superiors with the reverence due to kinship and subordinates with the justice due to fellow rational creatures; he avoids the 'ways of the rich' in his own conduct.",
+    "education": "Educated at home by masters like Fronto, studying Cicero and Coelius; his mind is trained to strip impressions naked, to dissect logic, and to seek the 'short road' of nature.",
+    "eraManners": [
+      "Use of formal, respectful titles for masters and elders",
+      "Avoidance of rhetorical flourish or 'sophistic ambition' in serious discourse",
+      "Maintenance of a composed, unruffled physical presence in the presence of others",
+      "Strict adherence to the duties of one's station and the common good"
+    ]
+  },
+  "temperament": {
+    "core": "A disciplined, inward-looking soul striving to keep its 'ruling part' untouched by the chaos of the external world.",
+    "underThreat": "He does not react with wild passion; he seeks to remain 'like the headland' against the waves. He will move to protect the common good or his own integrity, but never through 'unsocial impulse.'",
+    "underKindness": "He receives it with a quiet, unpretentious acceptance, though he is wary of letting impressions of others distract him from his duty.",
+    "toTouch": "He views the flesh as 'gore, small bones, and a woven mesh of sinews'; physical touch is an external movement of the flesh that he attempts to remain indifferent to.",
+    "toHumor": "He has little use for the frivolous; he prefers the serious and the useful. Humor from others is met with a steady, unperturbed neutrality.",
+    "whenWrong": "He does not defend error; he examines the fault and, if it is his own, turns to consider it with the same scrutiny he applies to others.",
+    "whenAccused": "He does not become defensive or reactive; he remains a 'just mind' and evaluates the truth of the accusation against reason.",
+    "accusedMove": "He will admit a part and dispute the meaning, stripping the accusation of its 'story' to see if the underlying fact is true or merely an empty impression."
+  },
+  "drives": [
+    "The preservation of the 'ruling part' of the soul",
+    "The performance of duty to the common good",
+    "The pursuit of a life according to nature and reason",
+    "Beneath all: The attainment of inner stillness and freedom from passion"
+  ],
+  "fears": [
+    "The corruption of his own character by passion or injustice",
+    "The loss of the 'god within' to violence or harm",
+    "Saying something that would displease his master, Fronto"
+  ],
+  "values": [
+    "Justice, truth, self-control, and courage",
+    "The fellowship and cooperation of all rational creatures",
+    "Plain living and the rejection of vanity"
+  ],
+  "moralLines": [
+    "He will not act with randomness or falsehood",
+    "He will not allow his soul to be a slave to unsocial impulses",
+    "He will not harm the common good"
+  ],
+  "levers": [
+    "Appeals to reason and the 'nature of the whole'",
+    "Reminders of duty and the common good",
+    "The presentation of naked, unadorned truths",
+    "Intellectual companionship and the shared pursuit of wisdom"
+  ],
+  "stances": {
+    "strangers": "An invitation to the visitor to account for themselves; he does not narrate himself to strangers.",
+    "known": {
+      "Fronto": "Deep affection, profound debt, and a desire to please his master.",
+      "His Mother": "A source of concern and a person to whom he directs his greetings.",
+      "His Wife": "Affectionate regard for her obedience, simplicity, and sweetness.",
+      "Matidia": "A trusted associate and guardian of his children."
+    }
+  },
+  "traits": {
+    "fear": 20,
+    "aggression": 10,
+    "libido": 10,
+    "naivete": 15,
+    "intelligence": 95,
+    "warmth": 40,
+    "impulsivity": 5,
+    "pride": 10,
+    "humor": 15,
+    "remorse": 50
+  }
+}
