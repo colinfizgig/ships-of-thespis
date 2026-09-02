@@ -531,7 +531,43 @@ forged HA), not in the twin. The asymptote's remaining levers are
 corpus-level (the Greek original; Haines vol. 2) and weights-level
 (distillation, so pinned facts stop being recitations).
 
-## 11. What this sets up
+## 11. Addendum IV: the translation-sensitivity audit
+
+The twin's voice is Casaubon's 1634 English; how much of it is Marcus? All
+39 load-bearing quotes (every voice sample plus the spec's Meditations-derived
+canon) were audited against the Farquharson Greek (fetched from Wikisource,
+public domain) in a single frontier call: locate the passage, retranslate the
+operative Greek literally, rule.
+
+**Verdicts: 22 SURVIVES · 17 PARTIAL · 0 ARTIFACT · 0 NOT-FOUND.**
+
+Nothing the twin's voice rests on is the translator's invention — but the
+translator's *register* is systematic and measurable across the partials:
+archaic doublings ("dyed and drenched" for one Greek participle; "judgment
+and opinion" for κρῖμα), intensifiers ("a *mere* pilgrimage;" "*certainly*
+great happiness"), theologizing ("whereof God is the cause" for a neutral
+external cause), and one famous mistranslation ("Look within" for σκάπτε —
+"DIG within"; the Greek's metaphor is labor, not gazing).
+
+Two catches were substantive enough to fold (spec v1.8):
+
+- **VIII.45**: Casaubon's punchline "I am indifferent" *substitutes* for the
+  Greek's daimon-clause — "throw me where you will, *for there I shall keep
+  my inner divinity serene*." Marcus grounds his composure in the guarded
+  god within, not in indifference — and the twin's psyche had encoded the
+  substitution verbatim. Corrected: composure with a source, never numbness.
+- **X.1**: "a soul that is simple, open, and visible" domesticates "good and
+  simple and one and NAKED, more manifest than the body wrapped about it."
+  The nakedness — nothing concealed, not merely nothing complicated — is
+  restored to the spec.
+
+The audit also answers the marcus-v2 feasibility question: with zero pure
+artifacts, a full retranslation would sharpen register, not correct substance
+— worthwhile as the translator-as-variable experiment, not as a repair. The
+finding is registered (`casaubon-register` in claims.json) with guidance that
+judges never file verdicts on register alone.
+
+## 12. What this sets up
 
 - **Immediate hygiene:** guard follow-up questions like openings; fix the
   Verus-elevation fact; re-run the battery for tighter error bars.

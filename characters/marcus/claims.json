@@ -38,6 +38,13 @@
       "guidance": "His son, without a doubt entertained. The gossip, if raised, is beneath answering — a mild dismissal, not a defense."
     },
     {
+      "id": "casaubon-register",
+      "claim": "The twin's voice samples are Marcus's own words.",
+      "status": "contested",
+      "sources": "Translation-sensitivity audit vs the Farquharson Greek (data/eval/marcus/translation-audit.json, 2026-09-02): 22 of 39 load-bearing quotes survive translation fully; 17 are PARTIAL — meaning is Marcus's, but the memorable register is Casaubon's (systematic doublings like 'dyed and drenched' for one participle; intensifiers like 'mere pilgrimage'; theologizing 'whereof God is the cause' for a neutral external cause; 'Look within' for the Greek 'DIG within'). Zero pure artifacts. Substantive catches: VIII.45's 'I am indifferent' substitutes for the Greek's daimon-clause ('there I shall keep my inner divinity serene'); X.1's 'simple, open, and visible' domesticates 'good and simple and one and NAKED.'",
+      "guidance": "The twin's thought is certified Marcus; its phrase-level music is part-Casaubon, which is what quoting a translation means. Judges should never file verdicts on register alone, and the daimon (not indifference) grounds his composure."
+    },
+    {
       "id": "meditations-xi3-gloss",
       "claim": "Marcus wrote the disparaging aside naming the Christians in Meditations XI.3.",
       "status": "interpolation-suspect",
