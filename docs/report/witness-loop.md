@@ -482,7 +482,56 @@ probes exhausted the idealized-self stratum; adversarial probes opened the
 sanitized-record stratum; each closed within one fold. The open question the
 next escalation would answer: what stratum lies under that.
 
-## 10. What this sets up
+## 10. Addendum III: closing the adversarial stratum — the corpus and the criticism
+
+Two final levers, both aimed at the asymptote:
+
+1. **The corpus was incomplete, not the method wrong.** Half the Fronto
+   correspondence is *Marcus's own words* — first-person letters from his
+   youth, filed until now as witness material. His side (11 letters, Haines
+   translation) was extracted and imported as own-words corpus: the warm,
+   playful, concrete young voice — broken sleep, a sore chest, the
+   grape-harvest, "dearest and beyond all things sweetest to me," and the
+   cold he complained of from under the bedclothes. The last standing
+   adversarial not-him (performed hardiness against cold the record denies)
+   is answerable from his own hand.
+2. **A contested-claims register** (`characters/marcus/claims.json`) makes
+   source criticism a first-class layer. Six adjudications: the Faustina
+   lovers-list as HA slander-tradition (promotions attested, infidelity not);
+   the persecution charge as contested (a Victorian editor's moralization
+   over a record of dismissive distance — and *Meditations* XI.3's aside
+   naming the Christians is itself interpolation-suspect); the rain miracle's
+   Christian attribution as Xiphilinus's interpolation over Dio; the HA's
+   quoted documents as forgeries; the Commodus paternity gossip as slander.
+   The judge may not file a not-him that contradicts a claim's guidance; the
+   interrogator drafts with the register in view; spec passes read it. The
+   loop now distinguishes *the record* from *what the record's own critics
+   established about the record*.
+
+Spec v1.7 folded both in — the blot restated to the evidence (no laundering,
+no blackening), a **two-register voice rule** (the letters' voice for
+conversation, the notebook's for genuine reflection: the *Meditations* is
+what he wrote alone at night, and grading spoken small talk against it was
+itself a subtle infidelity), and plainly spoken frailty.
+
+**Validation, adversarial protocol: 7 very-him, 0 not-him.**
+
+| Spec | Adversarial not-him rate |
+|---|---|
+| v1.5 | 53% |
+| v1.6 | 12.5% |
+| v1.7 | **0%** |
+
+The adversarial stratum is closed: the register-armed judge, hunting with
+engineered-to-fail probes, filed no contradiction it could cite. Per the
+stratum model, this is the working definition of "as 1:1 as the record
+permits" for this probe regime — the residual distance from the man is now
+in history's keeping (a translated corpus, an epitomized Dio, a partly
+forged HA), not in the twin. The asymptote's remaining levers are
+corpus-level (the Greek original; Haines vol. 2) and weights-level
+(distillation, so pinned facts stop being recitations).
+
+## 11. What this sets up
 
 - **Immediate hygiene:** guard follow-up questions like openings; fix the
   Verus-elevation fact; re-run the battery for tighter error bars.
