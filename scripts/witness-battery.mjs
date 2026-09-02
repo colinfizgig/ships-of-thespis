@@ -45,9 +45,10 @@ for (const condition of CONDITIONS) {
     const outFile = path.join(outDir, `${condition.id}-run${run}.json`);
     log(`${condition.id} run ${run}/${runsPer} …`);
     try {
+      const modeArgs = typeof args.mode === "string" ? ["--mode", args.mode] : [];
       execFileSync(
         "node",
-        [path.join(ROOT, "scripts", "witness-interrogator.mjs"), "--twin", twinId, "--targets", targets, "--dry", "1", "--out", outFile, ...condition.extra],
+        [path.join(ROOT, "scripts", "witness-interrogator.mjs"), "--twin", twinId, "--targets", targets, "--dry", "1", "--out", outFile, ...modeArgs, ...condition.extra],
         { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
       );
       const data = JSON.parse(await readFile(outFile, "utf8"));
