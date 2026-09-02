@@ -27,6 +27,22 @@ export async function requireConsent(id) {
   return consent;
 }
 
+/**
+ * A LIVING twin (relation self/witness) gets the full privacy envelope:
+ * private traces, local-only providers, flywheel exclusion. A historical twin
+ * (relation "historical" — a dead subject captured from public-domain
+ * writings) is real-person machinery without the privacy gates: its scenes
+ * are ordinary, trainable data.
+ */
+export function isLivingTwin(consent) {
+  return Boolean(consent && consent.relation !== "historical");
+}
+
+/** requireLocal argument for provider resolution: living twins only, minus opt-in. */
+export function twinRequiresLocal(consent) {
+  return isLivingTwin(consent) && !consent.cloudOptIn;
+}
+
 export function normalizeConsent(body, existing = null) {
   const subject = typeof body.subject === "string" ? body.subject.trim().slice(0, 80) : existing?.subject || "";
   if (!subject) throw apiError("The subject's name is required", 400);
@@ -39,7 +55,7 @@ export function normalizeConsent(body, existing = null) {
     formatVersion: 1,
     subject,
     authorizedBy: typeof body.authorizedBy === "string" && body.authorizedBy.trim() ? body.authorizedBy.trim().slice(0, 80) : existing?.authorizedBy || subject,
-    relation: body.relation === "witness" ? "witness" : "self",
+    relation: ["witness", "historical"].includes(body.relation) ? body.relation : "self",
     noGo,
     cloudOptIn: body.cloudOptIn === true,
     createdAt: existing?.createdAt || new Date().toISOString(),

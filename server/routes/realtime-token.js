@@ -1,7 +1,7 @@
 import { getFigure } from "../lib/characters.js";
 import { compileInstructions } from "../lib/compile.js";
 import { apiError, noStore, safetyIdentifier, sendApiError } from "../lib/http.js";
-import { readConsent } from "../lib/twin/consent.js";
+import { readConsent, twinRequiresLocal } from "../lib/twin/consent.js";
 
 export async function handleRealtimeToken(req, res) {
   noStore(res);
@@ -15,7 +15,7 @@ export async function handleRealtimeToken(req, res) {
     const figureId = typeof body.figureId === "string" ? body.figureId : "";
     const scenario = body.scenario && typeof body.scenario === "object" ? body.scenario : {};
     const figure = await getFigure(figureId);
-    if (figure.manifest?.kind === "twin" && !(await readConsent(figureId))?.cloudOptIn) {
+    if (figure.manifest?.kind === "twin" && twinRequiresLocal(await readConsent(figureId))) {
       throw Object.assign(apiError("Voice mode runs in the cloud; this twin has not opted in to cloud processing.", 403), { reason: "twin-local-only" });
     }
 

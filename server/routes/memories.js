@@ -5,7 +5,7 @@ import { apiError, noStore, sendApiError } from "../lib/http.js";
 import { appendMemories, distillMemories, readMemoryFile, writeMemoryFile } from "../lib/memory.js";
 import { resolveActive } from "../lib/providers.js";
 import { getSettings } from "../lib/settings.js";
-import { readConsent } from "../lib/twin/consent.js";
+import { isLivingTwin, readConsent, twinRequiresLocal } from "../lib/twin/consent.js";
 
 export async function handleGetMemories(req, res) {
   noStore(res);
@@ -100,10 +100,10 @@ export async function handleDistill(req, res) {
     // on. For a twin the transcript is real personal material — private trace,
     // and no cloud provider unless the twin's consent opts in.
     const consent = await readConsent(id);
-    const provider = await resolveActive(settings, "utility", { requireLocal: consent ? !consent.cloudOptIn : false });
+    const provider = await resolveActive(settings, "utility", { requireLocal: twinRequiresLocal(consent) });
     const characterName = figure.manifest.shortName || figure.manifest.displayName || id;
 
-    const { file, newMemories, growth } = await runWithTrace({ private: Boolean(consent) }, async () => {
+    const { file, newMemories, growth } = await runWithTrace({ private: isLivingTwin(consent) }, async () => {
       let file = memoryFile;
       let newMemories = [];
       if (memoryFile.enabled) {

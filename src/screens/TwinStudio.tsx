@@ -137,13 +137,14 @@ function TwinList({ twins, onOpen, onCreated, onError }: { twins: TwinSummary[];
   const [id, setId] = useState("");
   const [noGo, setNoGo] = useState("");
   const [cloud, setCloud] = useState(false);
+  const [relation, setRelation] = useState<"self" | "historical">("self");
   const [busy, setBusy] = useState(false);
 
   const create = async () => {
     setBusy(true);
     onError(null);
     try {
-      const body = { id: id || slugOf(subject), subject, cloudOptIn: cloud, relation: "self", noGo: noGo.split("\n").map((s) => s.trim()).filter(Boolean) };
+      const body = { id: id || slugOf(subject), subject, cloudOptIn: cloud, relation, noGo: noGo.split("\n").map((s) => s.trim()).filter(Boolean) };
       const data = await api<{ twin: TwinSummary }>("/api/twins", { method: "POST", body: JSON.stringify(body) });
       onCreated(data.twin.id);
     } catch (e) {
@@ -163,7 +164,7 @@ function TwinList({ twins, onOpen, onCreated, onError }: { twins: TwinSummary[];
             const target = areas.reduce((n, c) => n + c.coreTarget, 0);
             return (
               <button key={t.id} className="figure-card twin-card" onClick={() => onOpen(t.id)}>
-                <span className="card-status">{t.minted ? `minted${t.specVersion ? ` · spec ${t.specVersion}` : ""}` : "journal in progress"}</span>
+                <span className={`card-status ${t.relation === "historical" ? "kind-twin-historical" : "kind-twin-living"}`}>{t.relation === "historical" ? "historical · " : ""}{t.minted ? `minted${t.specVersion ? ` · spec ${t.specVersion}` : ""}` : "journal in progress"}</span>
                 <strong>{t.subject}</strong>
                 <span className="card-description">{t.entries} entr{t.entries === 1 ? "y" : "ies"} · core coverage {target ? Math.round((100 * answered) / target) : 0}% · {t.world ? "life-world built" : "no life-world yet"}{t.cloudOptIn ? " · cloud opt-in" : " · local only"}</span>
                 <span className="card-footer"><span>{t.id}</span><span className="card-arrow" aria-hidden="true">↗</span></span>
@@ -182,6 +183,13 @@ function TwinList({ twins, onOpen, onCreated, onError }: { twins: TwinSummary[];
         <span>Twin id (folder name)</span>
         <input value={id} onChange={(e) => setId(slugOf(e.target.value))} placeholder="colin" />
       </label>
+      <div className="sandbox-segments" role="radiogroup" aria-label="Subject type">
+        <button className={relation === "self" ? "active" : ""} onClick={() => setRelation("self")}>Living subject (yourself)</button>
+        <button className={relation === "historical" ? "active" : ""} onClick={() => setRelation("historical")}>Historical (deceased, public-domain writings)</button>
+      </div>
+      {relation === "historical" && (
+        <p className="wizard-caveat">A historical twin is built from the subject's own surviving writings (imported, not journaled) and carries no privacy envelope: its scenes are ordinary, trainable data.</p>
+      )}
       <label>
         <span>No-go topics — one per line (the twin deflects these and never discloses them)</span>
         <textarea rows={3} value={noGo} onChange={(e) => setNoGo(e.target.value)} placeholder={"e.g. my finances\nmy sister's illness"} />

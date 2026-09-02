@@ -56,13 +56,15 @@ try {
   // No freeze yet: nothing to cut against.
 }
 const includePrefreeze = process.env.FLYWHEEL_INCLUDE_PREFREEZE === "1";
-// Twin ids: any characters/<id>/ with a consent record.
+// LIVING twin ids: any characters/<id>/ with a consent record whose relation
+// is not "historical". Historical twins (dead subjects, public-domain
+// corpora) are ordinary trainable data and stay in.
 const twinIds = new Set();
 try {
   for (const id of await readdir(path.join(ROOT, "characters"))) {
     try {
-      await readFile(path.join(ROOT, "characters", id, "consent.json"), "utf8");
-      twinIds.add(id);
+      const consent = JSON.parse(await readFile(path.join(ROOT, "characters", id, "consent.json"), "utf8"));
+      if (consent.relation !== "historical") twinIds.add(id);
     } catch {
       // not a twin
     }

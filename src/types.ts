@@ -45,8 +45,10 @@ export interface FigureManifest {
   displayName: string;
   shortName: string;
   kind: "fictional" | "historical" | "original" | "twin";
-  /** Twin metadata: spec version shown in the UI so a rework is visibly loaded. */
-  twin?: { subject?: string; specVersion?: string; specUpdatedAt?: string; mintedAt?: string };
+  /** Twin metadata: spec version shown in the UI so a rework is visibly loaded.
+   * relation "historical" = a dead subject built from public-domain writings
+   * (verdigris badge, no privacy envelope); otherwise a living twin (amber). */
+  twin?: { subject?: string; relation?: string; specVersion?: string; specUpdatedAt?: string; mintedAt?: string };
   source: string;
   sourceYear: string;
   sourceStatus?: string;

@@ -4,7 +4,7 @@ import { runWithTrace } from "../lib/flywheel.js";
 import { apiError, noStore, sendApiError } from "../lib/http.js";
 import { resolveActive } from "../lib/providers.js";
 import { getSettings } from "../lib/settings.js";
-import { readConsent } from "../lib/twin/consent.js";
+import { isLivingTwin, readConsent, twinRequiresLocal } from "../lib/twin/consent.js";
 
 const ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 
@@ -42,9 +42,9 @@ export async function handleDraftProbes(req, res) {
     // Twin probes are drafted from real personal material: private trace,
     // local provider unless the twin's consent opts in.
     const consent = await readConsent(req.params.id);
-    const provider = await resolveActive(settings, "utility", { requireLocal: consent ? !consent.cloudOptIn : false });
+    const provider = await resolveActive(settings, "utility", { requireLocal: twinRequiresLocal(consent) });
     const count = Math.max(3, Math.min(8, Number(req.body?.count) || 6));
-    const probes = await runWithTrace({ private: Boolean(consent) }, () => draftProbes({ provider, figure, count }));
+    const probes = await runWithTrace({ private: isLivingTwin(consent) }, () => draftProbes({ provider, figure, count }));
     res.status(200).json({ probes: probes.map((p) => probeView({ ...p, own: true })) });
   } catch (error) {
     sendApiError(res, error, "Unable to draft probes");

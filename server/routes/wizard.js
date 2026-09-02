@@ -11,7 +11,7 @@ import { bibleText, getWorldOrNull } from "../lib/worlds.js";
 import { getEngineTemplate, listEngineTemplates } from "../lib/engines.js";
 import { STEP_ORDER, STEPS, standardVariables, stepsFor } from "../wizard/steps.js";
 import { validateAliases, validateSources } from "./sources.js";
-import { TWIN_ID_PATTERN, readConsent } from "../lib/twin/consent.js";
+import { TWIN_ID_PATTERN, isLivingTwin, readConsent, twinRequiresLocal } from "../lib/twin/consent.js";
 import { journalAsSources, markScanned, readIndex } from "../lib/twin/journal.js";
 import { runWithTrace } from "../lib/flywheel.js";
 
@@ -297,7 +297,7 @@ export async function handleRunStep(req, res) {
         // The journal is the source: every entry is the subject's own words.
         const { sources, entryIds } = await journalAsSources(draft.twin.id);
         if (!sources.length) throw apiError("The journal has no free-text answers to scan yet", 400);
-        const provider = await resolveActive(settings, "voice", { requireLocal: !(await readConsent(draft.twin.id))?.cloudOptIn });
+        const provider = await resolveActive(settings, "voice", { requireLocal: twinRequiresLocal(await readConsent(draft.twin.id)) });
         const { dossier } = await runWithTrace({ private: true }, () => scanSources({
           provider,
           characterName: draft.character,
@@ -346,7 +346,7 @@ export async function handleRunStep(req, res) {
     // A twin's data stays local unless its consent record opts in; and none
     // of its wizard calls are ever teed to the flywheel.
     const twinConsent = draft.mode === "twin" ? await readConsent(draft.twin.id) : null;
-    const provider = await resolveActive(settings, "voice", draft.mode === "twin" ? { requireLocal: !twinConsent?.cloudOptIn } : undefined);
+    const provider = await resolveActive(settings, "voice", draft.mode === "twin" ? { requireLocal: twinRequiresLocal(twinConsent) } : undefined);
     const { system, user } = definition.prompt(await enrichDraft(draft));
 
     const raw = await runWithTrace({ private: draft.mode === "twin" }, () => chatCompletion({

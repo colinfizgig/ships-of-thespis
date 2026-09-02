@@ -10,7 +10,7 @@ import { resolveActive } from "../lib/providers.js";
 import { getSettings } from "../lib/settings.js";
 import { runWithTrace } from "../lib/flywheel.js";
 import { buildWorld, getWorldOrNull, saveWorld } from "../lib/worlds.js";
-import { TWIN_ID_PATTERN, normalizeConsent, readConsent, requireConsent, twinDir, writeConsent } from "../lib/twin/consent.js";
+import { TWIN_ID_PATTERN, normalizeConsent, readConsent, requireConsent, twinDir, twinRequiresLocal, writeConsent } from "../lib/twin/consent.js";
 import { addEntry, deleteEntry, editEntry, ensureJournal, listEntries, readIndex, recomputeCoverage } from "../lib/twin/journal.js";
 import { bankForJournal, heldOutEligible } from "../lib/twin/bank.js";
 import { ensureSplit, heldOutIds, readSplit, readWave, waveStatus, writeWave } from "../lib/twin/split.js";
@@ -278,7 +278,7 @@ export async function handleBuildLifeWorld(req, res) {
     const narrative = entries.filter((e) => ["chapters", "scenes", "people", "ideology", "future"].includes(e.setId));
     if (narrative.length < 3) throw apiError("Answer a few life-chapter, scene, or people questions first — the world is built from them", 400);
     const settings = await getSettings();
-    const provider = await resolveActive(settings, "voice", { requireLocal: !consent.cloudOptIn });
+    const provider = await resolveActive(settings, "voice", { requireLocal: twinRequiresLocal(consent) });
     const name = `${consent.subject}'s life`;
     const sources = [{ name: "journal", kind: "text", text: narrative.map((e) => `${e.question ? `Q: ${e.question}\n` : ""}${e.transcript}`).join("\n\n") }];
 

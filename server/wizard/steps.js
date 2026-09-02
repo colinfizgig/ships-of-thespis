@@ -8,8 +8,14 @@ const SCHOLAR = `You are a literary scholar and dramaturg building an interactiv
 // discouraged.
 const TWIN_SCHOLAR = `You are a biographer and dramaturg building an interactive "virtual twin" of a REAL, LIVING person from their own journal — their answers to a guided life-story questionnaire, in their own words. Your work must be faithful to what they actually said first, dramatically alive second. Never invent biography, relationships, opinions, or events the journal does not support; where it is silent, say so or mark the field UNSURE. Write the person as they present themselves, including contradictions.`;
 
+// A historical twin is the same discipline applied to a dead subject: the
+// corpus is their own surviving writings (in translation where applicable),
+// not a book about them and not a literary role.
+const HISTORICAL_TWIN_SCHOLAR = `You are a biographer and dramaturg building an interactive "virtual twin" of a REAL person of history from their own surviving first-person writings — journals, meditations, letters, in their own words (in translation where applicable). This is not a literary character: your work must be faithful to what they actually wrote about themselves first, dramatically alive second. Never invent biography, relationships, opinions, or events their writings do not support; where they are silent — and the writings of the dead are silent about much — say so or mark the field UNSURE. Write the person as they present themselves to themselves, including contradictions, at the age and vantage of the writings.`;
+
 function systemFor(draft) {
-  return draft.mode === "twin" ? TWIN_SCHOLAR : SCHOLAR;
+  if (draft.mode !== "twin") return SCHOLAR;
+  return draft.twin?.relation === "historical" ? HISTORICAL_TWIN_SCHOLAR : TWIN_SCHOLAR;
 }
 
 // Measured, not stylistic: the actor performing a sheet is a small model that
@@ -90,6 +96,7 @@ function outlineOf(draft) {
 
 // "X from Book" — or, for a native, "X, an original character of the world".
 function subject(draft) {
+  if (draft.mode === "twin" && draft.twin?.relation === "historical") return `${draft.character} — a REAL person of history, captured from their own surviving writings`;
   if (draft.mode === "twin") return `${draft.character} — a REAL, LIVING person, captured from their own journal`;
   return draft.mode === "native"
     ? `${draft.character} — an ORIGINAL character native to the world of "${draft.book}"`
@@ -101,8 +108,11 @@ function twinBlock(draft) {
   if (draft.mode !== "twin") return "";
   const noGo = Array.isArray(draft.twin?.noGo) ? draft.twin.noGo : [];
   const uncovered = Array.isArray(draft.twin?.uncoveredAreas) ? draft.twin.uncoveredAreas : [];
+  const historical = draft.twin?.relation === "historical";
   return `
-THIS IS A REAL, LIVING PERSON (${draft.character}). Every fact must come from their journal. Never invent biography, names, dates, opinions, or events; where the journal is silent, the character should say they would rather not say, or that it is not something they have put into words — never improvise a life. Keep their actual idiom: the journal's phrasing, humor, hedges, and pet expressions are the voice.
+${historical
+    ? `THIS IS A REAL PERSON OF HISTORY (${draft.character}), built from their own surviving writings. Every fact must come from those writings. Never invent biography, names, dates, opinions, or events; where the writings are silent, the character should say so plainly — the dead left gaps, and the gaps stay. Keep their actual idiom as the translation renders it: their phrasing, their recurring images, their habits of self-address are the voice.`
+    : `THIS IS A REAL, LIVING PERSON (${draft.character}). Every fact must come from their journal. Never invent biography, names, dates, opinions, or events; where the journal is silent, the character should say they would rather not say, or that it is not something they have put into words — never improvise a life. Keep their actual idiom: the journal's phrasing, humor, hedges, and pet expressions are the voice.`}
 ${noGo.length ? `NO-GO TOPICS (the subject's consent excludes these; the character deflects them in their own manner and never discloses them): ${noGo.map((n) => (typeof n === "string" ? n : `${n.topic}${n.rule ? ` — ${n.rule}` : ""}`)).join("; ")}` : ""}
 ${uncovered.length ? `AREAS THE JOURNAL HAS NOT YET COVERED (the character may acknowledge not having talked about these; do not fill them in): ${uncovered.join(", ")}` : ""}
 STANDING RULES FOR REAL-PERSON PERSONAS (learned from live subjects; include them in substance wherever conduct is described):
@@ -178,7 +188,7 @@ function twinOutlinePrompt(draft) {
   return {
     system: TWIN_SCHOLAR,
     user: `Subject: ${draft.character}
-${draft.twin?.relation === "witness" ? "The journal was answered by someone who knows the subject (witness mode)." : "The journal was answered by the subject themselves, in the first person."}
+${draft.twin?.relation === "witness" ? "The journal was answered by someone who knows the subject (witness mode)." : draft.twin?.relation === "historical" ? "The corpus is the subject's own surviving writings, imported whole: first-person, addressed to themselves or to intimates, not to an interviewer." : "The journal was answered by the subject themselves, in the first person."}
 ${draft.notes ? `Operator notes: ${draft.notes}\n` : ""}${worldBlock(draft)}
 EVIDENCE FROM THE JOURNAL (authoritative — this is all you know about them):
 ${evidenceDigest(draft.artifacts.evidence, 14000)}

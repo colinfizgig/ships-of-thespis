@@ -10,7 +10,7 @@ import { randomUUID } from "node:crypto";
 import { readMemoryFile, updateSceneLedger } from "../lib/memory.js";
 import { embedQuery, resolveEmbedder, retrieveForFigure } from "../lib/retrieval.js";
 import { chatCompletion, isLocalProvider, resolveProviders } from "../lib/providers.js";
-import { readConsent } from "../lib/twin/consent.js";
+import { isLivingTwin, readConsent, twinRequiresLocal } from "../lib/twin/consent.js";
 import { getSettings } from "../lib/settings.js";
 import { estimateTokens } from "../lib/tokens.js";
 
@@ -86,7 +86,9 @@ export async function handleChat(req, res) {
   // real person says, or is said as them, is ever teed to the flywheel.
   const ids = [req.body?.figureId, ...(Array.isArray(req.body?.scenario?.cast) ? req.body.scenario.cast : [])].filter((id) => typeof id === "string" && ID_PATTERN.test(id));
   const twinConsents = (await Promise.all(ids.map((id) => readConsent(id).catch(() => null)))).filter(Boolean);
-  const isPrivate = twinConsents.length > 0;
+  // Historical twins (dead subjects, public-domain corpora) are ordinary,
+  // trainable data; only living twins make the round private.
+  const isPrivate = twinConsents.some(isLivingTwin);
   return runWithTrace({ sessionId, roundId, private: isPrivate }, () => handleChatImpl(req, res, { sessionId, roundId, twinConsents }));
 }
 
@@ -132,7 +134,7 @@ async function handleChatImpl(req, res, traceIds) {
 
     const cast = await Promise.all(castIds.map((id) => getFigureLive(id)));
     // Twin data stays local unless every twin present has opted in.
-    if (traceIds.twinConsents?.length && traceIds.twinConsents.some((c) => !c.cloudOptIn) && (!isLocalProvider(provider) || !isLocalProvider(utility))) {
+    if (traceIds.twinConsents?.length && traceIds.twinConsents.some(twinRequiresLocal) && (!isLocalProvider(provider) || !isLocalProvider(utility))) {
       throw Object.assign(apiError("Twin data stays local: switch to a local provider, or opt the twin in to cloud processing in its consent settings.", 403), { reason: "twin-local-only" });
     }
     const byId = new Map(cast.map((figure) => [figure.id, figure]));

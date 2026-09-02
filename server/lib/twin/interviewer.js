@@ -15,7 +15,7 @@ import { runWithTrace } from "../flywheel.js";
 import { allQuestions } from "./bank.js";
 import { addEntry, journalDir, readIndex } from "./journal.js";
 import { heldOutIds } from "./split.js";
-import { requireConsent } from "./consent.js";
+import { requireConsent, twinRequiresLocal } from "./consent.js";
 
 export const LENSES = {
   biographer: {
@@ -58,7 +58,7 @@ async function writeSession(id, session) {
 async function interviewProvider(consent) {
   const settings = await getSettings();
   const { utility } = await resolveProviders(settings);
-  if (!consent.cloudOptIn && !isLocalProvider(utility)) {
+  if (twinRequiresLocal(consent) && !isLocalProvider(utility)) {
     throw Object.assign(apiError("Twin data stays local: the interviewer needs a local model, or the twin's cloud opt-in.", 403), { reason: "twin-local-only" });
   }
   return utility;

@@ -1026,7 +1026,9 @@ function Library({
               {figure.availability === "available" ? "Take the stage" : "In rehearsal"}
             </span>
             <span className="card-spacer" />
-            <span className="card-kind">{figure.kind} figure</span>
+            <span className={`card-kind${figure.kind === "twin" ? (figure.twin?.relation === "historical" ? " kind-twin-historical" : " kind-twin-living") : ""}`}>
+              {figure.kind === "twin" ? (figure.twin?.relation === "historical" ? "historical twin" : "virtual twin") : `${figure.kind} figure`}
+            </span>
             <strong>{figure.displayName}</strong>
             <span className="card-source">{figure.source} · {figure.sourceYear}</span>
             <span className="card-description">{figure.description}</span>
@@ -1242,7 +1244,11 @@ function Encounter(props: EncounterProps) {
           <span>{figure.symbol || figure.displayName.charAt(0)}</span>
           <i />
         </div>
-        <p className="panel-kind">{figure.kind === "twin" ? `virtual twin${figure.twin?.specVersion ? ` · spec ${figure.twin.specVersion}` : ""}` : `${figure.kind} figure`}</p>
+        <p className={`panel-kind${figure.kind === "twin" ? (figure.twin?.relation === "historical" ? " kind-twin-historical" : " kind-twin-living") : ""}`}>
+          {figure.kind === "twin"
+            ? `${figure.twin?.relation === "historical" ? "historical twin" : "virtual twin"}${figure.twin?.specVersion ? ` · spec ${figure.twin.specVersion}` : ""}`
+            : `${figure.kind} figure`}
+        </p>
         <h1>{figure.displayName}</h1>
         <p className="panel-source">{figure.source}<br />{figure.sourceYear}</p>
         <div className="panel-context">
