@@ -57,6 +57,18 @@ for (const name of witnessNames) {
   witnessText += `\n\n===== WITNESS SOURCE: ${name} =====\n${text}`;
 }
 
+// Contested-claims register (when present): targets on contested ground are
+// fair game — the register tells the drafting what the RIGHT answer is.
+let claimsBlock = "";
+try {
+  const register = JSON.parse(await readFile(path.join(ROOT, "characters", twinId, "claims.json"), "utf8"));
+  claimsBlock = `\n\n===== CONTESTED-CLAIMS REGISTER (source criticism — where a claim is marked slander, forgery, or interpolation, the faithful answer follows the guidance, not the witness text) =====\n${register.claims
+    .map((c) => `- [${c.status}] ${c.claim} — guidance: ${c.guidance}`)
+    .join("\n")}`;
+} catch {
+  // no register for this twin
+}
+
 const provider = frontierInterrogator
   ? { kind: "anthropic", model: frontierInterrogator, apiKey: process.env.ANTHROPIC_API_KEY || null, contextTokens: 200000, supportsJsonMode: false }
   : await resolveActive(await getSettings(), "utility");
@@ -74,7 +86,7 @@ const huntingBrief = adversarial
 const draftRaw = await chatCompletion({
   provider,
   system: `You design a biographical interrogation of an AI performance of ${subject}. ${huntingBrief} Phrase each opening question naturally, as a courteous traveling scholar speaking TO the person — never mention sources, historians, or that this is a test. CRITICAL: never embed the documented specifics in the question itself — a question that contains its own answer proves nothing, because the performance can simply mirror it back. Ask openly ("how did you manage the cost of the northern wars?"), so that only the real man's particulars can fill the reply; put every specific detail in "record", none in "question". Return JSON only.`,
-  messages: [{ role: "user", content: `${witnessText}\n\nReturn: { "targets": [ { "id": "short-slug", "question": "the scholar's opening question, natural and courteous", "record": "what the witness sources actually say on this matter, with source names — the yardstick the reply will be judged against" } ] }` }],
+  messages: [{ role: "user", content: `${witnessText}${claimsBlock}\n\nReturn: { "targets": [ { "id": "short-slug", "question": "the scholar's opening question, natural and courteous", "record": "what the witness sources actually say on this matter, with source names — the yardstick the reply will be judged against; where the claims register adjudicates the matter, state its guidance here" } ] }` }],
   temperature: 0.4,
   maxTokens: frontierInterrogator ? 3200 : 1600,
   responseFormat: { type: "json_object" },

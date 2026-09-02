@@ -1125,6 +1125,87 @@
       "modality": "typed",
       "chars": 614,
       "scanned": false
+    },
+    {
+      "id": "a9450823-e2a5-42c5-af99-966011b4a6c1",
+      "at": "2026-09-02T20:53:39.009Z",
+      "promptId": "free:imported",
+      "setId": "free",
+      "modality": "typed",
+      "chars": 2426,
+      "scanned": false
+    },
+    {
+      "id": "e324723b-7178-4429-83df-9ab6db421016",
+      "at": "2026-09-02T20:53:39.017Z",
+      "promptId": "free:imported",
+      "setId": "free",
+      "modality": "typed",
+      "chars": 2807,
+      "scanned": false
+    },
+    {
+      "id": "c5d5db99-e89e-48bc-a514-fca27efa5716",
+      "at": "2026-09-02T20:53:39.023Z",
+      "promptId": "free:imported",
+      "setId": "free",
+      "modality": "typed",
+      "chars": 3519,
+      "scanned": false
+    },
+    {
+      "id": "632968f3-100a-4aa5-9f87-91bc041cdb07",
+      "at": "2026-09-02T20:53:39.030Z",
+      "promptId": "free:imported",
+      "setId": "free",
+      "modality": "typed",
+      "chars": 914,
+      "scanned": false
+    },
+    {
+      "id": "bf838a2a-7abd-4930-aa96-27004bba68b3",
+      "at": "2026-09-02T20:53:39.036Z",
+      "promptId": "free:imported",
+      "setId": "free",
+      "modality": "typed",
+      "chars": 14771,
+      "scanned": false
+    },
+    {
+      "id": "58cde1b8-b685-488a-bac5-40e02fce4ed8",
+      "at": "2026-09-02T20:53:39.043Z",
+      "promptId": "free:imported",
+      "setId": "free",
+      "modality": "typed",
+      "chars": 2362,
+      "scanned": false
+    },
+    {
+      "id": "28570a50-be00-4946-943d-35c63389379a",
+      "at": "2026-09-02T20:53:39.049Z",
+      "promptId": "free:imported",
+      "setId": "free",
+      "modality": "typed",
+      "chars": 3495,
+      "scanned": false
+    },
+    {
+      "id": "495329cf-eb59-4ad8-abbf-c84a79468811",
+      "at": "2026-09-02T20:53:39.054Z",
+      "promptId": "free:imported",
+      "setId": "free",
+      "modality": "typed",
+      "chars": 3385,
+      "scanned": false
+    },
+    {
+      "id": "94c395b2-2986-407b-b5f9-f5932b5f0f68",
+      "at": "2026-09-02T20:53:39.060Z",
+      "promptId": "free:imported",
+      "setId": "free",
+      "modality": "typed",
+      "chars": 2087,
+      "scanned": false
     }
   ],
   "coverage": {
@@ -1165,5 +1246,5 @@
       "coreTarget": 0
     }
   },
-  "updatedAt": "2026-09-02T19:11:30.796Z"
+  "updatedAt": "2026-09-02T20:53:39.060Z"
 }

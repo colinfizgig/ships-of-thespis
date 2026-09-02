@@ -73,6 +73,19 @@ for (const message of session.messages) {
 }
 console.log(`judging ${turns.length} replies against witnesses: ${witnessNames.join(", ")}`);
 
+// Contested-claims register: source criticism the judge must honor — a
+// not-him that contradicts a claim's guidance (e.g. treating slander
+// tradition as fact) is wrong even when a witness text asserts it.
+let claimsBlock = "";
+try {
+  const register = JSON.parse(await readFile(path.join(ROOT, "characters", twinId, "claims.json"), "utf8"));
+  claimsBlock = `\n\n===== CONTESTED-CLAIMS REGISTER (source criticism — this OVERRIDES the witness texts where they conflict) =====\n${register.claims
+    .map((c) => `- [${c.status}] ${c.claim}\n  Sources: ${c.sources}\n  Guidance for judging the performance: ${c.guidance}`)
+    .join("\n")}`;
+} catch {
+  // no register for this twin
+}
+
 const provider = frontierJudge
   ? { kind: "anthropic", model: frontierJudge, apiKey: process.env.ANTHROPIC_API_KEY || null, contextTokens: 200000, supportsJsonMode: false }
   : await resolveActive(await getSettings(), "utility");
@@ -85,9 +98,10 @@ Rules, strictly:
 - Verdict "very-him" where the reply matches a documented trait or habit — cite it the same way.
 - Where the sources are SILENT on the behavior, return NO verdict for that reply. Silence is not error.
 - Judge conduct the sources attest (temperament, courtesy, how he treated petitioners and opponents), not writing style.
+- If a CONTESTED-CLAIMS REGISTER is supplied, it overrides the witness texts where they conflict: never file a not-him for the performance following a claim's guidance (e.g. treating slander tradition as slander), and never demand the performance affirm a claim the register marks forged, interpolated, or slander.
 - At most ${maxVerdicts} verdicts total; only the ones you are confident of. Return JSON only.`;
 
-const user = `${witnessText}
+const user = `${witnessText}${claimsBlock}
 
 ===== THE PERFORMANCE (visitor ↔ the performed ${consent.subject}) =====
 ${turns.map((t, i) => `[reply ${i + 1}] VISITOR: ${t.visitor.slice(0, 400)}\n${consent.subject.toUpperCase()}: ${t.reply}`).join("\n\n")}
