@@ -1,0 +1,412 @@
+# The Witness Loop: Interrogating a Historical Twin Against the Biographical Record
+
+**Status:** findings through 2026-09-02, captured before further iteration.
+**Branch:** `literary-twin` (commits `f2ba4b0`…`4270eae`).
+**Subject:** Marcus Aurelius, twin id `marcus`, spec v1.0 → v1.3 in one day.
+**Total frontier spend for every experiment below:** ≈ $4.
+
+---
+
+## 1. Summary
+
+We built a "historical twin" — a virtual twin of a dead subject, minted through
+the same pipeline as a living twin but from the subject's own surviving
+writings — and then closed a feedback loop around it in which **the
+biographical record itself files the me/not-me verdicts** that a living
+subject files with buttons. An interrogator model drafts biographically
+pointed questions from third-person witness sources; the twin answers in
+conversation; a judge model compares each reply to what the witnesses attest
+and files cited verdicts into the same corrections channel a living subject
+uses; a spec pass folds the verdicts back into the character.
+
+Three results:
+
+1. **Judge capability gates the loop.** On identical transcripts and
+   identical sources, a local 26B judge found documented contradictions at a
+   14% rate; Claude Opus 5 found them at 29–42%, reversed the local judge on
+   two replies with chapter-level citations, and never filed a contradiction
+   without one.
+
+2. **Self-portrait bias is real and replicable.** A twin built *only* from a
+   subject's own words performs the subject's idealized self — in Marcus's
+   case, a serenity purer than the man ever achieved. Sixteen frontier-judged
+   contradictions across independent runs cluster into one finding: the
+   *Meditations* twin was less pious, less warm, less wounded, and less
+   grateful than the documented Marcus, because the *Meditations* is a
+   discipline practiced against exactly those things. Witness sources correct
+   the self-portrait.
+
+3. **The loop measurably improves fidelity in one iteration.** One spec pass
+   authored from the cited verdicts dropped the frontier-judged contradiction
+   rate from **42% to 12.5%** under an identical protocol, and flipped the
+   most-replicated failure (the Cassius revolt received with cosmic
+   detachment, 5× not-him) into a cited very-him.
+
+Everything below is reproducible from a clean clone: the corpus and witnesses
+are public domain, the battery is one script, and the verdicts carry their
+citations.
+
+---
+
+## 2. Background: twins, and what a *historical* twin is
+
+The Ships of Thespis builds conversational characters from three source
+regimes:
+
+- **Literary characters** are constituted by a text (Hamlet *is* his lines);
+  their ambiguities are inviolable, and fidelity means fidelity to the book.
+- **Living twins** are real people captured from a guided first-person
+  journal (plus voice and interview modalities), with a living ground truth:
+  the subject files "Not me" / "Very much me" verdicts on the twin's replies,
+  and those verdicts outrank everything inferred from the corpus at the next
+  spec pass. Living twins carry a full privacy envelope (consent record,
+  local-only providers by default, private traces, training-data exclusion).
+- **Historical twins** (new, this branch) are real *dead* people captured
+  from their own surviving first-person writings. Same machinery, same
+  own-words scan, same corrections channel — but no privacy envelope
+  (`consent.relation: "historical"`): the corpus is public domain and the
+  twin's conversations are ordinary, trainable data.
+
+The historical twin exists for two reasons. First, it is the **reproducibility
+answer** for the twin program: a living twin's fidelity claims rest on private
+data and the subject's own judgment; a historical twin's rest on public
+corpora and citable sources that any third party can check. Second, it
+supplies the ground truth a living subject cannot: **witnesses**. A living
+person can say "that's not me"; a dead subject's biographers can say "that's
+not him" — with page numbers.
+
+### 2.1 The subject and his corpus
+
+Marcus Aurelius was chosen as the first subject because the *Meditations* is
+the closest ancient text to the living-twin journal format: private,
+first-person, self-addressed, never intended for an audience. The twin was
+minted from the twelve books of the Casaubon translation (Project Gutenberg),
+imported as 100 own-words journal entries (~320KB). The editor's biographical
+introduction and the appendices were **deliberately excluded** from the
+own-words corpus — a twin's corpus takes only the subject's own words — and
+the introduction was set aside to become the first witness source.
+
+The mint ran the standard nine-step twin wizard on the local model
+(gemma4:26b), with a historical-twin scholar framing ("faithful to what they
+actually wrote about themselves first… the writings of the dead are silent
+about much; the gaps stay"). Total mint time: about four minutes.
+
+### 2.2 The witness corpus
+
+Four third-person sources, all public domain, stored under
+`characters/marcus/witness/` with per-source reliability caveats in their
+headers:
+
+| Source | Provenance | Role | Caveat |
+|---|---|---|---|
+| Editor's biographical introduction | Gutenberg *Meditations* | General biography | Victorian, philosophical skew |
+| *Historia Augusta*, Life of Marcus | Magie/Loeb via LacusCurtius | Anecdote, conduct, honors | Late compilation, famously unreliable; prefer agreement with Dio |
+| Cassius Dio, epitomes LXXI–LXXII | Cary/Loeb via LacusCurtius | Wars, the revolt, conduct as emperor | Soberest narrative witness, near-contemporary |
+| Fronto correspondence, vol. 1 | Haines/Loeb via archive.org | The intimate personal witness | Imperfect OCR; judge only from clean passages |
+
+≈222KB total. A frontier judge reads the entire corpus in one call; the local
+judge gets a per-source budget.
+
+---
+
+## 3. The system
+
+### 3.1 One corrections channel, two kinds of authority
+
+The central design decision: **witness verdicts and human verdicts flow
+through the same channel.** A living subject's markup buttons file journal
+entries in a `corrections` set (`corrections.note` = never recur;
+`corrections.confirmed` = preserve exactly), which spec passes read verbatim
+as overriding evidence. The witness critic files into exactly that channel,
+with provenance tags (`witness`, `judge:<model>`). A spec pass therefore reads
+scholarly verdicts and human verdicts identically, and every verdict's origin
+is auditable.
+
+### 3.2 The critic (`scripts/witness-critic.mjs`)
+
+Input: a saved conversation session plus the witness corpus. The judge model
+is asked to act as "a panel of biographers" and judge each reply's *performed
+behavior* — manner, conduct, attitudes, not merely facts — against what the
+witnesses attest. Two honesty rules are enforced in code, not just prompt:
+
+- **A "not-him" requires a citation.** Verdicts without a quoted or closely
+  paraphrased passage naming its source are filtered out before filing.
+- **Silence is not error.** Where the sources say nothing about a behavior,
+  no verdict is permitted. A twin cannot be punished for the record's gaps.
+
+`--judge <model>` puts a frontier model in the seat (historical twins carry no
+privacy gate); `--dry`/`--out` report verdicts to an eval file without filing,
+so measurement runs never mutate the corpus a spec pass reads.
+
+### 3.3 The interrogator (`scripts/witness-interrogator.mjs`)
+
+The second half: the record *drives* conversations instead of only reviewing
+them. Phase A drafts N probe targets from the witness corpus — documented
+events, relationships, traits — each carrying a hidden `record` field ("what
+the witnesses actually say") as its judging yardstick. Phase B plays the
+targets against the live twin as a courteous traveling scholar, one question
+per turn, with at most one follow-up when a reply dodges or strains against
+the record; sources and historians are never mentioned in-scene. Phase C saves
+the session and hands it to the critic.
+
+A methodological rule discovered mid-experiment (§6.1): **opening questions
+must never embed the documented specifics they test** — a question that
+contains its own answer proves nothing, because the performance can mirror it
+back. Every specific goes in the hidden `record`; the question asks openly.
+
+### 3.4 The seats and the frontier plumbing
+
+Every seat is a swappable model:
+
+| Seat | Local default | Frontier option |
+|---|---|---|
+| Twin voice | gemma4:26b (all experiments below) | possible, guarded (§3.5) |
+| Interrogator | local utility | `--interrogator claude-sonnet-5` |
+| Judge | local utility | `--judge claude-opus-5` |
+
+Frontier seats run through a first-class `anthropic` provider kind in the
+app's provider layer (official SDK; adaptive thinking on by default with
+headroom in `max_tokens`; treated as non-local by every privacy gate, so
+living-twin protections hold without modification).
+
+### 3.5 The teacher-contamination guard
+
+Standing rule from the distillation program (Pillar B): **frontier models
+never speak character lines that become training data** — the frontier plays
+visitors and judges, never the student's target distribution. Enforced
+mechanically in the corpus compiler: any record whose provider is non-local
+and carries character lines is dropped from every dataset. This landed
+*before* any frontier model was seated, so the datasets were never exposed.
+
+---
+
+## 4. Experiments and results
+
+All experiments: twin voice gemma4:26b throughout; spec frozen at v1.2 for
+the battery; verdicts to `data/eval/marcus/battery-2026-09-02-19-18/`.
+
+### 4.1 Judge A/B on an identical transcript
+
+The same nine-reply session (an earlier interrogation) was judged twice
+against the same four sources.
+
+| Judge | very-him | not-him |
+|---|---|---|
+| gemma4:26b | 4 | 1 |
+| Claude Opus 5 | 1 | 5 |
+
+Opus **reversed** the local judge on two replies, with citations that show
+the local judge had it backwards:
+
+- **The omen.** The twin dismissed the Salian crown incident as "only a
+  physical event, as ordinary as the wind." The local judge scored this
+  very-him (good Stoic!). Opus scored it **not-him**: *Historia Augusta* 4.3
+  reports the incident precisely as an omen of his rule; Dio LXXI.34 has him
+  "so godfearing that even on the dies nefasti he sacrificed at home"; HA
+  18.7 has him foretelling by dreams. The flat rationalist is a modern Stoic
+  stereotype, not the man.
+- **Rhetoric.** The twin claimed to have abandoned rhetoric. Local judge:
+  very-him ("documented shift away from Fronto's training"). Opus: **not-him**
+  — Dio LXXI.1.2 has him attending the lectures of Hermogenes *as emperor*,
+  "always steeping himself in Greek and Latin rhetorical and philosophical
+  learning, even after he had reached man's estate."
+
+Opus also independently derived, from the sources, a verdict a human reviewer
+had previously filed by hand (the twin's opening was too brusque for a man
+whose geniality the record attests — HA 2.10), and found a new deep one: the
+twin described receiving news of the Cassius revolt with serene stillness,
+where Dio LXXII.17 has the peace with the Iazyges made "very much against his
+will," so alarming that he hid its terms from the senate.
+
+Cost of the Opus pass: ≈ $0.35.
+
+### 4.2 The battery: three conditions, three runs each
+
+Design: hold the twin constant (gemma voice, spec v1.2) and vary the seats.
+B vs A isolates the judge (same interrogator); C vs B isolates the
+interrogator (same judge). Verdict caps and target counts identical. Two
+transient API failures in condition B were re-run clean.
+
+| Condition | Interrogator | Judge | Runs | Verdicts | not-him rate |
+|---|---|---|---|---|---|
+| A | local | local | 3 | 22 | **14%** |
+| B | local | Opus 5 | 3 | 21 | **29%** |
+| C | Sonnet 5 | Opus 5 | 3 | 24 | **42%** |
+
+Verdicts-per-run were similar (7.3 / 7.0 / 8.0): the frontier judge does not
+file *more* verdicts, it files *different* ones. Each seat upgrade
+independently roughly doubles the discovery rate of documented
+contradictions; the full frontier loop finds them at three times the local
+baseline.
+
+The interrogator upgrade is visible in the questions themselves. The local
+model probed the obvious (the nickname, the revolt). Sonnet 5, reading the
+whole corpus, drafted targets like: the treasury auction (selling palace
+heirlooms in the Forum rather than tax the provinces), Faustina's rumored
+complicity in the revolt, Rusticus greeted with a kiss before the praetorian
+prefects, the eleven-day trials, the night-only diet and theriac.
+
+### 4.3 The finding: self-portrait bias
+
+The sixteen Opus-judged not-hims across all runs cluster into replicated
+themes (counts include the §4.1 session):
+
+| Theme | × | The record (cited by the judge) | The v1.2 twin |
+|---|---|---|---|
+| The revolt as a wound | 5 | Dio preserves Marcus *lamenting the betrayal aloud to his soldiers* ("I have come before you, not to express indignation, but to bewail my fate… a plot has been formed against me by my dearest friend"); alarm, Commodus hurried to the front, an unwanted peace, grief at the sight of the head | "a ripple in the movement of the whole" |
+| Piety and portents | 3 | Sacrifices at home on the dies nefasti; dreams heeded; the crown omen; the rain miracle received as heaven's gift, Marcus credited with praying for it | flat naturalism, omens waved away |
+| Domestic warmth | 2 | With Fronto, cheerfully chatty about sleep, bedding, the cold of his room, gargles, grapes | small questions brushed off as "trivialities" |
+| Copious gratitude | 2 | Book I of his own *Meditations* is a loving, detailed reckoning of debts to kin and teachers | reticence about family and teachers |
+| Outward honors to teachers | 3 | Rusticus kissed before the prefects, twice consul, honored with statues; golden statues of teachers in his chapel; tombs visited with sacrifices and flowers; a statue of Fronto asked of the senate | disavowal of "grand gestures and public accolades" |
+| Engagement with reputation | 2 | Answered critics in speeches and letters; defended Faustina against the gossip and honored her publicly | total indifference to what is said |
+| Rhetoric | 1 | Hermogenes' lectures attended as emperor | claimed abandonment |
+| Fact slips | 2 | Epictetus dead in Marcus's youth (known only through discourses Rusticus lent); every detail of state attended to | Epictetus claimed as a teacher attended; the ledger question waved off |
+
+These are one finding stated eight ways: **an own-words-only twin inherits
+the subject's idealized self.** The *Meditations* is a discipline practiced
+*against* grief, fear, vanity, and attachment — so a twin built from it alone
+performs a man those things cannot reach. The documented Marcus felt them,
+said so, and practiced upon them. The witness record is what restores the
+man to the philosopher.
+
+The corollary for living twins is direct: a self-authored journal has the
+same bias structurally. This is the strongest evidence yet that **witness
+mode** (friends and family describing the subject's tells) is not an optional
+enrichment for living twins but a fidelity requirement.
+
+### 4.4 The spec pass, and the measured improvement
+
+Spec v1.3 was hand-authored from the cited verdicts (never re-minted): a
+"the feeling shows" conduct rule (philosophy as practice *upon* strong
+feeling, never armor against it, with the revolt and Faustina's death as
+canonical instances); a piety rule; a Fronto-register warmth rule for small
+questions; copious gratitude; outward teacher honors; engagement with
+criticism; rhetoric subordinated, never renounced. The eleven confirmed
+very-hims were pinned as preserved canon; `stances.known` gained Faustina,
+Verus, Rusticus, and Cassius; the warmth and humor dials came up off the
+floor on the letters' evidence.
+
+One validation run under the identical C protocol:
+
+| | not-him rate | verdicts |
+|---|---|---|
+| v1.2 (battery C mean) | **42%** | 8.0/run |
+| v1.3 (post-pass) | **12.5%** | 8/run |
+
+The most-replicated failure flipped to a cited very-him. Asked about the
+revolt, v1.3 Marcus answered: *"The betrayal of a friend is a wound that
+reaches even the most disciplined soul, and I did not seek to hide my
+sorrow from those who stood with me"* — which the judge matched to Dio's
+preserved address nearly clause for clause. The twin now volunteers
+documented specifics unprompted: the Forum auction with the
+buyers-keep-their-goods proclamation, the kiss for Rusticus before the
+prefects, the statue petition, the toleration of Faustina's rumors.
+
+The single remaining not-him is *fine-grained*: the twin credited Verus's
+elevation to the Senate's arrangement, where the record (HA 7.5, Dio LXXI.1)
+makes it Marcus's own voluntary act. The loop's failure mode has moved from
+character-level errors to fact-attribution errors — a maturity signal.
+
+---
+
+## 5. Version history of the twin
+
+| Spec | Trigger | Change | Evidence source |
+|---|---|---|---|
+| v1.0 | mint | nine-step wizard from the *Meditations* | own words only |
+| v1.1 | reviewer verdict | gentleness-even-in-refusal; courteous opening | the twin's own Book I (Sextus, Antoninus) |
+| v1.2 | first interrogation's cited not-him | teachers fixed: Rusticus/Apollonius/Sextus; Epictetus known through the discourses only | HA 3.3–4, Dio LXXI.1.2 |
+| v1.3 | the battery's sixteen cited not-hims | the man restored to the philosopher (§4.4) | all four witnesses |
+
+Each pass is versioned in the manifest and visible in the UI; the corrections
+that drove it sit in the journal with provenance tags.
+
+---
+
+## 6. Threats to validity
+
+Stated in full, because the point of this document is to trust the numbers
+exactly as far as they deserve.
+
+1. **Leading questions (partially fixed).** Early Sonnet-drafted questions
+   embedded documented specifics ("I am told you took an unusual step rather
+   than…"), letting the twin mirror facts back — so pre-fix very-him verdicts
+   are soft evidence. The opening-question guard landed before the battery;
+   **follow-up questions are still unguarded** and can carry record
+   specifics (the v1.3 validation's dowry exchange likely benefited).
+   Not-him verdicts are unaffected — a reply cannot mirror its way into a
+   contradiction — so the 42% → 12.5% direction stands, while the post-pass
+   very-him totals should be read generously ±.
+2. **Small n.** Three runs per condition; one post-pass validation run.
+   The A→B→C gradient is monotonic and large, but the error bars are wide.
+   Replication is one command per run.
+3. **Cross-condition rate comparisons conflate question difficulty with
+   judge strictness.** C's 42% reflects both a stricter judge *and* harder
+   questions. The clean comparisons are B vs A (judge isolated), C vs B
+   (interrogator isolated), and v1.2 vs v1.3 within C (spec isolated).
+4. **Targets regenerate per run.** Good for biographical coverage,
+   adds variance run-to-run.
+5. **Same-family circularity.** The spec pass was authored by a frontier
+   model reading verdicts from another frontier model of the same family.
+   The judge sees only transcript and witnesses (never the spec), and every
+   verdict carries an independently checkable citation — but a skeptic should
+   check the citations, which is precisely why they are required.
+6. **Witness quality varies.** The *Historia Augusta* is unreliable (its
+   header says so and the judge is told to prefer Dio); the Fronto text is
+   rough OCR. Verdicts resting on HA alone deserve a second look.
+7. **One subject, one voice model.** Marcus only; gemma4:26b as the constant
+   voice. The frontier-voice ceiling is unmeasured (the guard in §3.5 makes
+   measuring it safe whenever we choose).
+8. **"Not-him rate" is a discovery rate, not a fidelity score.** It measures
+   what a given interrogator+judge pair can find, holding protocol fixed —
+   which is why all headline comparisons hold everything else constant.
+
+---
+
+## 7. Reproduction
+
+Public-domain corpus, scripted protocol, local voice model. From a clean
+clone with Ollama (gemma4:26b + a utility model) and an Anthropic key in
+`.env`:
+
+```bash
+# mint (or reuse characters/marcus committed in this branch)
+node scripts/import-own-words.mjs --twin marcus --file resources/Meditations.txt \
+  --title "Meditations" --from 32622 --to 353129 --chunk 3000
+
+# one full interrogation, frontier seats, verdicts filed to the journal
+node scripts/witness-interrogator.mjs --twin marcus --targets 6 \
+  --interrogator claude-sonnet-5 --judge claude-opus-5
+
+# the battery (measurement only; nothing filed)
+node scripts/witness-battery.mjs --twin marcus --runs 3 --targets 6
+```
+
+Artifacts of record: `data/eval/marcus/battery-2026-09-02-19-18/` (per-run
+verdict JSON, `summary.json`, `nothims.json`); sessions replayable from
+"Return to a scene"; witness sources under `characters/marcus/witness/`;
+verdicts filed to the journal are tagged `witness` and `judge:<model>`.
+
+Approximate costs at current API pricing (Sonnet 5 $2/$10, Opus 5 $5/$25 per
+MTok): Opus judge pass ≈ $0.35 (first; caching reduces repeats), Sonnet
+interrogation ≈ $0.20, the full battery ≈ $3.
+
+---
+
+## 8. What this sets up
+
+- **Immediate hygiene:** guard follow-up questions like openings; fix the
+  Verus-elevation fact; re-run the battery for tighter error bars.
+- **The dated held-out benchmark (Pepys).** Mint from diary years 1660–1665,
+  hold out 1666, ask the twin about the Great Fire, score against what he
+  actually wrote. Public ground truth, no consent constraints, infinitely
+  reproducible — the historical twin as the twin program's public benchmark.
+- **Witness mode for living twins.** The self-portrait-bias finding (§4.3)
+  is the argument: a living twin's journal needs the same correction the
+  *Meditations* needed, and the witness-critic machinery is the same code
+  pointed at witness entries instead of classical sources.
+- **The frontier-voice ceiling.** Same spec, frontier voice, same
+  interrogation — bracketing how much of twin quality is the model versus
+  the spec. The contamination guard makes this safe to run.
+- **Report integration.** This document is written to slot into the Pillar D
+  technical report as the reproducible showcase experiment.
