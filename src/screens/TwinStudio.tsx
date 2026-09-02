@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { Recorder } from "../components/Recorder";
 import { ThemeToggle } from "../components/ThemeToggle";
 import type { ProviderStatus } from "../types";
 
@@ -36,7 +37,7 @@ interface QuestionSet { id: string; title: string; area: string; description: st
 interface Consent { subject: string; authorizedBy: string; relation: string; noGo: { topic: string; rule: string }[]; cloudOptIn: boolean }
 interface IndexRow { id: string; at: string; promptId: string; setId: string; modality: string; chars: number; scanned: boolean }
 interface JournalIndex { entries: IndexRow[]; coverage: TwinSummary["coverage"]; updatedAt: string | null }
-interface Entry { id: string; at: string; promptId: string; setId: string; question: string; modality: string; transcript: string }
+interface Entry { id: string; at: string; promptId: string; setId: string; question: string; modality: string; transcript: string; audio?: string | null }
 interface Waves { total: number; wave1: { answered: number; complete: boolean }; wave2: { answered: number; complete: boolean; opensAt: string | null } }
 interface Item { id: string; setId: string; setTitle: string; text: string; answerType: string; options: string[] | null }
 
@@ -64,6 +65,24 @@ async function api<T>(input: string, init?: RequestInit): Promise<T> {
 
 function slugOf(name: string) {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+}
+
+/** Store a voice take server-side; returns the path the entry records. */
+async function uploadAudio(id: string, blob: Blob): Promise<string> {
+  const response = await fetch(`/api/twins/${id}/audio`, {
+    method: "POST",
+    headers: { "Content-Type": blob.type || "audio/webm" },
+    body: blob,
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error((data as { error?: string }).error || "Audio upload failed");
+  return (data as { path: string }).path;
+}
+
+/** Playback URL for an entry's stored audio path. */
+function audioUrl(id: string, audioPath: string) {
+  const file = audioPath.split("/").pop() || "";
+  return `/api/twins/${id}/audio/${file}`;
 }
 
 interface Props { providerStatus: ProviderStatus | null; onClose: () => void; onMinted: (id: string) => void }
@@ -237,6 +256,7 @@ function Journal({ id, bank, index, onChange, onError }: { id: string; bank: Que
   const [busy, setBusy] = useState(false);
   const [entries, setEntries] = useState<Entry[] | null>(null);
   const [showEntries, setShowEntries] = useState(false);
+  const [voiceTake, setVoiceTake] = useState<{ blob: Blob; asrModel: string } | null>(null);
 
   const current = ordered[cursor];
   const coreTotal = ordered.filter((x) => x.q.core).length;
@@ -247,8 +267,20 @@ function Journal({ id, bank, index, onChange, onError }: { id: string; bank: Que
     setBusy(true);
     onError(null);
     try {
-      await api(`/api/twins/${id}/entries`, { method: "POST", body: JSON.stringify({ promptId: current.q.id, question: current.q.text, transcript: text, modality: "typed" }) });
+      const audio = voiceTake ? await uploadAudio(id, voiceTake.blob) : null;
+      await api(`/api/twins/${id}/entries`, {
+        method: "POST",
+        body: JSON.stringify({
+          promptId: current.q.id,
+          question: current.q.text,
+          transcript: text,
+          modality: voiceTake ? "voice" : "typed",
+          audio,
+          asrModel: voiceTake?.asrModel || null,
+        }),
+      });
       setText("");
+      setVoiceTake(null);
       await onChange();
       const next = ordered.findIndex((x, i) => i > cursor && !answered.has(x.q.id) && x.q.id !== current.q.id);
       setCursor(next >= 0 ? next : Math.min(cursor + 1, ordered.length - 1));
@@ -286,7 +318,7 @@ function Journal({ id, bank, index, onChange, onError }: { id: string; bank: Que
                   const i = ordered.findIndex((x) => x.q.id === q.id);
                   return (
                     <li key={q.id}>
-                      <button className={`${i === cursor ? "active" : ""} ${answered.has(q.id) ? "done" : ""}`} onClick={() => { setCursor(i); setText(""); }}>
+                      <button className={`${i === cursor ? "active" : ""} ${answered.has(q.id) ? "done" : ""}`} onClick={() => { setCursor(i); setText(""); setVoiceTake(null); }}>
                         {answered.has(q.id) ? "✓ " : q.core ? "• " : "· "}{q.text.slice(0, 52)}{q.text.length > 52 ? "…" : ""}
                       </button>
                     </li>
@@ -303,14 +335,22 @@ function Journal({ id, bank, index, onChange, onError }: { id: string; bank: Que
           <>
             <p className="eyebrow"><span>{current.set.title}{current.q.core ? " · core" : ""}{answered.has(current.q.id) ? " · answered — saving adds another take" : ""}</span></p>
             <h2>{current.q.text}</h2>
-            {current.q.sayAloud && <p className="wizard-caveat">Say it the way you would tell a friend — your actual words, fillers and all. (Voice recording arrives in the next milestone; for now, type it the way you would say it.)</p>}
+            {current.q.sayAloud && <p className="wizard-caveat">Hit Record and say it the way you would tell a friend — your actual words, fillers and all. The transcript stays editable before you save; the audio never leaves this machine.</p>}
             {current.q.followups && current.q.followups.length > 0 && (
               <p className="twin-followups">If you run dry: {current.q.followups.join(" · ")}</p>
             )}
-            <textarea rows={10} value={text} onChange={(e) => setText(e.target.value)} placeholder="Your answer, in your own words…" />
+            <textarea rows={10} value={text} onChange={(e) => setText(e.target.value)} placeholder="Your answer, in your own words — typed, or hit Record and speak it…" />
+            {voiceTake && <p className="twin-voice-note">🎙 voice take attached — fix any mangled names in the transcript above, then save</p>}
             <div className="wizard-actions">
               <button className="wizard-primary" disabled={!text.trim() || busy} onClick={() => void save()}>{busy ? "Saving…" : "Save & next"}</button>
-              <button className="text-button" onClick={() => { setText(""); setCursor(Math.min(cursor + 1, ordered.length - 1)); }}>Skip for now</button>
+              <Recorder
+                disabled={busy}
+                onTranscript={(spoken, blob, asrModel) => {
+                  setText((t) => (t.trim() ? `${t.trim()}\n\n${spoken}` : spoken));
+                  setVoiceTake({ blob, asrModel });
+                }}
+              />
+              <button className="text-button" onClick={() => { setText(""); setVoiceTake(null); setCursor(Math.min(cursor + 1, ordered.length - 1)); }}>Skip for now</button>
             </div>
           </>
         ) : (
@@ -325,6 +365,7 @@ function Journal({ id, bank, index, onChange, onError }: { id: string; bank: Que
                 <header><span>{new Date(e.at).toLocaleString()}</span><span>{e.modality}</span><button className="text-button" onClick={() => void remove(e.id)}>delete</button></header>
                 <p className="twin-entry-q">{e.question}</p>
                 <p>{e.transcript}</p>
+                {e.audio && <audio controls preload="none" src={audioUrl(id, e.audio)} />}
               </article>
             ))}
           </div>
@@ -574,6 +615,7 @@ function Interviewer({ id, onChange, onError }: { id: string; onChange: () => Pr
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [entries, setEntries] = useState(0);
+  const [voiceTake, setVoiceTake] = useState<{ blob: Blob; asrModel: string } | null>(null);
 
   const [resumable, setResumable] = useState<SessionSummary | null>(null);
 
@@ -619,12 +661,15 @@ function Interviewer({ id, onChange, onError }: { id: string; onChange: () => Pr
   const send = async () => {
     if (!sessionId || !text.trim() || busy) return;
     const said = text.trim();
+    const take = voiceTake;
     setText("");
+    setVoiceTake(null);
     setMessages((m) => [...m, { role: "subject", text: said }]);
     setBusy(true);
     onError(null);
     try {
-      const d = await api<{ say: string; entries: number }>(`/api/twins/${id}/interview/${sessionId}/turn`, { method: "POST", body: JSON.stringify({ text: said }) });
+      const audio = take ? await uploadAudio(id, take.blob) : null;
+      const d = await api<{ say: string; entries: number }>(`/api/twins/${id}/interview/${sessionId}/turn`, { method: "POST", body: JSON.stringify({ text: said, audio, asrModel: take?.asrModel || null }) });
       setMessages((m) => [...m, { role: "interviewer", text: d.say }]);
       setEntries(d.entries);
       await onChange();
@@ -684,10 +729,18 @@ function Interviewer({ id, onChange, onError }: { id: string; onChange: () => Pr
             value={text}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(); } }}
-            placeholder="Answer in your own words — Enter to send, Shift+Enter for a new line"
+            placeholder="Answer in your own words — typed or spoken. Enter to send, Shift+Enter for a new line"
           />
+          {voiceTake && <p className="twin-voice-note">🎙 voice take attached — fix any mangled names above, then send</p>}
           <div className="wizard-actions">
             <button className="wizard-primary" disabled={busy || !text.trim()} onClick={() => void send()}>Send</button>
+            <Recorder
+              disabled={busy}
+              onTranscript={(spoken, blob, asrModel) => {
+                setText((t) => (t.trim() ? `${t.trim()}\n\n${spoken}` : spoken));
+                setVoiceTake({ blob, asrModel });
+              }}
+            />
             <button className="text-button" onClick={() => void end()}>End session</button>
           </div>
         </div>

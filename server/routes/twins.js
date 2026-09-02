@@ -2,7 +2,8 @@
 // delete-everything switch. Every model call here runs local-only unless the
 // twin's consent record opts in, and inside a private trace so the flywheel
 // never tees it.
-import { mkdir, readFile, readdir, rm } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { apiError, noStore, sendApiError } from "../lib/http.js";
 import { resolveActive } from "../lib/providers.js";
@@ -14,6 +15,7 @@ import { addEntry, deleteEntry, editEntry, ensureJournal, listEntries, readIndex
 import { bankForJournal, heldOutEligible } from "../lib/twin/bank.js";
 import { ensureSplit, heldOutIds, readSplit, readWave, waveStatus, writeWave } from "../lib/twin/split.js";
 import { LENSES, endInterview, getInterviewSession, interviewTurn, listInterviewSessions, startInterview } from "../lib/twin/interviewer.js";
+import { readSpeechstyle, refreshSpeechstyle } from "../lib/twin/speechstyle.js";
 
 const CHARACTERS_ROOT = path.join(process.cwd(), "characters");
 
@@ -144,9 +146,66 @@ export async function handleAddEntry(req, res) {
     await requireConsent(id);
     const body = req.body && typeof req.body === "object" ? req.body : {};
     const result = await addEntry(id, body, await heldOutIds(id));
+    if (result.entry.modality === "voice") void refreshSpeechstyle(id).catch(() => {});
     res.status(200).json(result);
   } catch (error) {
     sendApiError(res, error, "Unable to save the entry");
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Voice: audio blobs live under data/twins/<id>/audio/ (gitignored, never
+// scanned, never sent to any model — transcription happens in the browser).
+
+const AUDIO_EXTENSIONS = { "audio/webm": "webm", "audio/ogg": "ogg", "audio/mp4": "m4a", "audio/wav": "wav" };
+
+function audioDir(id) {
+  return path.join(process.cwd(), "data", "twins", id, "audio");
+}
+
+// POST /api/twins/:id/audio — raw audio body; returns the repo-relative path
+// the journal entry records in its `audio` field.
+export async function handleUploadAudio(req, res) {
+  noStore(res);
+  try {
+    const id = req.params.id;
+    await requireConsent(id);
+    if (!Buffer.isBuffer(req.body) || req.body.length < 100) throw apiError("No audio received", 400);
+    const type = String(req.headers["content-type"] || "").split(";")[0].trim();
+    const extension = AUDIO_EXTENSIONS[type] || "webm";
+    await mkdir(audioDir(id), { recursive: true });
+    const name = `${randomUUID()}.${extension}`;
+    await writeFile(path.join(audioDir(id), name), req.body);
+    res.status(200).json({ path: `data/twins/${id}/audio/${name}`, bytes: req.body.length });
+  } catch (error) {
+    sendApiError(res, error, "Unable to store the audio");
+  }
+}
+
+// GET /api/twins/:id/audio/:file — playback for the entry timeline.
+export async function handleGetAudio(req, res) {
+  try {
+    const id = req.params.id;
+    await requireConsent(id);
+    const file = req.params.file;
+    if (!/^[a-f0-9-]{8,64}\.(webm|ogg|m4a|wav)$/.test(file || "")) throw apiError("Unknown audio", 404);
+    res.sendFile(path.join(audioDir(id), file), (error) => {
+      if (error && !res.headersSent) sendApiError(res, apiError("Unknown audio", 404), "Unknown audio");
+    });
+  } catch (error) {
+    sendApiError(res, error, "Unable to read the audio");
+  }
+}
+
+// GET /api/twins/:id/speechstyle — the mechanical spoken-mannerism report.
+export async function handleGetSpeechstyle(req, res) {
+  noStore(res);
+  try {
+    const id = req.params.id;
+    await requireConsent(id);
+    res.status(200).json({ speechstyle: (await readSpeechstyle(id)) || (await refreshSpeechstyle(id)) });
+  } catch (error) {
+    sendApiError(res, error, "Unable to read the speech style");
   }
 }
 
@@ -156,6 +215,7 @@ export async function handleEditEntry(req, res) {
     const id = req.params.id;
     await requireConsent(id);
     const result = await editEntry(id, req.params.entryId, req.body?.transcript);
+    if (result.entry.modality === "voice") void refreshSpeechstyle(id).catch(() => {});
     res.status(200).json(result);
   } catch (error) {
     sendApiError(res, error, "Unable to edit the entry");
@@ -168,6 +228,7 @@ export async function handleDeleteEntry(req, res) {
     const id = req.params.id;
     await requireConsent(id);
     const index = await deleteEntry(id, req.params.entryId, await heldOutIds(id));
+    void refreshSpeechstyle(id).catch(() => {});
     res.status(200).json({ index });
   } catch (error) {
     sendApiError(res, error, "Unable to delete the entry");
@@ -281,7 +342,10 @@ export async function handleGetInterviewSession(req, res) {
 export async function handleInterviewTurn(req, res) {
   noStore(res);
   try {
-    const result = await interviewTurn(req.params.id, req.params.sessionId, req.body?.text);
+    const audio = typeof req.body?.audio === "string" ? req.body.audio : null;
+    const asrModel = typeof req.body?.asrModel === "string" ? req.body.asrModel : null;
+    const result = await interviewTurn(req.params.id, req.params.sessionId, req.body?.text, { audio, asrModel });
+    if (audio) void refreshSpeechstyle(req.params.id).catch(() => {});
     res.status(200).json(result);
   } catch (error) {
     sendApiError(res, error, "The interviewer stumbled");

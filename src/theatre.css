@@ -896,3 +896,10 @@ html[data-theme-inline] .theme-toggle.fixed {
 .twin-feedback { display: inline-flex; gap: 14px; }
 .message.assistant:hover .twin-feedback .notme-button { opacity: 0.75; }
 .veryme-button { color: var(--curtain); }
+
+/* Voice capture (twin journal + interviewer) */
+.twin-recorder { display: inline-flex; align-items: center; gap: 10px; }
+.twin-record-button.recording { color: #c0392b; }
+.twin-recorder-status { font-size: 0.85em; opacity: 0.75; }
+.twin-voice-note { font-size: 0.85em; opacity: 0.8; margin: 4px 0 0; }
+.twin-entry audio { width: 100%; margin-top: 6px; height: 32px; }

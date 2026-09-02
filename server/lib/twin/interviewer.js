@@ -154,7 +154,7 @@ export async function startInterview(id, lensName) {
   return { sessionId: session.id, lens, say: turn.say };
 }
 
-export async function interviewTurn(id, sessionId, text) {
+export async function interviewTurn(id, sessionId, text, { audio = null, asrModel = null } = {}) {
   const consent = await requireConsent(id);
   const session = await readSession(id, sessionId);
   if (session.endedAt) throw apiError("This session has ended", 400);
@@ -171,8 +171,11 @@ export async function interviewTurn(id, sessionId, text) {
       promptId: session.lastTarget || `free:${session.lens}`,
       question: lastSay,
       transcript: subjectText,
-      modality: "interview",
-      tags: [session.lens],
+      // A spoken interview answer counts as voice for the style extractor.
+      modality: audio ? "voice" : "interview",
+      audio,
+      asrModel,
+      tags: audio ? [session.lens, "interview"] : [session.lens],
     },
     held,
   );

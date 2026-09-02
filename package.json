@@ -17,6 +17,7 @@
     "arc": "node scripts/arc-runner.mjs"
   },
   "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
     "@mlc-ai/web-llm": "^0.2.84",
     "dotenv": "^17.2.0",
     "express": "^5.1.0",

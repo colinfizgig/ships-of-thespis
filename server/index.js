@@ -43,7 +43,9 @@ import {
   handleDeleteEntry,
   handleDeleteEverything,
   handleEditEntry,
+  handleGetAudio,
   handleGetItems,
+  handleGetSpeechstyle,
   handleGetTwin,
   handleListEntries,
   handleListTwins,
@@ -56,6 +58,7 @@ import {
   handleListLenses,
   handleSaveWave,
   handleUpdateConsent,
+  handleUploadAudio,
 } from "./routes/twins.js";
 import {
   handleCommitDraft,
@@ -73,6 +76,8 @@ app.use("/api/characters/:id/sources", express.json({ limit: "40mb" }));
 app.use("/api/wizard", express.json({ limit: "40mb" }));
 app.use("/api/worlds", express.json({ limit: "40mb" }));
 app.use("/api/twins", express.json({ limit: "20mb" }));
+// Voice takes arrive as raw audio bodies (the JSON parser ignores them anyway).
+app.use("/api/twins/:id/audio", express.raw({ type: ["audio/*", "application/octet-stream"], limit: "80mb" }));
 app.use(express.json({ limit: "2mb" }));
 
 app.get("/api/figures", handleListFigures);
@@ -124,6 +129,9 @@ app.get("/api/twins/:id/entries", handleListEntries);
 app.post("/api/twins/:id/entries", handleAddEntry);
 app.put("/api/twins/:id/entries/:entryId", handleEditEntry);
 app.delete("/api/twins/:id/entries/:entryId", handleDeleteEntry);
+app.post("/api/twins/:id/audio", handleUploadAudio);
+app.get("/api/twins/:id/audio/:file", handleGetAudio);
+app.get("/api/twins/:id/speechstyle", handleGetSpeechstyle);
 app.get("/api/twins/:id/items", handleGetItems);
 app.put("/api/twins/:id/items/:wave", handleSaveWave);
 app.post("/api/twins/:id/world", handleBuildLifeWorld);
