@@ -19,7 +19,7 @@ try {
   process.exit(0); // no dictionary on this machine — committed content is already sanitized
 }
 const terms = [];
-for (const event of dict.events || []) for (const real of event.real || []) terms.push({ real, whole: false });
+for (const event of dict.events || []) for (const swap of event.swaps || []) terms.push({ real: swap.real, whole: false });
 for (const group of ["people", "employers", "places"]) for (const real of Object.keys(dict[group] || {})) terms.push({ real, whole: true });
 for (const trigger of dict.triggers || []) terms.push({ real: trigger, whole: false });
 
@@ -30,8 +30,9 @@ let failures = 0;
 for (const file of staged) {
   const content = execFileSync("git", ["show", `:${file}`], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   for (const term of terms) {
+    const escaped = term.real.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const hit = term.whole
-      ? new RegExp(`\\b${term.real.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(content)
+      ? new RegExp(`(?<=^|[^A-Za-z0-9]|\\\\[ntr])${escaped}(?=$|[^A-Za-z0-9])`).test(content)
       : content.toLowerCase().includes(term.real.toLowerCase());
     if (hit) {
       failures++;

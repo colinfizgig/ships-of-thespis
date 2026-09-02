@@ -15,8 +15,9 @@ const FILTERED = [`characters/${TWIN}`, `worlds/${TWIN}-life`];
 
 const dict = JSON.parse(await readFile(DICTIONARY, "utf8"));
 const pairs = [];
-for (const event of dict.events || []) for (const real of event.real || []) pairs.push({ real, alias: event.alias, whole: false });
+for (const event of dict.events || []) for (const swap of event.swaps || []) pairs.push({ real: swap.real, alias: swap.alias, whole: false });
 for (const group of ["people", "employers", "places"]) for (const [real, alias] of Object.entries(dict[group] || {})) pairs.push({ real, alias, whole: true });
+const triggers = (dict.triggers || []).map((t) => t.toLowerCase());
 
 function run(mode, input) {
   return execFileSync("node", [path.join(ROOT, "scripts", "twin-alias-filter.mjs"), mode], { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
@@ -26,16 +27,22 @@ const files = execFileSync("git", ["ls-files", ...FILTERED], { encoding: "utf8" 
 let failures = 0;
 const flag = (msg) => { failures++; console.error("FAIL:", msg); };
 
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// Same JSON-escape-aware boundary as the filter: plain \b misses `...\nKevin`.
+const wholeWord = (s) => new RegExp(`(?<=^|[^A-Za-z0-9]|\\\\[ntr])${esc(s)}(?=$|[^A-Za-z0-9])`);
+
 for (const file of files) {
   const original = await readFile(path.join(ROOT, file), "utf8");
   for (const pair of pairs) {
-    const pattern = pair.whole ? new RegExp(`\\b${pair.alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`) : null;
-    if (pattern && pattern.test(original)) flag(`${file}: decoy "${pair.alias}" occurs naturally — pick a different alias`);
+    if (pair.whole && wholeWord(pair.alias).test(original)) flag(`${file}: decoy "${pair.alias}" occurs naturally — pick a different alias`);
   }
   const cleaned = run("clean", original);
   for (const pair of pairs) {
-    const pattern = pair.whole ? new RegExp(`\\b${pair.real.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`) : null;
-    if (pattern ? pattern.test(cleaned) : cleaned.includes(pair.real)) flag(`${file}: real term "${pair.real}" survives clean`);
+    if (pair.whole ? wholeWord(pair.real).test(cleaned) : cleaned.includes(pair.real)) flag(`${file}: real term "${pair.real}" survives clean`);
+  }
+  const lower = cleaned.toLowerCase();
+  for (const trigger of triggers) {
+    if (lower.includes(trigger)) flag(`${file}: trigger "${trigger}" survives clean — an unmapped phrasing of a flagged event`);
   }
   if (run("smudge", cleaned) !== original) flag(`${file}: smudge(clean(x)) !== x — aliasing is not lossless here`);
 }

@@ -25,24 +25,37 @@ async function loadPairs() {
   const dict = JSON.parse(await readFile(DICTIONARY, "utf8"));
   const pairs = [];
   for (const event of dict.events || []) {
-    for (const real of event.real || []) pairs.push({ real, alias: event.alias, whole: false });
+    for (const swap of event.swaps || []) pairs.push({ real: swap.real, alias: swap.alias, whole: false });
   }
   for (const group of ["people", "employers", "places"]) {
     for (const [real, alias] of Object.entries(dict[group] || {})) pairs.push({ real, alias, whole: true });
   }
-  // Longest-first so "Acme Studios" wins over "Acme".
-  return pairs.sort((a, b) => b.real.length - a.real.length);
+  return pairs;
 }
 
 function escapeRegExp(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+// Word boundary that also treats JSON escapes (\n, \t, \r) as boundaries —
+// plain \b fails on `...\nKevin` because the "n" of the escape is a word char.
+function wholeWord(from) {
+  const escaped = escapeRegExp(from);
+  return new RegExp(`(?<=^|[^A-Za-z0-9]|\\\\[ntr])${escaped}(?=$|[^A-Za-z0-9])`, "g");
+}
+
 function substitute(text, pairs, direction) {
+  // Longest source first, per direction, so long event spans substitute before
+  // the shorter name pairs can break them ("Acme Studios" before
+  // "Acme", a whole event phrase before the names inside it).
+  const ordered = [...pairs].sort((a, b) => {
+    const [fa, fb] = direction === "clean" ? [a.real, b.real] : [a.alias, b.alias];
+    return fb.length - fa.length;
+  });
   let out = text;
-  for (const pair of pairs) {
+  for (const pair of ordered) {
     const [from, to] = direction === "clean" ? [pair.real, pair.alias] : [pair.alias, pair.real];
-    const pattern = pair.whole ? new RegExp(`\\b${escapeRegExp(from)}\\b`, "g") : new RegExp(escapeRegExp(from), "g");
+    const pattern = pair.whole ? wholeWord(from) : new RegExp(escapeRegExp(from), "g");
     out = out.replace(pattern, to);
   }
   return out;
