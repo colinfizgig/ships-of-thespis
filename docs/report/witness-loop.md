@@ -393,7 +393,46 @@ interrogation ≈ $0.20, the full battery ≈ $3.
 
 ---
 
-## 8. What this sets up
+## 8. Addendum: the second turn of the ratchet (same day)
+
+After the follow-up guard landed (closing threat §6.1 entirely) and the Verus
+fact was fixed (v1.4), a **fresh-probe battery** ran against v1.4 under the C
+protocol — three runs, new targets each, now with *no* leading questions in
+either direction:
+
+| Spec under test | Probes | not-him rate | Character of the not-hims |
+|---|---|---|---|
+| v1.2 | fresh (battery) | 42% | character-level (serenity armor, piety, warmth) |
+| v1.3 | fresh (1 run, follow-ups unguarded) | 12.5% | one fact-attribution slip |
+| v1.4 | fresh (battery, fully guarded) | **33%** | episode-level facts + one new conduct theme |
+| v1.5 | fresh (1 run, fully guarded) | **12.5%** | one single-day-level fact |
+
+The v1.4 battery's eight not-hims split into: **one new conduct theme** — the
+twin deflected episode particulars with "All, petty things," inverting the
+emperor who "consumed whole days over the minutest point" (his own idiom
+misapplied as a shield); **one theme extension** — Faustina's honors dismissed
+as ornament by the man who sought her a temple and the title Mother of the
+Camp; and **five episode-precision facts** (the refund proclamation's full
+shape, the donative refusal, the blunted weapons and the lion-trainer, the
+deathbed watchword). The 33%-on-fresh-territory versus 42% shows real
+improvement carried onto unvisited ground; the *composition* shift is the
+stronger signal.
+
+v1.5 folded those in (particulars-are-never-petty rule; honors-for-the-dead
+rule; the attested episodes pinned in the anchor). Its validation run: 12.5%
+again — with the twin now producing the refund proclamation, the "wrung from
+the blood of their parents" line, and the deathbed watchword *verbatim,
+unprompted*. The one remaining not-him is the finest-grained correction the
+loop has produced: asked about his last days, the twin described his usual
+sparing diet, where HA 28.3 records that the dying Marcus deliberately
+abstained from food to hasten his end.
+
+**The failure-mode progression across the ratchet: character → episode →
+single day.** Each turn of the loop corrects at a finer granularity than the
+last. Fresh-probe batteries make the ratchet turn (they find new territory);
+each spec pass banks it.
+
+## 9. What this sets up
 
 - **Immediate hygiene:** guard follow-up questions like openings; fix the
   Verus-elevation fact; re-run the battery for tighter error bars.
