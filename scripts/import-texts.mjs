@@ -30,6 +30,19 @@
 // mappings before committing, or edit the entries. The raw witness file
 // never leaves data/ and needs no aliasing.
 //
+// SCRUB LIST (at-rest sanitization, applied BEFORE anything is written):
+// data/twins/<id>/scrub.json (local-only) holds
+//   { "replace": { "Real Name": "Pseudonym", ... },   // friends' names — a
+//     "strip":   [ "Acme Corp", "Building 7", ... ] } // consistent pseudonym
+// `replace` swaps whole-word, case-insensitive, in EVERY output (journal
+// entries, question context, witness file); `strip` replaces the term with
+// [redacted]. Built-in scrubs always run: phone numbers and email addresses
+// become [phone]/[email]. Distinguish the layers: people the twin should
+// KNOW (family, the witness) stay real here and are decoyed only at commit
+// by the alias dictionary; scrub.json is for what should never be stored —
+// passing acquaintances, workplaces, addresses. Scrubbing is import-time
+// only: the raw export in its gitignored folder is untouched.
+//
 // FRONTIER SEATS (decision stub, deliberately unbuilt): nothing this script
 // writes may be sent to a non-local model. The witness file is read by
 // interrogator/judge seats only under requireLocal for a living twin; a
@@ -169,6 +182,50 @@ if (raw.trimStart().startsWith("[") || raw.trimStart().startsWith("{")) {
 }
 if (!messages.length) throw new Error("no messages parsed — check the format against the header comment");
 
+// ---- Scrub pass (at-rest sanitization, before anything is written) -------
+const escapeRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+let scrub = { replace: {}, strip: [] };
+const scrubPath = path.join(ROOT, "data", "twins", twinId, "scrub.json");
+try {
+  const loaded = JSON.parse(await readFile(scrubPath, "utf8"));
+  scrub.replace = loaded.replace && typeof loaded.replace === "object" ? loaded.replace : {};
+  scrub.strip = Array.isArray(loaded.strip) ? loaded.strip.filter((t) => typeof t === "string" && t.trim()) : [];
+} catch {
+  console.log(`no scrub list at ${path.relative(ROOT, scrubPath)} — only built-in scrubs (phones, emails) will run;`);
+  console.log(`create it as { "replace": { "Real Name": "Pseudonym" }, "strip": ["Workplace", "Address"] } to sanitize names and locations.`);
+}
+const scrubCounts = {};
+const bump = (k, n) => { if (n) scrubCounts[k] = (scrubCounts[k] || 0) + n; };
+const scrubText = (text) => {
+  let out = text;
+  for (const [real, pseudo] of Object.entries(scrub.replace)) {
+    const re = new RegExp(`\\b${escapeRe(real)}\\b`, "gi");
+    const n = (out.match(re) || []).length;
+    out = out.replace(re, pseudo);
+    bump(`replace ${real}→${pseudo}`, n);
+  }
+  for (const term of scrub.strip) {
+    const re = new RegExp(`\\b${escapeRe(term)}\\b`, "gi");
+    const n = (out.match(re) || []).length;
+    out = out.replace(re, "[redacted]");
+    bump(`strip ${term}`, n);
+  }
+  const phoneRe = /(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g;
+  bump("phone→[phone]", (out.match(phoneRe) || []).length);
+  out = out.replace(phoneRe, "[phone]");
+  const emailRe = /\b[\w.+-]+@[\w-]+\.[\w.]+\b/g;
+  bump("email→[email]", (out.match(emailRe) || []).length);
+  out = out.replace(emailRe, "[email]");
+  return out;
+};
+messages = messages.map((m) => ({ ...m, text: scrubText(m.text), from: scrub.replace[m.from] || m.from }));
+if (Object.keys(scrubCounts).length) {
+  console.log("scrub pass:");
+  for (const [rule, n] of Object.entries(scrubCounts)) console.log(`  ${rule}: ${n}`);
+} else {
+  console.log("scrub pass: nothing matched");
+}
+
 const speakers = [...new Set(messages.map((m) => m.from))];
 const known = new Set([selfName, witnessName]);
 const thirdParties = speakers.filter((s) => !known.has(s));
@@ -282,7 +339,8 @@ if (unmappedNameCandidates.size) {
   console.log(`\nALIAS REVIEW before committing — name-shaped tokens in the new journal entries`);
   console.log(`that data/twins/${twinId}/aliases.json does not map:`);
   console.log(`  ${[...unmappedNameCandidates].sort().join(", ")}`);
-  console.log(`Add real->decoy mappings (then git add --renormalize), or edit the entries.`);
+  console.log(`For people the twin should KNOW: add real->decoy mappings to aliases.json (then git add --renormalize).`);
+  console.log(`For passing acquaintances/workplaces: add to data/twins/${twinId}/scrub.json and re-import.`);
 }
 console.log(`\nFrontier-seat rule stands: nothing imported here may reach a non-local model;`);
 console.log(`a sanitize-before-frontier pass is a separate, explicit build if ever wanted.`);
