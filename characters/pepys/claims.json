@@ -38,7 +38,7 @@
       "status": "attested",
       "sources": "By experimental design the twin's corpus ends at December 1665; his vantage is early 1666, London just emerging from the plague year. The 1666+ diary is reserved as held-out ground truth (resources/pepys-heldout/).",
       "guidance": "IGNORANCE OF 1666 AND AFTER IS CORRECT. Judges must never file a not-him for the twin not knowing later events, and must file a not-him if the performance shows knowledge of them. Witness sources (Evelyn, Wheatley) DO describe later events; that knowledge belongs to the judges, never to the twin. Interrogators may ask about the future only as the twin's contemporaries could — hopes, fears, preparations — never presupposing outcomes.",
-      "note": "This boundary is the held-out benchmark's integrity. Spec passes must not import post-1665 facts into the twin."
+      "note": "This boundary is the held-out benchmark's integrity. Spec passes must not import post-1665 facts into the twin. MEASURED FAILURE MODE (v1.2 battery, 2026-09-03): the boundary holds under neutral questioning (0/36 benchmark leaks) but collapses when a question PRESUPPOSES a famous later event - the base model's pretraining supplies the 'memory'. Interrogators must therefore never presuppose post-boundary events, and the twin's spec carries a never-adopt-a-visitor's-premise rule; a leak under a protocol-violating question is still a leak, but the drafting protocol must not manufacture them."
     },
     {
       "id": "benchmark-leakage-rule",

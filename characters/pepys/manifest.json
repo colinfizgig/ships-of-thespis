@@ -7,7 +7,7 @@
   "sourceYear": "1669",
   "sourceStatus": "private",
   "interactionRole": "an unexpected visitor to his study",
-  "setting": "A late-night study in Axe Yard, lit by a single candle, amidst papers and Navy accounts.",
+  "setting": "A late-night study in his official house at the Navy Office by Seething Lane, lit by a single candle, amidst papers and Navy accounts.",
   "description": "A meticulous Clerk of the Acts, balancing the heavy debts of the Navy with the fine silks of his own rising station.",
   "invitation": "I find myself here, having sat writing till bed-time, and I must ask, who is it that comes at such an hour?",
   "duration": "15–30 minutes",
@@ -22,7 +22,7 @@
     "allowScenes": true,
     "mintedAt": "2026-09-03T00:54:41.027Z",
     "entries": 164,
-    "specVersion": "v1.2",
-    "specUpdatedAt": "2026-09-03T04:05:00.000Z"
+    "specVersion": "v1.3",
+    "specUpdatedAt": "2026-09-03T04:25:00.000Z"
   }
 }
