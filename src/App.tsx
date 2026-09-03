@@ -986,6 +986,14 @@ function Library({
 }) {
   const figureName = (id: string) => figures.find((figure) => figure.id === id)?.shortName || id;
   const spotlight = useSpotlight();
+  // Library filter: the three families plus the creation tools.
+  const [filter, setFilter] = useState<"all" | "characters" | "twins" | "tools">("all");
+  const company = figures
+    .map((figure, index) => ({ figure, index }))
+    .filter(({ figure }) =>
+      filter === "all" ? true : filter === "characters" ? figure.kind !== "twin" : filter === "twins" ? figure.kind === "twin" : false,
+    );
+  const showTools = !demoMode && (filter === "all" || filter === "tools");
   return (
     <main className="library" id="top" onMouseMove={spotlight}>
       <header className="site-header">
@@ -1012,8 +1020,15 @@ function Library({
         </div>
       </section>
 
+      <div className="library-filter" role="radiogroup" aria-label="Filter the company">
+        <button className={filter === "all" ? "active" : ""} onClick={() => setFilter("all")}>All</button>
+        <button className={filter === "characters" ? "active" : ""} onClick={() => setFilter("characters")}>Characters</button>
+        <button className={`filter-twins${filter === "twins" ? " active" : ""}`} onClick={() => setFilter("twins")}>Twins</button>
+        {!demoMode && <button className={`filter-tools${filter === "tools" ? " active" : ""}`} onClick={() => setFilter("tools")}>Tools</button>}
+      </div>
+
       <section className="figure-grid" aria-label="The company">
-        {figures.map((figure, index) => (
+        {company.map(({ figure, index }) => (
           <div key={figure.id} className="figure-card-wrap">
           <button
             className={`figure-card accent-${figure.accent} ${figure.availability}${figure.kind === "twin" ? (figure.twin?.relation === "historical" ? " twin-historical-card" : " twin-living-card") : ""}`}
@@ -1048,7 +1063,7 @@ function Library({
           >×</button>
           </div>
         ))}
-        {!demoMode && (
+        {showTools && (
         <button className="figure-card new-character-card" onClick={onNewCharacter} onMouseMove={cardSpotlight}>
           <span className="card-index">+</span>
           <span className="card-status">Cast a new player</span>
@@ -1064,7 +1079,7 @@ function Library({
           </span>
         </button>
         )}
-        {!demoMode && (
+        {showTools && (
         <button className="figure-card new-character-card twin-new-card" onClick={onNewTwin} onMouseMove={cardSpotlight}>
           <span className="card-index">⧉</span>
           <span className="card-status">Capture a real person</span>

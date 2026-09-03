@@ -1021,3 +1021,37 @@ html[data-theme-inline] .theme-toggle.fixed {
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .twin-studio { --create: #7fa8e0; --create-deep: #5f8cd0; }
 }
+
+/* Library filter: playbill pills under the hero rule. Each family''s pill
+   lights in its own color - twins in rose, tools in periwinkle. */
+.library-filter {
+  display: flex;
+  gap: 8px;
+  padding: 18px clamp(24px, 6vw, 72px) 0;
+  flex-wrap: wrap;
+}
+.library-filter button {
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--gilt) 45%, transparent);
+  background: transparent;
+  color: color-mix(in srgb, var(--gilt) 80%, #efe6d6);
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+.library-filter button:hover { border-color: var(--gilt-bright); color: var(--gilt-bright); }
+.library-filter button.active {
+  background: var(--gilt);
+  border-color: var(--gilt);
+  color: #1b1417;
+}
+.library-filter .filter-twins { border-color: color-mix(in srgb, #d98a7e 50%, transparent); color: #d98a7e; }
+.library-filter .filter-twins:hover { border-color: #f2beb4; color: #f2beb4; }
+.library-filter .filter-twins.active { background: #d98a7e; border-color: #d98a7e; color: #1b1417; }
+.library-filter .filter-tools { border-color: color-mix(in srgb, #7fa8e0 50%, transparent); color: #7fa8e0; }
+.library-filter .filter-tools:hover { border-color: #b9d1f2; color: #b9d1f2; }
+.library-filter .filter-tools.active { background: #7fa8e0; border-color: #7fa8e0; color: #1b1417; }
