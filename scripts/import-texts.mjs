@@ -1,0 +1,288 @@
+// Import a text-message thread as twin evidence — the living-twin witness path.
+//
+// A thread carries two kinds of evidence and they are kept strictly apart:
+//
+//   1. THE SUBJECT'S OWN MESSAGES → journal entries (own-words, dialogue
+//      register — the only large sample of the subject in conversation, which
+//      is the register the twin actually performs). Each entry is one
+//      consecutive run of the subject's messages; the counterpart's preceding
+//      message rides in the entry's `question` field, so the scan reads a
+//      properly attributed Q/A and the other side's words are NEVER scanned
+//      as the subject's own.
+//
+//   2. THE FULL LABELED THREAD → a witness file under data/twins/<id>/witness/
+//      (LOCAL-ONLY, gitignored) — the counterpart as independent contemporary
+//      eyewitness: their reactions, pushback, and call-outs, interleaved with
+//      the subject's verbatim conduct. Unlike the historical twins' witness
+//      piles (public domain, committed), a living subject's raw threads stay
+//      on this machine. Only distilled, reviewed spec artifacts ever leave.
+//
+// CONSENT: the counterpart owns their side of the thread. The importer
+// refuses to run without a witness consent record — create one on first run
+// with --consented-by "<who confirmed>". No-go topics can be added to the
+// record by hand; the importer drops any message matching a noGo topic term
+// from BOTH outputs.
+//
+// PRIVACY / ALIAS LAYER: journal entries are committed (alias-filtered), so
+// after import the script scans everything it wrote to the journal for
+// capitalized tokens that look like names and are NOT in the alias
+// dictionary (data/twins/<id>/aliases.json), and prints the list — add
+// mappings before committing, or edit the entries. The raw witness file
+// never leaves data/ and needs no aliasing.
+//
+// FRONTIER SEATS (decision stub, deliberately unbuilt): nothing this script
+// writes may be sent to a non-local model. The witness file is read by
+// interrogator/judge seats only under requireLocal for a living twin; a
+// sanitize-before-frontier pass (alias clean applied to an API payload, not
+// just to git) is a separate, explicit build if ever wanted.
+//
+// Formats accepted (auto-detected; continuation lines append):
+//   JSON:      [ { "from": "Name", "text": "...", "at": "ISO-ish" }, ... ]
+//   iMessage export blocks (iMazing-style):
+//              ----------------------------------------------------
+//              Contact Name
+//              <message UUID>
+//              2022-11-23 17:16:04 from Contact Name (+15551234567) - Read
+//              <blank>
+//              message text…
+//              ("from NAME" = they sent it; "to NAME" = the subject sent it.
+//               Phone numbers in the header are metadata and are dropped.)
+//   WhatsApp:  1/3/26, 10:42 AM - Name: message
+//   Bracketed: [1/3/26, 10:42:17 AM] Name: message
+//   Simple:    Name: message            (optional "=== 2026-03-01" date lines)
+//
+//   node scripts/import-texts.mjs --twin colin --file <thread.txt|.json> \
+//     --self "Colin" --witness "<witness>" [--slug spring-trip] \
+//     [--consented-by "<witness>, in person 2026-09-03"] [--no-journal] \
+//     [--max 120] [--min-run 15]
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const { addEntry } = await import(new URL("../server/lib/twin/journal.js", import.meta.url));
+const { requireConsent } = await import(new URL("../server/lib/twin/consent.js", import.meta.url));
+const { heldOutIds } = await import(new URL("../server/lib/twin/split.js", import.meta.url));
+
+const args = {};
+for (let i = 2; i < process.argv.length; i++) {
+  const key = process.argv[i].replace(/^--/, "");
+  if (["no-journal"].includes(key)) args[key] = true;
+  else args[key] = process.argv[++i];
+}
+const twinId = args.twin || "colin";
+const file = args.file;
+const selfName = args.self;
+const witnessName = args.witness;
+if (!file || !selfName || !witnessName) {
+  console.error('usage: import-texts.mjs --twin <id> --file <thread> --self "<name in thread>" --witness "<name in thread>" [--slug s] [--consented-by "..."] [--no-journal] [--max 120] [--min-run 15]');
+  process.exit(2);
+}
+const slug = (args.slug || path.basename(file).replace(/\.[^.]+$/, "")).toLowerCase().replace(/[^a-z0-9-]+/g, "-").slice(0, 40);
+const maxEntries = Number(args.max) || 120;
+const minRun = Number(args["min-run"]) || 15;
+
+const consent = await requireConsent(twinId);
+if (consent.relation === "historical") {
+  console.error("import-texts is the living-twin witness path; historical twins take documentary witnesses.");
+  process.exit(2);
+}
+console.log(`twin ${twinId} (${consent.subject}) — thread "${slug}", self=${selfName}, witness=${witnessName}`);
+
+// ---- Witness consent record (required) -----------------------------------
+const witnessSlug = witnessName.toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+const witnessDir = path.join(ROOT, "data", "twins", twinId, "witnesses");
+const witnessConsentPath = path.join(witnessDir, `${witnessSlug}.json`);
+let witnessConsent = null;
+try {
+  witnessConsent = JSON.parse(await readFile(witnessConsentPath, "utf8"));
+} catch {
+  // none yet
+}
+if (!witnessConsent) {
+  if (!args["consented-by"]) {
+    console.error(`No witness consent record at ${path.relative(ROOT, witnessConsentPath)}.`);
+    console.error(`The counterpart owns their side of the thread. Confirm with them first, then re-run with:`);
+    console.error(`  --consented-by "<who confirmed, how, when>"`);
+    process.exit(2);
+  }
+  witnessConsent = {
+    formatVersion: 1,
+    witness: witnessName,
+    relation: "witness",
+    consentedBy: args["consented-by"],
+    noGo: [],
+    threads: [],
+    createdAt: new Date().toISOString(),
+  };
+  await mkdir(witnessDir, { recursive: true });
+  console.log(`witness consent record created (${args["consented-by"]})`);
+}
+
+// ---- Parse the thread ----------------------------------------------------
+const raw = (await readFile(path.isAbsolute(file) ? file : path.join(ROOT, file), "utf8")).replace(/\r\n/g, "\n").replace(/^﻿/, "");
+let messages = []; // { from, text, at (string|null) }
+
+const imessageHeader = /^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})(?:\s+[+-]\d{4})?\s+(from|to)\s+(.+?)(?:\s+\(\+?[\d\s()-]{5,}\))?\s+-\s+\w+/;
+if (raw.trimStart().startsWith("[") || raw.trimStart().startsWith("{")) {
+  const parsed = JSON.parse(raw);
+  const list = Array.isArray(parsed) ? parsed : parsed.messages;
+  if (!Array.isArray(list)) throw new Error("JSON thread must be an array (or {messages:[...]}) of {from,text,at?}");
+  messages = list
+    .filter((m) => m && typeof m.from === "string" && typeof m.text === "string" && m.text.trim())
+    .map((m) => ({ from: m.from.trim(), text: m.text.trim(), at: typeof m.at === "string" ? m.at : null }));
+} else if (raw.split("\n").some((l) => imessageHeader.test(l))) {
+  // iMessage export blocks: dashed separators; each block is contact line,
+  // UUID line, header line, blank, then the message text. Direction decides
+  // the speaker: "from NAME" is the counterpart, "to NAME" is the subject.
+  for (const block of raw.split(/^-{10,}\s*$/m)) {
+    const lines = block.split("\n");
+    const headerIdx = lines.findIndex((l) => imessageHeader.test(l));
+    if (headerIdx < 0) continue;
+    const m = lines[headerIdx].match(imessageHeader);
+    const from = m[2] === "from" ? m[3].trim() : selfName;
+    const text = lines
+      .slice(headerIdx + 1)
+      .join("\n")
+      .trim();
+    if (text) messages.push({ from, text, at: m[1] });
+  }
+} else {
+  const whatsapp = /^(\d{1,2}\/\d{1,2}\/\d{2,4},? \d{1,2}:\d{2}(?::\d{2})?\s?[AP]?M?)\s?[-–]\s?([^:]{1,40}):\s?(.*)$/;
+  const imessage = /^\[(\d{1,2}\/\d{1,2}\/\d{2,4},? \d{1,2}:\d{2}(?::\d{2})?\s?[AP]?M?)\]\s?([^:]{1,40}):\s?(.*)$/;
+  const simple = /^([A-Za-z][\w .'-]{0,30}):\s?(.*)$/;
+  const dateLine = /^[=\-#]{2,}\s*(.+?)\s*[=\-#]*$/;
+  let currentDate = null;
+  for (const line of raw.split("\n")) {
+    if (!line.trim()) continue;
+    let m;
+    if ((m = line.match(whatsapp)) || (m = line.match(imessage))) {
+      messages.push({ from: m[2].trim(), text: m[3].trim(), at: m[1] });
+    } else if ((m = line.match(dateLine)) && !line.includes(":")) {
+      currentDate = m[1];
+    } else if ((m = line.match(simple))) {
+      messages.push({ from: m[1].trim(), text: m[2].trim(), at: currentDate });
+    } else if (messages.length) {
+      messages[messages.length - 1].text += "\n" + line.trim(); // continuation
+    }
+  }
+}
+if (!messages.length) throw new Error("no messages parsed — check the format against the header comment");
+
+const speakers = [...new Set(messages.map((m) => m.from))];
+const known = new Set([selfName, witnessName]);
+const thirdParties = speakers.filter((s) => !known.has(s));
+console.log(`parsed ${messages.length} messages from ${speakers.length} speaker(s): ${speakers.join(", ")}`);
+if (!speakers.includes(selfName)) throw new Error(`--self "${selfName}" never speaks in this thread`);
+if (!speakers.includes(witnessName)) console.warn(`WARNING: --witness "${witnessName}" never speaks in this thread`);
+if (thirdParties.length) console.warn(`THIRD PARTIES present (their words are NOT covered by this consent record — confirm or trim): ${thirdParties.join(", ")}`);
+
+// ---- No-go filter --------------------------------------------------------
+const noGoTerms = (witnessConsent.noGo || []).map((t) => (typeof t === "string" ? t : t.topic)).filter(Boolean);
+if (noGoTerms.length) {
+  const before = messages.length;
+  const re = new RegExp(noGoTerms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "i");
+  messages = messages.filter((m) => !re.test(m.text));
+  console.log(`no-go filter (${noGoTerms.join(", ")}): dropped ${before - messages.length} message(s)`);
+}
+
+// ---- Witness file (local-only, full labeled thread) ----------------------
+const threadText = messages.map((m) => `${m.at ? `[${m.at}] ` : ""}${m.from}: ${m.text}`).join("\n");
+const witnessFileDir = path.join(ROOT, "data", "twins", twinId, "witness");
+await mkdir(witnessFileDir, { recursive: true });
+const witnessFile = path.join(witnessFileDir, `texts-${slug}.md`);
+await writeFile(
+  witnessFile,
+  `# Witness source: text thread "${slug}" — ${selfName} with ${witnessName} (LOCAL-ONLY, never committed, never sent to a non-local model)
+
+Dialogue evidence for the ${twinId} twin: the subject in conversation (the register the
+twin performs), interleaved with an independent eyewitness — ${witnessName}'s reactions,
+pushback, and call-outs. CAVEATS: texting register is its own dialect (compression,
+in-jokes, shared context invisible to a reader); silences between messages are not
+evasions; and the counterpart's words are evidence ABOUT the subject, never own-words.
+Witness consent: data/twins/${twinId}/witnesses/${witnessSlug}.json.${thirdParties.length ? `\nTHIRD PARTIES PRESENT (${thirdParties.join(", ")}) — their lines are not covered by this consent record.` : ""}
+
+${threadText}
+`,
+  "utf8",
+);
+console.log(`witness file: ${path.relative(ROOT, witnessFile)} (${threadText.length} chars)`);
+
+// ---- Journal entries: the subject's own message-runs ---------------------
+let imported = 0;
+const unmappedNameCandidates = new Set();
+if (!args["no-journal"]) {
+  // Group into runs: consecutive messages by the same speaker.
+  const runs = [];
+  for (const m of messages) {
+    const last = runs[runs.length - 1];
+    if (last && last.from === m.from) {
+      last.texts.push(m.text);
+    } else {
+      runs.push({ from: m.from, texts: [m.text], at: m.at, prev: last || null });
+    }
+  }
+  let selfRuns = runs.filter((r) => r.from === selfName && r.texts.join(" ").length >= minRun);
+  if (selfRuns.length > maxEntries) {
+    const stride = selfRuns.length / maxEntries;
+    selfRuns = Array.from({ length: maxEntries }, (_, i) => selfRuns[Math.floor(i * stride)]);
+    console.log(`sampling ${maxEntries} of the eligible runs`);
+  }
+
+  const held = await heldOutIds(twinId);
+  for (const run of selfRuns) {
+    const context = run.prev && run.prev.from !== selfName ? `${run.prev.from}: «${run.prev.texts.join(" / ").slice(0, 380)}»` : "(opening the exchange)";
+    const question = `Text thread "${slug}"${run.at ? `, ${run.at}` : ""} — his own messages, in dialogue. Replying to — ${context}`.slice(0, 600);
+    await addEntry(
+      twinId,
+      {
+        promptId: "free:texts",
+        question,
+        transcript: run.texts.join("\n"),
+        modality: "typed",
+        tags: ["imported", "dialogue", "texts", slug],
+      },
+      held,
+    );
+    imported++;
+  }
+  console.log(`journal: ${imported} own-words dialogue entries (runs under ${minRun} chars skipped for the journal, kept in the witness file)`);
+
+  // Alias-layer safety scan: name-shaped tokens in what we just wrote to the
+  // journal that the dictionary does not map. Crude on purpose — a review
+  // list, not a gate.
+  try {
+    const aliases = JSON.parse(await readFile(path.join(ROOT, "data", "twins", twinId, "aliases.json"), "utf8"));
+    const mapped = new Set(
+      [aliases.people, aliases.employers, aliases.places].flatMap((section) => (section ? Object.keys(section).concat(Object.values(section)) : [])).map((n) => n.toLowerCase()),
+    );
+    const journaled = selfRuns.map((r) => r.texts.join(" ")).join(" ");
+    for (const token of journaled.match(/\b[A-Z][a-z]{2,15}\b/g) || []) {
+      if (mapped.has(token.toLowerCase())) continue;
+      if (["The", "And", "But", "This", "That", "What", "When", "Where", "Then", "There", "Here", "Just", "Not", "Yes", "You", "Your", "Okay", "Also", "Maybe", "Sounds", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].includes(token)) continue;
+      unmappedNameCandidates.add(token);
+    }
+  } catch {
+    console.warn("no alias dictionary found — skipping the name scan");
+  }
+  const journaledText = selfRuns.map((r) => r.texts.join(" ")).join(" ");
+  const phoneHits = (journaledText.match(/(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g) || []).length;
+  if (phoneHits) console.warn(`PHONE NUMBERS in ${phoneHits} place(s) inside the new journal entries — edit or delete those entries before committing.`);
+}
+
+// ---- Record the thread on the consent record -----------------------------
+if (!witnessConsent.threads.includes(slug)) witnessConsent.threads.push(slug);
+witnessConsent.updatedAt = new Date().toISOString();
+await writeFile(witnessConsentPath, JSON.stringify(witnessConsent, null, 2) + "\n", "utf8");
+
+console.log("\n=== IMPORT COMPLETE ===");
+console.log(`witness file (local-only): data/twins/${twinId}/witness/texts-${slug}.md`);
+console.log(`journal entries (committed, alias-filtered): ${imported}`);
+if (unmappedNameCandidates.size) {
+  console.log(`\nALIAS REVIEW before committing — name-shaped tokens in the new journal entries`);
+  console.log(`that data/twins/${twinId}/aliases.json does not map:`);
+  console.log(`  ${[...unmappedNameCandidates].sort().join(", ")}`);
+  console.log(`Add real->decoy mappings (then git add --renormalize), or edit the entries.`);
+}
+console.log(`\nFrontier-seat rule stands: nothing imported here may reach a non-local model;`);
+console.log(`a sanitize-before-frontier pass is a separate, explicit build if ever wanted.`);
