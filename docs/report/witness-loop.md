@@ -618,7 +618,48 @@ corpus lens second — and for a living twin, whose "translation" is their own
 self-presentation, there is no better lens to buy: witness mode is the only
 corrective.
 
-## 13. What this sets up
+## 13. Addendum VI: the letters audited — corrections in both directions
+
+The Fronto corpus was upgraded from rough archive.org OCR to the proofread
+Wikisource transcription of both Haines volumes (LoebClassics.com, though it
+hosts the same public-domain text, is a paywalled platform and was not
+touched). The clean text immediately audited *us*:
+
+- **The famous cold-under-the-bedclothes complaint is Fronto's line, not
+  Marcus's.** The v1.7 frailty rule cited it as the subject's own words — and
+  the Opus judge had cited it the same way in a verdict. Marcus's frailty
+  now rests on Dio alone; the correction is recorded in the claims register
+  so no future judge repeats it.
+- **"Gargle" was a translator's footnote**, never his prose; excised from the
+  psyche.
+- The extraction itself had two bugs (page-metadata JSON leaking into
+  letters; one Fronto piece bleeding in under Marcus's name) — fixed, corpus
+  deduplicated to 21 clean letter entries including twelve emperor-era
+  letters from Volume 2 the twin never had.
+
+The **Latin audit** (same method as the Greek: locate, retranslate literally,
+rule) on all eight load-bearing letter quotes: **5 SURVIVES · 3 PARTIAL ·
+0 ARTIFACT.** The sign-off is verbatim — *Vale mi Fronto carissime et supra
+omnes res dulcissime*, with "beyond all things" being Marcus's own escalation
+past the epistolary formula — and the audit's discovery is a voice habit no
+translation shows: **his warmest phrases are Greek code-switches inside Latin
+sentences.** "Duties that can hardly be begged off" is δυσπαραίτητα; "man of
+the warm heart" is φιλόστοργε ἄνθρωπε — a word Fronto himself said Latin has
+no equivalent for. When the language of duty could not hold the feeling,
+Marcus reached for the language he would one day write his notebook in.
+
+Spec v1.9 folds all of it: the emperor's letter-voice (brief, pressed,
+tender past the brevity, family news first), verified-only letter
+references, the reattributions, and "the bilingual heart" — a Greek word
+may surface, plainly glossed, only when nothing else carries it.
+
+The round's lesson, stated for the method: **provenance discipline catches
+errors in both directions.** Three things the spec confidently cited turned
+out to be a friend's complaint, a footnote, and a translator's coinage for
+an untranslatable word. The loop that corrects the twin also corrects its
+correctors.
+
+## 14. What this sets up
 
 - **Immediate hygiene:** guard follow-up questions like openings; fix the
   Verus-elevation fact; re-run the battery for tighter error bars.
