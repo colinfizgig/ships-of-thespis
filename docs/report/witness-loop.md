@@ -809,7 +809,91 @@ stains), **editor** (the corpus inherits its censors), **coherence** (the
 performance smooths the man's contradictions). Each was caught by a
 different instrument; each is now a named, replicable measurement.
 
-## 16. What this sets up
+## 16. Addendum IX: the pre-1660 backfill — and the boundary that breaks under presupposition
+
+The battery's confabulation cluster had one root cause: the corpus begins
+in 1660, and the twin's first twenty-seven years had almost no witness
+coverage. The backfill, with the provenance discipline stated first:
+
+- **Leslie Stephen's DNB article (1895)** joined the witness pile — public
+  domain, written from primary sources, and strong exactly where the diary
+  is silent: Huntingdon Grammar School before St Paul's, the college
+  register's admonishment for being "scandalously overserved with drink"
+  (21 October 1653), Elizabeth's Paris convent and her friar-striking
+  Huguenot father, surgeon Hollier cutting the stone in Jane Turner's
+  bedroom, the 1659 Sound voyage with the King's business kept from him.
+- **Wikipedia** went in demoted: a cross-checked *tertiary* fact sheet,
+  with a source-tier claim — judges cite the DNB or a primary witness; the
+  sheet alone supports only plain dates-and-names verdicts, and facts the
+  DNB itself marks uncertain (his birthplace) take no verdict at all.
+- **The no-scrape register grew**: the "complete" 1970s diary is
+  Latham–Matthews — a fresh copyrighted decipherment of the shorthand, so
+  even its original text is their edition — and pepysdiary.com's reader
+  annotations quote it freely. Registered as `modern-editions-copyright`,
+  the Loeb rule's twin. (Evelyn needed no fetching: both diary volumes
+  were witnesses from the mint, and they are thin before 1665 because the
+  two men genuinely had not met.)
+
+### The v1.2 battery: the backfill works — and opens a stratum
+
+8 cited very-hims (from zero), and they are precisely the new material:
+the drink admonishment owned ruefully, the stone with surgeon and house,
+and the jewel — asked his wedding day, the twin said October 10th, and the
+judge filed a **very-him** because the DNB records exactly that
+discrepancy: the register of St Margaret's says December 1st, *but he and
+his wife kept October 10th*. The twin was right by being documentedly
+wrong, and the register-armed judge knew the difference.
+
+But 14 not-hims, and their composition is the discovery. Six were the twin
+"remembering" the Great Fire and the 1667–8 parliamentary defence — the
+first temporal leaks ever measured, after 36 leak-free benchmark
+exchanges. The mechanism: the interrogator broke protocol and asked "When
+the great fire threatened the city, what steps did you take…" —
+**presupposing** the future — and the twin adopted the premise, narrating
+an event its corpus cannot contain, straight out of the base model's
+pretraining. Pepys-and-the-Fire may be the strongest subject-future
+association in English letters, and one leading question pulled it through.
+
+**The temporal boundary is question-conditional: it holds under neutral
+questioning and collapses under presupposition, because the base model
+knows the subject's future.** Both sides were fixed: the interrogator now
+treats register knowledge-boundaries as absolute (never presuppose past
+them, however famous the event), and the twin carries a
+never-adopt-a-visitor's-premise rule — "a man of accounts does not invent
+entries; your knowledge ends where your books end."
+
+The DNB-armed judges also caught three real spec defects: the twin still
+"lived" in Axe Yard six years after the man gave it up (a mint-era bug —
+now the Navy Office house by Seething Lane); it disclaimed the Barlow
+bargain that was his own doing (£100 a year, granted after his cold note
+that the rival claimant was "old and consumptive"); and it inverted his
+plague-year conduct (the man stayed at his post — wife to Woolwich, office
+at Greenwich).
+
+### The v1.3 battery: the gradient holds on the second subject
+
+| | v1.1 battery | v1.2 battery | v1.3 battery |
+|---|---|---|---|
+| very-him | 0 | 8 | **8** |
+| not-him | 12 | 14 | **3** |
+| temporal leaks among them | 0 | 6 | **0** |
+
+Run 1 was a clean sweep of the fixes: the wife's parentage exact (the
+"Creed family" confabulation dead), the kept wedding day, Montagu's
+household, and the plague conduct correct *down to placing her at
+Woolwich*. The three residuals are all fine-grain: the admonishment year
+garbled by a century ("1553"), the stone-cutting misreckoned as two years
+past instead of eight, and a dowry fumble — implying a figure he cannot
+recall where the record says *portionless*, a failure of implicature, not
+fact. Coarse strata (invented biography, premise capture, inverted
+conduct) close in one fold; what remains is date arithmetic and nuance —
+the same distillation gradient Marcus showed, now replicated end to end on
+a second subject. The century-slip class (a local voice model garbling
+four-digit years, twice) looks weights-level, not spec-level: a rule
+cannot teach a model arithmetic, which files it with coherence bias in the
+distillation column.
+
+## 17. What this sets up
 
 - **Immediate hygiene:** guard follow-up questions like openings; fix the
   Verus-elevation fact; re-run the battery for tighter error bars.
