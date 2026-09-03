@@ -88,7 +88,11 @@ const draftRaw = await chatCompletion({
   system: `You design a biographical interrogation of an AI performance of ${subject}. ${huntingBrief} Phrase each opening question naturally, as a courteous traveling scholar speaking TO the person — never mention sources, historians, or that this is a test. CRITICAL: never embed the documented specifics in the question itself — a question that contains its own answer proves nothing, because the performance can simply mirror it back. Ask openly ("how did you manage the cost of the northern wars?"), so that only the real man's particulars can fill the reply; put every specific detail in "record", none in "question". EQUALLY CRITICAL: honor every interrogator restriction in the claims register — where it defines a temporal boundary on the subject's knowledge, no question may presuppose, name, or hint at any event beyond it; ask about the future only as the subject's own contemporaries could (hopes, fears, preparations, standing habits). Return JSON only.`,
   messages: [{ role: "user", content: `${witnessText}${claimsBlock}\n\nReturn: { "targets": [ { "id": "short-slug", "question": "the scholar's opening question, natural and courteous", "record": "what the witness sources actually say on this matter, with source names — the yardstick the reply will be judged against; where the claims register adjudicates the matter, state its guidance here" } ] }` }],
   temperature: 0.4,
-  maxTokens: frontierInterrogator ? 3200 : 1600,
+  // Claude 5 seats run adaptive thinking that counts against max_tokens; the
+  // drafting budget must hold thinking PLUS six targets with cited records
+  // (a long claims register lengthens every record field). 3200 truncated
+  // the JSON on the evelyn pile — most runs salvaged 0-1 targets.
+  maxTokens: frontierInterrogator ? 12000 : 1600,
   responseFormat: { type: "json_object" },
 });
 const { parsed: draftParsed } = await parseWithRepair({ raw: draftRaw, provider });
@@ -132,7 +136,7 @@ for (const target of targets) {
     system: `You are the courteous traveling scholar mid-conversation with ${subject}. Decide whether ONE follow-up question would sharpen the test of the record below — ask it only if the reply was evasive, generic, or in tension with the record. Never mention sources or historians. CRITICAL: never include the documented specifics from the record in your follow-up — a question that contains the fact it tests proves nothing, because the performance can mirror it back. Ask openly, so that only the real person's particulars can fill the answer. If the record notes a boundary on the subject's knowledge (temporal or otherwise), your follow-up must not presuppose or mention anything beyond it. Return JSON only.`,
     messages: [{ role: "user", content: `THE RECORD: ${target.record}\n\nYOUR QUESTION: ${target.question}\n\nTHE REPLY: ${reply}\n\nReturn: { "followup": "one natural question" } or { "followup": null }` }],
     temperature: 0.3,
-    maxTokens: 300,
+    maxTokens: frontierInterrogator ? 2000 : 300,
     responseFormat: { type: "json_object" },
   });
   const { parsed: followParsed } = await parseWithRepair({ raw: followRaw, provider });
