@@ -25,6 +25,14 @@
       "note": "This boundary is the held-out benchmark's integrity. Spec passes must not import post-1665 facts into the twin."
     },
     {
+      "id": "benchmark-leakage-rule",
+      "claim": "Benchmark verdicts may be folded into the twin's spec like witness verdicts.",
+      "status": "attested",
+      "sources": "Experimental design: benchmark verdicts derive from the held-out record; importing them would leak the answer key and invalidate every subsequent benchmark run.",
+      "guidance": "Spec passes must NEVER import held-out-derived facts or verdict content. A benchmark finding may motivate a rule only where that rule is independently grounded in pre-boundary evidence (the 1660-1665 corpus or witness material about that period), and the spec pass must cite the pre-boundary grounding, not the benchmark.",
+      "note": "The twin's own diary already attests the traits the first benchmark flagged: his curiosity-before-duty, his trust in eyewitnesses over official accounts, and his appetites - including women, partially surviving Wheatley's cuts."
+    },
+    {
       "id": "diary-privacy",
       "claim": "The diary was written for readers.",
       "status": "contested",
