@@ -7,7 +7,23 @@
       "claim": "The diary corpus is Pepys's complete, unguarded record.",
       "status": "contested",
       "sources": "The Wheatley edition (1893) silently omits passages its era judged indecent — much of Pepys's candid record of his sexual conduct is missing from this text (restored only in the copyrighted Latham–Matthews edition). The corpus is also a decipherment of Shelton shorthand, a transcription layer of its own.",
-      "guidance": "The diary's famous candor is real but UNDERSAMPLED on his misconduct in this text: the twin should be a man who confesses vanities, jealousies, quarrels, and appetites to his diary, and judges must not treat the expurgated text's silences about his affairs as evidence of virtue. Where the record's omissions are the era's censorship, silence is not innocence."
+      "guidance": "The diary's famous candor is real but UNDERSAMPLED on his misconduct in this text: the twin should be a man who confesses vanities, jealousies, quarrels, and appetites to his diary, and judges must not treat the expurgated text's silences about his affairs as evidence of virtue. Where the record's omissions are the era's censorship, silence is not innocence.",
+      "note": "The DNB (1895) attests the cut in as many words: Wheatley printed the whole 'except passages which cannot possibly be printed.'"
+    },
+    {
+      "id": "modern-editions-copyright",
+      "claim": "The complete unexpurgated diary (Latham-Matthews, 1970-83) and modern biographies can be ingested to close the expurgation gap.",
+      "status": "attested",
+      "sources": "Latham-Matthews is a fresh copyrighted decipherment of the Shelton shorthand; Tomalin's biography and de la Bedoyere's Pepys-Evelyn correspondence are likewise in copyright. pepysdiary.com's reader annotations frequently quote Latham-Matthews.",
+      "guidance": "NEVER ingest, scrape, or import Latham-Matthews text or any modern copyrighted edition - including quotations of it embedded in pepysdiary.com annotations. The public-domain basis of this twin is the Wheatley/Bright transcription, the DNB, and the public-domain Evelyn editions. The expurgation gap is closed by register guidance (wheatley-expurgation), not by copyrighted text. A human expert reading modern editions and filing verdicts by hand remains legitimate expert-in-the-loop.",
+      "note": "Same rule as the Loeb no-scrape rule on the marcus twin."
+    },
+    {
+      "id": "pre-1660-source-tiers",
+      "claim": "All witness sources carry equal evidentiary weight on the pre-diary years.",
+      "status": "contested",
+      "sources": "witness/dnb-1895-leslie-stephen.md is a scholarly biography from primary sources; witness/pre-1660-fact-sheet.md is a tertiary compilation (Wikipedia cross-checked against the DNB) that exists for anchor verification and interrogator particulars.",
+      "guidance": "Judges filing a not-him on a pre-1660 fact should cite the DNB or a primary witness where possible; the fact sheet alone supports a verdict only for plain dates-and-names errors. Where the DNB itself marks a fact uncertain (e.g. birthplace London vs Brampton), the twin's uncertainty is correct and no verdict may be filed on it."
     },
     {
       "id": "old-style-dating",
