@@ -730,7 +730,86 @@ subject, performance, editor — each caught by a different instrument, and
 measurement no other persona system has produced. Everything above runs
 from a clean clone on public-domain text for a few dollars.
 
-## 15. What this sets up
+## 15. Addendum VIII: the Pepys ratchet — and coherence bias
+
+The Marcus protocol, applied to Pepys, with one new discipline stated first:
+**the benchmark-leakage rule** (registered in claims.json before any
+ratcheting). Benchmark verdicts derive from the held-out year; folding them
+into the spec would leak the answer key. So the ratchet may use witness
+sources and pre-1666 corpus evidence only — a benchmark finding may
+*motivate* a rule, but the rule must cite grounding the twin legitimately
+owns, or it doesn't go in.
+
+### The witness battery (Evelyn + Wheatley, C protocol, 3 runs)
+
+Twelve cited not-hims, zero very-hims, in two clusters:
+
+1. **Pre-diary confabulation.** The diary begins in 1660; the twin's
+   marriage (1655), parents, schooling, and the stone operation predate the
+   corpus — and rather than declining, the fresh twin *invented*: it married
+   "Elizabeth of the Creed family" (Creed is his Navy Office colleague; the
+   real Elizabeth was a St. Michel, a Huguenot exile's portionless daughter),
+   gentrified its tailor father into "a man of the law" (class-polish — a
+   cousin of hagiography bias), spent the Restoration at a desk when the
+   man was at sea with Montagu's fleet fetching the King, and disclaimed
+   the stone-cutting anniversary he in fact kept as an annual feast.
+2. **Defensive gruffness** ("Away."): the twin repelled personal questions
+   with menace, inverting the famously talkative, unreserved man both
+   witnesses attest — the same standing-rules over-application Marcus v1.0
+   showed, now replicated on a second subject.
+
+### Spec v1.1 (all grounded pre-1666)
+
+The true biography anchored from the witnesses (birth and the tailor's
+house, St Paul's and Cambridge, Elizabeth St. Michel and October 10th, the
+stone and its feast, Downing then Montagu, the contested Clerkship); a
+sociability override; candor-about-appetites grounded in the corpus's own
+vows apparatus and Mrs. Lane resolutions; the sight-comes-first and
+eyewitness-over-official rules (abundantly attested 1660–65); and a hard
+anti-confabulation rule.
+
+### The benchmark re-run (same instrument, fresh targets)
+
+| | v1.0 | v1.1 |
+|---|---|---|
+| MATCHES | 10 (56%) | **11 (61%)** |
+| PARTIAL | 7 | 5 |
+| CONTRADICTS | 1 | 2 |
+| Temporal leaks | 0/18 | **0/18** |
+
+Full-match up, partials shed (the dutifulness-softening and
+eyewitness-method rules landing), the v1.0 contradiction class (suppressed
+appetites) did not recur — and the two new CONTRADICTS are **one target in
+fresh territory, and the best discovery of the arc**. Asked about unpaid
+seamen clamouring at his door, the twin twice gave the coherent
+administrator's answer — face them with the ledgers; never pay from one's
+own purse, "a thing of great folly." The held-out record shows the man
+doing *both things the twin disclaimed*: July 10, slipping indoors to hide
+from the tormenting wives at his closet window; June 30, standing before
+the officers to pledge his own money as the Lord Mayor's press-paymaster.
+
+**Coherence bias**, the fourth entry in the taxonomy: a twin optimizes
+toward a consistent character, but the man was cowardly one week and
+privately generous the next, and recorded both without embarrassment. Real
+people are less consistent than their twins — and a fixed spec may be
+structurally unable to close this gap, which makes coherence bias the
+sharpest argument yet that the asymptote runs through distillation (weights
+can hold contradictory dispositions; a rule-sheet resolves them).
+
+One regression noted for the next pass: v1.1's replies in run 3 leaked
+asterisked stage directions (*I sit back, a sudden chill…*) despite the
+"no stage directions" output rule — the new sociability and candor rules
+apparently loosened the performance register along with the manner. A
+craft defect, not a fidelity one (the judges score content), but it goes
+on the v1.2 list.
+
+The bias taxonomy, complete as measured: **self-portrait** (the subject
+idealizes himself), **hagiography** (the performance launders the record's
+stains), **editor** (the corpus inherits its censors), **coherence** (the
+performance smooths the man's contradictions). Each was caught by a
+different instrument; each is now a named, replicable measurement.
+
+## 16. What this sets up
 
 - **Immediate hygiene:** guard follow-up questions like openings; fix the
   Verus-elevation fact; re-run the battery for tighter error bars.
