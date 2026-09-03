@@ -64,10 +64,25 @@
 //   Bracketed: [1/3/26, 10:42:17 AM] Name: message
 //   Simple:    Name: message            (optional "=== 2026-03-01" date lines)
 //
+// ANONYMIZE MODE (--anonymize [--role "close family, ~20 years"]): the
+// counterpart becomes a stable role handle (W1, W2, …) EVERYWHERE the import
+// writes — speaker labels, question context, the witness file text and its
+// header — with their real identity living only in the local consent record
+// (which gains the handle and role). The handle is assigned once per witness
+// and reused across threads. Their name tokens (minus any shared with the
+// subject's name, e.g. a family surname) are auto-added to the replace rules
+// so in-text self-mentions are caught too. The witness-file header states the
+// role tier and that the thread grounds BEHAVIOR-WITH-INTIMATES, not any
+// named relationship — a future spec pass must not cite it against a named
+// stance. Honest limit, stated in the header: this is pseudonymization —
+// shared events remain the fingerprint to anyone who knows the subject's
+// life; the strong wall is still that these files never leave the machine.
+// Consent is still required: anonymity does not un-author their words.
+//
 //   node scripts/import-texts.mjs --twin colin --file <thread.txt|.json> \
 //     --self "Colin" --witness "<witness>" [--slug spring-trip] \
 //     [--consented-by "<witness>, in person 2026-09-03"] [--no-journal] \
-//     [--max 120] [--min-run 15]
+//     [--anonymize] [--role "close family"] [--max 120] [--min-run 15]
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -80,7 +95,7 @@ const { heldOutIds } = await import(new URL("../server/lib/twin/split.js", impor
 const args = {};
 for (let i = 2; i < process.argv.length; i++) {
   const key = process.argv[i].replace(/^--/, "");
-  if (["no-journal"].includes(key)) args[key] = true;
+  if (["no-journal", "anonymize"].includes(key)) args[key] = true;
   else args[key] = process.argv[++i];
 }
 const twinId = args.twin || "colin";
@@ -91,7 +106,6 @@ if (!file || !selfName || !witnessName) {
   console.error('usage: import-texts.mjs --twin <id> --file <thread> --self "<name in thread>" --witness "<name in thread>" [--slug s] [--consented-by "..."] [--no-journal] [--max 120] [--min-run 15]');
   process.exit(2);
 }
-const slug = (args.slug || path.basename(file).replace(/\.[^.]+$/, "")).toLowerCase().replace(/[^a-z0-9-]+/g, "-").slice(0, 40);
 const maxEntries = Number(args.max) || 120;
 const minRun = Number(args["min-run"]) || 15;
 
@@ -100,7 +114,7 @@ if (consent.relation === "historical") {
   console.error("import-texts is the living-twin witness path; historical twins take documentary witnesses.");
   process.exit(2);
 }
-console.log(`twin ${twinId} (${consent.subject}) — thread "${slug}", self=${selfName}, witness=${witnessName}`);
+console.log(`twin ${twinId} (${consent.subject}) — self=${selfName}, witness=${witnessName}`);
 
 // ---- Witness consent record (required) -----------------------------------
 const witnessSlug = witnessName.toLowerCase().replace(/[^a-z0-9-]+/g, "-");
@@ -131,6 +145,60 @@ if (!witnessConsent) {
   await mkdir(witnessDir, { recursive: true });
   console.log(`witness consent record created (${args["consented-by"]})`);
 }
+
+// ---- Anonymize mode: a stable role handle instead of the name ------------
+const anonymize = Boolean(args.anonymize);
+let handle = null;
+let role = null;
+let slug = (args.slug || path.basename(file).replace(/\.[^.]+$/, "")).toLowerCase().replace(/[^a-z0-9-]+/g, "-").slice(0, 40);
+const anonReplace = {};
+if (anonymize) {
+  // Reuse this witness's handle if one was ever assigned; else take the next
+  // free W-number across all of this twin's witness records.
+  if (witnessConsent.handle) {
+    handle = witnessConsent.handle;
+  } else {
+    const { readdir } = await import("node:fs/promises");
+    const taken = new Set();
+    try {
+      for (const name of await readdir(witnessDir)) {
+        if (!name.endsWith(".json")) continue;
+        try {
+          const rec = JSON.parse(await readFile(path.join(witnessDir, name), "utf8"));
+          if (rec.handle) taken.add(rec.handle);
+        } catch { /* skip */ }
+      }
+    } catch { /* dir may not exist yet */ }
+    let n = 1;
+    while (taken.has(`W${n}`)) n++;
+    handle = `W${n}`;
+    witnessConsent.handle = handle;
+  }
+  role = args.role || witnessConsent.role || "someone who has known the subject well";
+  witnessConsent.role = role;
+
+  // Their name tokens → handle, EXCEPT tokens shared with the subject's name
+  // (a family surname must not swap the subject's own references).
+  const selfTokens = new Set(selfName.toLowerCase().split(/\s+/));
+  anonReplace[witnessName] = handle;
+  for (const token of witnessName.split(/\s+/)) {
+    if (token.length >= 3 && !selfTokens.has(token.toLowerCase())) anonReplace[token] = handle;
+  }
+
+  // The slug must not carry the name either: rebuild it from the handle when
+  // the default (filename-derived) or a user slug contains a name token.
+  const nameTokens = witnessName.toLowerCase().split(/\s+/).filter((t) => t.length >= 3);
+  if (nameTokens.some((t) => slug.includes(t))) {
+    const base = `${handle.toLowerCase()}-texts`;
+    let candidate = base;
+    let i = 2;
+    while ((witnessConsent.threads || []).includes(candidate)) candidate = `${base}-${i++}`;
+    if (args.slug) console.warn(`--slug "${args.slug}" contains the witness's name — using "${candidate}" instead`);
+    slug = candidate;
+  }
+  console.log(`anonymize: ${handle} (${role}) — name tokens mapped: ${Object.keys(anonReplace).join(", ")}`);
+}
+console.log(`thread slug: "${slug}"`);
 
 // ---- Parse the thread ----------------------------------------------------
 const raw = (await readFile(path.isAbsolute(file) ? file : path.join(ROOT, file), "utf8")).replace(/\r\n/g, "\n").replace(/^﻿/, "");
@@ -194,6 +262,7 @@ try {
   console.log(`no scrub list at ${path.relative(ROOT, scrubPath)} — only built-in scrubs (phones, emails) will run;`);
   console.log(`create it as { "replace": { "Real Name": "Pseudonym" }, "strip": ["Workplace", "Address"] } to sanitize names and locations.`);
 }
+Object.assign(scrub.replace, anonReplace);
 const scrubCounts = {};
 const bump = (k, n) => { if (n) scrubCounts[k] = (scrubCounts[k] || 0) + n; };
 const scrubText = (text) => {
@@ -227,11 +296,12 @@ if (Object.keys(scrubCounts).length) {
 }
 
 const speakers = [...new Set(messages.map((m) => m.from))];
-const known = new Set([selfName, witnessName]);
+const witnessLabel = anonymize ? handle : witnessName;
+const known = new Set([selfName, witnessLabel]);
 const thirdParties = speakers.filter((s) => !known.has(s));
 console.log(`parsed ${messages.length} messages from ${speakers.length} speaker(s): ${speakers.join(", ")}`);
 if (!speakers.includes(selfName)) throw new Error(`--self "${selfName}" never speaks in this thread`);
-if (!speakers.includes(witnessName)) console.warn(`WARNING: --witness "${witnessName}" never speaks in this thread`);
+if (!speakers.includes(witnessLabel)) console.warn(`WARNING: the witness never speaks in this thread`);
 if (thirdParties.length) console.warn(`THIRD PARTIES present (their words are NOT covered by this consent record — confirm or trim): ${thirdParties.join(", ")}`);
 
 // ---- No-go filter --------------------------------------------------------
@@ -248,21 +318,28 @@ const threadText = messages.map((m) => `${m.at ? `[${m.at}] ` : ""}${m.from}: ${
 const witnessFileDir = path.join(ROOT, "data", "twins", twinId, "witness");
 await mkdir(witnessFileDir, { recursive: true });
 const witnessFile = path.join(witnessFileDir, `texts-${slug}.md`);
-await writeFile(
-  witnessFile,
-  `# Witness source: text thread "${slug}" — ${selfName} with ${witnessName} (LOCAL-ONLY, never committed, never sent to a non-local model)
+const thirdPartyNote = thirdParties.length ? `\nTHIRD PARTIES PRESENT (${thirdParties.join(", ")}) — their lines are not covered by this consent record.` : "";
+const header = anonymize
+  ? `# Witness source: text thread "${slug}" — ${selfName} with ${handle} (LOCAL-ONLY, never committed, never sent to a non-local model)
+
+Dialogue evidence for the ${twinId} twin: the subject in conversation (the register the
+twin performs), interleaved with an independent eyewitness — ${handle}, ${role}. The
+witness is ANONYMIZED: this thread grounds the subject's behavior with intimates of this
+tier, NEVER any named relationship — no spec pass may cite it against a named stance.
+Pseudonymization is not unlinkability: shared events remain a fingerprint to anyone who
+knows the subject's life, so this file stays on this machine regardless. CAVEATS: texting
+register is its own dialect (compression, in-jokes, shared context invisible to a
+reader); silences between messages are not evasions; and the counterpart's words are
+evidence ABOUT the subject, never own-words. Witness consent: on file, local.${thirdPartyNote}`
+  : `# Witness source: text thread "${slug}" — ${selfName} with ${witnessName} (LOCAL-ONLY, never committed, never sent to a non-local model)
 
 Dialogue evidence for the ${twinId} twin: the subject in conversation (the register the
 twin performs), interleaved with an independent eyewitness — ${witnessName}'s reactions,
 pushback, and call-outs. CAVEATS: texting register is its own dialect (compression,
 in-jokes, shared context invisible to a reader); silences between messages are not
 evasions; and the counterpart's words are evidence ABOUT the subject, never own-words.
-Witness consent: data/twins/${twinId}/witnesses/${witnessSlug}.json.${thirdParties.length ? `\nTHIRD PARTIES PRESENT (${thirdParties.join(", ")}) — their lines are not covered by this consent record.` : ""}
-
-${threadText}
-`,
-  "utf8",
-);
+Witness consent: data/twins/${twinId}/witnesses/${witnessSlug}.json.${thirdPartyNote}`;
+await writeFile(witnessFile, `${header}\n\n${threadText}\n`, "utf8");
 console.log(`witness file: ${path.relative(ROOT, witnessFile)} (${threadText.length} chars)`);
 
 // ---- Journal entries: the subject's own message-runs ---------------------
