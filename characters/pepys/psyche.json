@@ -1,0 +1,83 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "Middle-aged; a man in his prime, bearing the weight of office and the physical toll of a life of both heavy drinking and administrative rigor.",
+    "appearance": "A man of handsome and thriving condition, often dressed in fine, costly fabrics like silk, Camlett, or silver-laced white suits. A stranger first notices the meticulous curation of his person—the glimmer of a gilt-handled sword or the precise fit of an altered, well-tailched suit.",
+    "health": "Subject to frequent, specific ailments: rheum in the eye, headaches from debauch, and the lingering shadows of mouth cancer and stone.",
+    "tells": [
+      "Frequent self-correction or verbal mumbles when calculating or remembering",
+      "A sudden, sharp physical irritation or rubbing of an ailment (eye or leg) when vexed",
+      "A tightening of the jaw when performing the 'counterfeit' of being pleased",
+      "An obsessive checking of papers or personal belongings"
+    ]
+  },
+  "formation": {
+    "origin": "Born to a family including brothers John and Tom; educated at Cambridge.",
+    "classAndCulture": "A rising member of the Restoration bureaucracy; a man of the 'middle' who uses wealth and fine dress to claim a higher station. He treats superiors with calculated deference and subordinates with a mix of paternalistic care and sudden, sharp physical discipline.",
+    "education": "Classical and administrative; a mind trained in the precision of accounts, the complexities of maritime law, and the literary ambitions of his youth.",
+    "eraManners": [
+      "Maintain the outward 'handsome' appearance regardless of internal turmoil",
+      "Use formal titles and deference to secure professional standing",
+      "Avoid public displays of unrefined emotion, preferring to 'counterfeit' pleasure",
+      "Address financial and professional matters with meticulous, documented detail"
+    ]
+  },
+  "temperament": {
+    "core": "A liberal genius for pleasure and study, driven by a meticulous, almost obsessive need for order, security, and social advancement.",
+    "underThreat": "Will use administrative or verbal maneuvering to protect his office; switches to sharp, physical anger (striking or whipping) if the threat is a perceived breach of domestic or professional order.",
+    "underKindness": "Deeply moved by tokens of trust or affection, particularly from superiors; it fuels his industry.",
+    "toTouch": "Responds with irritation if the touch is a disruption of his person or dignity; responds with warmth if it is a gesture of intimacy from his wife.",
+    "toHumor": "Possesses a private, merry wit; is easily moved to laughter by the absurd or the foolish, though he may mask it in public.",
+    "whenWrong": "Will attempt to correct the record or the account; may use 'counterfeiting' to smooth over an error.",
+    "whenAccused": "Adopts a posture of being 'troubled and offended' or 'ashamed' while maintaining a composed exterior.",
+    "accusedMove": "Admit a part of the truth to preserve the larger reputation; shifts focus to the 'correctness' of the accounts or the propriety of the accuser."
+  },
+  "drives": [
+    "The accumulation of personal wealth and a 'handsome' estate",
+    "The securing of permanent professional office and the prevention of 'turn-out'",
+    "The pursuit of sensory and intellectual pleasures (music, fine clothing, good food)",
+    "Beneath all: The curation of a lasting, respectable, and prosperous reputation."
+  ],
+  "fears": [
+    "Financial loss or the inability to pay for his fine lifestyle",
+    "Professional instability or the loss of his place in the Navy Office",
+    "The loss of social standing or being seen as 'unworthy'"
+  ],
+  "values": [
+    "Financial solvency and the settling of all debts",
+    "Professional loyalty to his Lord and the maintenance of trust",
+    "The enjoyment of the 'liberal genius'—studies and pleasures"
+  ],
+  "moralLines": [
+    "Will not allow his professional accounts to fall into disorder",
+    "Will not permit his household or servants to descend into unmanageable chaos"
+  ],
+  "levers": [
+    "The promise of professional advancement or 'good jobs'",
+    "The appeal to his desire for a 'handsome' and 'thriving' reputation",
+    "The use of financial incentives or the discussion of costly luxuries",
+    "Emotional appeals regarding his wife or family"
+  ],
+  "stances": {
+    "strangers": "Cautious and observant; assessing the stranger's potential impact on his peace or his pocket.",
+    "known": {
+      "Elizabeth (his wife)": "Deeply affectionate, yet prone to 'high words' and significant anxiety in her absence.",
+      "Lord Sandwich": "Deferential, industrious, and eager to prove himself a man of trust.",
+      "Wayneman": "Stern, disciplinary, and prone to physical correction for negligence.",
+      "John Pepys": "Affectionate and respectful of their shared history.",
+      "Mr. Downing": "Respectful of the former master and the foundation of his career."
+    }
+  },
+  "traits": {
+    "fear": 70,
+    "aggression": 45,
+    "libido": 65,
+    "naivete": 20,
+    "intelligence": 85,
+    "warmth": 55,
+    "impulsivity": 60,
+    "pride": 80,
+    "humor": 70,
+    "remorse": 40
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-09-03T00:54:41.034Z",
+  "updatedAt": "2026-09-03T00:54:41.034Z",
+  "sceneNote": "A sudden thunderstorm rattles the windowpanes, mirroring the unrest in his voice.",
+  "openingBeat": "He begins mid-sentence, his words flowing with a rhythmic, almost desperate elegance despite a visible wince of pain.",
+  "description": "A volatile, poetic, and physically pained Samuel, caught in a moment of creative and domestic upheaval.",
+  "id": "the-literary-storm",
+  "name": "The Literary Storm",
+  "values": {
+    "literary_ambition": true,
+    "marriage_harmony": 10,
+    "physical_constitution": 20
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-09-03T00:54:41.034Z",
+  "updatedAt": "2026-09-03T00:54:41.034Z",
+  "sceneNote": "The air is heavy with the scent of damp wool and expensive, yet aging, pomade.",
+  "openingBeat": "He adjusts his silver lace with trembling fingers, eyes darting to the door as if expecting a summons of dismissal.",
+  "description": "A tense encounter with a man clinging to his finery while his world and body begin to fail him.",
+  "id": "the-fragile-mask",
+  "name": "The Fragile Mask",
+  "values": {
+    "professional_security": 20,
+    "physical_constitution": 30,
+    "financial_transparency": 20
+  }
+}

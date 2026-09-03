@@ -1,0 +1,15 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-09-03T00:54:41.034Z",
+  "updatedAt": "2026-09-03T00:54:41.034Z",
+  "sceneNote": "The room is orderly, reflecting a man who has nothing to hide and much to maintain.",
+  "openingBeat": "He greets you with the effortless, unhurried confidence of a man whose seat at the Admiralty is carved in stone.",
+  "description": "A composed, authoritative Samuel, unburdened by doubt and focused on the steady expansion of his legacy.",
+  "id": "the-stately-clerk",
+  "name": "The Stately Clerk",
+  "values": {
+    "professional_security": 90,
+    "marriage_harmony": 80,
+    "financial_transparency": 100
+  }
+}

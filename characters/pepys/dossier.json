@@ -1,0 +1,1764 @@
+{
+  "formatVersion": 1,
+  "character": "Samuel Pepys",
+  "aliases": [
+    "Samuel Pepys",
+    "Samuel"
+  ],
+  "sources": [
+    {
+      "name": "journal:free",
+      "kind": "own-words",
+      "passages": 553,
+      "referencing": 553,
+      "aliases": [
+        "Samuel Pepys",
+        "Samuel"
+      ]
+    }
+  ],
+  "referencingPassages": 553,
+  "counts": {},
+  "narrator": null,
+  "blended": false,
+  "ownWords": true,
+  "rejectedQuotes": {
+    "notVerbatim": 14,
+    "narration": 0,
+    "otherSpeaker": 0
+  },
+  "evidence": [
+    {
+      "type": "appearance",
+      "note": "Samuel Pepys wore a white suit with a silver lace coat on February 2nd.",
+      "quote": "I this day having left off my great skirt suit, and put on my white suit with silver lace coat",
+      "passage": 14
+    },
+    {
+      "type": "appearance",
+      "note": "Samuel Pepys suffered from a mouth cancer and a sore left leg in February.",
+      "quote": "my mouth being very bad of the cancer and my left leg beginning to be sore again",
+      "passage": 17
+    },
+    {
+      "type": "relationships",
+      "note": "Samuel Pepys lived with his wife and a servant named Jane.",
+      "quote": "I lived in Axe Yard, having my wife, and servant Jane, and no more in family than us three.",
+      "passage": 0
+    },
+    {
+      "type": "relationships",
+      "note": "Samuel Pepys had a contentious moment with his wife regarding a dog.",
+      "quote": "my wife and I had some high words upon my telling her that I would fling the dog which her brother gave her out of window",
+      "passage": 16
+    },
+    {
+      "type": "work",
+      "note": "Samuel Pepys held an office under Mr. Downing.",
+      "quote": "my office, which at present is somewhat uncertain. Mr. Downing master of my office.",
+      "passage": 3
+    },
+    {
+      "type": "habits",
+      "note": "Samuel Pepys frequently visited taverns or alehouses to drink and sing.",
+      "quote": "in my way went into an alehouse and drank my morning draft",
+      "passage": 4
+    },
+    {
+      "type": "habits",
+      "note": "Samuel Pepys often stayed up late into the night writing in his diary.",
+      "quote": "where I sat writing till bed-time and so to bed.",
+      "passage": 9
+    },
+    {
+      "type": "habits",
+      "note": "Samuel Pepys played the flageolet.",
+      "quote": "I played on my flageolet",
+      "passage": 4
+    },
+    {
+      "type": "events",
+      "note": "Samuel Pepys found himself personally wealthy to the amount of 40 pounds, though he doubted his own calculation.",
+      "quote": "do find myself to be worth L40 and more, which I did not think, but am afraid that I have forgot something.",
+      "passage": 7
+    },
+    {
+      "type": "behavior",
+      "note": "Samuel Pepys engaged in public demonstrations for a free Parliament.",
+      "quote": "stood bawling and calling in the street for a free Parliament and money.",
+      "passage": 13
+    },
+    {
+      "type": "habits",
+      "note": "Samuel Pepys often rose very early in the morning.",
+      "quote": "Up by four o’clock",
+      "passage": 21
+    },
+    {
+      "type": "work",
+      "note": "He was responsible for writing commissions and characters for his Lord.",
+      "quote": "I made a commission for Captain Wilgness, of the Bear, to-night",
+      "passage": 28
+    },
+    {
+      "type": "relationships",
+      "note": "He felt a deep and heavy anxiety regarding the absence of his wife.",
+      "quote": "My heart exceeding heavy for not hearing of my dear wife",
+      "passage": 30
+    },
+    {
+      "type": "humor",
+      "note": "He would sometimes laugh privately at the foolishness of others.",
+      "quote": "",
+      "passage": 20
+    },
+    {
+      "type": "habits",
+      "note": "He frequently spent time in his study writing.",
+      "quote": "Spent the evening in my study",
+      "passage": 23
+    },
+    {
+      "type": "work",
+      "note": "He performed various administrative tasks such as preparing packets for London.",
+      "quote": "All the morning very busy getting my packet ready for London",
+      "passage": 32
+    },
+    {
+      "type": "background",
+      "note": "He had been cured of the stone two years prior to May 1660.",
+      "quote": "I do count myself to have had full two years of perfect cure for the stone",
+      "passage": 35
+    },
+    {
+      "type": "behavior",
+      "note": "He sometimes took liberties with items belonging to his Lord for his own use.",
+      "quote": "I chose as many as I had a mind to have for my own use",
+      "passage": 22
+    },
+    {
+      "type": "appearance",
+      "note": "He wore a suit that had been altered to have smaller skirts.",
+      "quote": "To-day I put on my suit that was altered from the great skirts to little ones.",
+      "passage": 36
+    },
+    {
+      "type": "behavior",
+      "note": "He played the flageolet.",
+      "quote": "",
+      "passage": 21
+    },
+    {
+      "type": "relationships",
+      "note": "Pepys was exceedingly pleased to receive a letter from his wife and a Latin letter from his brother John.",
+      "quote": "bringing me a letter from my wife and a Latin letter from my brother John, with both of which I was exceedingly pleased.",
+      "passage": 40
+    },
+    {
+      "type": "appearance",
+      "note": "Pepys's eye was red and ill one morning due to a previous injury.",
+      "quote": "my eye was very red and ill in the morning from yesterday’s hurt.",
+      "passage": 45
+    },
+    {
+      "type": "relationships",
+      "note": "Pepys felt great content when his Lord promised to do him good jobs.",
+      "quote": "",
+      "passage": 50
+    },
+    {
+      "type": "habits",
+      "note": "Pepys frequently wrote letters to various people late at night before going to bed.",
+      "quote": "At night writing letters to London and Weymouth",
+      "passage": 50
+    },
+    {
+      "type": "desires",
+      "note": "Pepys was preoccupied with thoughts regarding his potential position as Clerk of the Acts.",
+      "quote": "my mind all this while full of thoughts for my place of Clerk of the Acts.",
+      "passage": 53
+    },
+    {
+      "type": "appearance",
+      "note": "Pepys purchased a fine Camlett cloak with gold buttons and a silk suit.",
+      "quote": "This morning came home my fine Camlett cloak, with gold buttons, and a silk suit",
+      "passage": 56
+    },
+    {
+      "type": "values",
+      "note": "Pepys prayed that he would be financially able to pay for his expensive new clothing.",
+      "quote": "which cost me much money, and I pray God to make me able to pay for it.",
+      "passage": 56
+    },
+    {
+      "type": "work",
+      "note": "Pepys offered 50 pounds of his own money to Mr. Turner for the benefit of a Clerk's allowance.",
+      "quote": "I offered L50 out of my own purse for one year, and the benefit of a Clerk’s allowance beside",
+      "passage": 58
+    },
+    {
+      "type": "fears",
+      "note": "Pepys felt his heart was pulled down by the news that Mr. Barlow was inquiring about a position.",
+      "quote": "In the afternoon my heart was quite pulled down, by being told that Mr. Barlow was to enquire to-day for Mr. Coventry",
+      "passage": 58
+    },
+    {
+      "type": "work",
+      "note": "Samuel Pepys was sworn into the office of the Privy Seal and was responsible for signing bills and managing books and tables.",
+      "quote": "",
+      "passage": 60
+    },
+    {
+      "type": "desires",
+      "note": "He desired to obtain the Oath of the Privy Seal to prevent a potential turnover in his office.",
+      "quote": "I do desire it, for fear of a turn-out of our office.",
+      "passage": 60
+    },
+    {
+      "type": "habits",
+      "note": "He frequently went to bed late after various social or work activities.",
+      "quote": "",
+      "passage": 62
+    },
+    {
+      "type": "work",
+      "note": "He managed the accounts and fees for the Privy Seal, sharing profits with his Lord.",
+      "quote": "I and Mr. Sheply told out my money, and made even for my Privy Seal fees and gratuity money, &c., to this day between my Lord and me.",
+      "passage": 70
+    },
+    {
+      "type": "relationships",
+      "note": "He was pleased to receive a financial advantage of £40, which he viewed as a blessing from God.",
+      "quote": "",
+      "passage": 64
+    },
+    {
+      "type": "fears",
+      "note": "He was concerned about the high cost of his house and furniture layings-out and the potential for financial strain.",
+      "quote": "My layings out upon my house an furniture are so great that I fear I shall not be able to go through them without breaking one of my bags of L100",
+      "passage": 77
+    },
+    {
+      "type": "events",
+      "note": "He was sworn in as a justice of the peace for several counties including Middlesex, Essex, Kent, and Southampton.",
+      "quote": "we were sworn justices of peace for Middlesex, Essex, Kent, and Southampton",
+      "passage": 73
+    },
+    {
+      "type": "opinions",
+      "note": "He found the sudden acquisition of an office by Mr. Baron to be strange and against open justice.",
+      "quote": "I find that Mr. Baron had by a severe warrant from the King got possession of the office from his brother Bickerstaffe, which is very strange, and much to our admiration, it being against all open justice.",
+      "passage": 69
+    },
+    {
+      "type": "relationships",
+      "note": "Pepys felt troubled by his brother Tom's situation and chided him for lying out of doors.",
+      "quote": "at which I was troubled, and did soundly chide him for doing so",
+      "passage": 78
+    },
+    {
+      "type": "behavior",
+      "note": "Pepys shows kindness to Captain Clerk and his purser by providing them with meat due to past kindness received on board.",
+      "quote": "did give him a dish or two of meat, and his purser that was with him, for his old kindness to me on board",
+      "passage": 78
+    },
+    {
+      "type": "opinions",
+      "note": "Pepys expresses a cynical view regarding the nature of religion.",
+      "quote": "So I see that religion, be it what it will, is but a humour, and so the esteem of it passeth as other things do.",
+      "passage": 78
+    },
+    {
+      "type": "habits",
+      "note": "Pepys often spends his evenings looking at painters working in his house or reading books.",
+      "quote": "",
+      "passage": 80
+    },
+    {
+      "type": "habits",
+      "note": "Pepys occasionally plays the lute, though he notes he had not touched it for a long time.",
+      "quote": "Today at noon (God forgive me) I strung my lute, which I had not touched a great while before.",
+      "passage": 81
+    },
+    {
+      "type": "fears",
+      "note": "Pepys experienced great fright when a pistol holster flew off during the putting up of weapons.",
+      "quote": "I think I never was in more danger in my life, which put me into a great fright.",
+      "passage": 84
+    },
+    {
+      "type": "relationships",
+      "note": "Pepys feels a sense of joy and trust in his relationship with his Lord, as he is trusted to view accounts.",
+      "quote": "which was a great joy to me to see that my Lord do look upon me as one to put trust in.",
+      "passage": 92
+    },
+    {
+      "type": "behavior",
+      "note": "Pepys admits to using physical discipline on a girl in his household.",
+      "quote": "I took a broom and basted her till she cried extremely",
+      "passage": 94
+    },
+    {
+      "type": "habits",
+      "note": "Pepys identifies excessive drinking as a personal folly that affects his physical well-being.",
+      "quote": "my body out of order by last night’s drinking, which is my great folly.",
+      "passage": 95
+    },
+    {
+      "type": "work",
+      "note": "Pepys performs auditing duties for his Lord.",
+      "quote": "did give up my audit of his accounts, which I had been then two days about",
+      "passage": 94
+    },
+    {
+      "type": "work",
+      "note": "Samuel Pepys is one of the principal officers living in one of the houses belonging to the Navy Office.",
+      "quote": "I do live in one of the houses belonging to the Navy Office, as one of the principal officers",
+      "passage": 101
+    },
+    {
+      "type": "appearance",
+      "note": "He describes himself as being in a handsome and thriving physical condition.",
+      "quote": "Myself in constant good health, and in a most handsome and thriving condition.",
+      "passage": 101
+    },
+    {
+      "type": "relationships",
+      "note": "He feels great joy when receiving tokens of love and confidence from his Lord.",
+      "quote": "with the greatest expressions of love and confidence that I could imagine or hope for, which is a very great joy to me.",
+      "passage": 115
+    },
+    {
+      "type": "habits",
+      "note": "He frequently visits the office and spends time with workmen on his house.",
+      "quote": "Up among my workmen with great pleasure.",
+      "passage": 116
+    },
+    {
+      "type": "behavior",
+      "note": "He can be prone to anger, specifically striking a monkey when it was loose.",
+      "quote": "At home found all well, but the monkey loose, which did anger me, and so I did strike her till she was almost dead",
+      "passage": 104
+    },
+    {
+      "type": "opinions",
+      "note": "He expresses dislike for certain plays, such as 'Rule a wife and have a wife'.",
+      "quote": "saw part of “Rule a wife and have a wife,” which I never saw before, but do not like it.",
+      "passage": 119
+    },
+    {
+      "type": "values",
+      "note": "He values his financial standing and the settling of his debts.",
+      "quote": "I take myself now to be worth L300 clear in money, and all my goods and all manner of debts paid, which are none at all.",
+      "passage": 101
+    },
+    {
+      "type": "relationships",
+      "note": "He feels vexed by the behavior of Will Joyce when he is in a 'talking vapouring humour'.",
+      "quote": "",
+      "passage": 104
+    },
+    {
+      "type": "appearance",
+      "note": "Samuel Pepys experienced a headache following a night of heavy drinking.",
+      "quote": "my head akeing all day from last night’s debauch",
+      "passage": 122
+    },
+    {
+      "type": "values",
+      "note": "Samuel Pepys felt ashamed by the behavior of men who used drink to insult one another.",
+      "quote": "",
+      "passage": 121
+    },
+    {
+      "type": "habits",
+      "note": "Samuel Pepys regularly played the flagelette in his garden during moonlit evenings.",
+      "quote": "at night into the garden to play on my flageolette, it being moonshine",
+      "passage": 122
+    },
+    {
+      "type": "behavior",
+      "note": "Samuel Pepys intentionally acted like a stranger to Sir W. Batten to improve his own reputation.",
+      "quote": "to Sir W. Batten’s, where I have on purpose made myself a great stranger, only to get a high opinion a little more of myself in them.",
+      "passage": 135
+    },
+    {
+      "type": "desires",
+      "note": "Samuel Pepys desired to use his wealth to provide for his father.",
+      "quote": "I am desirous to lay out something for my father",
+      "passage": 138
+    },
+    {
+      "type": "work",
+      "note": "Samuel Pepys managed private accounts and found himself worth L500 in money.",
+      "quote": "",
+      "passage": 133
+    },
+    {
+      "type": "habits",
+      "note": "Samuel Pepys took singing lessons from Theodore Goodgroome.",
+      "quote": "",
+      "passage": 140
+    },
+    {
+      "type": "behavior",
+      "note": "Samuel Pepys attempted to present himself as a more significant saver of money than he actually was to Mr. Starling.",
+      "quote": "that he may think me to be a greater saver than I am.",
+      "passage": 142
+    },
+    {
+      "type": "habits",
+      "note": "He frequently ends his daily entries with the routine of going to bed.",
+      "quote": "and so to bed.",
+      "passage": 144
+    },
+    {
+      "type": "relationships",
+      "note": "He describes his cozen Roger Pepys as a very sober man whom he honors more than ever.",
+      "quote": "Roger Pepys--(who I find a very sober man, and one whom I do now honour more than ever before for this discourse sake only)",
+      "passage": 150
+    },
+    {
+      "type": "work",
+      "note": "He spends significant time at the office performing business and managing papers.",
+      "quote": "At the office all the morning and did business",
+      "passage": 153
+    },
+    {
+      "type": "habits",
+      "note": "He often spends his mornings working at the office.",
+      "quote": "All the morning at the office.",
+      "passage": 165
+    },
+    {
+      "type": "habits",
+      "note": "He enjoys playing musical instruments like the theorbo, lute, and singing.",
+      "quote": "At noon played on my Theorbo, and much pleased therewith",
+      "passage": 165
+    },
+    {
+      "type": "relationships",
+      "note": "He feels sorry when his wife is displeased with her maid, Doll.",
+      "quote": "At my coming home I am sorry to find my wife displeased with her maid Doll",
+      "passage": 165
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that increasing one's fortune by keeping more servants brings trouble.",
+      "quote": "",
+      "passage": 165
+    },
+    {
+      "type": "values",
+      "note": "He considers himself a liberal genius to all studies and pleasures.",
+      "quote": "did try to make a song in the praise of a liberall genius (as I take my own to be) to all studies and pleasures",
+      "passage": 165
+    },
+    {
+      "type": "relationships",
+      "note": "He has a deep affection for the memory of Betty.",
+      "quote": "many times we had her sister Betty’s health, whose memory I love.",
+      "passage": 165
+    },
+    {
+      "type": "behavior",
+      "note": "He physically punished his boy Wayneman for lying and for a careless accident with gunpowder.",
+      "quote": "",
+      "passage": 165
+    },
+    {
+      "type": "fears",
+      "note": "He experienced a distressing dream about his wife breaking her leg in a horse accident.",
+      "quote": "",
+      "passage": 165
+    },
+    {
+      "type": "work",
+      "note": "He was tasked with making a speedy estimate of all the debts of the Navy.",
+      "quote": "upon a letter from the Duke for the making up of a speedy estimate of all the debts of the Navy",
+      "passage": 165
+    },
+    {
+      "type": "opinions",
+      "note": "He was disappointed by the lack of beauty in Mrs. Montagu compared to what he had heard.",
+      "quote": "she seemed so far from the beauty that I expected her from my Lady’s talk to be, that it put me into an ill humour all the day",
+      "passage": 165
+    },
+    {
+      "type": "fears",
+      "note": "He experienced great anxiety regarding his current high level of expenditure.",
+      "quote": "my mind being much troubled for these four or five days because of my present great expense",
+      "passage": 184
+    },
+    {
+      "type": "relationships",
+      "note": "He felt a sense of loathing toward his company and the food during a crowded dinner at the Three Crane Tavern.",
+      "quote": "it made me loathe my company and victuals",
+      "passage": 184
+    },
+    {
+      "type": "relationships",
+      "note": "He was pleased with the new pictures of himself in their frames.",
+      "quote": "there I saw our pictures in the frames, which please me well.",
+      "passage": 184
+    },
+    {
+      "type": "desires",
+      "note": "He intended to make his garden handsome.",
+      "quote": "I intend to have the garden handsome",
+      "passage": 184
+    },
+    {
+      "type": "behavior",
+      "note": "He physically punished a boy for failing to wake him as commanded.",
+      "quote": "The boy failing to call us up as I commanded, I was angry, and resolved to whip him",
+      "passage": 184
+    },
+    {
+      "type": "opinions",
+      "note": "He found the first performance of Romeo and Juliet at the Opera to be the worst he had ever heard or seen.",
+      "quote": "it is a play of itself the worst that ever I heard in my life, and the worst acted that ever I saw these people do",
+      "passage": 184
+    },
+    {
+      "type": "values",
+      "note": "He committed himself by oath to follow strict rules regarding his future expenses.",
+      "quote": "I set to make some strict rules for my future practice in my expenses, which I did bind myself in the presence of God by oath to observe",
+      "passage": 184
+    },
+    {
+      "type": "habits",
+      "note": "He frequently ended his days by going to bed.",
+      "quote": "and so to bed",
+      "passage": 184
+    },
+    {
+      "type": "work",
+      "note": "He was involved in the business of the Admiralty and the dispatching of East India ships.",
+      "quote": "so to the office about despatching of the East India ships",
+      "passage": 184
+    },
+    {
+      "type": "habits",
+      "note": "He follows a consistent daily routine of waking early, attending to business, and going to bed.",
+      "quote": "At home and at the office all day. At night to bed.",
+      "passage": 202
+    },
+    {
+      "type": "opinions",
+      "note": "He considers it barbaric to leave a dead man floating in the water for days without burial.",
+      "quote": "",
+      "passage": 202
+    },
+    {
+      "type": "desires",
+      "note": "He expresses a strong desire to be admitted into the college of virtuosoes and meet Lord Brouncker.",
+      "quote": "",
+      "passage": 204
+    },
+    {
+      "type": "work",
+      "note": "He is involved in preparing accounts for Lord Sandwich and managing large sums of money.",
+      "quote": "Up by four o’clock in the morning, and fell to the preparing of some accounts for my Lord of Sandwich.",
+      "passage": 213
+    },
+    {
+      "type": "values",
+      "note": "He feels a sense of professional duty regarding his ability to provide accurate balances of his estate.",
+      "quote": "I perceive I shall be better able to give a true balance of my estate to myself within a day or two",
+      "passage": 218
+    },
+    {
+      "type": "behavior",
+      "note": "He uses physical punishment on a boy in his service to force a confession regarding lies and theft.",
+      "quote": "",
+      "passage": 220
+    },
+    {
+      "type": "relationships",
+      "note": "He feels a deep resentment toward Sir W. Pen for acting like a 'base raskall' regarding a contract.",
+      "quote": "Sir W. Pen did it like a base raskall, and so I shall remember him while I live.",
+      "passage": 216
+    },
+    {
+      "type": "habits",
+      "note": "He has a weekly habit of trimming himself with a pumice stone every morning.",
+      "quote": "To trimming myself, which I have this week done every morning, with a pumice stone",
+      "passage": 211
+    },
+    {
+      "type": "appearance",
+      "note": "He wears a riding cloth suit specifically to show it to Mr. Creed.",
+      "quote": "I put on my riding cloth suit, only for him to see how it is",
+      "passage": 220
+    },
+    {
+      "type": "fears",
+      "note": "He experiences anxiety about thieves and takes precautions to secure his home.",
+      "quote": "",
+      "passage": 217
+    },
+    {
+      "type": "habits",
+      "note": "He often rises very early, sometimes before four in the morning, to write in his journal or attend to business.",
+      "quote": "Up while the chimes went four, and to put down my journal",
+      "passage": 222
+    },
+    {
+      "type": "work",
+      "note": "He takes great interest in learning technical skills, such as mathematics and the measurement of timber.",
+      "quote": "do please myself in my thoughts of learning of him",
+      "passage": 221
+    },
+    {
+      "type": "work",
+      "note": "He is dedicated to investigating irregularities and miscarriages within the Yard.",
+      "quote": "I am much upon seeing into the miscarriages there.",
+      "passage": 222
+    },
+    {
+      "type": "values",
+      "note": "He considers it a significant service to the King to bring certainty to the study of hemp strength and dressing.",
+      "quote": "I do think have brought it to so great a certainty, as I have done the King great service in it",
+      "passage": 225
+    },
+    {
+      "type": "values",
+      "note": "He finds carelessness with keys to be a trait he hates in others and himself.",
+      "quote": "it being a thing that I hate in others, and more in myself, to be careless of keys",
+      "passage": 235
+    },
+    {
+      "type": "relationships",
+      "note": "He experiences anxiety regarding his wife's potential long-term absence from the house.",
+      "quote": "it is her unwillingness to stay till the house is quite done that makes me at a loss how to have her go or stay.",
+      "passage": 223
+    },
+    {
+      "type": "appearance",
+      "note": "He sometimes finds himself in a physically dirty or soiled state due to house repairs or weather.",
+      "quote": "being all in dirt and foul",
+      "passage": 223
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that the King's projects are often more expensive than they need to be.",
+      "quote": "I see it is impossible for the King to have things done as cheap as other men.",
+      "passage": 225
+    },
+    {
+      "type": "desires",
+      "note": "He is very pleased by the prospect of being put into a Commission for Tangier, seeing it as both an honor and a profit.",
+      "quote": "if it be, is not only great honour, but may be of profit too, and I am very glad of it.",
+      "passage": 233
+    },
+    {
+      "type": "behavior",
+      "note": "He tends to go to bed very early when he has planned to rise early the next day.",
+      "quote": "",
+      "passage": 221
+    },
+    {
+      "type": "habits",
+      "note": "He frequently rises early in the morning.",
+      "quote": "Up betimes",
+      "passage": 236
+    },
+    {
+      "type": "work",
+      "note": "He is highly regarded in his office and strives to maintain his reputation with superiors.",
+      "quote": "",
+      "passage": 241
+    },
+    {
+      "type": "habits",
+      "note": "He often conducts his office business late into the evening.",
+      "quote": "doing business there till 9 at night",
+      "passage": 250
+    },
+    {
+      "type": "fears",
+      "note": "He is deeply anxious about losing his best lodging chamber.",
+      "quote": "I do see that I shall hardly keep my best lodging chamber, which troubles me",
+      "passage": 238
+    },
+    {
+      "type": "relationships",
+      "note": "He feels a sense of responsibility for the well-being of his parents.",
+      "quote": "my father and mother and all our well-doings do depend upon my care therein",
+      "passage": 241
+    },
+    {
+      "type": "behavior",
+      "note": "He sometimes pretends to be happy in social situations even when he is actually offended.",
+      "quote": "do counterfeit myself well pleased, but my heart is troubled and offended at the whole company",
+      "passage": 238
+    },
+    {
+      "type": "values",
+      "note": "He values diligence and sees success as a reward for hard work.",
+      "quote": "I do find it to be the reward of my diligence",
+      "passage": 248
+    },
+    {
+      "type": "humor",
+      "note": "He found amusement in a story about a servant's wife and a carpenter's moustache.",
+      "quote": "At which I was merry",
+      "passage": 239
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that neglecting business causes more mental discontent than pleasure provides repair.",
+      "quote": "",
+      "passage": 242
+    },
+    {
+      "type": "relationships",
+      "note": "He feels great contentment and pleasure in talking with his wife.",
+      "quote": "Lay long with pleasure talking with my wife, in whom I never had greater content",
+      "passage": 254
+    },
+    {
+      "type": "habits",
+      "note": "He frequently stays in bed late in the mornings.",
+      "quote": "Lay long in bed",
+      "passage": 261
+    },
+    {
+      "type": "work",
+      "note": "He is involved in naval business, including making collections of contracts for masts and examining call-books.",
+      "quote": "my pains in making a collection of all contracts about masts, which have been of great use to us",
+      "passage": 258
+    },
+    {
+      "type": "fears",
+      "note": "He experiences significant anxiety and a heavy mind regarding his legal and family business matters.",
+      "quote": "",
+      "passage": 255
+    },
+    {
+      "type": "opinions",
+      "note": "He holds a very low opinion of certain printed works, calling one a 'nonsense' written by a 'simple coxcomb'.",
+      "quote": "",
+      "passage": 262
+    },
+    {
+      "type": "relationships",
+      "note": "He is very fond of Mr. Coventry and admires his real worth.",
+      "quote": "I am still in love more and more with him for his real worth",
+      "passage": 256
+    },
+    {
+      "type": "habits",
+      "note": "He often goes to his office to prepare business or write letters late into the evening.",
+      "quote": "to my office till late preparing business",
+      "passage": 260
+    },
+    {
+      "type": "appearance",
+      "note": "He sometimes suffers from physical ailments like being cold or having pains from sitting bare-legged.",
+      "quote": "",
+      "passage": 254
+    },
+    {
+      "type": "habits",
+      "note": "He follows a regular daily routine of waking early, going to the office, and returning home for dinner, supper, and bed.",
+      "quote": "",
+      "passage": 269
+    },
+    {
+      "type": "values",
+      "note": "He values being truthful in business and expresses a desire to clear himself of any perceived design in improper transactions.",
+      "quote": "I will clear myself to him from design in it.",
+      "passage": 269
+    },
+    {
+      "type": "relationships",
+      "note": "He has a close relationship with his wife, noting her skills as a cook and her health.",
+      "quote": "",
+      "passage": 270
+    },
+    {
+      "type": "values",
+      "note": "He holds a strong moral stance against ingratitude.",
+      "quote": "",
+      "passage": 270
+    },
+    {
+      "type": "opinions",
+      "note": "He holds a negative opinion of the King's behavior regarding Lady Castlemaine.",
+      "quote": "from my Lady Castlemaine’s; which is a poor thing for a Prince to do",
+      "passage": 271
+    },
+    {
+      "type": "work",
+      "note": "He is involved in the business of victualling for the Navy and the Committee for Tangier.",
+      "quote": "we fell to our victualling business",
+      "passage": 272
+    },
+    {
+      "type": "opinions",
+      "note": "He finds the sermon by Dr. Lewes to be poorly delivered and difficult to hear.",
+      "quote": "",
+      "passage": 278
+    },
+    {
+      "type": "opinions",
+      "note": "He considers Lady Castlemaine to be the only true beauty he has observed.",
+      "quote": "my Lady Castlemaine, who is above all, that only she I can observe for true beauty.",
+      "passage": 278
+    },
+    {
+      "type": "events",
+      "note": "He suffered a physical injury when falling from a shipside.",
+      "quote": "I did fall from the shipside into the ship (Kent), and had like to have broke my left hand, but I only sprained some of my fingers",
+      "passage": 280
+    },
+    {
+      "type": "work",
+      "note": "He feels vexed when others are not as diligent or willing to do business as he is.",
+      "quote": "being weary and vexed that I do not find other people so willing to do business as myself",
+      "passage": 283
+    },
+    {
+      "type": "habits",
+      "note": "He enjoys purchasing new items such as swords, silk stockings, and belts.",
+      "quote": "",
+      "passage": 284
+    },
+    {
+      "type": "habits",
+      "note": "He frequently rises very early in the morning for his daily routine.",
+      "quote": "Up betimes",
+      "passage": 285
+    },
+    {
+      "type": "habits",
+      "note": "He maintains a consistent routine of going to his office in the mornings.",
+      "quote": "Up by five o’clock as I have long done and to my office all the morning",
+      "passage": 289
+    },
+    {
+      "type": "appearance",
+      "note": "On Easter day, he wore a handsome new outfit consisting of a close-kneed coloured suit and a gilt-handled sword.",
+      "quote": "put on my close-kneed coloured suit, which, with new stockings of the colour, with belt, and new gilt-handled sword, is very handsome.",
+      "passage": 292
+    },
+    {
+      "type": "work",
+      "note": "He relies on his own care and diligence in his employment to protect himself against the pride of others.",
+      "quote": "I do depend upon my care and diligence in my employment to bear me out against the pride of Holmes or any man else",
+      "passage": 287
+    },
+    {
+      "type": "values",
+      "note": "He is ashamed to have his work associated with the Commonwealth.",
+      "quote": "",
+      "passage": 290
+    },
+    {
+      "type": "relationships",
+      "note": "He is willing to use his own money to assist his father with his financial burdens.",
+      "quote": "I must be forced to spare money out of my purse to help him through, which I would willing do as far as L20 goes.",
+      "passage": 293
+    },
+    {
+      "type": "relationships",
+      "note": "He feels a sense of disorder and vexation when he perceives his wife interacting with other men.",
+      "quote": "",
+      "passage": 300
+    },
+    {
+      "type": "opinions",
+      "note": "He finds the behavior of the nobility in his age to be mad and chaotic.",
+      "quote": "To such a degree of madness the nobility of this age is come!",
+      "passage": 299
+    },
+    {
+      "type": "fears",
+      "note": "He fears that if his father dies before debts are paid, the burden will fall on the rest of the land.",
+      "quote": "I am fearful lest my father should die before debts are paid, and then the land goes to Tom and the burden of paying all debts will fall upon the rest of the land.",
+      "passage": 295
+    },
+    {
+      "type": "behavior",
+      "note": "He is prone to feeling ashamed or vexed by the improper behavior of others.",
+      "quote": "at which I was ashamed, but said little",
+      "passage": 286
+    },
+    {
+      "type": "habits",
+      "note": "He often rises early, though he notes periods where he cannot get up as early as he was wont.",
+      "quote": "Up, but cannot get up so early as I was wont",
+      "passage": 302
+    },
+    {
+      "type": "relationships",
+      "note": "He experiences significant domestic conflict and 'high words' with his wife regarding her dancing.",
+      "quote": "my wife and I having high words about her dancing to that degree that I did enter and make a vow to myself not to oppose her",
+      "passage": 302
+    },
+    {
+      "type": "behavior",
+      "note": "He has physically struck a servant named Will after the man neglected to brush his clothes.",
+      "quote": "I did give him a box on the ear, and had it been another day should have done more.",
+      "passage": 305
+    },
+    {
+      "type": "work",
+      "note": "He manages his own accounts and tracks his personal wealth.",
+      "quote": "I to make up my month’s accounts, and find myself clear worth L726",
+      "passage": 304
+    },
+    {
+      "type": "opinions",
+      "note": "He expresses a lack of admiration for the play 'The Five Houres’ Adventures' despite seeing it twice.",
+      "quote": "I never did admire or understand it enough",
+      "passage": 304
+    },
+    {
+      "type": "values",
+      "note": "He values the saving of money and expresses a desire to return to his business and quiet of mind.",
+      "quote": "the saving of money which God grant!",
+      "passage": 305
+    },
+    {
+      "type": "fears",
+      "note": "He fears losing his command over his wife due to her preoccupation with dancing and other pleasures.",
+      "quote": "I fear without great discretion I shall go near to lose too my command over her",
+      "passage": 302
+    },
+    {
+      "type": "relationships",
+      "note": "He maintains a good understanding and friendship with Mr. Coventry.",
+      "quote": "between whom and myself there is very good understanding and friendship",
+      "passage": 317
+    },
+    {
+      "type": "work",
+      "note": "He is involved in business dealings regarding the purchase of tarr to avoid being abused in price.",
+      "quote": "I was forced to go to Thames Street and strike up a bargain for some tarr, to prevent being abused therein by Hill",
+      "passage": 311
+    },
+    {
+      "type": "habits",
+      "note": "He often travels by water to various locations such as Westminster Hall, Trinity House, and Gravesend.",
+      "quote": "Thence by water with Sir W. Batten to Trinity House",
+      "passage": 319
+    },
+    {
+      "type": "work",
+      "note": "He manages accounts and conducts business at his office.",
+      "quote": "Up early to my accounts this month",
+      "passage": 325
+    },
+    {
+      "type": "relationships",
+      "note": "He experiences significant conflict and tension with his wife.",
+      "quote": "I find that my wife has got too great head to be brought down soon",
+      "passage": 330
+    },
+    {
+      "type": "opinions",
+      "note": "He finds the ship design presented by Mr. Deane to be very pleasing.",
+      "quote": "",
+      "passage": 324
+    },
+    {
+      "type": "habits",
+      "note": "He frequently goes to bed after long periods of work or social engagement.",
+      "quote": "",
+      "passage": 330
+    },
+    {
+      "type": "values",
+      "note": "He values diligence and believes it will lead to prosperity with God's blessing.",
+      "quote": "likely by pains to become considerable, I think, with God’s blessing upon my diligence.",
+      "passage": 327
+    },
+    {
+      "type": "behavior",
+      "note": "He is prone to outbursts of anger toward his servants when tired or disturbed.",
+      "quote": "I rose and ranted at Will and the maid, and swore I could find my heart to kick them down stairs",
+      "passage": 324
+    },
+    {
+      "type": "work",
+      "note": "He is involved in legal business at the Temple.",
+      "quote": "and then I by water to the Temple about my law business",
+      "passage": 324
+    },
+    {
+      "type": "habits",
+      "note": "Samuel Pepys follows a consistent daily routine of going to his office in the morning and returning home for supper and bed.",
+      "quote": "So to my office, and there by candle light doing business, and so home to supper and to bed.",
+      "passage": 331
+    },
+    {
+      "type": "values",
+      "note": "He desires to be recognized for his service to the King and his sense of duty rather than for his official command.",
+      "quote": "I hope I shall not be elated with that, but rather desire to be known for serving the King well, and doing my duty.",
+      "passage": 331
+    },
+    {
+      "type": "opinions",
+      "note": "He finds the way Sir J. Minnes speaks to be extremely foolish.",
+      "quote": "Sir J. Minnes did as like a coxcomb as ever I saw any man speak in my life",
+      "passage": 334
+    },
+    {
+      "type": "relationships",
+      "note": "He feels a sense of responsibility toward his wife and believes she should be pleased and complied with for his own peace.",
+      "quote": "",
+      "passage": 333
+    },
+    {
+      "type": "fears",
+      "note": "He is troubled by the high cost of clothing for himself and his wife.",
+      "quote": "my laying out so much money upon clothes for myself and wife and her closet troubles me.",
+      "passage": 344
+    },
+    {
+      "type": "relationships",
+      "note": "He feels hurt and neglected when Mr. Moore does not visit him immediately upon arriving in town.",
+      "quote": "",
+      "passage": 345
+    },
+    {
+      "type": "work",
+      "note": "He manages various accounts and business matters, including the processing of bills and checking on servants.",
+      "quote": "to my office, where late, putting things in order",
+      "passage": 335
+    },
+    {
+      "type": "habits",
+      "note": "He frequently records his movements between his office, home, and various locations in London by water.",
+      "quote": "So by water down to Deptford",
+      "passage": 331
+    },
+    {
+      "type": "habits",
+      "note": "Pepys follows a daily routine of working at his office, returning home for dinner, and eventually retiring to bed.",
+      "quote": "",
+      "passage": 347
+    },
+    {
+      "type": "work",
+      "note": "He manages accounts, letters, and legal/contractual matters, such as the contract for masts involving Sir W. Batten.",
+      "quote": "Here I staid making an end of a troublesome letter, but to my advantage, against Sir W. Batten, giving Sir G. Carteret an account of our late great contract with Sir W. Warren for masts",
+      "passage": 353
+    },
+    {
+      "type": "relationships",
+      "note": "He teaches his wife arithmetic and enjoys her company.",
+      "quote": "",
+      "passage": 350
+    },
+    {
+      "type": "relationships",
+      "note": "He experienced a period of intense conflict and 'high words' with his wife, though they eventually reconciled.",
+      "quote": "",
+      "passage": 352
+    },
+    {
+      "type": "values",
+      "note": "He feels a sense of duty to vindicate Deane, whom he believes is being unfairly blamed.",
+      "quote": "I must confess did and do still trouble me, for they report him to be a fellow not fit to be employed, when in my conscience he deserves better than any officer in the yard.",
+      "passage": 354
+    },
+    {
+      "type": "appearance",
+      "note": "He wears a new black baize waistcoat faced with silk and a purple shagg gown trimmed with gold.",
+      "quote": "",
+      "passage": 350
+    },
+    {
+      "type": "fears",
+      "note": "He expresses a fear of catching a cold and a fear regarding the longevity of his new periwig.",
+      "quote": "",
+      "passage": 353
+    },
+    {
+      "type": "humor",
+      "note": "He found the absurd testimonies and the use of an interpreter at a trial to be laughable.",
+      "quote": "",
+      "passage": 359
+    },
+    {
+      "type": "behavior",
+      "note": "He is prone to negotiating and settling disputes through private discourse and financial offers.",
+      "quote": "",
+      "passage": 348
+    },
+    {
+      "type": "work",
+      "note": "Samuel Pepys manages accounts and business at the Navy Office, often working late into the night.",
+      "quote": "",
+      "passage": 363
+    },
+    {
+      "type": "habits",
+      "note": "He follows a routine of reading over his usual vows every Lord's day.",
+      "quote": "and also read over my usual vowes, as I do every Lord’s day, but with greater seriousness than ordinary",
+      "passage": 364
+    },
+    {
+      "type": "values",
+      "note": "He values financial stability and the accumulation of wealth through his business.",
+      "quote": "I do hope that every day I shall see more and more the pleasure of looking after my business and laying up of money",
+      "passage": 364
+    },
+    {
+      "type": "relationships",
+      "note": "He feels a sense of shared hardship and companionship with his wife during their Christmas alone.",
+      "quote": "We had to dinner, my wife and I, a fine turkey and a mince pie, and dined in state, poor wretch, she and I",
+      "passage": 364
+    },
+    {
+      "type": "appearance",
+      "note": "He has experienced physical ailments including a headache and costiveness.",
+      "quote": "",
+      "passage": 364
+    },
+    {
+      "type": "behavior",
+      "note": "He admits to being occasionally too open about his personal interests when speaking to others.",
+      "quote": "if I was not a little too open to tell him my interest, which is my fault",
+      "passage": 361
+    },
+    {
+      "type": "background",
+      "note": "He attended Cambridge, where he once began writing a romance titled 'Love a Cheate'.",
+      "quote": "a romance which (under the title of “Love a Cheate “) I begun ten years ago at Cambridge",
+      "passage": 373
+    },
+    {
+      "type": "opinions",
+      "note": "He holds a critical opinion of the play 'Henry the Eighth', finding it poorly constructed.",
+      "quote": "",
+      "passage": 368
+    },
+    {
+      "type": "habits",
+      "note": "He often rises early and begins his day by going to the office.",
+      "quote": "Up (my maids rising early this morning to washing), and being ready I found Mr. Strutt the purser below",
+      "passage": 375
+    },
+    {
+      "type": "work",
+      "note": "He is deeply involved in business regarding the measuring of masts for Mr. Wood.",
+      "quote": "about understanding the measuring of Mr. Wood’s masts, which though I did so well before as to be thought to deal very hardly against Wood, yet I am ashamed I understand it no better",
+      "passage": 380
+    },
+    {
+      "type": "relationships",
+      "note": "He takes his wife out to the King's Theatre once a month.",
+      "quote": "and so home to dinner, and took my wife out immediately to the King’s Theatre, it being a new month, and once a month I may go",
+      "passage": 376
+    },
+    {
+      "type": "appearance",
+      "note": "He suffered from a physical ailment involving rheum in his left eye.",
+      "quote": "my left eye being mightily troubled with rheum.",
+      "passage": 386
+    },
+    {
+      "type": "values",
+      "note": "He expresses a desire to save the King money through his work.",
+      "quote": "and do hope yet, whatever be thought of me, to save the King some more money",
+      "passage": 380
+    },
+    {
+      "type": "events",
+      "note": "He calculated his personal wealth to be over eight hundred pounds.",
+      "quote": "to my great content find myself worth eight hundred and ninety and odd pounds, the greatest sum I ever yet knew",
+      "passage": 385
+    },
+    {
+      "type": "opinions",
+      "note": "He found the play 'The Indian Queene' to be a pleasant show but criticized the rhyme.",
+      "quote": "which indeed is a most pleasant show, and beyond my expectation; the play good, but spoiled with the ryme, which breaks the sense.",
+      "passage": 376
+    },
+    {
+      "type": "behavior",
+      "note": "He is prone to staying up very late into the night or early morning to finish business.",
+      "quote": "I was resolved to sit up and did till now it is ready to strike 4 o’clock, all alone, cold",
+      "passage": 380
+    },
+    {
+      "type": "relationships",
+      "note": "He feels great affection for Besse, who serves his household.",
+      "quote": "",
+      "passage": 390
+    },
+    {
+      "type": "values",
+      "note": "He feels a sense of guilt for not feeling more lasting grief for his brother after the initial sight of his death.",
+      "quote": "",
+      "passage": 390
+    },
+    {
+      "type": "work",
+      "note": "He is often busy at his office, sometimes until late at night, and manages various accounts and business matters.",
+      "quote": "",
+      "passage": 390
+    },
+    {
+      "type": "opinions",
+      "note": "He holds a very low opinion of Povy, calling him a coxcomb.",
+      "quote": "I never knew any man of his degree so great a coxcomb in such imployments.",
+      "passage": 400
+    },
+    {
+      "type": "habits",
+      "note": "His daily routine frequently involves going to the office, dining, and returning home for supper and bed.",
+      "quote": "",
+      "passage": 391
+    },
+    {
+      "type": "appearance",
+      "note": "He suffers from physical ailments, including eye pain and sensitivity to cold.",
+      "quote": "I being come to have a great pain and water in my eyes after candle-light.",
+      "passage": 392
+    },
+    {
+      "type": "desires",
+      "note": "He expresses a desire to learn the art of shipbuilding.",
+      "quote": "am resolved to learn something of the art, for I find it is not hard and very usefull",
+      "passage": 393
+    },
+    {
+      "type": "fears",
+      "note": "He felt great fear regarding the declining health of his father.",
+      "quote": "being much afeard I shall not see him here any more, he do decay so much every day",
+      "passage": 395
+    },
+    {
+      "type": "relationships",
+      "note": "He views the receipt of a debt as a pleasant event that cheers his heart.",
+      "quote": "",
+      "passage": 398
+    },
+    {
+      "type": "opinions",
+      "note": "He found a play at the King's Play-house to be extremely poor.",
+      "quote": "saw “The Labyrinth,” the poorest play, methinks, that ever I saw",
+      "passage": 398
+    },
+    {
+      "type": "work",
+      "note": "He is deeply concerned with the King's profit and the proper management of naval business.",
+      "quote": "for I shall prevail, I hope, for the King’s profit",
+      "passage": 395
+    },
+    {
+      "type": "appearance",
+      "note": "Samuel Pepys suffered from physical ailments including the stone, back pain, and an ulcer in his kidneys or bladder.",
+      "quote": "being now in constant pain in my back, but whether it be only wind or what it is the Lord knows, but I fear the worst.",
+      "passage": 409
+    },
+    {
+      "type": "habits",
+      "note": "He frequently worked late into the night on his accounts and business matters.",
+      "quote": "Up, having lain long, going to bed very late after the ending of my accounts.",
+      "passage": 407
+    },
+    {
+      "type": "work",
+      "note": "He was involved in the victualling of the garrison of Tangier and managed various legal and administrative businesses.",
+      "quote": "After dinner sat close to discourse about our business of the victualling of the garrison of Tangier",
+      "passage": 417
+    },
+    {
+      "type": "values",
+      "note": "He valued financial prosperity and the ability to increase his wealth through diligent work.",
+      "quote": "I do find myself most clearly worth L1014, the first time that ever I was worth L1000 before",
+      "passage": 422
+    },
+    {
+      "type": "relationships",
+      "note": "He had a complex relationship with his wife, sometimes discussing family concerns seriously and sometimes being vexed by her complaints.",
+      "quote": "",
+      "passage": 410
+    },
+    {
+      "type": "opinions",
+      "note": "He expressed dissatisfaction with certain plays, such as 'The Silent Woman', finding them not as good as he previously thought.",
+      "quote": "methought not so well done or so good a play as I formerly thought it to be",
+      "passage": 407
+    },
+    {
+      "type": "behavior",
+      "note": "He would sometimes correct or 'undeceive' people regarding rumors circulating in the town.",
+      "quote": "I undeceived a great many, telling them how it is.",
+      "passage": 416
+    },
+    {
+      "type": "desires",
+      "note": "He desired to bring Pall out of the country to join his family.",
+      "quote": "bringing Pall out of the country to us here to try to put her off, which I am very desirous",
+      "passage": 410
+    },
+    {
+      "type": "habits",
+      "note": "Samuel Pepys follows a consistent daily routine of waking, going to his office, and returning home for supper and bed.",
+      "quote": "",
+      "passage": 427
+    },
+    {
+      "type": "work",
+      "note": "He is involved in significant commercial contracts, such as the Tangier victualling and a large timber contract with Sir W. Warren.",
+      "quote": "",
+      "passage": 426
+    },
+    {
+      "type": "work",
+      "note": "He actively seeks to save the King money through careful negotiation and oversight of estimates.",
+      "quote": "",
+      "passage": 434
+    },
+    {
+      "type": "relationships",
+      "note": "He is observant of his wife's health and well-being, noting when she is unwell or when she is angry with him.",
+      "quote": "my wife and I troubled that we do not speed better in this business of her woman.",
+      "passage": 427
+    },
+    {
+      "type": "appearance",
+      "note": "He suffers from physical ailments including head pain, a sore throat, and a sensation of his blood tingling due to weather changes.",
+      "quote": "My cold and pain in my head increasing, and the palate of my mouth falling, I was in great pain all night.",
+      "passage": 432
+    },
+    {
+      "type": "values",
+      "note": "He values financial prudence and avoids risky ventures that might lead to unnecessary spending.",
+      "quote": "",
+      "passage": 430
+    },
+    {
+      "type": "opinions",
+      "note": "He holds critical opinions on the quality of certain people, such as calling Mrs. Lane an 'impudent jade'.",
+      "quote": "I had my pleasure here of her, and she, like an impudent jade, depends upon my kindness to her husband",
+      "passage": 426
+    },
+    {
+      "type": "behavior",
+      "note": "He enjoys personal leisure activities like reading plays and visiting the coffee-house.",
+      "quote": "",
+      "passage": 435
+    },
+    {
+      "type": "habits",
+      "note": "He follows a very consistent daily routine of waking early, going to his office, and returning home for supper and bed.",
+      "quote": "",
+      "passage": 441
+    },
+    {
+      "type": "work",
+      "note": "He is highly diligent and takes pride in his professional reports and the accuracy of his accounts.",
+      "quote": "My report in the business of the collections is mightily commended and will get me some reputation",
+      "passage": 442
+    },
+    {
+      "type": "relationships",
+      "note": "He feels a sense of resentment toward W. Hewer for leaving him to work while going out for sport.",
+      "quote": "",
+      "passage": 441
+    },
+    {
+      "type": "relationships",
+      "note": "He maintains a friendly facade toward Mr. Castle even though he knows the man hates him.",
+      "quote": "I seeming very friendly to him, though I know him to be a rogue, and one that hates me with his heart.",
+      "passage": 443
+    },
+    {
+      "type": "appearance",
+      "note": "He experienced physical pain in his back which he attributed to stooping.",
+      "quote": "where in some pain in my backe, which troubled me, but I think it comes only with stooping",
+      "passage": 443
+    },
+    {
+      "type": "values",
+      "note": "He values modesty in women, specifically noting he was glad when Bagwell's wife denied his advances.",
+      "quote": "",
+      "passage": 444
+    },
+    {
+      "type": "relationships",
+      "note": "He is deeply distressed by his son Tom's health struggles.",
+      "quote": "troubled to hear my poor boy Tom has a fit of the stone, or some other pain like it.",
+      "passage": 448
+    },
+    {
+      "type": "work",
+      "note": "He is meticulous about tracking his personal and professional expenses.",
+      "quote": "Now this day I am dividing my expense, to see what my clothes and every particular hath stood me in",
+      "passage": 458
+    },
+    {
+      "type": "relationships",
+      "note": "He feels a sense of social pride when accepted into high-status company.",
+      "quote": "being proud to see myself accepted in such company and thought better than I am.",
+      "passage": 450
+    },
+    {
+      "type": "fears",
+      "note": "He experiences jealousy regarding his wife's actions and even the presence of animals in his house.",
+      "quote": "which, God forgive me, do stir my jealousy again",
+      "passage": 460
+    },
+    {
+      "type": "habits",
+      "note": "Pepys follows a regular daily routine of going to his office, dining, and retiring to bed.",
+      "quote": "At home to my office a while, and so to supper, read, and to cards, and to bed.",
+      "passage": 462
+    },
+    {
+      "type": "work",
+      "note": "He manages contracts and business matters, including a contract book that he maintains.",
+      "quote": "to perfect my contract book, which, for want of time, hath a long time lain without being entered in as I used to do from month to month.",
+      "passage": 469
+    },
+    {
+      "type": "relationships",
+      "note": "He experiences periods of conflict and reconciliation with his wife.",
+      "quote": "she did, notwithstanding last night’s falling out, come to peace with me and I with her",
+      "passage": 4
+    },
+    {
+      "type": "opinions",
+      "note": "He holds a very high opinion of Hooke’s book on microscopy.",
+      "quote": "took home Hooke’s book of microscopy, a most excellent piece, and of which I am very proud.",
+      "passage": 461
+    },
+    {
+      "type": "opinions",
+      "note": "He views Mr. Povy as a man who is cunning in small matters but ignorant in important ones.",
+      "quote": "",
+      "passage": 463
+    },
+    {
+      "type": "values",
+      "note": "He values the respect and esteem shown to him by Mr. Coventry.",
+      "quote": "whose profession of love and esteem for me to myself was so large and free that I never could expect or wish for more",
+      "passage": 476
+    },
+    {
+      "type": "fears",
+      "note": "He expresses fear regarding the potential for cruelty and dishonor in international dealings.",
+      "quote": "",
+      "passage": 468
+    },
+    {
+      "type": "events",
+      "note": "He experienced a physical ailment involving his stomach that was relieved by a superstition regarding a hare's foot.",
+      "quote": "",
+      "passage": 462
+    },
+    {
+      "type": "relationships",
+      "note": "He is wary of leaving his boy alone because of his wife's influence on the boy's productivity.",
+      "quote": "",
+      "passage": 466
+    },
+    {
+      "type": "work",
+      "note": "Pepys manages accounts for the Lord Treasurer and handles various official papers and warrants.",
+      "quote": "All the morning very busy at the office preparing a last half-year’s account for my Lord Treasurer.",
+      "passage": 478
+    },
+    {
+      "type": "habits",
+      "note": "He often works late into the night at his office, sometimes until he is ready to fall asleep.",
+      "quote": "At my office late writing letters till ready to drop down asleep",
+      "passage": 478
+    },
+    {
+      "type": "opinions",
+      "note": "He was angry at Sir G. Carteret's haranguing regarding the abuse of Tickets.",
+      "quote": "to hear how like a passionate and ignorant asse Sir G. Carteret did harangue upon the abuse of Tickets did make me mad almost",
+      "passage": 478
+    },
+    {
+      "type": "relationships",
+      "note": "He is married to Elizabeth (Creed).",
+      "quote": "with Creed, my wife, and Mercer to a play",
+      "passage": 479
+    },
+    {
+      "type": "appearance",
+      "note": "He wore a new silk camelot suit that cost him over 24 pounds.",
+      "quote": "I put on my new silke camelott sute; the best that ever I wore in my life, the sute costing me above L24.",
+      "passage": 492
+    },
+    {
+      "type": "fears",
+      "note": "He expressed fear regarding the difficulty of obtaining money and trouble with his business interests.",
+      "quote": "",
+      "passage": 488
+    },
+    {
+      "type": "habits",
+      "note": "He frequently removes his periwig, which has caused him to suffer from colds.",
+      "quote": "",
+      "passage": 482
+    },
+    {
+      "type": "work",
+      "note": "He is highly regarded by the Duke of Albemarle, who considers him essential to the Navy.",
+      "quote": "expressed in great words his opinion of me; that I was the right hand of the Navy here",
+      "passage": 481
+    },
+    {
+      "type": "behavior",
+      "note": "He enjoys visiting places to see 'the flowers' (women) during his outings.",
+      "quote": "",
+      "passage": 493
+    },
+    {
+      "type": "habits",
+      "note": "He often rises early, sometimes even before dawn, despite being tired.",
+      "quote": "Called up betimes, though weary and sleepy",
+      "passage": 497
+    },
+    {
+      "type": "work",
+      "note": "He manages accounts and financial matters related to Tangier and the office.",
+      "quote": "to my accounts and cast them up, and find that though I have spent above L90 this month yet I have saved L17",
+      "passage": 499
+    },
+    {
+      "type": "values",
+      "note": "He strives to act with integrity and justice in his professional dealings.",
+      "quote": "wherein I did nor will do any thing unworthy me and any just man",
+      "passage": 502
+    },
+    {
+      "type": "habits",
+      "note": "Samuel Pepys frequently wakes early, often around 5 o'clock.",
+      "quote": "Up about 5 o’clock and dressed ourselves",
+      "passage": 513
+    },
+    {
+      "type": "appearance",
+      "note": "He wore a fine coloured silk suit and a new periwig.",
+      "quote": "Up; and put on my coloured silk suit very fine, and my new periwigg",
+      "passage": 521
+    },
+    {
+      "type": "relationships",
+      "note": "He considers Sir W. Warren to be the friend he has gained the most profit from, second only to the King.",
+      "quote": "he being the friend I have got most by of most friends in England but the King",
+      "passage": 524
+    },
+    {
+      "type": "fears",
+      "note": "He expresses fear regarding the increase of the plague.",
+      "quote": "As to myself I am very well, only in fear of the plague",
+      "passage": 517
+    },
+    {
+      "type": "work",
+      "note": "He manages various business matters, including letters for the King and Lord Arlington and Tangier business.",
+      "quote": "met with letters from the King and Lord Arlington, for the removal of our office to Greenwich.",
+      "passage": 514
+    },
+    {
+      "type": "opinions",
+      "note": "He believes the King's ease is causing the kingdom to go to wracke.",
+      "quote": "every body minding their particular profit or pleasures, the King himself minding nothing but his ease, and so we let things go to wracke.",
+      "passage": 521
+    },
+    {
+      "type": "behavior",
+      "note": "He admits to being less productive in his business lately due to heavy dinners and drinking wine.",
+      "quote": "",
+      "passage": 525
+    },
+    {
+      "type": "desires",
+      "note": "He expresses a desire to see his valentine in Deptford.",
+      "quote": "",
+      "passage": 524
+    },
+    {
+      "type": "events",
+      "note": "He was personally affected by the plague, experiencing agues from traveling to Woolwich.",
+      "quote": "",
+      "passage": 517
+    },
+    {
+      "type": "work",
+      "note": "Pepys manages various official business, including the settling of papers, the victualling business, and his own proper accounts.",
+      "quote": "",
+      "passage": 530
+    },
+    {
+      "type": "values",
+      "note": "He possesses a conscience that prevents him from taking advantage of others in business.",
+      "quote": "It would never have been allowed by my conscience to have wronged the poor wretches",
+      "passage": 528
+    },
+    {
+      "type": "relationships",
+      "note": "He maintains a strategic interest in keeping good relations with commanders.",
+      "quote": "it being I perceive my interest to have kindnesse with the Commanders",
+      "passage": 534
+    },
+    {
+      "type": "habits",
+      "note": "He frequently records his daily activities in a journal.",
+      "quote": "I in the cabbin to writing down my journall for these last seven days",
+      "passage": 528
+    },
+    {
+      "type": "fears",
+      "note": "He experiences anxiety regarding the plague and the safety of his family.",
+      "quote": "",
+      "passage": 535
+    },
+    {
+      "type": "desires",
+      "note": "He seeks to use business opportunities to his own financial advantage.",
+      "quote": "hoping thereby to get something!",
+      "passage": 526
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that diligence is the only thing that keeps him in his position amidst lazy people.",
+      "quote": "diligence only keeps me so, and will, living as I do among so many lazy people that the diligent man becomes necessary",
+      "passage": 540
+    },
+    {
+      "type": "humor",
+      "note": "He is prone to fits of laughter, such as when being woken by the snoring of companions.",
+      "quote": "I did laugh till I was ready to burst",
+      "passage": 531
+    },
+    {
+      "type": "behavior",
+      "note": "He is prone to feelings of jealousy, particularly regarding Captain Cocke's potential to outdo him.",
+      "quote": "my mind full of what we are going about and jealous of Cocke’s outdoing me",
+      "passage": 527
+    },
+    {
+      "type": "habits",
+      "note": "Samuel Pepys follows a routine of waking early, going to the office, and returning home to dinner.",
+      "quote": "Up, left my wife and to the office",
+      "passage": 542
+    },
+    {
+      "type": "work",
+      "note": "He manages business involving the Tangier boats and handles various administrative tasks like writing letters and drawing up instructions.",
+      "quote": "there late writing letters",
+      "passage": 542
+    },
+    {
+      "type": "fears",
+      "note": "He experienced great fear regarding the safety of ships sent to Tangier with provisions.",
+      "quote": "puts me in great fear for our last ships that went to Tangier with provisions, that they will be taken.",
+      "passage": 542
+    },
+    {
+      "type": "humor",
+      "note": "He enjoys teasing others, such as when he teased Lady Batten after she lost her galosh in the dirt.",
+      "quote": "after vexing her a little more in mirth, I parted",
+      "passage": 543
+    },
+    {
+      "type": "behavior",
+      "note": "He has a tendency to persuade others to stay out late drinking with him, even against their original resolutions.",
+      "quote": "",
+      "passage": 543
+    },
+    {
+      "type": "opinions",
+      "note": "He holds a low opinion of Sir John Robinson, calling him a heavy-headed coxcomb who praises himself.",
+      "quote": "observing the folly of this Robinson, that makes it his worke to praise himself, and all he say and do, like a heavy-headed coxcombe.",
+      "passage": 543
+    },
+    {
+      "type": "work",
+      "note": "He is conscious of his lack of knowledge regarding the victualling business and the pursers' trade.",
+      "quote": "I am ashamed I should go about the concerning myself in a business which I understand so very very little of",
+      "passage": 547
+    },
+    {
+      "type": "relationships",
+      "note": "He views Hatcham Pepys as a dull and unhelpful individual.",
+      "quote": "I made mighty much of him, but a sorry dull fellow he is, fit for nothing that is ingenious",
+      "passage": 552
+    },
+    {
+      "type": "fears",
+      "note": "He was greatly vexed by the news that his name was being used by W. Howe to facilitate the movement of goods.",
+      "quote": "which do vexe me mightily that my name should be brought in question about such things",
+      "passage": 551
+    }
+  ],
+  "quotes": [
+    "I confess I was at a great loss, all the day after, to bethink myself how to carry this business.",
+    "I this day having left off my great skirt suit, and put on my white suit with silver lace coat",
+    "I had not the wit to let them know at table that it was I that paid for them, and so I lost my thanks for them.",
+    "I think myself happier in my wife and estate than they are in theirs.",
+    "I pray God to make me able to pay for it.",
+    "Home and to bed.",
+    "at which my heart rejoiced for God’s blessing to me, to give me this advantage by chance",
+    "So I see that religion, be it what it will, is but a humour, and so the esteem of it passeth as other things do.",
+    "Today at noon (God forgive me) I strung my lute, which I had not touched a great while before.",
+    "my body out of order by last night’s drinking, which is my great folly.",
+    "and so home, and I, before and after supper, to my lute and Fuller’s History, at which I staid all alone in my chamber till 12 at night, and so to bed.",
+    "and so I went up to his chamber, and there having made an end of the business I returned to White Hall by water",
+    "I was as merry as I could counterfeit myself to be.",
+    "I am desirous to lay out something for my father",
+    "but God’s will be done.",
+    "better wine I never drank in all my life.",
+    "and so to bed.",
+    "I am resolved to take up, having furnished myself with all things for a great while, and to-morrow to think upon some rules and obligations upon myself to walk by.",
+    "I do not doubt but hereafter to give a good account of my time and to grow rich",
+    "So to supper and to bed, it being exceeding hot.",
+    "it being a thing that I hate in others, and more in myself, to be careless of keys",
+    "I am much upon seeing into the miscarriages there.",
+    "So home and eat a bit, and so to my lodging to bed.",
+    "I think there is something in it, where there is breadth enough.",
+    "I find that there is nothing almost but bawdry at Court from top to bottom",
+    "I will clear myself to him from design in it.",
+    "I could never pardon ingratitude.",
+    "So to dinner, my wife being lazily in bed all this morning.",
+    "I would I could make it better.",
+    "God forgive my folly.",
+    "I find myself growing in the esteem and credit that I have in the office, and I hope falling to my business again will confirm me in it",
+    "I do see great cause every day to curse the time that ever I did give way to the taking of a woman for her",
+    "I find myself worth clear L730, the most I ever had yet, which contents me though I encrease but very little.",
+    "I shall have as good thanks to let all alone, and do as the rest.",
+    "So to my office, and there by candle light doing business, and so home to supper and to bed.",
+    "I was contented to give him L100, he to spend 40s. of it among this good company that was with us.",
+    "I am in the respects above said, though it be a great sum for us to part with.",
+    "I am not able to conquer myself as to going to plays till I come to some new vowe concerning it",
+    "to my great content find myself worth eight hundred and ninety and odd pounds, the greatest sum I ever yet knew",
+    "I am ashamed I understand it no better, and do hope yet, whatever be thought of me, to save the King some more money",
+    "But, Lord! to see how the world makes nothing of the memory of a man, an houre after he is dead!",
+    "I do find myself most clearly worth L1014, the first time that ever I was worth L1000 before, which is the height of all that ever I have for a long time pretended to.",
+    "Up, my mind very light from my last night’s accounts",
+    "I find not one drop of rain in my house, nor any newes of hurt done.",
+    "Up and to my office all the morning. At noon dined at home; then abroad by coach",
+    "I do not like, that he should ask my leave to go about business, and then to go and spend his time in sport, and leave me here busy.",
+    "I was very plain with them to the best of my reason.",
+    "But, Lord! to see the consternation all our merchants are in is observable, and with what fury and revenge they discourse of it.",
+    "I did give her my advice, and so let her do her pleasure, so I have now and then her company.",
+    "I was glad of the occasion, and bespoke some bands of her, intending to make her my seamstress",
+    "Mighty merry, and after supper, all being withdrawn, Sir G. Carteret did take an opportunity to speak with much value and kindness to me, which is of great joy to me.",
+    "it being easier, he observes, to keepe money when got of the King than to get it when it is too late.",
+    "for myself, chance without merit brought me in; and that diligence only keeps me so",
+    "But, Lord! to see how Sir W. Batten governs all and tramples upon Hurlestone",
+    "I, with drinking small beer, made them all drunk drinking wine",
+    "which was as noble a sight as ever I saw in my life",
+    "So conscious I am of my ignorance."
+  ],
+  "generatedAt": "2026-09-03T00:53:19.100Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}
