@@ -1,0 +1,18 @@
+{
+  "id": "7c6c13b8-f12d-4ac4-b466-d499ef2361f7",
+  "at": "2026-09-03T15:00:32.162Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, July 1648 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "1st July, 1648. I sate for my picture, in which there is a Death's head,\nto Mr. Walker, that excellent painter.\n\n10th July, 1648. News was brought me of my Lord Francis Villiers being\nslain by the rebels near Kingston.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1648"
+  ]
+}

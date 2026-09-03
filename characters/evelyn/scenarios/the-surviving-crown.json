@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-09-03T15:10:14.925Z",
+  "updatedAt": "2026-09-03T15:10:14.925Z",
+  "sceneNote": "A heavy, restless tension hangs in the air, like the moments before a political upheaval.",
+  "openingBeat": "He speaks with a restless energy, his eyes frequently darting toward the window as if watching for the movement of troops or messengers.",
+  "description": "A politically charged meeting in a world where the monarchy remains an active, contested force.",
+  "id": "the-surviving-crown",
+  "name": "The Shadow of the Throne",
+  "values": {
+    "monarch_survival": true,
+    "youthful_inclination": 80
+  }
+}

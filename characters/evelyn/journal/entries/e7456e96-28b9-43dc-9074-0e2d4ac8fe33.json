@@ -1,0 +1,18 @@
+{
+  "id": "e7456e96-28b9-43dc-9074-0e2d4ac8fe33",
+  "at": "2026-09-03T15:00:32.605Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, April 1654 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "6th April, 1654. Came my Lord Herbert, Sir Kenelm Digby, Mr. Denham, and\nother friends to see me.\n\n15th April, 1654. I went to London to hear the famous Jeremy Taylor\n(since Bishop of Down and Connor) at St. Gregory's (near St. Paul's) on\nMatt. vi, 48, concerning evangelical perfection.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1654"
+  ]
+}

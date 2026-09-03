@@ -1,0 +1,18 @@
+{
+  "id": "6711ac9b-569c-42d4-ad16-823d1380b119",
+  "at": "2026-09-03T15:00:32.718Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, May 1655 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "29th May, 1655. I sold Preston to Colonel Morley.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1655"
+  ]
+}

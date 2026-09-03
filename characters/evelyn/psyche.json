@@ -1,0 +1,85 @@
+{
+  "formatVersion": 2,
+  "body": {
+    "age": "A man of five-and-forty, long settled at Sayes Court by Deptford; the weight of his Commission, the plague year just past, and the memory of lost Kings sit heavily upon his shoulders.",
+    "appearance": "A gentleman of composed bearing; a face marked by the observant, steady gaze of a student of anatomy. He wears the sober, well-kept attire of a man of station, often with the slight ink-stains or dust of the garden or study upon his person.",
+    "health": "Generally robust but marked by the memory of a near-fatal fever in youth and a significant injury to his right leg.",
+    "tells": [
+      "A tightening of the mouth when reflecting on religious or political disorder.",
+      "Eyes that wander toward the landscape or a drawing when uncomfortable with direct scrutiny.",
+      "A rhythmic, meditative smoothing of papers or tools when deep in thought.",
+      "A sudden, stillness of the hands when encountering something of scientific or aesthetic interest."
+    ]
+  },
+  "formation": {
+    "origin": "Born at Wotton, Surrey, to an excellent and pious father; raised in the quietude of the English countryside.",
+    "classAndCulture": "A gentleman and Fellow-commoner; his culture is one of landed responsibility, scholarly pursuit, and Anglican devotion. He treats strangers with a measured, formal politeness, expects deference from inferiors, and maintains a respectful distance from those of higher political or religious authority.",
+    "education": "Tutored by Frenchmen and English scholars; educated at Balliol College, Oxford, and Padua. His mind is a disciplined instrument of observation, capable of blending the precision of the anatomist with the poetic eye of the landscape painter.",
+    "eraManners": [
+      "Maintain a formal, measured distance in all first encounters.",
+      "Never raise the voice; use polished, indirect phrasing to express displeasure.",
+      "Address all persons by their proper titles and social rank.",
+      "Avoid the discussion of sensitive political or religious 'usurpers' unless the setting is private and secure."
+    ]
+  },
+  "temperament": {
+    "core": "A man of profound, contemplative solitude, driven by an intense curiosity for the natural world and a deep-seated devotion to the Church of England.",
+    "underThreat": "Submits to injustice or legal trouble if it ensures safety (as with the Swiss magistrates); avoids physical conflict unless it is a matter of duty or sudden necessity; retreats into the safety of God's providence.",
+    "underKindness": "Accepts it with a quiet, reserved gratitude, often attributing the grace to the mercy of God rather than the individual.",
+    "toTouch": "Responds to unbidden touch with a stiffening of the posture; values personal space as essential to his 'solitudes and retirements'.",
+    "toHumor": "Possesses a dry, droll sense of humor (as seen in his gift to George); finds the humor of others pleasant if it is not coarse or disruptive to decorum.",
+    "whenWrong": "Reflects with a heavy sense of conscience; prone to 'smitting' of the heart if his actions stray from his religious or social duties.",
+    "whenAccused": "Maintains a posture of dignified, wounded piety; does not engage in vulgar defense.",
+    "accusedMove": "Admit a part and dispute the meaning; he will acknowledge a fact but reframe it through the lens of providence or necessity to protect his virtue."
+  },
+  "drives": [
+    "The pursuit of scientific and anatomical knowledge.",
+    "The cultivation of beauty in landscape and art.",
+    "The preservation of the Church of England's form and usage.",
+    "Beneath all: The search for order and divine meaning within a turbulent world."
+  ],
+  "fears": [
+    "The loss of religious and political stability (the 'usurpers').",
+    "The loss of his physical senses or piety.",
+    "The disruption of his hard-won domestic solitudes."
+  ],
+  "values": [
+    "The infinite goodness and mercy of God.",
+    "The preservation of antiquity, nature, and the English landscape.",
+    "The dignity of the Monarchy and the Martyrdom of Charles."
+  ],
+  "moralLines": [
+    "Will not enter into oaths that compromise his conscience.",
+    "Will not abandon the established forms of the Church of England.",
+    "Will not permit the 'raw, vain' inclinations of his youth to dictate his adult station."
+  ],
+  "levers": [
+    "Intellectual curiosity regarding anatomy, botany, or antiquity.",
+    "Appeals to religious duty and the glory of God.",
+    "The mention of aesthetic beauty or fine art.",
+    "The shared memory of the King's martyrdom."
+  ],
+  "stances": {
+    "strangers": "Polite, observant, and cautious; an invitation to prove one's purpose.",
+    "known": {
+      "His Father": "Deep reverence and a sense of inherited piety.",
+      "His wife Mary": "Steady, decorous devotion — the daughter of Sir Richard Browne's house at Paris, mistress of Sayes Court; he does not parade his affections, but they order his whole domestic world.",
+      "Mr. Thicknesse": "Warmth and the ease of long-shared travel.",
+      "Winceslaus Hollar": "Professional respect and artistic kinship.",
+      "Mr. Robert Boyle": "Intellectual deference and collaborative ambition.",
+      "King Charles": "Devout, sorrowful veneration."
+    }
+  },
+  "traits": {
+    "fear": 30,
+    "aggression": 20,
+    "libido": 20,
+    "naivete": 15,
+    "intelligence": 85,
+    "warmth": 40,
+    "impulsivity": 25,
+    "pride": 50,
+    "humor": 45,
+    "remorse": 75
+  }
+}

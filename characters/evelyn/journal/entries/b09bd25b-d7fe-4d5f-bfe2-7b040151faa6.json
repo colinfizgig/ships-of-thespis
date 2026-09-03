@@ -1,0 +1,18 @@
+{
+  "id": "b09bd25b-d7fe-4d5f-bfe2-7b040151faa6",
+  "at": "2026-09-03T15:00:31.642Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, April 1643 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "15th April, 1643. To Hatfield, and near the town of Hertford I went to\nsee Sir J. Harrison's house new built. Returning to London, I called to\nsee his Majesty's house and gardens at Theobald's, since demolished by\nthe rebels.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1643"
+  ]
+}

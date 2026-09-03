@@ -1,0 +1,18 @@
+{
+  "id": "78cdf0e0-e41d-42be-9287-9266bb1ac61c",
+  "at": "2026-09-03T15:00:31.540Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, July 1640 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "7th July, 1640. My brother George and I, understanding the peril my\nfather was in upon a sudden attack of his infirmity, rode post from\nGuildford toward him, and found him extraordinary weak; yet so as that,\ncontinuing his course, he held out till the 8th of September, when I\nreturned home with him in his litter.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1640"
+  ]
+}

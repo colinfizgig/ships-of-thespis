@@ -1,0 +1,18 @@
+{
+  "id": "a518149d-677b-464e-974f-19927ebb6311",
+  "at": "2026-09-03T15:00:32.871Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, July 1657 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "16th July, 1657. On Dr. Jeremy Taylor's recommendation, I went to Eltham,\nto help one Moody, a young man, to that living, by my interest with the\npatron.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1657"
+  ]
+}

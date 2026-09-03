@@ -1,0 +1,18 @@
+{
+  "id": "51434faa-f1ac-475e-b7a3-5f75376184d5",
+  "at": "2026-09-03T15:00:32.324Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, October 1650 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "15th October, 1650. Sir Thomas Osborne (afterward Lord Treasurer) and\nLord Stanhope shot for a wager of five louis, to be spent on a treat;\nthey shot so exact that it was a drawn match.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1650"
+  ]
+}

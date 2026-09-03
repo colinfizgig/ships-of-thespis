@@ -1,0 +1,18 @@
+{
+  "id": "36a71d7f-ae82-4d2c-bbce-3e7d27cb7b77",
+  "at": "2026-09-03T15:00:31.619Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, January 1642 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "10th January, 1642. I gave a visit to my cousin Hatton, of Ditton.\n\n19th January, 1642. I went to London, where I stayed till 5th of March,\nstudying a little, but dancing and fooling more.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1642"
+  ]
+}

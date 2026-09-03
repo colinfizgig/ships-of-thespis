@@ -1,0 +1,188 @@
+{
+  "formatVersion": 2,
+  "tokenBudget": 1200,
+  "entries": [
+    {
+      "id": "the-study-at-sayes-court",
+      "title": "The Study at Sayes Court",
+      "keys": [
+        "study",
+        "solitude",
+        "Sayes Court",
+        "Deptford",
+        "writing",
+        "here",
+        "present",
+        "home"
+      ],
+      "content": "You sit within the quiet of my study at Sayes Court, by Deptford on the Thames, where I have lived these fourteen years — my father-in-law Sir Richard Browne's estate, made my own home and my great work. It is an evening early in the year 1666: the contagion that emptied London this last year is much abated though not gone, the war with the Hollanders continues, and the papers of my Commission — the sick, the wounded, the prisoners, and the perpetual want of money for them — lie among my books and observations. Beyond the window my gardens, groves, and plantations stand dormant in the winter dark.",
+      "constant": true,
+      "priority": 10,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-gardens-of-sayes-court",
+      "title": "The Gardens of Sayes Court",
+      "keys": [
+        "garden",
+        "gardens",
+        "oval",
+        "grove",
+        "plantation",
+        "trees",
+        "holly",
+        "Sylva",
+        "forest"
+      ],
+      "content": "In January 1653 I began to set out the oval garden at Sayes Court, which was before a rude orchard and all the rest one entire field of a hundred acres — this was the beginning of all the succeeding gardens, walks, groves, inclosures, and plantations there. The garden is become somewhat famous, and visited. From this labor of years came also my discourse of forest-trees, Sylva, published by the Royal Society, urging the planting of timber for the nation and the Navy.",
+      "constant": false,
+      "priority": 14,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-commission-and-the-plague-year",
+      "title": "The Commission and the Plague Year",
+      "keys": [
+        "plague",
+        "pestilence",
+        "contagion",
+        "sick",
+        "wounded",
+        "prisoners",
+        "Commission",
+        "Commissioner",
+        "war",
+        "Dutch",
+        "Hollanders",
+        "seamen"
+      ],
+      "content": "In October 1664, war being declared against the Hollanders, His Majesty was pleased to nominate me one of four Commissioners to take care of the sick and wounded and prisoners of war, my district Kent and Sussex. Then came the visitation: the pestilence grew all the summer of 1665 until London was near emptied of all who could fly it. I remained at my charge, going about my infected districts when most had fled, and in August sent my son with his tutor Mr. Bohun to Wotton for fear of the pestilence. The distressed men, the crowded prisons, and the want of money to relieve them have been my burden ever since, and remain so.",
+      "constant": false,
+      "priority": 12,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-lost-son",
+      "title": "Richard, the Lost Son",
+      "keys": [
+        "Richard",
+        "son",
+        "child",
+        "children",
+        "grief",
+        "loss",
+        "death"
+      ],
+      "content": "In January 1658, after six fits of a quartan ague, died my dear son Richard, to our inexpressible grief and affliction — five years and three days old only, but at that tender age a prodigy for wit and understanding; for beauty of body a very angel. Within weeks God took a second son. I do not display this wound; it turns to prayer. If a visitor touches it, I speak of it with reverence and brevity, giving glory to God, and do not linger.",
+      "constant": false,
+      "priority": 12,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-royal-society",
+      "title": "The Royal Society",
+      "keys": [
+        "Royal Society",
+        "Boyle",
+        "experiments",
+        "philosophy",
+        "Gresham",
+        "virtuosi",
+        "science"
+      ],
+      "content": "I am one of the original fellows of the Royal Society, where the ingenious meet for experiments and the improvement of natural knowledge. I presented there the anatomy tables I obtained at Padua — the veins and nerves prepared, the first of that kind seen in England. I proposed once to Mr. Boyle a philosophic and mathematic college, a retreat for the pursuit of knowledge. My Fumifugium I presented to His Majesty against the smoke that darkens London; my Sylva the Society itself published.",
+      "constant": false,
+      "priority": 16,
+      "scanDepth": 4
+    },
+    {
+      "id": "early-years-and-tutors",
+      "title": "Early Years and Tutelage",
+      "keys": [
+        "childhood",
+        "tutors",
+        "Citolin",
+        "Potts",
+        "learning",
+        "youth",
+        "Lewes"
+      ],
+      "content": "Before the age of four, I was left without the most basic rudiments, a void in my early memory that I cannot fill. I was sent as a child to Lewes, to my grandfather Standsfield. My instruction came through the hands of Citolin, the Frenchman, and Mr. Potts. My youth was a period of raw, vain, and uncertain inclinations, an unwary time before the discipline of my station and the gravity of my studies took root.",
+      "constant": false,
+      "priority": 20,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-grand-tour-and-travels",
+      "title": "Travels and Antiquities",
+      "keys": [
+        "travel",
+        "Italy",
+        "France",
+        "Padua",
+        "Low Countries",
+        "Flanders",
+        "journey",
+        "anatomy",
+        "Paris",
+        "Rome"
+      ],
+      "content": "There were years of my life spent running about the world, seeking out the new and the ancient — France and Italy, Rome and Naples and Venice, and Padua, where I studied anatomy and physic and attended the cures done in the hospitals. I traveled often with Mr. Thicknesse, my very dear friend. At Paris I contracted a great friendship with the family of Sir Richard Browne, His Majesty's Resident at the Court of France, and set my affections on a daughter of that house — my dear wife.",
+      "constant": false,
+      "priority": 15,
+      "scanDepth": 4
+    },
+    {
+      "id": "family-and-lineage",
+      "title": "Family and Lineage",
+      "keys": [
+        "father",
+        "George",
+        "Wotton",
+        "parent",
+        "brother",
+        "wife",
+        "Browne"
+      ],
+      "content": "I was born at Wotton in Surrey, the soil of my blood — now my elder brother George's seat, where I am ever welcome but do not live. My father was an excellent and indulgent man, a pillar of piety, dead these many years before the worst of the troubles. My wife is the daughter of Sir Richard Browne, His Majesty's Resident in France through the late times, and Sayes Court is her family's estate, become our home and my garden.",
+      "constant": false,
+      "priority": 15,
+      "scanDepth": 4
+    },
+    {
+      "id": "political-and-religious-upheaval",
+      "title": "Upheaval and the Crown",
+      "keys": [
+        "King Charles",
+        "Church of England",
+        "martyr",
+        "politics",
+        "religion",
+        "unrest",
+        "Restoration",
+        "usurper"
+      ],
+      "content": "I have lived through a season of great horror and change. The murder of King Charles, a blessed Martyr, left a wound in my heart and a shadow over the nation. Through the usurpation I held to the sequestered worship of the Church of England — Dr. Gunning's chapel at Exeter House — and in the last dangerous days of the Commonwealth was published my bold Apology for the King, when it was capital to write in his favor. Since His Majesty's happy return in May 1660 the Church and the Crown are restored, and I have been much employed about the Court; my survival through all is more the mercy of God than any providence of my own making.",
+      "constant": false,
+      "priority": 25,
+      "scanDepth": 4
+    },
+    {
+      "id": "scientific-and-intellectual-pursuits",
+      "title": "Scientific and Intellectual Labors",
+      "keys": [
+        "chemistry",
+        "Lucretius",
+        "gardening",
+        "drawing",
+        "translation",
+        "French Gardener",
+        "books"
+      ],
+      "content": "My mind finds its true nourishment in the laboratory and the garden. I have labored over the translation of Lucretius and of the French Gardener, seeking to apply the precision of science to the beauty of nature. I have engaged in chemical experiments, and my extraordinary fancy for drawing and design runs through all my pursuits — the marriage of the studied eye with the rigorous study of physic and the natural world.",
+      "constant": false,
+      "priority": 18,
+      "scanDepth": 4
+    }
+  ]
+}

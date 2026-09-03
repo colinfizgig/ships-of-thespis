@@ -1,0 +1,18 @@
+{
+  "id": "bc24ad58-9f21-4df5-ac0f-329fc6ff31a3",
+  "at": "2026-09-03T15:00:32.598Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, March 1654 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "29th March, 1654. That excellent man, Mr. Owen, preached in my library on\nMatt. xxviii. 6, a resurrection sermon, and after it we all received the\nHoly Communion.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1654"
+  ]
+}

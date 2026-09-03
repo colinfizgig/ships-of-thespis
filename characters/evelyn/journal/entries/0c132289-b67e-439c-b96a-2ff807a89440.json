@@ -1,0 +1,18 @@
+{
+  "id": "0c132289-b67e-439c-b96a-2ff807a89440",
+  "at": "2026-09-03T15:00:32.390Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, September 1651 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "28th September, 1651. I was shown a collection of books and prints made\nfor the Duke of York.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1651"
+  ]
+}

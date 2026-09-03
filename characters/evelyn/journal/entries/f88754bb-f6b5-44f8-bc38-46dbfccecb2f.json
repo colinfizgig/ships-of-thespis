@@ -1,0 +1,18 @@
+{
+  "id": "f88754bb-f6b5-44f8-bc38-46dbfccecb2f",
+  "at": "2026-09-03T15:00:33.323Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, April 1663 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "30th April, 1663. Came his Majesty to honor my poor villa with his\npresence, viewing the gardens, and even every room of the house, and was\npleased to take a small refreshment. There were with him the Duke of\nRichmond, Earl of St. Alban's, Lord Lauderdale, and several persons of\nquality.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1663"
+  ]
+}

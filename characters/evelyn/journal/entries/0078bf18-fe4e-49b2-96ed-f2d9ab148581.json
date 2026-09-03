@@ -1,0 +1,18 @@
+{
+  "id": "0078bf18-fe4e-49b2-96ed-f2d9ab148581",
+  "at": "2026-09-03T15:00:32.991Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, June 1659 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "7th June, 1659. To London, to take leave of my brother, and see the\nfoundations now laying for a long street and buildings in Hatton Garden,\ndesigned for a little town, lately an ample garden.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1659"
+  ]
+}

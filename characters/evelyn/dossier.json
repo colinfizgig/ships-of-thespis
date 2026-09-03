@@ -1,0 +1,1725 @@
+{
+  "formatVersion": 1,
+  "character": "John Evelyn",
+  "aliases": [
+    "John Evelyn",
+    "John"
+  ],
+  "sources": [
+    {
+      "name": "journal:free",
+      "kind": "own-words",
+      "passages": 710,
+      "referencing": 710,
+      "aliases": [
+        "John Evelyn",
+        "John"
+      ]
+    }
+  ],
+  "referencingPassages": 710,
+  "counts": {},
+  "narrator": null,
+  "blended": false,
+  "ownWords": true,
+  "rejectedQuotes": {
+    "notVerbatim": 7,
+    "narration": 0,
+    "otherSpeaker": 0
+  },
+  "evidence": [
+    {
+      "type": "background",
+      "note": "John Evelyn was born at Wotton, in the County of Surrey, on Tuesday, October 31, 1620.",
+      "quote": "",
+      "passage": 0
+    },
+    {
+      "type": "relationships",
+      "note": "He felt a deep affection for the solitude of his childhood nursing place.",
+      "quote": "the affection to which kind of solitude I sucked in with my very milk.",
+      "passage": 3
+    },
+    {
+      "type": "background",
+      "note": "He was not taught basic rudiments until he was nearly four years old.",
+      "quote": "I was not initiated into any rudiments until near four years of age",
+      "passage": 4
+    },
+    {
+      "type": "events",
+      "note": "He suffered a dangerous fever in 1625 that led physicians to despair of him.",
+      "quote": "I was shortly after so dangerously sick of a fever that (as I have heard) the physicians despaired of me.",
+      "passage": 5
+    },
+    {
+      "type": "background",
+      "note": "He was educated by various tutors including Citolin, a Frenchman, and Mr. Potts.",
+      "quote": "It was not till the year 1628, that I was put to learn my Latin rudiments, and to write, of one Citolin, a Frenchman, in Lewes.",
+      "passage": 7
+    },
+    {
+      "type": "desires",
+      "note": "He had a strong, persistent interest in drawing and designing.",
+      "quote": "I now took so extraordinary a fancy to drawing and designing, that I could never after wean my inclinations from it",
+      "passage": 7
+    },
+    {
+      "type": "fears",
+      "note": "He was terrified by reports of the severe discipline at Eton and refused to be placed there.",
+      "quote": "",
+      "passage": 8
+    },
+    {
+      "type": "events",
+      "note": "He was admitted as a Fellow-commoner of Balliol College, Oxford, in 1637.",
+      "quote": "I was admitted a Fellow-commoner of Baliol College, Oxford",
+      "passage": 12
+    },
+    {
+      "type": "events",
+      "note": "He sustained a significant injury to his right leg during a Christmas comedy at Oxford.",
+      "quote": "I dashed my right leg with such violence against the sharp edge of the other board, as gave me a hurt which held me in cure till almost Easter",
+      "passage": 16
+    },
+    {
+      "type": "work",
+      "note": "He began managing his own personal expenses in 1638.",
+      "quote": "",
+      "passage": 17
+    },
+    {
+      "type": "habits",
+      "note": "He attempted to learn the rudiments of music, though he was easily distracted by other interests.",
+      "quote": "",
+      "passage": 19
+    },
+    {
+      "type": "background",
+      "note": "John's education at the University was of little benefit to him due to various personal and family obligations.",
+      "quote": "my being at the University, in regard of these avocations, was of very small benefit to me.",
+      "passage": 22
+    },
+    {
+      "type": "relationships",
+      "note": "John's father was an excellent man and an indulgent parent who maintained his piety and senses until death.",
+      "quote": "that excellent man and indulgent parent, retaining his senses and piety to the last",
+      "passage": 27
+    },
+    {
+      "type": "background",
+      "note": "In his youth, John considered himself to have a raw, vain, uncertain, and unwary inclination.",
+      "quote": "",
+      "passage": 28
+    },
+    {
+      "type": "values",
+      "note": "John attributes his ability to maintain his liberty and virtue during a period of great hazard to the mercy of God.",
+      "quote": "it was more the infinite goodness and mercy of God than the least providence or discretion of mine own",
+      "passage": 28
+    },
+    {
+      "type": "relationships",
+      "note": "John was a very good friend of the sculptor Winceslaus Hollar.",
+      "quote": "",
+      "passage": 31
+    },
+    {
+      "type": "habits",
+      "note": "John had a habit of purchasing art, including paintings and maps, during his travels.",
+      "quote": "Some of these I bought and sent into England.",
+      "passage": 38
+    },
+    {
+      "type": "behavior",
+      "note": "John sought out the company of various religious sects in the city during his travels.",
+      "quote": "I purposely changed my lodgings, being desirous to converse with the sectaries that swarmed in this city",
+      "passage": 40
+    },
+    {
+      "type": "events",
+      "note": "John served as a volunteer in the company of Captain Apsley.",
+      "quote": "I was received a volunteer in the company of Captain Apsley",
+      "passage": 35
+    },
+    {
+      "type": "background",
+      "note": "John Evelyn was twenty-one years of age on the 31st of October, 1641.",
+      "quote": "",
+      "passage": 62
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn had a brother named George of Wotton to whom he gave a drollery.",
+      "quote": "which I afterward parted with to my brother George of Wotton",
+      "passage": 46
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn had a brother named Richard with whom he traveled to Wotton.",
+      "quote": "and went with my brother Richard to Wotton.",
+      "passage": 63
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn was part of a group that split a skiff due to a master's negligence.",
+      "quote": "Here we split our skiff, falling foul upon another through negligence of the master",
+      "passage": 49
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn was part of an army that arrived at the retreat of the battle of Brentford.",
+      "quote": "I came in with my horse and arms just at the retreat",
+      "passage": 65
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn was elected as one of the Comptrollers of the Middle Temple revellers.",
+      "quote": "I was elected one of the Comptrollers of the Middle Temple revellers",
+      "passage": 63
+    },
+    {
+      "type": "behavior",
+      "note": "John Evelyn chose to refuse a convoy of horse when traveling to Lillo.",
+      "quote": "",
+      "passage": 51
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn found the fee demanded by the Governor of Lillo to be exorbitant.",
+      "quote": "which methought appeared very exorbitant in a soldier of his quality.",
+      "passage": 51
+    },
+    {
+      "type": "behavior",
+      "note": "John Evelyn paid various fees and exactions to officials and soldiers while crossing frontiers.",
+      "quote": "",
+      "passage": 51
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn stayed in London to study, though he admitted to dancing and fooling more.",
+      "quote": "I stayed till 5th of March, studying a little, but dancing and fooling more.",
+      "passage": 64
+    },
+    {
+      "type": "background",
+      "note": "John Evelyn built a study, a fish-pond, and an island at Wotton with his brother's permission.",
+      "quote": "I built by my brother's permission, a study, made a fish-pond, an island, and some other solitudes and retirements at Wotton",
+      "passage": 68
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn traveled to London via Blechingley, where he was accompanied by both of his brothers.",
+      "quote": "at Blechingley (whither both my brothers had conducted me)",
+      "passage": 70
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn considers Mr. Thicknesse to be a very dear friend.",
+      "quote": "accompanied with one Mr. Thicknesse, a very dear friend of mine",
+      "passage": 70
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn experienced a dangerous situation in a boat during a storm while traveling to Sittingbourne.",
+      "quote": "carried me as far as Sittingbourne, though not without danger, I being only in a pair of oars, exposed to a hideous storm",
+      "passage": 70
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn's horse slipped during a crossing of a valley, which nearly caused his death.",
+      "quote": "my horse slipping had almost been the occasion of my perishing",
+      "passage": 72
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn went to meet the Earl of Norwich in a coach and six horses at the palace of Monsieur de Bassompière.",
+      "quote": "I went to meet him in a coach and six horses, at the palace of Monsieur de Bassompière",
+      "passage": 75
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn heard the news of the birth of his nephew George.",
+      "quote": "I heard the news of my nephew George's birth",
+      "passage": 81
+    },
+    {
+      "type": "habits",
+      "note": "John Evelyn visited the Exchange on the 3rd of February, 1644.",
+      "quote": "I went to the Exchange.",
+      "passage": 81
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn traveled through France, visiting various palaces, gardens, and towns including Paris, Caen, and Blois.",
+      "quote": "We returned to Paris by Madrid",
+      "passage": 89
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn traveled with Sir J. Cotton, a Cambridgeshire Knight, into Normandy.",
+      "quote": "I went with Sir J. Cotton, a Cambridgeshire Knight, a journey into Normandy.",
+      "passage": 96
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn sent a watercolor portrait of himself to his sister.",
+      "quote": "I sent my sister my own picture in water colors",
+      "passage": 108
+    },
+    {
+      "type": "desires",
+      "note": "John Evelyn was particularly eager to see the palace at Chambord because of its design.",
+      "quote": "I was particularly desirous of seeing this palace, from the extravagance of the design",
+      "passage": 110
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn viewed the staircase at Blois as an extraordinary work but criticized its lack of utility or beauty relative to its cost.",
+      "quote": "an extraordinary work, but of far greater expense than use or beauty.",
+      "passage": 110
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn found the perspective painting in the Count de Liancourt's garden to be a very pleasant deception.",
+      "quote": "It is a very agreeable deceit.",
+      "passage": 90
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn was forced to discharge his valet, Garro, for misbehaving and subsequently faced an arrest by the servant.",
+      "quote": "My valet, one Garro, a Spaniard, born in Biscao, having misbehaved, I was forced to discharge him",
+      "passage": 122
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn traveled with a friend named Mr. Thicknesse and a guide.",
+      "quote": "With my friend, Mr. Thicknesse, and our guide, we went the first day seven leagues to a castle called Chenonceau",
+      "passage": 126
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn had two kinsmen from Paris whom he settled in their pension and exercises.",
+      "quote": "Two of my kinsmen came from Paris to this place, where I settled them in their pension and exercises.",
+      "passage": 123
+    },
+    {
+      "type": "behavior",
+      "note": "John Evelyn went to see the Lieutenant to express his gratitude for the Judge's civility during his legal dispute with his valet.",
+      "quote": "The next day, I waited on the Lieutenant, to thank him for his great civility.",
+      "passage": 122
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn found the sight of the galley slaves to be a new and strange spectacle.",
+      "quote": "The spectacle was to me new and strange, to see so many hundreds of miserably naked persons",
+      "passage": 132
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn expressed amazement and pity regarding the crowded and miserable conditions of the galley slaves.",
+      "quote": "I was amazed to contemplate how these miserable caitiffs lie in their galley crowded together",
+      "passage": 132
+    },
+    {
+      "type": "desires",
+      "note": "John Evelyn intended to shape his course to winter in Italy.",
+      "quote": "minding now to shape my course so, as I might winter in Italy.",
+      "passage": 126
+    },
+    {
+      "type": "habits",
+      "note": "John Evelyn recorded the taking of landscapes during his travels.",
+      "quote": "Before I went to bed, I took a landscape of this pleasant terrace.",
+      "passage": 127
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn paid his duty to the Queen of England when she arrived in Tours.",
+      "quote": "the Archbishop entertained her at his Palace, where I paid my duty to her.",
+      "passage": 123
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn experienced a dangerous sea voyage where his vessel encountered foul weather and nearly sank.",
+      "quote": "",
+      "passage": 134
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn traveled to Genoa and stayed at an inn kept by an Englishman named Zacharias.",
+      "quote": "we were conducted to our inn, kept by one Zacharias, an Englishman.",
+      "passage": 135
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn traveled through various Italian cities including Genoa, Leghorn, Florence, and Siena.",
+      "quote": "",
+      "passage": 136
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn experienced a heavy rainstorm while traveling toward Rome.",
+      "quote": "",
+      "passage": 152
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn holds a high opinion of the beauty and structure of Genoa's streets and buildings.",
+      "quote": "never was an artificial scene more beautiful to the eye, nor is any place, for the size of it, so full of well-designed and stately palaces",
+      "passage": 136
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn considers the Mole at Genoa to be a wonder of design.",
+      "quote": "Of all the wonders of Italy, for the art and nature of the design, nothing parallels this.",
+      "passage": 137
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn found the view of clouds from the top of Radicofani to be a surprising and pleasant sight.",
+      "quote": "This was one of the most pleasant, new, and altogether surprising objects that I had ever beheld.",
+      "passage": 150
+    },
+    {
+      "type": "background",
+      "note": "John Evelyn is identified as being English during his travels in Italy.",
+      "quote": "hearing we were English",
+      "passage": 149
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn arrived in Rome on the 4th of November, 1644, at approximately five in the evening.",
+      "quote": "I came to Rome on the 4th of November, 1644, about five at night",
+      "passage": 153
+    },
+    {
+      "type": "appearance",
+      "note": "John Evelyn was very wet upon arriving at his lodging in Rome.",
+      "quote": "being so very wet",
+      "passage": 153
+    },
+    {
+      "type": "habits",
+      "note": "John Evelyn was determined not to waste time during his stay in Rome.",
+      "quote": "I was resolved to spend no time idly here",
+      "passage": 153
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn commissioned his painter, Carlo Neapolitano, to copy a basso-relievo of the triumph and sacrifice of Marcus Aurelius.",
+      "quote": "",
+      "passage": 157
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn commissioned his painter, Carlo, to make an exact copy of a basso-relievo on Titus's Triumphal Arch.",
+      "quote": "for the light it gave to the Holy History, I caused my painter, Carlo, to copy it exactly.",
+      "passage": 168
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn negotiated a monthly rate of twenty crowns with his host, Monsieur Petit.",
+      "quote": "having bargained with my host for twenty crowns a month",
+      "passage": 153
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn expressed a lack of judgment regarding the ability to determine if certain painted figures were flat or embossed.",
+      "quote": "it would require more judgment than I confess I had, to determine whether they were flat, or embossed.",
+      "passage": 154
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn witnessed the ceremony of Pamfilio receiving a Cardinal's hat and saw the Pope in pontificalibus.",
+      "quote": "",
+      "passage": 171
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn visited St. Peter's Basilica and observed the fountain in the piazza.",
+      "quote": "I visited St. Peter's, that most stupendous and incomparable Basilica",
+      "passage": 172
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn considers the fountain in the piazza of St. Peter's to be one of the finest he has ever seen.",
+      "quote": "I esteem this one of the goodliest fountains I ever saw.",
+      "passage": 172
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn visited the palace of the Pope and the church of St. John di Laterano.",
+      "quote": "",
+      "passage": 182
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn observed the papal procession of Pope Innocent X to St. John di Laterano.",
+      "quote": "",
+      "passage": 185
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn holds the opinion that the coaches and wagons in Rome are among the richest and largest he has ever seen.",
+      "quote": "The coaches at Rome, as well as covered wagons also much in use, are generally the richest and largest I ever saw.",
+      "passage": 175
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn visited the Medicean Palace to view its noble collections of sculptures and antiquities.",
+      "quote": "",
+      "passage": 189
+    },
+    {
+      "type": "habits",
+      "note": "John Evelyn frequently engaged in walking tours of Rome and its surrounding areas.",
+      "quote": "I had another walk in the garden",
+      "passage": 189
+    },
+    {
+      "type": "appearance",
+      "note": "John Evelyn experienced physical fatigue from continuous walking.",
+      "quote": "Being now pretty weary of continual walking",
+      "passage": 191
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn was entertained by Signor Alessandro, who provided him with music lessons.",
+      "quote": "I entertained one Signor Alessandro, who gave me some lessons on the theorbo.",
+      "passage": 191
+    },
+    {
+      "type": "behavior",
+      "note": "John Evelyn avoided visiting the Inquisition-house and prison.",
+      "quote": "the inside whereof, I thank God, I was not curious to see.",
+      "passage": 194
+    },
+    {
+      "type": "desires",
+      "note": "John Evelyn stayed up late on Christmas Eve to witness religious ceremonies and pageantry.",
+      "quote": "I went not to bed, being desirous of seeing the many extraordinary ceremonies performed then in their churches",
+      "passage": 195
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn was invited to a dinner by the English Jesuits to celebrate the feast of Thomas of Canterbury.",
+      "quote": "We were invited by the English Jesuits to dinner, being their great feast of Thomas of Canterbury.",
+      "passage": 196
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn visited the Ghetto and was invited by an acquaintance to witness a circumcision ceremony.",
+      "quote": "",
+      "passage": 198
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn held a low opinion of the Jews in Rome, describing them as poor and despicable.",
+      "quote": "",
+      "passage": 199
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn considered the Vatican Library to be the most beautifully built and furnished library in the world.",
+      "quote": "This library is the most nobly built, furnished, and beautified of any in the world",
+      "passage": 201
+    },
+    {
+      "type": "background",
+      "note": "John Evelyn identifies himself as English, specifically referencing the Bodleian at Oxford and Henry VIII.",
+      "quote": "not with antiques and grotesques, like our Bodleian at Oxford",
+      "passage": 201
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn suffered a festering sore on his hand caused by a mishap with a mule in Rome.",
+      "quote": "I was extremely troubled with a sore hand, which now began to fester, from a mischance at Rome, upon my base, unlucky, stiff-necked, trotting, carrion mule",
+      "passage": 208
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn holds a very low opinion of mules, calling them the most wretched beasts in the world.",
+      "quote": "which are the most wretched beasts in the world.",
+      "passage": 208
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn finds the sight of vines climbing trees in Campania to be more beautiful than a painting.",
+      "quote": "forming a more delightful picture than painting can describe.",
+      "passage": 211
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn views the courtesans of Naples as a source of mortification and describes them as cattle.",
+      "quote": "the town is so pestered with these cattle, that there needs no small mortification to preserve from their enchantment",
+      "passage": 215
+    },
+    {
+      "type": "behavior",
+      "note": "John Evelyn collected various types of pumice stones while climbing Mount Vesuvius.",
+      "quote": "innumerable pumices (of all which I made a collection)",
+      "passage": 217
+    },
+    {
+      "type": "humor",
+      "note": "John Evelyn finds amusement in people who believe the volcanic caverns are the gates of purgatory.",
+      "quote": "I could not but smile at those who persuade themselves that here are the gates of purgatory",
+      "passage": 220
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn considers the landscape of Naples, including Vesuvius and the surrounding islands, to be one of the richest in the world.",
+      "quote": "make it one of the richest landscapes in the world.",
+      "passage": 213
+    },
+    {
+      "type": "desires",
+      "note": "He resolved not to be a wandering individual once he returned home.",
+      "quote": "",
+      "passage": 225
+    },
+    {
+      "type": "background",
+      "note": "He had traveled through Italy, France, Flanders, and the Low Countries.",
+      "quote": "after Italy, France, Flanders, and the Low Countries",
+      "passage": 225
+    },
+    {
+      "type": "opinions",
+      "note": "He believed that the rest of the civil world, following his travels in Europe, contained little more than plain and prodigious barbarism.",
+      "quote": "",
+      "passage": 225
+    },
+    {
+      "type": "relationships",
+      "note": "He was well acquainted with P. Stafford, the Superior of the English Jesuits.",
+      "quote": "I was well acquainted; who received us courteously.",
+      "passage": 233
+    },
+    {
+      "type": "events",
+      "note": "He was invited to be the godfather to a converted Turk and Jew at the Church of Santa Maria sopra la Minerva.",
+      "quote": "",
+      "passage": 238
+    },
+    {
+      "type": "fears",
+      "note": "He and his company were afraid to travel by sea due to the threat of Turkish pirates.",
+      "quote": "",
+      "passage": 226
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn visited St. Peter's to see the Pope celebrate mass and view relics.",
+      "quote": "we went to St. Peter's, where the Pope himself celebrated mass, showed the relics before-named, and gave a public Benediction.",
+      "passage": 246
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn was admitted into the Consistory at the Vatican through the favor of Cardinal Fran. Barberini.",
+      "quote": "I went to the Vatican, where, by favor of our Cardinal Protector, Fran. Barberini, I was admitted into the Consistory",
+      "passage": 249
+    },
+    {
+      "type": "behavior",
+      "note": "John Evelyn participated in exploring the subterranean streets of Rome by creeping on his belly into a hole.",
+      "quote": "we crept on our bellies into a little hole, about twenty paces, which delivered us into a large entry that led us into several streets",
+      "passage": 247
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn considered the villa at Frascati to be among the most delicious places he had ever seen.",
+      "quote": "",
+      "passage": 251
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn traveled with a companion named Mr. Henshaw.",
+      "quote": "when my companion, Mr. Henshaw, or myself should go to take the air",
+      "passage": 255
+    },
+    {
+      "type": "desires",
+      "note": "John Evelyn expressed regret that he did not purchase a specific chemical composition from a mountebank in Piazza Navona.",
+      "quote": "",
+      "passage": 255
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn traveled by coach from Leghorn to Lucca.",
+      "quote": "We went hence from Leghorn, by coach, where I took up ninety crowns for the rest of my journey",
+      "passage": 260
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn found the May pole set up by the University and muleteers in the Capitol to be very ridiculous.",
+      "quote": "their setting up a foolish May pole in the Capitol, very ridiculous.",
+      "passage": 247
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn traveled through the Apennines and into a rich plain, lodging at the fort of Firenzuolo.",
+      "quote": "We took horse and supped that night at Il Ponte, passing a dreadful ridge of the Apennines",
+      "passage": 268
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn inquired about a priest and Dr. Montalbano in May 1645, bringing recommendations from Rome.",
+      "quote": "",
+      "passage": 269
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn found the convent of St. Michael in Bosco to be one of the most delicious retirements he had ever seen.",
+      "quote": "one of the most delicious retirements I ever saw; art and nature contending which shall exceed",
+      "passage": 269
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn believes that breaking the noses of spaniel puppies deforms them.",
+      "quote": "They are a pigmy sort of spaniels, whose noses they break when puppies; which, in my opinion, deforms them.",
+      "passage": 271
+    },
+    {
+      "type": "appearance",
+      "note": "John Evelyn felt extremely weary and beaten by his journey in June 1645.",
+      "quote": "The next morning, finding myself extremely weary and beaten with my journey",
+      "passage": 273
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn suffered a severe cold after using a bagnio because he failed to keep himself warm.",
+      "quote": "This bath did so open my pores, that it cost me one of the greatest colds I ever had in my life, for want of necessary caution in keeping myself warm",
+      "passage": 273
+    },
+    {
+      "type": "desires",
+      "note": "John Evelyn intended to travel to Jerusalem, Syria, Egypt, and Turkey, but his plans were frustrated.",
+      "quote": "",
+      "passage": 283
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn felt great mortification when his travel plans to the Holy Land were thwarted.",
+      "quote": "which altogether frustrated my design, to my great mortification.",
+      "passage": 283
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn traveled to Padua in June 1645 in the company of various passengers.",
+      "quote": "On the ... of June, we went to Padua, to the fair of their St. Anthony, in company of divers passengers.",
+      "passage": 284
+    },
+    {
+      "type": "background",
+      "note": "John Evelyn was a student at the University of Padua, specifically studying physic and anatomy.",
+      "quote": "resolved to spend some months here at study, especially physic and anatomy",
+      "passage": 291
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn was elected to the position of Syndicus Artistarum in Padua.",
+      "quote": "",
+      "passage": 293
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn considered Dr. Rogers to be a worthy friend.",
+      "quote": "which at my being there was my worthy friend Dr. Rogers",
+      "passage": 290
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn traveled with Mr. Thicknesse, whom he called his dear friend and constant fellow-traveler.",
+      "quote": "My dear friend, and till now my constant fellow-traveler, Mr. Thicknesse",
+      "passage": 294
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn purchased anatomical specimens, specifically veins and nerves, to send to England for the Royal Society.",
+      "quote": "",
+      "passage": 300
+    },
+    {
+      "type": "habits",
+      "note": "When traveling through new cities, John Evelyn followed a custom of searching for antiquities and new sights.",
+      "quote": "we traversed, according to our custom, in search of antiquities and new sights.",
+      "passage": 309
+    },
+    {
+      "type": "desires",
+      "note": "John Evelyn had a desire to observe the elaborate ceremony of packing his various purchases.",
+      "quote": "the making an extraordinary ceremony whereof I had been curious to observe",
+      "passage": 305
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn viewed the sight of suffering patients in hospitals as a powerful argument against the vice of the country.",
+      "quote": "Nor is there any, I should think, so powerful an argument against the vice reigning in this licentious country, as to be spectator of the misery these poor creatures undergo.",
+      "passage": 300
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn traveled through Italy and the Alps in 1646, visiting various cities and churches.",
+      "quote": "Diary, March 1646",
+      "passage": 313
+    },
+    {
+      "type": "behavior",
+      "note": "John Evelyn declined to converse with two or three Jesuits in a polite manner.",
+      "quote": "whom we declined conversation with as decently as we could",
+      "passage": 317
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn and his companions were detained as prisoners by a group of people in a village after a dispute over a goat.",
+      "quote": "Thus we continued prisoners till mass was ended",
+      "passage": 321
+    },
+    {
+      "type": "values",
+      "note": "John Evelyn preferred to pay money to escape the trouble and injustice of the Swiss magistrates rather than fight.",
+      "quote": "we thought it safer to rid ourselves out of their hands, and the trouble we were brought into; and therefore we patiently laid down the money",
+      "passage": 321
+    },
+    {
+      "type": "appearance",
+      "note": "The cold weather in the mountains caused the skin on John Evelyn's face to become flawed.",
+      "quote": "of which I was so sensible that it flawed the very skin of my face.",
+      "passage": 322
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn contracted the smallpox while staying in a house in Beveretta.",
+      "quote": "falling sick of the smallpox as soon as I came to Geneva",
+      "passage": 325
+    },
+    {
+      "type": "appearance",
+      "note": "During his illness, John Evelyn suffered from significant pain, heat, and physical discomfort.",
+      "quote": "infinitely afflicted with heat and noisomeness.",
+      "passage": 327
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn engaged in a great deal of discourse with the learned John Diodati.",
+      "quote": "I went to his house, and had a great deal of discourse with that learned person.",
+      "passage": 326
+    },
+    {
+      "type": "behavior",
+      "note": "John Evelyn once took a bed from a hostess's daughter because he was too weary and in pain to wait for the sheets to be changed.",
+      "quote": "I caused one of our hostess's daughters to be removed out of her bed and went immediately into it while it was yet warm",
+      "passage": 325
+    },
+    {
+      "type": "background",
+      "note": "John Evelyn was born in Wotton.",
+      "quote": "I came to Wotton, the place of my birth",
+      "passage": 341
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn had a faithful spaniel named Piccioli who followed him from Rome.",
+      "quote": "",
+      "passage": 334
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn had a great friendship with Sir Richard Browne and his family.",
+      "quote": "with whose lady and family I had contracted a great friendship",
+      "passage": 337
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn was married to a very young woman.",
+      "quote": "leaving my wife, yet very young, under the care of an excellent lady",
+      "passage": 339
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn translated a work titled Liberty and Servitude.",
+      "quote": "Was published my translation of Liberty and Servitude",
+      "passage": 348
+    },
+    {
+      "type": "habits",
+      "note": "John Evelyn studied the High Dutch and Spanish languages.",
+      "quote": "",
+      "passage": 335
+    },
+    {
+      "type": "values",
+      "note": "John Evelyn felt great horror at the murder of the King.",
+      "quote": "",
+      "passage": 349
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn experienced a period of illness involving bloodletting.",
+      "quote": "In May, I fell sick, and had very weak eyes; for which I was four times let bleed.",
+      "passage": 336
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn had a kinsman named Captain George Evelyn whom he described as a great traveler and an architect who over-built everything.",
+      "quote": "Came to see me Captain George Evelyn, my kinsman, the great traveler, and one who believed himself a better architect than really he was",
+      "passage": 352
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn lost a painting of his wife, done by Monsieur Bourdon, due to being robbed at sea.",
+      "quote": "I lost, among other goods, my wife's picture, painted by Monsieur Bourdon.",
+      "passage": 353
+    },
+    {
+      "type": "appearance",
+      "note": "John Evelyn suffered a dangerous illness of the head that required blistering and bleeding behind the ears and forehead.",
+      "quote": "I fell dangerously ill of my head; was blistered and let bleed behind the ears and forehead",
+      "passage": 355
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn had a servant named Richard Hoare whom he described as an incomparable writer of several hands.",
+      "quote": "my servant, Richard Hoare, an incomparable writer of several hands",
+      "passage": 360
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn practiced taking prospects in crayon with the intention of having them engraved in France.",
+      "quote": "",
+      "passage": 358
+    },
+    {
+      "type": "values",
+      "note": "John Evelyn expressed a habit of declining the dignity of knighthood.",
+      "quote": "It was noised about that I was knighted, a dignity I often declined.",
+      "passage": 364
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn was part of a group that was besieged and forced to submit to being prisoners during a conflict in Vamber.",
+      "quote": "",
+      "passage": 374
+    },
+    {
+      "type": "habits",
+      "note": "John Evelyn concluded the year by giving thanks to God for his health.",
+      "quote": "I concluded this year in health, for which I gave solemn thanks to Almighty God.",
+      "passage": 369
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn viewed the use of camomile fumes on embers as a way to find ease from his head illness.",
+      "quote": "began to have ease by using the fumes of camomile on embers applied to my ears",
+      "passage": 355
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn had been absent from his wife for over a year and a half.",
+      "quote": "having now been absent from my wife above a year and a half.",
+      "passage": 361
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn traveled through England and France in 1650 and 1651, visiting various cities including London, Paris, and Calais.",
+      "quote": "I went to London to obtain a pass, intending but a short stay in England.",
+      "passage": 380
+    },
+    {
+      "type": "values",
+      "note": "John Evelyn refused to enter into oaths to obtain a pass from the rebels.",
+      "quote": "",
+      "passage": 383
+    },
+    {
+      "type": "appearance",
+      "note": "John Evelyn experienced severe seasickness while sailing to Calais.",
+      "quote": "the wind not favorable, I was very sea-sick",
+      "passage": 384
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn found the spectacle of a puppet-play at a ball to be mean.",
+      "quote": "but what appeared to me very mean was, that it began with a puppet-play.",
+      "passage": 392
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn held a tender affection for his grand-mother-in-law, Mrs. Newton.",
+      "quote": "I had letters of the death of Mrs. Newton, my grand-mother-in-law; she had a most tender care of me during my childhood",
+      "passage": 389
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn viewed the executioner's torture of a prisoner as an uncomfortable spectacle that reminded him of the sufferings of Christ.",
+      "quote": "the spectacle was so uncomfortable, that I was not able to stay the sight of another. It represented yet to me the intolerable sufferings which our Blessed Savior must needs undergo",
+      "passage": 392
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn kept detailed financial accounts of his expenses.",
+      "quote": "made up my accounts, which came this year to 7,015 livres, near £600 sterling.",
+      "passage": 388
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn was acquainted with the brother of Mr. Thomas White.",
+      "quote": "",
+      "passage": 396
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn had a long acquaintance with the philosopher Mr. Hobbes.",
+      "quote": "I went to visit Mr. Hobbes, the famous philosopher of Malmesbury, with whom I had long acquaintance.",
+      "passage": 402
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn was shown a collection of books and prints created for the Duke of York.",
+      "quote": "I was shown a collection of books and prints made for the Duke of York.",
+      "passage": 403
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn performed chemical experiments, such as demonstrating a way to extract oil of sulphur to Sir Kenelm Digby.",
+      "quote": "",
+      "passage": 407
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn felt great affection for Dean Stewart and was deeply affected by his death.",
+      "quote": "I found him dead; which affected me much, as besides his particular affection and love to me, he was of incomparable parts and great learning",
+      "passage": 408
+    },
+    {
+      "type": "background",
+      "note": "John Evelyn had traveled around the world, mostly outside of his own country, for nearly ten years.",
+      "quote": "having now run about the world, most part out of my own country, near ten years.",
+      "passage": 421
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn provided financial support and clothing for Mr. Christopher Wase during his time in Paris.",
+      "quote": "I bore his charges into England, and clad and provided for him, till he should find some better condition",
+      "passage": 417
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn was concerned about a painting of his wife that had been taken by pirates.",
+      "quote": "",
+      "passage": 418
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn traveled from France to England via Calais, Canterbury, and Rochester.",
+      "quote": "",
+      "passage": 415
+    },
+    {
+      "type": "desires",
+      "note": "John Evelyn intended to settle in England and live a stable life.",
+      "quote": "I made preparation for my settlement, no more intending to go out of England, but endeavor a settled life",
+      "passage": 421
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn viewed astrologers as knavish and ignorant for the alarm they caused regarding a solar eclipse.",
+      "quote": "So ridiculously were they abused by knavish and ignorant star-gazers.",
+      "passage": 424
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn was the uncle of George, whom he sought to have brought up with Lord Devonshire's son.",
+      "quote": "",
+      "passage": 425
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn had a close relationship with Colonel Morley, who was his schoolfellow.",
+      "quote": "",
+      "passage": 425
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn was robbed by two cutthroats while riding near the Procession Oak.",
+      "quote": "two cutthroats started out, and striking with long staves at the horse, and taking hold of the reins, threw me down, took my sword, and hauled me into a deep thicket",
+      "passage": 429
+    },
+    {
+      "type": "values",
+      "note": "John Evelyn adhered to the form and usage of the Church of England.",
+      "quote": "the form and usage of the Church of England, to which I always adhered.",
+      "passage": 443
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn experienced the birth of his first child, a son, at one o'clock.",
+      "quote": "My first child, a son, was born precisely at one o'clock.",
+      "passage": 433
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn purchased Sayes Court, paying £3,500 for an estate he had bargained for at £3,200.",
+      "quote": "I had bargained for £3,200, but I paid £3,500.",
+      "passage": 438
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn felt the death of his friend Mr. Barton was a great loss to himself and his affairs.",
+      "quote": "I went to London, to take my last leave of my honest friend, Mr. Barton, now dying; it was a great loss to me and to my affairs.",
+      "passage": 439
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn paid all his debts in full on 19th June, 1653.",
+      "quote": "This day, I paid all my debts to a farthing; oh, blessed day!",
+      "passage": 440
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn held a very low opinion of the Lady Norton, calling her a cursed woman.",
+      "quote": "I saw that cursed woman called the Lady Norton",
+      "passage": 444
+    },
+    {
+      "type": "behavior",
+      "note": "John Evelyn used Mr. Owen for religious ceremonies because the parish minister would not officiate according to the Church of England.",
+      "quote": "",
+      "passage": 443
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn traveled with his wife and her relatives.",
+      "quote": "My wife and I set out in a coach and four horses, in our way to visit relations of hers in Wiltshire",
+      "passage": 451
+    },
+    {
+      "type": "background",
+      "note": "John Evelyn was once a student and fellow-commoner at Balliol College.",
+      "quote": "where I had once been student and fellow-commoner",
+      "passage": 456
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn considered Dr. Wilkins to be a dear and excellent friend.",
+      "quote": "invited by my dear and excellent friend, Dr. Wilkins",
+      "passage": 457
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn considered Mr. Barlow to be his most learned friend.",
+      "quote": "",
+      "passage": 458
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn traveled to various English towns and estates including Hackney, Bristol, Oxford, and Salisbury in 1654.",
+      "quote": "",
+      "passage": 449
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn viewed the practice of servants being made drunk by order of a knight as barbarous and unbecoming.",
+      "quote": "the custom is barbarous, and much unbecoming a knight still less a Christian.",
+      "passage": 461
+    },
+    {
+      "type": "values",
+      "note": "John Evelyn held a deep reverence for King Charles, referring to him as a blessed Martyr.",
+      "quote": "where they have laid our blessed Martyr, King Charles, in the VAULT JUST BEFORE THE ALTAR.",
+      "passage": 451
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn found the streets of Bristol to be narrow, uneven, and unpleasant.",
+      "quote": "the streets narrow, uneven and unpleasant.",
+      "passage": 454
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn was related to John Williams, the Archbishop of York.",
+      "quote": "my kinsman",
+      "passage": 477
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn had a brother named R. Evelyn at Woodcot.",
+      "quote": "",
+      "passage": 482
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn was acquainted with Mr. Hobbes in France.",
+      "quote": "I had been long acquainted in France",
+      "passage": 496
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn celebrated his 34th birthday on 30th November, 1654.",
+      "quote": "My birthday, being the 34th year of my age",
+      "passage": 480
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn experienced a severe cold that nearly killed him.",
+      "quote": "",
+      "passage": 495
+    },
+    {
+      "type": "habits",
+      "note": "John Evelyn frequently taught his family religious principles at home because they were no longer taught in parish churches.",
+      "quote": "I frequently staid at home to catechize and instruct my family",
+      "passage": 493
+    },
+    {
+      "type": "values",
+      "note": "John Evelyn held a deep reverence for the Church of England and the administration of Sacraments.",
+      "quote": "the most mournful day that in my life I had seen, or the Church of England herself, since the Reformation",
+      "passage": 497
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn viewed the taxation in Essex as extremely burdensome.",
+      "quote": "The taxes were so intolerable that they ate up the rents",
+      "passage": 492
+    },
+    {
+      "type": "background",
+      "note": "John Evelyn had begun managing his own household after his uncle Pretyman moved away.",
+      "quote": "I began housekeeping, till now sojourning with him in my own house.",
+      "passage": 485
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn suffered from a rheum that kept him indoors for nearly a month after a trip to Eltham.",
+      "quote": "Went to Eltham on foot, being a great frost, but a mist falling as I returned, gave me such a rheum as kept me within doors near a whole month after.",
+      "passage": 498
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn was a fellow-traveler in Italy with my Lord Bruce.",
+      "quote": "my fellow-traveler in Italy",
+      "passage": 499
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn published an 'Essay on Lucretius' which contained many errors due to the negligence of Mr. Triplet.",
+      "quote": "Was published my \"Essay on Lucretius,\" with innumerable errata by the negligence of Mr. Triplet",
+      "passage": 505
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn acted as a patron to Monsieur le Franc, helping him obtain orders in the Church of England.",
+      "quote": "I having sometime before brought him to a full consent to the Church of England, her doctrine and discipline",
+      "passage": 504
+    },
+    {
+      "type": "behavior",
+      "note": "John Evelyn invited his neighbors and tenants to his home as part of his custom of hospitality.",
+      "quote": "I invited some of my neighbors and tenants, according to custom, and to preserve hospitality and charity.",
+      "passage": 514
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn experienced a dangerous fall from a coach in Covent Garden.",
+      "quote": "I had a dangerous fall out of the coach in Covent Garden, going to my brother's, but without harm; the Lord be praised!",
+      "passage": 520
+    },
+    {
+      "type": "habits",
+      "note": "John Evelyn began his new year by praying with his family and imploring God's blessing.",
+      "quote": "Having prayed with my family, and celebrated the anniversary, I spent some time in imploring God's blessing the year I was entered into.",
+      "passage": 515
+    },
+    {
+      "type": "values",
+      "note": "John Evelyn values the preservation of the Church of England and attends services to avoid suspicion of being a Papist.",
+      "quote": "Now, indeed, that I went at all to church, while these usurpers possessed the pulpits, was that I might not be suspected for a Papist",
+      "passage": 513
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn had a close and affectionate relationship with his son, Richard, whom he described as a prodigy.",
+      "quote": "died my dear son, Richard, to our inexpressible grief and affliction",
+      "passage": 531
+    },
+    {
+      "type": "relationships",
+      "note": "He experienced the loss of his youngest son, George, who died at seven weeks old.",
+      "quote": "it pleased him also to take away from us this morning my youngest son, George",
+      "passage": 534
+    },
+    {
+      "type": "background",
+      "note": "John Evelyn was a subscriber to the East India Company, investing £500 in the company.",
+      "quote": "I took the oath at the East India House, subscribing £500.",
+      "passage": 527
+    },
+    {
+      "type": "work",
+      "note": "He provided intelligence to the Holland Ambassador abroad.",
+      "quote": "useful to the intelligence I constantly gave his Majesty abroad.",
+      "passage": 527
+    },
+    {
+      "type": "work",
+      "note": "He was a translator, having published a translation of St. Chrysostom on the education of children.",
+      "quote": "Was published my translation of St. Chrysostom on \"Education of Children\"",
+      "passage": 541
+    },
+    {
+      "type": "behavior",
+      "note": "He declined to take an oath of fidelity to the current government because it required an oath without a king.",
+      "quote": "",
+      "passage": 544
+    },
+    {
+      "type": "values",
+      "note": "He held a deep religious devotion, often attributing events to the will of God.",
+      "quote": "God's holy will be done!",
+      "passage": 534
+    },
+    {
+      "type": "behavior",
+      "note": "He found the waywiser applied to a coach to be very pretty and useful.",
+      "quote": "very pretty and useful.",
+      "passage": 522
+    },
+    {
+      "type": "behavior",
+      "note": "He viewed the recent death of his son as the end of the joy of his life.",
+      "quote": "Here ends the joy of my life, and for which I go even mourning to the grave.",
+      "passage": 534
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn published a book titled 'French Gardener' which introduced the use of the olitory garden.",
+      "quote": "",
+      "passage": 546
+    },
+    {
+      "type": "values",
+      "note": "John Evelyn felt guilty for attending an opera during a time of public political distress.",
+      "quote": "I, being engaged with company, could not decently resist the going to see it, though my heart smote me for it.",
+      "passage": 548
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn proposed the creation of a philosophic and mathematic college to Mr. Robert Boyle.",
+      "quote": "I communicated to Mr. Robert Boyle, son to the Earl of Cork, my proposal for erecting a philosophic and mathematic college.",
+      "passage": 550
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn suffered from a severe illness described as a double tertian caused by the spleen.",
+      "quote": "I was detained in bed with a kind of double tertian, the cruel effects of the spleen and other distempers",
+      "passage": 559
+    },
+    {
+      "type": "behavior",
+      "note": "John Evelyn engaged in dangerous negotiations to bring Colonel Morley to the King's interest.",
+      "quote": "",
+      "passage": 554
+    },
+    {
+      "type": "relationships",
+      "note": "King Charles II recognized John Evelyn as an old acquaintance.",
+      "quote": "who was pleased to own me more particularly by calling me his old acquaintance",
+      "passage": 568
+    },
+    {
+      "type": "values",
+      "note": "John Evelyn expressed deep religious devotion, frequently blessing God for mercies and preservations.",
+      "quote": "Settling my domestic affairs in order, blessed God for his infinite mercies and preservations the past year.",
+      "passage": 555
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn was too physically weak to accompany Lord Berkeley on a journey by sea to the King.",
+      "quote": "I was yet so weak, I could not make that journey by sea, which was not a little to my detriment",
+      "passage": 562
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn recommended Monsieur Messary for the position of Judge Advocate in Jersey.",
+      "quote": "I recommended Monsieur Messary to be Judge Advocate in Jersey",
+      "passage": 571
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn considered Lord Ossory to be an excellent and worthy noble friend.",
+      "quote": "my excellent and worthy noble friend, my Lord Ossory",
+      "passage": 571
+    },
+    {
+      "type": "behavior",
+      "note": "John Evelyn declined a commission for a troop of horse because he did not want to undertake the associated trouble.",
+      "quote": "I thanked him for the honor intended me; but would by no means undertake the trouble.",
+      "passage": 571
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn paid a poll tax of £10 as an Esquire, plus one shilling for every servant in his house.",
+      "quote": "",
+      "passage": 571
+    },
+    {
+      "type": "values",
+      "note": "John Evelyn expressed deep religious gratitude for the survival of his life and the state of the nation.",
+      "quote": "I gave God thanks for his many signal mercies to myself, church, and nation, this wonderful year.",
+      "passage": 571
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn was a Fellow of the Philosophic Society at Gresham College.",
+      "quote": "",
+      "passage": 571
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn published a work titled 'History of Chalcography'.",
+      "quote": "had recommended to me the publishing what I had written of Chalcography.",
+      "passage": 571
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn published information regarding the 'mezzo tinto' method of engraving with the permission of Prince Rupert.",
+      "quote": "",
+      "passage": 571
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn attended the coronation of King Charles II in the Abbey-Church of Westminster.",
+      "quote": "",
+      "passage": 571
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn presented his Panegyric to the King in the Privy Chamber.",
+      "quote": "I presented his Majesty with his \"Panegyric\" in the Privy Chamber",
+      "passage": 599
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn authored a book titled Fumifugium which was published by special command of the King.",
+      "quote": "",
+      "passage": 608
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn translated a work by Naudæus concerning Libraries.",
+      "quote": "I presented my translation of \"Naudæus concerning Libraries\" to my Lord Chancellor",
+      "passage": 613
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn authored a small work on Sumptuary Laws entitled Tyrannus.",
+      "quote": "I also presented my little trifle of Sumptuary Laws, entitled \"Tyrannus\"",
+      "passage": 616
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn drafted a Narrative to vindicate the King and his officers regarding a conflict between Ambassadors.",
+      "quote": "I drew up a Narrative in vindication of his Majesty, and the carriage of his officers and standers-by.",
+      "passage": 610
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn is a member of a Society of mathematicians including Lord Brouncker, Sir Robert Murray, and Sir Patrick Neill.",
+      "quote": "I was with my Lord Brouncker, Sir Robert Murray, Sir Patrick Neill, Monsieur Zulichem, and Bull (all of them of our Society, and excellent mathematicians)",
+      "passage": 601
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn finds the practice of excessive gambling at Court to be a wicked folly and a bad example.",
+      "quote": "observing the wicked folly and monstrous excess of passion among some losers; sorry am I that such a wretched custom as play to that excess should be countenanced in a Court",
+      "passage": 619
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn expresses a dislike for the way some youths pronounce Latin.",
+      "quote": "no less is to be blamed their odd pronouncing of Latin, so that out of England none were able to understand, or endure it.",
+      "passage": 603
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn held a candle for Mr. Cooper while he was making stamps for new money.",
+      "quote": "I had the honor to hold the candle while it was doing",
+      "passage": 620
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn went otter hunting with the King and killed one.",
+      "quote": "I saw otter hunting with the King, and killed one.",
+      "passage": 616
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn was chosen as one of the Commissioners for reforming the buildings, ways, streets, and incumbrances of London.",
+      "quote": "being chosen one of the Commissioners for reforming the buildings, ways, streets, and incumbrances, and regulating the hackney coaches in the city of London",
+      "passage": 626
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn was admitted and sworn as a member of the Council of the Royal Society.",
+      "quote": "",
+      "passage": 636
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn authored a work titled 'Discourse concerning Forest Trees' and a 'History of Chalcography'.",
+      "quote": "I this day delivered my \"Discourse concerning Forest Trees\" to the Society",
+      "passage": 641
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn suggested a discourse at Gresham College regarding the planting of the Forest of Dean with oak.",
+      "quote": "where was a discourse suggested by me, concerning planting his Majesty's Forest of Dean with oak",
+      "passage": 643
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn had to take his son John home because he feared the boy was being corrupted by the Catholic religion while raised at the house of Mr. Henry Howard.",
+      "quote": "my son John, who had been much brought up among Mr. Howard's children at Arundel House, till, for fear of their perverting him in the Catholic religion, I was forced to take him home.",
+      "passage": 630
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn considered the Earl of Clarendon to be a great person and a friend from their time in exile.",
+      "quote": "They had all been our old acquaintance in exile, and indeed this great person had ever been my friend.",
+      "passage": 634
+    },
+    {
+      "type": "events",
+      "note": "A severe storm of hail, thunder, and lightning destroyed the chimney of John Evelyn's parlor at Sayes Court.",
+      "quote": "",
+      "passage": 624
+    },
+    {
+      "type": "opinions",
+      "note": "John Evelyn believed the gardens at Hampton Court could be significantly improved because they were too narrow for such a palace.",
+      "quote": "All these gardens might be exceedingly improved, as being too narrow for such a palace.",
+      "passage": 629
+    },
+    {
+      "type": "behavior",
+      "note": "John Evelyn held the opinion that the painting of Lacy by Mr. Wright was the artist's best work.",
+      "quote": "but his best, in my opinion, is Lacy, the famous Roscius or comedian",
+      "passage": 640
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn was married by the Bishop of Worcester in Paris during the exile of the King and the Church.",
+      "quote": "",
+      "passage": 645
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn had a kind relationship with Dr. Cosin, having assisted him during his exile.",
+      "quote": "I saluted the old Bishop of Durham, Dr. Cosin, to whom I had been kind, and assisted in his exile",
+      "passage": 651
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn's house and study were robbed of plate, money, and goods worth £60, marking the third time he was plundered.",
+      "quote": "This night some villains broke into my house and study below, and robbed me to the value of £60 in plate, money and goods:--this being the third time I have been thus plundered.",
+      "passage": 650
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn was involved in the regulation of the Mint at the Tower.",
+      "quote": "I went to sit in a Committee, to consider about the regulation of the Mint at the Tower",
+      "passage": 657
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn authored a work titled 'Sylva' and dedicated it to his Majesty.",
+      "quote": "",
+      "passage": 662
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn experienced the death of his infant son, Richard, and buried him near his other children.",
+      "quote": "",
+      "passage": 664
+    },
+    {
+      "type": "habits",
+      "note": "John Evelyn planted elms at Sayes Court during the spring of 1664.",
+      "quote": "This spring I planted the Home field and West field about Sayes Court with elms",
+      "passage": 663
+    },
+    {
+      "type": "relationships",
+      "note": "John Evelyn considered Abraham Cowley to be an excellent and ingenious friend.",
+      "quote": "to visit my excellent and ingenious friend, Abraham Cowley.",
+      "passage": 651
+    },
+    {
+      "type": "work",
+      "note": "John Evelyn was appointed by His Majesty as a Commissioner to take care of sick and wounded and prisoners of war, with a salary of £1,200 a year.",
+      "quote": "",
+      "passage": 675
+    },
+    {
+      "type": "work",
+      "note": "He was responsible for managing hospitals and officers in the districts of Kent and Sussex.",
+      "quote": "mine falling out to be Kent and Sussex, with power to constitute officers, physicians, chirurgeons, provost-marshals, and to dispose of half of the hospitals through England.",
+      "passage": 675
+    },
+    {
+      "type": "events",
+      "note": "John Evelyn celebrated his 44th birthday on 31st October, 1664.",
+      "quote": "I was this day 44 years of age",
+      "passage": 677
+    },
+    {
+      "type": "values",
+      "note": "He expressed religious gratitude and prepared for the Holy Sacrament.",
+      "quote": "I returned thanks to Almighty God, begging his merciful protection for the year to come.",
+      "passage": 677
+    },
+    {
+      "type": "habits",
+      "note": "He had an annual custom of hosting his poor neighbors and tenants for dinner.",
+      "quote": "Some of my poor neighbors dined with me, and others of my tenants, according to my annual custom.",
+      "passage": 679
+    },
+    {
+      "type": "relationships",
+      "note": "He considered Sir Henry Newton to be an excellent friend.",
+      "quote": "which he purchased of my excellent friend, Sir Henry Newton",
+      "passage": 669
+    },
+    {
+      "type": "work",
+      "note": "He authored a book on Architecture which he presented to the King, the Queen-Mother, and the Lord Chancellor.",
+      "quote": "I presented him with my book on Architecture, as before I had done to his Majesty and the Queen-Mother.",
+      "passage": 672
+    },
+    {
+      "type": "opinions",
+      "note": "He viewed the master of the lottery at the Banqueting House as a mere shark.",
+      "quote": "which was thought to be contrived very unhandsomely by the master of it, who was, in truth, a mere shark.",
+      "passage": 668
+    },
+    {
+      "type": "events",
+      "note": "He was surprised that His Majesty had carried his book 'The Mysteries of Jesuitism' in his pocket and read it.",
+      "quote": "",
+      "passage": 683
+    },
+    {
+      "type": "work",
+      "note": "Evelyn was tasked with managing prisoners of war and overseeing the logistics of their care and movement.",
+      "quote": "I was commanded to go with him to the Holland Ambassador, where he was to stay for his passport, and I was to give him fifty pieces in broad gold.",
+      "passage": 691
+    },
+    {
+      "type": "work",
+      "note": "He held a commission that specifically charged him with the care of certain prisoners of war.",
+      "quote": "prisoners at war, committed more particularly to my charge by a commission apart.",
+      "passage": 693
+    },
+    {
+      "type": "events",
+      "note": "Evelyn traveled to the coast to inspect his charges and the state of the fleet.",
+      "quote": "",
+      "passage": 694
+    },
+    {
+      "type": "work",
+      "note": "He actively sought funds from the King and Treasury to address the needs of the sick and wounded.",
+      "quote": "represented the state of the sick and wounded to His Majesty in Council, for want of money",
+      "passage": 695
+    },
+    {
+      "type": "relationships",
+      "note": "Evelyn had a son and a wife, whom he sent to Wotton for safety during the plague.",
+      "quote": "I sent my wife and whole family (two or three necessary servants excepted) to my brother's at Wotton",
+      "passage": 700
+    },
+    {
+      "type": "values",
+      "note": "He expressed deep trust in divine providence during times of extreme danger.",
+      "quote": "trusting in the providence and goodness of God.",
+      "passage": 700
+    },
+    {
+      "type": "work",
+      "note": "He was involved in the financial administration of naval prizes.",
+      "quote": "",
+      "passage": 703
+    },
+    {
+      "type": "events",
+      "note": "Evelyn celebrated his forty-fifth birthday.",
+      "quote": "I was this day forty-five years of age wonderfully preserved",
+      "passage": 705
+    },
+    {
+      "type": "opinions",
+      "note": "He held a critical view of the destruction of trees by rebels during the war.",
+      "quote": "",
+      "passage": 709
+    }
+  ],
+  "quotes": [
+    "I now took so extraordinary a fancy to drawing and designing, that I could never after wean my inclinations from it, to the expense of much precious time",
+    "which perverseness of mine I have since a thousand times deplored.",
+    "Quis talia fando!",
+    "I stayed till 5th of March, studying a little, but dancing and fooling more.",
+    "Resolving to possess myself in some quiet, if it might be, in a time of so great jealousy",
+    "finding it impossible to evade the doing very unhandsome things",
+    "The white and terrific rocks at some distance in the forest, yield one of the most august and stupendous prospects imaginable.",
+    "The spectacle was to me new and strange, to see so many hundreds of miserably naked persons, their heads being shaven close, and having only high red bonnets",
+    "I was amazed to contemplate how these miserable caitiffs lie in their galley crowded together",
+    "it pleased God on the sudden to appease the wind, and with much ado and great peril we recovered the shore",
+    "the wind blowing as it did, might perfectly be smelt the peculiar joys of Italy in the perfumes of orange, citron, and jasmine flowers",
+    "I was resolved to spend no time idly here",
+    "I began to be very pragmatical.",
+    "I visited St. Peter's, that most stupendous and incomparable Basilica, far surpassing any now extant in the world",
+    "I esteem this one of the goodliest fountains I ever saw.",
+    "I walked from church to church the whole night in admiration at the multitude of scenes and pageantry",
+    "which are the most wretched beasts in the world.",
+    "forming a more delightful picture than painting can describe.",
+    "one of the most delicious retirements I ever saw; art and nature contending which shall exceed; so as till now I never envied the life of a friar.",
+    "travelers who come into Italy do nothing but run up and down to see sights",
+    "I would feign have gotten a copy of them, but could not",
+    "I stayed only one night, having no company there, save my pipe",
+    "I was as busy with the carbine I brought from Brescia as any of them.",
+    "I concluded this year in health, for which I gave solemn thanks to Almighty God.",
+    "it being so difficult to procure one of the rebels without entering into oaths, which I never would do.",
+    "I therefore now likewise meditated sending over for my wife, whom as yet I had left at Paris.",
+    "This day, I paid all my debts to a farthing; oh, blessed day!",
+    "I adjusted all accompts, and rendered thanks to Almighty God for his mercies to me the year past.",
+    "The rest of the week we did nothing but feast and make good cheer, to welcome my wife.",
+    "I was likewise pleased with the Severn gliding so sweetly by it.",
+    "blessing God for his providence",
+    "I beseech God Almighty to make me ever mindful of, and thankful for, his heavenly assistances!",
+    "I begged God's blessing and mercies for his goodness to me the past year, and set my domestic affairs in order.",
+    "An example of human vicissitude!",
+    "God's holy will be done!",
+    "Here ends the joy of my life, and for which I go even mourning to the grave.",
+    "all anarchy and confusion; Lord have mercy on us!",
+    "it was the most joyful funeral I ever saw; for there were none that cried but dogs",
+    "I thanked him for the honor intended me; but would by no means undertake the trouble.",
+    "Oh, the miraculous providence of God!",
+    "I gave God thanks for his many signal mercies to myself, church, and nation, this wonderful year.",
+    "Too great an honor for a trifle.",
+    "I was so idle as to go to see a play called \"Love and Honor.\"",
+    "so exceedingly was God's hand against this ungrateful and vicious nation and Court.",
+    "I returned thanks to Almighty God, begging his merciful protection for the year to come.",
+    "A cold, busy, but not unpleasant journey.",
+    "Now blessed be God for his extraordinary mercies and preservation of me this year",
+    "I was exceedingly perplexed to find that near 3,000 prisoners were sent to me to dispose of, being more than I had places fit to receive and guard."
+  ],
+  "generatedAt": "2026-09-03T15:08:56.398Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  }
+}

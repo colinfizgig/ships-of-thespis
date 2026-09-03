@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-09-03T15:10:14.925Z",
+  "updatedAt": "2026-09-03T15:10:14.925Z",
+  "sceneNote": "The air is heavy and unmoving, making every breath feel deliberate.",
+  "openingBeat": "He examines a small specimen with a terrifyingly precise, unblinking focus, before acknowledging your presence.",
+  "description": "A sharp, empirical encounter where Evelyn views the world through the lens of a detached physician.",
+  "id": "the-clinical-eye",
+  "name": "The Clinical Eye",
+  "values": {
+    "scientific_focus": "physician",
+    "scene_weather": "unnatural-calm"
+  }
+}

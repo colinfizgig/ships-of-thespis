@@ -1,0 +1,18 @@
+{
+  "id": "1427fa4d-484c-4843-83fa-f56ed503b806",
+  "at": "2026-09-03T15:00:32.144Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, April 1648 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "26th April, 1648. There was a great uproar in London, that the rebel army\nquartering at Whitehall, would plunder the City, on which there was\npublished a Proclamation for all to stand on their guard.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1648"
+  ]
+}

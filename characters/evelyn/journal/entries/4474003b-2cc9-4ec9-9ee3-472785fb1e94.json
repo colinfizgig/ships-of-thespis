@@ -1,0 +1,18 @@
+{
+  "id": "4474003b-2cc9-4ec9-9ee3-472785fb1e94",
+  "at": "2026-09-03T15:00:31.545Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, October 1640 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "15th October, 1640. I went to the Temple, it being Michaelmas Term.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1640"
+  ]
+}

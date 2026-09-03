@@ -1,0 +1,18 @@
+{
+  "id": "e78fbee5-10b6-4127-9827-809857fc0060",
+  "at": "2026-09-03T15:00:32.533Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, May 1653 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "17th May, 1653. My servant Hoare, who wrote those exquisite several\nhands, fell of a fit of an apoplexy, caused, as I suppose, by tampering\nwith mercury about an experiment in gold.\n\n29th May, 1653. I went to London, to take my last leave of my honest\nfriend, Mr. Barton, now dying; it was a great loss to me and to my\naffairs. On the sixth of June, I attended his funeral.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1653"
+  ]
+}

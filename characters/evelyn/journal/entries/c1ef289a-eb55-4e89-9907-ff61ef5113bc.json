@@ -1,0 +1,18 @@
+{
+  "id": "c1ef289a-eb55-4e89-9907-ff61ef5113bc",
+  "at": "2026-09-03T15:00:33.388Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, April 1664 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "27th April, 1664. Saw a facetious comedy, called \"Love in a Tub\"; and\nsupped at Mr. Secretary Bennett's.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1664"
+  ]
+}

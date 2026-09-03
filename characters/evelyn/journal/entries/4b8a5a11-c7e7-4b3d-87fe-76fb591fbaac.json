@@ -1,0 +1,18 @@
+{
+  "id": "4b8a5a11-c7e7-4b3d-87fe-76fb591fbaac",
+  "at": "2026-09-03T15:00:31.501Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, January 1639 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "14th January, 1639. I came back to Oxford, after my tedious\nindisposition, and to the infinite loss of my time; and now I began to\nlook upon the rudiments of music, in which I afterward arrived to some\nformal knowledge, though to small perfection of hand, because I was so\nfrequently diverted with inclinations to newer trifles.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1639"
+  ]
+}

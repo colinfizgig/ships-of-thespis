@@ -1,0 +1,18 @@
+{
+  "id": "baab4ad9-c06a-4c5b-89a6-39ab8945da6e",
+  "at": "2026-09-03T15:00:32.519Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, March 1653 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "25th March, 1653. Came to see me that rare graver in _taille-douce_,\nMonsieur Richett, he was sent by Cardinal Mazarine to make a collection\nof pictures.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1653"
+  ]
+}

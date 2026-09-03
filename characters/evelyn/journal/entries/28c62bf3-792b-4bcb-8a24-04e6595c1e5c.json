@@ -1,0 +1,18 @@
+{
+  "id": "28c62bf3-792b-4bcb-8a24-04e6595c1e5c",
+  "at": "2026-09-03T15:00:31.461Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, July 1637 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "18th July, 1637. I accompanied my eldest brother, who then quitted\nOxford, into the country; and, on the 9th of August, went to visit my\nfriends at Lewes, whence I returned the 12th to Wotton. On the 17th of\nSeptember, I received the blessed Sacrament at Wotton church, and 23d of\nOctober went back to Oxford.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1637"
+  ]
+}

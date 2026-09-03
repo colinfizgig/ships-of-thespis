@@ -1,0 +1,18 @@
+{
+  "id": "c9ddf435-5ee9-417a-ab4b-4af8de2fe8d2",
+  "at": "2026-09-03T15:00:33.357Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, October 1663 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "24th October, 1663. Mr. Edward Phillips came to be my son's preceptor:\nthis gentleman was nephew to Milton, who wrote against Salmasius's\n\"_Defensio_\"; but was not at all infected with his principles, though\nbrought up by him.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1663"
+  ]
+}

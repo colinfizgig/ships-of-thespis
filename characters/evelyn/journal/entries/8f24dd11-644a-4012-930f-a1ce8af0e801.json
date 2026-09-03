@@ -1,0 +1,18 @@
+{
+  "id": "8f24dd11-644a-4012-930f-a1ce8af0e801",
+  "at": "2026-09-03T15:00:31.608Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, November 1641 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "7th November, 1641. After receiving the Sacrament at Wotton church, I\nvisited my Lord Marshal at Albury.\n\n23d November, 1641. I returned to London; and, on the 25th, saw his\nMajesty ride through the City after his coming out of Scotland, and a\nPeace proclaimed, with great acclamations and joy of the giddy people.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1641"
+  ]
+}

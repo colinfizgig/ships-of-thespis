@@ -1,0 +1,18 @@
+{
+  "id": "b70a1902-84d7-4f8e-995c-0febe0343f55",
+  "at": "2026-09-03T15:00:31.636Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, March 1643 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "10th March, 1643. I went to Hartingford-berry to visit my cousin,\nKeightly.\n\n11th March, 1643. I went to see my Lord of Salisbury's Palace at\nHatfield, where the most considerable rarity, besides the house (inferior\nto few then in England for its architecture), were the garden and\nvineyard, rarely well watered and planted. They also showed us the\npicture of Secretary Cecil, in Mosaic work, very well done by some\nItalian hand.\n\nI must not forget what amazed us exceedingly in the night before, namely,\na shining cloud in the air, in shape resembling a sword, the point\nreaching to the north; it was as bright as the moon, the rest of the sky\nbeing very serene. It began about eleven at night, and vanished not till\nabove one, being seen by all the south of England. I made many journeys\nto and from London.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1643"
+  ]
+}

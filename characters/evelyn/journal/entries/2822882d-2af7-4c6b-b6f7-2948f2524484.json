@@ -1,0 +1,18 @@
+{
+  "id": "2822882d-2af7-4c6b-b6f7-2948f2524484",
+  "at": "2026-09-03T15:00:32.583Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, January 1654 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "25th January, 1654. Died my son, J. Stansfield, of convulsion fits;\nburied at Deptford on the east corner of the church, near his mother's\ngreat-grandfather, and other relatives.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1654"
+  ]
+}

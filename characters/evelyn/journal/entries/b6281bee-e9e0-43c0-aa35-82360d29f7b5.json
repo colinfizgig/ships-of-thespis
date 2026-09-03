@@ -1,0 +1,18 @@
+{
+  "id": "b6281bee-e9e0-43c0-aa35-82360d29f7b5",
+  "at": "2026-09-03T15:00:32.816Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, October 1656 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "2d October, 1656. Came to visit me my cousin, Stephens, and Mr. Pierce\n(since head of Magdalen College, Oxford), a learned minister of Brington,\nin Northamptonshire, and Captain Cooke, both excellent musicians.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1656"
+  ]
+}

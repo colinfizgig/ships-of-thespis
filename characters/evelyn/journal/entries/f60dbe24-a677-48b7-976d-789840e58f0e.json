@@ -1,0 +1,18 @@
+{
+  "id": "f60dbe24-a677-48b7-976d-789840e58f0e",
+  "at": "2026-09-03T15:00:32.974Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, March 1659 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "24th March, 1659. I went to London, to speak to the patron, Alderman\nCuttler, about presenting a fit pastor for our destitute parish church.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1659"
+  ]
+}

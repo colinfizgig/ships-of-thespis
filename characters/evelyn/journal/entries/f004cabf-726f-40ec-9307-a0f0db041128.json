@@ -1,0 +1,18 @@
+{
+  "id": "f004cabf-726f-40ec-9307-a0f0db041128",
+  "at": "2026-09-03T15:00:33.139Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, April 1661 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "24th April, 1661. I presented his Majesty with his \"Panegyric\" in the\nPrivy Chamber, which he was pleased to accept most graciously; I gave\ncopies to the Lord Chancellor, and most of the noblemen who came to me\nfor it. I dined at the Marquis of Ormond's where was a magnificent feast,\nand many great persons.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1661"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "dacadb32-2793-4111-b80b-d73f7b533f93",
+  "at": "2026-09-03T15:00:32.132Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, November 1647 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "9th November, 1647. My sister opened to me her marriage with Mr.\nGlanville.\n\n14th January, 1647-48. From London I went to Wotton to see my young\nnephew; and thence to Baynards , to visit my brother Richard.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1647"
+  ]
+}

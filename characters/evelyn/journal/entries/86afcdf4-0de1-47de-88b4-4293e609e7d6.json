@@ -1,0 +1,18 @@
+{
+  "id": "86afcdf4-0de1-47de-88b4-4293e609e7d6",
+  "at": "2026-09-03T15:00:32.173Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, September 1648 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "16th September, 1648. Came my lately married brother, Richard, and his\nwife, to visit me, when I showed them Greenwich, and her Majesty's\nPalace, now possessed by the rebels.\n\n28th September, 1648. I went to Albury, to visit the Countess of Arundel,\nand returned to Wotton.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1648"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "dc15f730-89b8-403b-b761-c7f0e9c0469a",
+  "at": "2026-09-03T15:00:31.467Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, November 1637 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "5th November, 1637. I received again the Holy Communion in our college\nchapel, one Prouse, a Fellow (but a mad one), preaching.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1637"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "7e2106b4-fcbf-4bbf-a9e9-6c9a415e3e53",
+  "at": "2026-09-03T15:00:31.489Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, April 1638 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "13th April, 1638. My father ordered that I should begin to manage my own\nexpenses, which till then my tutor had done; at which I was much\nsatisfied.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1638"
+  ]
+}

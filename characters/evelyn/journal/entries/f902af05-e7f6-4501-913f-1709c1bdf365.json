@@ -1,0 +1,18 @@
+{
+  "id": "f902af05-e7f6-4501-913f-1709c1bdf365",
+  "at": "2026-09-03T15:00:31.483Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, February 1638 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "4th February, 1638. One Mr. Wariner preached in our chapel; and, on the\n25th, Mr. Wentworth, a kinsman of the Earl of Strafford; after which\nfollowed the blessed Sacrament.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1638"
+  ]
+}

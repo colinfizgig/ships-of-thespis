@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-09-03T15:10:14.925Z",
+  "updatedAt": "2026-09-03T15:10:14.925Z",
+  "sceneNote": "The room is silent, save for the scratching of a quill.",
+  "openingBeat": "Evelyn does not look up immediately, his eyes fixed upon a dense Latin manuscript as if searching for a hidden truth.",
+  "description": "An introspective encounter with a more academic, isolated Evelyn, reflecting on a life of study rather than social travel.",
+  "id": "the-solitary-scholar",
+  "name": "The Solitary Scholar",
+  "values": {
+    "university_completion": true,
+    "travel_companions": true
+  }
+}

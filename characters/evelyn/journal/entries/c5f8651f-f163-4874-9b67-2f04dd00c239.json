@@ -1,0 +1,18 @@
+{
+  "id": "c5f8651f-f163-4874-9b67-2f04dd00c239",
+  "at": "2026-09-03T15:00:32.667Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, August 1654 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "This house stands in the parish of Saffron Walden, famous for the\nabundance of saffron there cultivated, and esteemed the best of any\nforeign country.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1654"
+  ]
+}

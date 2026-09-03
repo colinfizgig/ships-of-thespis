@@ -1,0 +1,18 @@
+{
+  "id": "c6895f98-672d-44fa-aa76-f57e3330de04",
+  "at": "2026-09-03T15:00:31.630Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, December 1642 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "7th December, 1642. I went from Wotton to London, to see the so much\ncelebrated line of communication, and on the 10th returned to Wotton,\nnobody knowing of my having been in his Majesty's army.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1642"
+  ]
+}

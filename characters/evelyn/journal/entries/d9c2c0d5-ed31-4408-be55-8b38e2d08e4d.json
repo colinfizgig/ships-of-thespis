@@ -1,0 +1,18 @@
+{
+  "id": "d9c2c0d5-ed31-4408-be55-8b38e2d08e4d",
+  "at": "2026-09-03T15:00:32.179Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, October 1648 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "31st October, 1648. I went to see my manor of Preston Beckhelvyn, and the\nCliffhouse.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1648"
+  ]
+}

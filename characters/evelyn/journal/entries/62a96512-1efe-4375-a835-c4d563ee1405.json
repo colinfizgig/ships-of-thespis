@@ -1,0 +1,18 @@
+{
+  "id": "62a96512-1efe-4375-a835-c4d563ee1405",
+  "at": "2026-09-03T15:00:33.094Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, November 1660 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "27th November, 1660. Came down the Clerk Comptroller \nby the Lord Steward's appointment, to survey the land at Sayes Court, on\nwhich I had pretense, and to make his report.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1660"
+  ]
+}

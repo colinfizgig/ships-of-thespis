@@ -1,0 +1,18 @@
+{
+  "id": "3b727645-b33b-47d6-8668-1ddff16b573d",
+  "at": "2026-09-03T15:00:32.834Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, January 1657 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "7th January, 1657. Came Mr. Matthew Wren (since secretary to the Duke),\nslain in the Dutch war, eldest son to the Bishop of Ely, now a prisoner\nin the Tower; a most worthy and honored gentleman.\n\n10th January, 1657. Came Dr. Joyliffe, that famous physician and\nanatomist, first detector of the lymphatic veins; also the old Marquis of\nArgyle, and another Scotch Earl.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1657"
+  ]
+}

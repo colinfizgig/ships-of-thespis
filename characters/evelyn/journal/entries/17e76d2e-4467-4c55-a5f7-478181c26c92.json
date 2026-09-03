@@ -1,0 +1,18 @@
+{
+  "id": "17e76d2e-4467-4c55-a5f7-478181c26c92",
+  "at": "2026-09-03T15:00:31.653Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, July 1643 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "12th July, 1643. I sent my black menage horse and furniture with a friend\nto his Majesty, then at Oxford.\n\n23d July, 1643. The Covenant being pressed, I absented myself; but,\nfinding it impossible to evade the doing very unhandsome things, and\nwhich had been a great cause of my perpetual motions hitherto between\nWotton and London, October the 2d, I obtained a license of his Majesty,\ndated at Oxford and signed by the King, to travel again.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1643"
+  ]
+}

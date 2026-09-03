@@ -1,0 +1,18 @@
+{
+  "id": "b1abded2-28e3-40ea-90f9-eea1b1c49d55",
+  "at": "2026-09-03T15:00:32.281Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, March 1650 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "1st March, 1650. I went to see the masquerados, which was very fantastic;\nbut nothing so quiet and solemn as I found it at Venice.\n\n13th March, 1650. Saw a triumph in Monsieur del Camp's Academy, where\ndivers of the French and English noblesse, especially my Lord of Ossory,\nand Richard, sons to the Marquis of Ormond (afterward Duke), did their\nexercises on horseback in noble equipage, before a world of spectators\nand great persons, men and ladies. It ended in a collation.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1650"
+  ]
+}

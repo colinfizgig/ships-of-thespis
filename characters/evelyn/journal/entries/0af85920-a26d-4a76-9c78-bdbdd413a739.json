@@ -1,0 +1,18 @@
+{
+  "id": "0af85920-a26d-4a76-9c78-bdbdd413a739",
+  "at": "2026-09-03T15:00:33.316Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, March 1663 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "26th March, 1663. I sat at the Commission of Sewers, where was a great\ncase pleaded by his Majesty's counsel; he having built a wall over a\nwater course, denied the jurisdiction of the Court. The verdict went for\nthe plaintiff.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1663"
+  ]
+}

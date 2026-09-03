@@ -1,0 +1,18 @@
+{
+  "id": "4c28b268-a850-4c01-8636-da611af78473",
+  "at": "2026-09-03T15:00:33.511Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, November 1665 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "23d November, 1665. Went home, the contagion having now decreased\nconsiderably.\n\n27th November, 1665. The Duke of Albemarle was going to Oxford, where\nboth Court and Parliament had been most part of the summer. There was no\nsmall suspicion of my Lord Sandwich having permitted divers commanders,\nwho were at the taking of the East India prizes, to break bulk, and to\ntake to themselves jewels, silks, etc.: though I believe some whom I\ncould name filled their pockets, my Lord Sandwich himself had the least\nshare. However, he underwent the blame, and it created him enemies, and\nprepossessed the Lord General, for he spoke to me of it with much zeal\nand concern, and I believe laid load enough on Lord Sandwich at Oxford.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1665"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "1119a4b2-63b6-4bca-80c1-dafdebc91fa8",
+  "at": "2026-09-03T15:00:31.512Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, October 1639 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "8th October, 1639. I went back to Oxford.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1639"
+  ]
+}

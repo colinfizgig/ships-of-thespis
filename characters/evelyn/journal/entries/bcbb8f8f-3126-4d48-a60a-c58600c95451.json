@@ -1,0 +1,18 @@
+{
+  "id": "bcbb8f8f-3126-4d48-a60a-c58600c95451",
+  "at": "2026-09-03T15:00:32.553Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, September 1653 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "28th September, 1653. At Greenwich preached that holy martyr, Dr. Hewer,\non Psalm xc. 11, magnifying the grace of God to penitents, and\nthreatening the extinction of his Gospel light for the prodigious\nimpiety of the age.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1653"
+  ]
+}

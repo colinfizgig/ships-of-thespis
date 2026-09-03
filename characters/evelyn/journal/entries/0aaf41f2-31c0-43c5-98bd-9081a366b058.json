@@ -1,0 +1,18 @@
+{
+  "id": "0aaf41f2-31c0-43c5-98bd-9081a366b058",
+  "at": "2026-09-03T15:00:32.724Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, June 1655 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "17th June, 1655. There was a collection for the persecuted churches and\nChristians in Savoy, remnants of the ancient Albigenses.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1655"
+  ]
+}

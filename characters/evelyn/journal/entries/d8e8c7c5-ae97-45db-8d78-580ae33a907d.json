@@ -1,0 +1,18 @@
+{
+  "id": "d8e8c7c5-ae97-45db-8d78-580ae33a907d",
+  "at": "2026-09-03T15:00:32.268Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, January 1650 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "18th January, 1650. This night was the Prince of Condé and his brother\ncarried prisoners to the Bois de Vincennes.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1650"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "1db24c52-968f-4e46-ae29-ebd7d89d4665",
+  "at": "2026-09-03T15:00:31.478Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, January 1638 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "22d January, 1638. I would needs be admitted into the dancing and\nvaulting schools; of which late activity one Stokes, the master, did\nafterward set forth a pretty book, which was published, with many witty\nelogies before it.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1638"
+  ]
+}

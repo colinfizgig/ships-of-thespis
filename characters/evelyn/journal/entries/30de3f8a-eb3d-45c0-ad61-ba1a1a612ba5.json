@@ -1,0 +1,18 @@
+{
+  "id": "30de3f8a-eb3d-45c0-ad61-ba1a1a612ba5",
+  "at": "2026-09-03T15:00:32.185Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, November 1648 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "29th November, 1648. Myself, with Mr. Thomas Offley, and Lady Gerrard,\nchristened my niece Mary, eldest daughter of my brother, George Evelyn,\nby my Lady Cotton, his second wife. I presented my niece a piece of plate\nwhich cost me £18, and caused this inscription to be set on it--\n\nIN MEMORIAM FACTI.\n\nANNO CIC IX. XLIIX. CAL. DECEM. VIII. VIRGINUM CASTISS: XTIANORUM\n INNOCENTIS: NEPT: SUAVIS: MARIÆ. JOHAN. EVELYNUS AVUNCULUS ET\n SUSCEPTOR VASCULUM HOC CUM EPIGRAPHE L. M. Q. D.\n AVE MARIA GRATIÂ SIS PLENA; DOMINUS TECUM.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1648"
+  ]
+}

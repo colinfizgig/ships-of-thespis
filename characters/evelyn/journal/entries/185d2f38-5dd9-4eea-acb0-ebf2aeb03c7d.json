@@ -1,0 +1,18 @@
+{
+  "id": "185d2f38-5dd9-4eea-acb0-ebf2aeb03c7d",
+  "at": "2026-09-03T15:00:31.472Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, December 1637 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "9th December, 1637. I offered at my first exercise in the Hall, and\nanswered my opponent; and, upon the 11th following, declaimed in the\nchapel before the Master, Fellows, and Scholars, according to the custom.\nThe 15th after, I first of all opposed in the Hall.\n\nThe Christmas ensuing, being at a Comedy which the gentlemen of Exeter\nCollege presented to the University, and standing, for the better\nadvantage of seeing, upon a table in the Hall, which was near to another,\nin the dark, being constrained by the extraordinary press to quit my\nstation, in leaping down to save myself I dashed my right leg with such\nviolence against the sharp edge of the other board, as gave me a hurt\nwhich held me in cure till almost Easter, and confined me to my study.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1637"
+  ]
+}

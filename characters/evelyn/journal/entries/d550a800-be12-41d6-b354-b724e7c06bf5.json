@@ -1,0 +1,18 @@
+{
+  "id": "d550a800-be12-41d6-b354-b724e7c06bf5",
+  "at": "2026-09-03T15:00:31.743Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, July 1644 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "27th July, 1644. I heard excellent music at the Jesuits, who have here a\nschool and convent, but a mean chapel. We have now store of those\nadmirable melons, so much celebrated in France for the best in the\nkingdom.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1644"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "cdd5b6e1-5c23-40a0-9ef4-b1b112552bf0",
+  "at": "2026-09-03T15:00:32.730Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, July 1655 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "3d July, 1655. I was shown a pretty Terella, described with all the\ncircles, and showing all the magnetic deviations.\n\n14th July, 1655. Came Mr. Pratt, my old acquaintance at Rome, also Sir\nEdward Hales, Sir Joseph Tufton, with Mr. Seymour.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1655"
+  ]
+}

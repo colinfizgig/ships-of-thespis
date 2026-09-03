@@ -1,0 +1,18 @@
+{
+  "id": "c61d6c3b-875a-43cc-8476-f2155bad7e97",
+  "at": "2026-09-03T15:00:31.523Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, January 1640 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "21st January, 1640. Came my brother, Richard, from school, to be my\nchamber-fellow at the University. He was admitted the next day and\nmatriculated the 31st.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1640"
+  ]
+}

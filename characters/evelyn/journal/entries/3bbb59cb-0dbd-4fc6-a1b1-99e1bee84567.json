@@ -1,0 +1,18 @@
+{
+  "id": "3bbb59cb-0dbd-4fc6-a1b1-99e1bee84567",
+  "at": "2026-09-03T15:00:33.163Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, July 1661 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "2d July, 1661. I went to see the New Spring-Garden, at Lambeth, a\nprettily contrived plantation.\n\n19th July, 1661. We tried our Diving-Bell, or engine, in the water dock\nat Deptford, in which our curator continued half an hour under water; it\nwas made of cast lead, let down with a strong cable.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1661"
+  ]
+}

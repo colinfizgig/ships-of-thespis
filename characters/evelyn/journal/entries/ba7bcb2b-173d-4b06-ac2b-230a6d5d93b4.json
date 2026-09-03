@@ -1,0 +1,18 @@
+{
+  "id": "ba7bcb2b-173d-4b06-ac2b-230a6d5d93b4",
+  "at": "2026-09-03T15:00:33.350Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, September 1663 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "10th September, 1663. I dined with Mr. Treasurer of the Navy, where,\nsitting by Mr. Secretary Morice, we had much discourse about books and\nauthors, he being a learned man, and had a good collection.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1663"
+  ]
+}

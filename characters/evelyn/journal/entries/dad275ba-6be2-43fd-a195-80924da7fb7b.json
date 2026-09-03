@@ -1,0 +1,18 @@
+{
+  "id": "dad275ba-6be2-43fd-a195-80924da7fb7b",
+  "at": "2026-09-03T15:00:32.567Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, November 1653 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "21st November, 1653. I went to London, to speak with Sir John Evelyn, my\nkinsman, about the purchase of an estate of Mr. Lambard's at Westeram,\nwhich afterward Sir John himself bought for his son-in-law, Leech.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1653"
+  ]
+}

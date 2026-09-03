@@ -1,0 +1,18 @@
+{
+  "id": "f17989e3-0d63-4fa8-88dc-e3c8e73c4f53",
+  "at": "2026-09-03T15:00:33.235Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, March 1662 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "24th March, 1662. I returned home with my whole family, which had been\nmost part of the winter, since October, at London, in lodgings near the\nAbbey of Westminster.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1662"
+  ]
+}

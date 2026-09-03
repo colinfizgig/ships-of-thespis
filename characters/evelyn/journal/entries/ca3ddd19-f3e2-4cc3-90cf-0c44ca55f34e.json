@@ -1,0 +1,18 @@
+{
+  "id": "ca3ddd19-f3e2-4cc3-90cf-0c44ca55f34e",
+  "at": "2026-09-03T15:00:32.526Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, April 1653 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "11th April, 1653. I went to take the air in Hyde Park, where every coach\nwas made to pay a shilling, and horse sixpence, by the sordid fellow who\nhad purchased it of the state, as they called it.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1653"
+  ]
+}

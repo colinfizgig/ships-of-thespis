@@ -1,0 +1,18 @@
+{
+  "id": "c3123ebf-a328-453a-b292-ede9e7ea6fe1",
+  "at": "2026-09-03T15:00:32.318Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, September 1650 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "1st September, 1650. My Lady Herbert invited me to dinner; Paris, and\nindeed all France, being full of loyal fugitives.\n\nCame Mr. Waller to see me, about a child of his which the Popish midwife\nhad baptized.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1650"
+  ]
+}

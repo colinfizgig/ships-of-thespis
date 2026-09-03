@@ -1,0 +1,18 @@
+{
+  "id": "60c014b1-709c-4ac9-a886-dd2778d8d834",
+  "at": "2026-09-03T15:00:32.766Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, January 1656 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "18th January, 1656. Went to Eltham on foot, being a great frost, but a\nmist falling as I returned, gave me such a rheum as kept me within doors\nnear a whole month after.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1656"
+  ]
+}

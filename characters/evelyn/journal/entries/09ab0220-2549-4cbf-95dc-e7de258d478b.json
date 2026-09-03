@@ -1,0 +1,18 @@
+{
+  "id": "09ab0220-2549-4cbf-95dc-e7de258d478b",
+  "at": "2026-09-03T15:00:31.507Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, May 1639 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "20th May, 1639. Accompanied with one Mr. J. Crafford (who afterward being\nmy fellow-traveler in Italy, there changed his religion), I took a\njourney of pleasure to see the Somersetshire baths, Bristol, Cirencester,\nMalmesbury, Abington, and divers other towns of lesser note; and returned\nthe 25th.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1639"
+  ]
+}

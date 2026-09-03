@@ -1,0 +1,18 @@
+{
+  "id": "7a8a2684-5520-49b6-aabb-1029783fb16b",
+  "at": "2026-09-03T15:00:32.120Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, September 1647 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "10th September, 1647. Being called into England, to settle my affairs\nafter an absence of four years, I took leave of the Prince and Queen,\nleaving my wife, yet very young, under the care of an excellent lady and\nprudent mother.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1647"
+  ]
+}

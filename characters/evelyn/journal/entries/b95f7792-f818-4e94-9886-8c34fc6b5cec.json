@@ -1,0 +1,18 @@
+{
+  "id": "b95f7792-f818-4e94-9886-8c34fc6b5cec",
+  "at": "2026-09-03T15:00:32.156Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, June 1648 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "27th June, 1648. I purchased the manor of Hurcott, in Worcestershire, of\nmy brother George, for £3,300.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1648"
+  ]
+}

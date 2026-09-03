@@ -1,0 +1,18 @@
+{
+  "id": "f176b7ab-1199-45ec-af8c-cd4f200c7d0b",
+  "at": "2026-09-03T15:00:32.274Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, February 1650 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "6th February, 1650. In the evening, came Signor Alessandro, one of the\nCardinal Mazarine's musicians, and a person of great name for his\nknowledge in that art, to visit my wife, and sung before divers persons\nof quality in my chamber.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1650"
+  ]
+}

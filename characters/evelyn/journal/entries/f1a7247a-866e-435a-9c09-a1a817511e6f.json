@@ -1,0 +1,18 @@
+{
+  "id": "f1a7247a-866e-435a-9c09-a1a817511e6f",
+  "at": "2026-09-03T15:00:32.220Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, May 1649 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "12th May, 1649. I purchased the manor of Warley Magna, in Essex: in the\nafternoon went to see Gildron's collections of paintings, where I found\nMr. Endymion Porter, of his late Majesty's bedchamber.\n\n17th May, 1649. Went to Putney by water, in the barge with divers ladies,\nto see the schools, or colleges, of the young gentlewomen.\n\n19th May, 1649. To see a rare cabinet of one Delabarr, who had some good\npaintings, especially a monk at his beads.\n\n30th May, 1649. Unkingship was proclaimed, and his Majesty's statues\nthrown down at St. Paul's Portico, and the Exchange.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1649"
+  ]
+}

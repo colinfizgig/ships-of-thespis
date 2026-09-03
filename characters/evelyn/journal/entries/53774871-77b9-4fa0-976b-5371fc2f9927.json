@@ -1,0 +1,18 @@
+{
+  "id": "53774871-77b9-4fa0-976b-5371fc2f9927",
+  "at": "2026-09-03T15:00:32.968Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Diary, January 1659 (imported, own words, dated)",
+  "modality": "typed",
+  "transcript": "17th January, 1659. Our old vicar preached, taking leave of the parish in\na pathetical speech, to go to a living in the city.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "dated",
+    "1659"
+  ]
+}
