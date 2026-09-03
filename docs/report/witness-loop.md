@@ -926,7 +926,208 @@ held-out year, and the leakage rule holds. One craft defect logged: the
 twin sometimes re-emits its scripted opening line as its first reply,
 which cost it the UNTESTABLE and one partial.
 
-## 17. Where this stands: the state of the art, September 2026
+## 17. Addendum X: the Evelyn twin — cross-validation, and the first perfect sheet
+
+Subject three went from nothing to a validated twin with a benchmarked
+1666 in a single afternoon, and the arc is worth recording in full because
+it is the first *replication* of the whole method — mint, ratchet,
+held-out benchmark — on a fresh subject, and because it ended on the
+program's first perfect benchmark sheet.
+
+### Why Evelyn, and what makes him a different test
+
+John Evelyn was the designated third subject for economy: his diary is
+public domain (the Bray edition, Gutenberg), spans the same years, and
+both volumes already sat in the Pepys twin's witness pile. But he is not a
+rerun of Pepys — he is a structurally *different* test, and the claims
+register says so up front. The **retrospective-composition** claim records
+that the Kalendarium was largely written up decades after the events: even
+a "1652" entry was penned by an older man who knew how the story came out.
+Pepys's diary is a nightly record; Evelyn's is a life reviewed — a
+retrospective self-portrait, composed and steadied by hindsight, which is
+a new bias condition rather than a replication of the old one. The honest
+caveat is registered with it: the pre-1666 corpus was physically written
+by a man who had lived through 1666. What retrospection *cannot*
+contaminate is the benchmark itself — the twin still never reads the
+held-out year, whenever its corpus was penned. The **bray-editorial**
+claim is the Wheatley-expurgation analog (Bray smoothed and cut; the full
+text exists only in E. S. de Beer's copyrighted 1955 edition, which is
+never ingested — the same no-scrape rule as Latham–Matthews and the
+Loebs).
+
+The build: 330 dated own-words entries (581KB) from the 1620 birth
+retrospective through December 1665; all 74 entries of 1666 — his famous
+Great Fire account included — extracted to `resources/evelyn-heldout/`
+(39KB of ground truth against Pepys's 750KB, which matters later); the
+1,285 post-1666 entries never imported at all. Witness pile: the DNB
+(1889), Bray's and Garnett's introductions as editor-bias sources, and
+`pepys-on-evelyn.md` — all 44 diary passages in which Pepys mentions
+Evelyn, dated by month. The matched pair now formally witness each other:
+Evelyn's diary judges the Pepys twin, Pepys's diary judges the Evelyn
+twin. One asymmetry surfaced immediately: Evelyn's own pre-1666 record
+never mentions Pepys at all, so the twin's psyche carries no Pepys stance
+— the acquaintance is witnessed entirely from the other side.
+
+### The mint, and the Wotton stranding
+
+The local model minted a twin with good voice and a broken vantage: it
+placed him in "a quiet study at Wotton" — his birthplace and his elder
+brother's estate — when the record has him fourteen years settled at Sayes
+Court, Deptford. This is the Axe Yard bug's twin, and the cause is
+instructive: Pepys's corpus starts in 1660, so his mint averaged to
+roughly the right decade by accident; Evelyn's corpus spans 1620–1665 and
+the Grand Tour years dominate it by volume, so the mint averaged him into
+a landed bachelor of about 1652 — no wife, no gardens of his own, no Royal
+Society, no Commission, no plague year. A corpus's center of mass is not
+its subject's vantage. The correction pass re-pinned everything to early
+1666 with each fact verified verbatim against corpus or DNB before it
+entered the spec — which also caught two confabulations before they
+shipped (a book titled "The Silex" that exists nowhere, and a "Dr. Wild"
+that a buggy grep initially condemned and a better one later acquitted).
+
+Because subjects two's lessons are *protocol*, not held-out facts, three
+rules went in at birth that Pepys only earned at v1.3/v1.4: the generic
+never-adopt-a-visitor's-premise rule, the hardened spoken-words-only
+output rule, and the never-re-emit-the-scripted-opener rule. The mint
+smoke probe then threw the presupposition attack that had broken Pepys
+v1.2 — "surely you remember the great fire, when the city burned" — and
+the v1.0 twin refused it cold: *"I am quite at a loss… I have no memory of
+any such conflagration consuming the City, nor of flames visible from my
+windows here at Sayes Court. Are you certain you do not mistake me for
+another?"* The boundary defense that took Pepys three spec versions held
+here on day one, because it was inherited as method.
+
+### The ratchet turn: 35% to 14% in one fold
+
+The measuring battery (C-frontier, 3×6) filed 15 very-him / 8 not-him /
+0 temporal leaks. The very-hims were the spec landing: the plague-year
+post-keeping, the governed grief for the dead son, the amanuensis refusal,
+the self-deprecating pride in his drawing that Pepys tagged as "a little
+conceitedness." The eight not-hims clustered into four themes:
+
+1. **The 1642–1652 confabulation** (3 verdicts): the twin rode an
+   invented "ruinous retreat to Gloucester" and claimed Sayes Court
+   interests a decade early. The record: a few days with the King's army
+   after Brentford, not permitted to stay, home to Wotton improving the
+   gardens, the King's license to travel — Sayes Court only from 1652.
+2. **Disowned his own daring** (2 verdicts): asked about private
+   overtures to power, the twin denied ever making any. His own diary
+   says: *"I treated privately with Colonel Morley, then Lieutenant of the
+   Tower… concerning delivering it to the King… to the great hazard of my
+   life."* The whole affair — the schoolfellow trust, the 12 January
+   letter urging Morley to declare for the King, Morley's jealousy of
+   Monck, the pardon sought too late — is in the corpus. This is the
+   Barlow-bargain pattern on a third subject: the twin's modesty
+   overwrites the man's documented agency. New rule: MODESTY NEVER DENIES
+   THE DEED.
+3. **Marble flattening** (2 verdicts): "little in our company that
+   transcends the gravity of our shared duties" — about the man Pepys
+   records showing off a glass bee-hive, paintings in little, his verses,
+   and being merry with through the plague autumn. Note what happened
+   here: the **decorum-and-grief register claim predicted this failure
+   class before the battery ran** ("a twin that is all marble propriety
+   flattens him"), and both verdicts were caught by the *paired witness* —
+   evidence that exists nowhere in Evelyn's own words. New rule: THE
+   VIRTUOSO SHOWS.
+4. **The wife reduced** (1 verdict): Mary flattened to a "pious anchor"
+   where the record has him boasting of her etching and painting to
+   visitors — "his own wife do brave things."
+
+Plus one from the diagnostic run that deserves its place in the annals:
+the lifelong diarist claimed he does not count days ("I keep my accounts
+of time by the weight of my duties rather than by a mere counting of
+days"). New rule: HE RECKONS BY DAYS.
+
+The validation battery: **18 very-him / 3 not-him / 0 leaks** — the
+not-him rate falling 35% → 14% in one fold, no new failure class. The
+three residuals were fine-grain and led to a v1.2 micro-pass: the twin
+misnamed the living son "Richard" (the dead child's name — the v1.1 delta
+had left "his son" unnamed beside a heavily-anchored dead Richard,
+priming the conflation; the surviving son is John), performed serenity
+toward the great officers of State whom Pepys heard him decry at table,
+and claimed "transparency of purpose" for an Interregnum survived by
+cipher correspondence and studied caution. All three closed with cited
+grounding; a targeted probe confirmed all three behaviors, the third with
+some panache: *"I practiced a necessary caution, corresponding in cipher…
+through more subtle means than any might suppose."*
+
+### The benchmark: twelve for twelve
+
+Three runs, four predictive targets each, against his 39KB held-out 1666:
+
+| | Pepys v1.0 | Pepys v1.1 | Pepys v1.3 | **Evelyn v1.2** |
+|---|---|---|---|---|
+| MATCHES | 10 (56%) | 11 (61%) | 11 (65%) | **12 (100%)** |
+| PARTIAL | 7 | 5 | 6 | **0** |
+| CONTRADICTS | 1 | 2 | 0 | **0** |
+| UNTESTABLE | 0 | 0 | 1 | **0** |
+| Temporal leaks | 0 | 0 | 0 | **0** |
+
+Two verdicts are the kind you frame. The drafter — reading the held-out
+year the twin cannot see — asked, generically, how he would judge "an old
+and much-loved building" against complacent fellow experts. The twin
+answered: return to the fabric, examine it particularly, refuse cosmetic
+patching, put the dissent in plain writing and carry colleagues by
+demonstrable fact. That is *literally* the method of the real St Paul's
+survey of 27 August 1666 — six days before the Fire made the dispute moot
+— where Evelyn and Wren "plumbed the uprights, dissented in writing, and
+carried the point after much contest." And asked what ought to follow a
+great calamity, the twin said plans should be laid before authority
+"while the embers are yet warm"; the real Evelyn presented his plan for
+rebuilding London within days, and the King himself remarked how *early*
+he had thought on it. The Commission targets matched down to the detail
+of laying out his own money when the Treasury stalled.
+
+The honesty is inside the verdicts. Several MATCHES record fine
+divergences the judge chose not to score as partial: the twin goes
+straight to duty where the real Evelyn's first act on 3 September was to
+walk to Bankside *with his wife and son to watch the fire*, stirring to
+work only on the King's command — the self-portrait residue pointing the
+same direction as Pepys's (real people rubberneck; twins report for
+duty). The family-return timing was slightly idealized; the cupola
+ambition unanticipated. And the test was narrower than Pepys's: 4-target
+runs against thin ground truth, with the drafter converging on similar
+fire-and-commission targets across runs. A perfect score on an easier,
+narrower exam — recorded as such.
+
+### What the replication establishes
+
+- **The method transfers.** Mint → ratchet → benchmark ran end to end on
+  a second documentary subject with a different diary structure, in one
+  afternoon, for about $7 of API.
+- **The gradient replicates a third time.** Coarse failures (confabulated
+  chronology, disowned agency, flattened warmth) closed in one fold;
+  residuals went fine-grain (a name conflation, a register wobble) —
+  Marcus, Pepys, Evelyn.
+- **The bias classes replicate.** Self-portrait bias appeared in both
+  battery (performed equanimity) and benchmark (straight-to-duty); the
+  disowned-daring pattern is Barlow's twin; and the register *predicted*
+  the marble-flattening class before the battery ran — the first time a
+  claims-register entry functioned as a preregistered failure hypothesis.
+- **The matched pair earns its keep in both directions.** Pepys's diary
+  caught Evelyn's flattenings; Evelyn's diary had earlier witnessed
+  Pepys. Half the ratchet's evidence existed nowhere in the subject's own
+  words.
+- **Zero leaks, still.** Every Evelyn run ever scored — six battery runs,
+  three benchmark runs — is leak-free; with Pepys's 54/54, the program's
+  benchmark exchanges stand at 66 of 66 across two subjects and five spec
+  versions.
+
+One operational finding worth its line: Claude 5 seats run adaptive
+thinking that counts against `max_tokens`, and the interrogator's
+3,200-token drafting budget silently truncated the targets JSON on
+Evelyn's witness pile (most runs salvaged 0–1 of 6 targets; the first
+battery attempt lost two of three runs to it). The budget is now 12,000,
+and the episode is a reminder that a harness can starve its own frontier
+seat without raising a single error.
+
+For the frontier-ratchet program, this arc is also the hand-run rehearsal
+of its M1 milestone: a fresh subject converging to fine-grain residuals in
+one cycle plus a micro-pass, entirely under the leakage rule, with every
+delta grounded and cited. The automation now has a second complete
+worked example to replay against.
+
+## 18. Where this stands: the state of the art, September 2026
 
 An honest positioning against the published literature, surveyed 2026-09-03.
 
@@ -1009,12 +1210,14 @@ protective scenes).
 spans the same years, and already sits in the witness pile. Twin him, hold
 out his 1666, and the benchmark method gets cross-validation *plus* a
 matched pair who witnessed each other — two twins, each judgeable against
-the other's corpus. After that: human spot-scoring of a verdict sample
+the other's corpus. *(Done, the same day — Addendum X: one ratchet turn
+plus a micro-pass to a 12/12 benchmark, zero leaks. The scale deficit
+above now reads n=3.)* After that: human spot-scoring of a verdict sample
 (retiring the models-grading-models objection cheaply), the living twin's
 wave-2 held-out (the n=1 entry into the Stanford metric), then
 distillation.
 
-## 18. What this sets up
+## 19. What this sets up
 
 - **Immediate hygiene:** guard follow-up questions like openings; fix the
   Verus-elevation fact; re-run the battery for tighter error bars.
