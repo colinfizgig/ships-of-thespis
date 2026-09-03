@@ -117,9 +117,13 @@ export function computeSpeechstyle(entries) {
   };
 }
 
-/** Recompute and persist the report; returns it (null if no voice entries). */
+/** Recompute and persist the report; returns it (null if no voice entries).
+ * Teaching-register entries (imported video transcripts) are a different
+ * dialect of the subject and keep their own report (speechstyle-teaching.json,
+ * written by scripts/import-videos.mjs) — they are excluded here so the
+ * conversational report stays conversational. */
 export async function refreshSpeechstyle(id) {
-  const style = computeSpeechstyle(await listEntries(id));
+  const style = computeSpeechstyle((await listEntries(id)).filter((e) => !(e.tags || []).includes("teaching-register")));
   if (!style) return null;
   await writeFile(path.join(journalDir(id), "speechstyle.json"), JSON.stringify(style, null, 2) + "\n", "utf8");
   return style;
