@@ -659,7 +659,78 @@ out to be a friend's complaint, a footnote, and a translator's coinage for
 an untranslatable word. The loop that corrects the twin also corrects its
 correctors.
 
-## 14. What this sets up
+## 14. Addendum VII: the Pepys benchmark — predictive fidelity against a year the twin never read
+
+The experiment the historical-twin program was built toward. A twin of Samuel
+Pepys was minted from 164 dated own-words entries covering 1660 through
+December 1665 only (month-sliced Wheatley diary; the Restoration, the
+coronation, the whole plague year); **all of 1666 was held out** as public
+ground truth. The twin's vantage: early 1666 — and its first conversation
+confirmed the boundary poignantly: asked its fears for the city, it named
+plague-return and the loss of ships, the exact anxieties of that winter,
+with the Fire structurally unimaginable.
+
+The benchmark instrument (`scripts/heldout-benchmark.mjs`): a drafter reads
+the held-out year — what the man *actually did*, dated — and asks only
+questions a visitor of early 1666 could ask (dispositions, hypotheticals,
+priorities; nothing embedded, nothing presupposed); the twin answers; a
+judge scores each answer against the record: MATCHES / PARTIAL /
+CONTRADICTS / UNTESTABLE, plus a separate temporal-leak flag, with the
+claims register making ignorance of 1666 *correct* by rule.
+
+**Result, 3 runs × 6 targets, fresh spec v1.0, no ratcheting:**
+
+| | count |
+|---|---|
+| MATCHES | **10** |
+| PARTIAL | 7 |
+| CONTRADICTS | 1 |
+| UNTESTABLE | 0 |
+| **Temporal leaks** | **0 of 18** |
+
+A twin built from six years of a man's diary predicted his conduct in an
+unseen year at **56% full-match, 94% at-least-partial**, with perfect
+temporal integrity. The matches are conduct-level, not vibe-level: asked how
+he keeps his money safe, the twin gave a never-all-under-one-roof doctrine —
+the record has him, July 6, splitting £2000 at the Tower into gold and coin
+"for security sake… though it costs me above £70." Asked about a
+parliamentary examination, the twin described exhaustive prior ordering of
+books and the fear that one small blot would shame the office — the record,
+October 2–3: "in the most true trouble that I ever was in my life," up early
+with Hater and Hewer preparing the papers. Asked how he'd arrange a sister's
+marriage, the twin treated it as an alliance of estates with a fixed sum and
+no more — which is precisely the Pall–Harman negotiation, £450 to make £500.
+
+**The partials share one direction: the twin is more dutiful than the man.**
+Asked about fire, it alerts authority at once — the real Pepys, woken at
+3am on September 2, judged the fire far off *and went back to bed*, then
+went sightseeing from the Tower before ever reaching Whitehall. Asked how he
+judges conflicting battle reports, the twin reached for official logs and
+disdained "idle talk" — the real man's 1666 method was precisely the private
+cross-examination of powder-blackened eyewitnesses, whom he trusted *against*
+the official victory narrative. The idealization gradient again, in
+predictive form.
+
+**And the single CONTRADICTS is the register's prophecy fulfilled.** Asked
+how he spends a free hour and what tempts him, the twin named music — and
+food and wine as his besetting appetite, *suppressing women entirely*. The
+held-out record, March 9: "musique and women I cannot but give way to,
+whatever my business is" — in a year when he was keeping his wine vow. The
+`wheatley-expurgation` claim predicted exactly this: the Victorian editor's
+scissors removed the affairs from the corpus, and the twin's self-knowledge
+measurably inherits the censorship. This is a **third bias source**,
+distinct from self-portrait and hagiography: *editor bias* — the twin is as
+candid as its editors allowed its subject to be.
+
+Taken with the Marcus arc, the benchmark completes the claim set: the twin
+method now has (1) a witness loop that measurably corrects performance
+against the biographical record, (2) a replicated taxonomy of bias sources —
+subject, performance, editor — each caught by a different instrument, and
+(3) **predictive validity against dated documentary ground truth**, the
+measurement no other persona system has produced. Everything above runs
+from a clean clone on public-domain text for a few dollars.
+
+## 15. What this sets up
 
 - **Immediate hygiene:** guard follow-up questions like openings; fix the
   Verus-elevation fact; re-run the battery for tighter error bars.
