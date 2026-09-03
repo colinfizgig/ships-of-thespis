@@ -1028,6 +1028,7 @@ html[data-theme-inline] .theme-toggle.fixed {
   display: flex;
   gap: 8px;
   padding: 18px clamp(24px, 6vw, 72px) 0;
+  margin-bottom: 22px;
   flex-wrap: wrap;
 }
 .library-filter button {
