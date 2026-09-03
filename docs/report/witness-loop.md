@@ -926,7 +926,95 @@ held-out year, and the leakage rule holds. One craft defect logged: the
 twin sometimes re-emits its scripted opening line as its first reply,
 which cost it the UNTESTABLE and one partial.
 
-## 17. What this sets up
+## 17. Where this stands: the state of the art, September 2026
+
+An honest positioning against the published literature, surveyed 2026-09-03.
+
+### The field
+
+**Living-person twins** remain survey-shaped. The anchors are Stanford's
+1,000-agent interview study (agents at ~85% of participants' own
+test-retest consistency) and Twin-2K-500 (arXiv:2505.17479, ~88% of
+test-retest across 17 tasks), joined in 2026 by held-out survey prediction
+with temporal cutoffs (arXiv:2605.10659 — personas built from pre-2023
+answers, scored on post-cutoff answers). The counterweight is the
+behavior-chain benchmark (arXiv:2502.14642): demand individual-level
+*action sequences* instead of survey items and accuracy collapses to
+single digits. TwinVoice (arXiv:2510.25536, ACL 2026) finds models
+"considerably below human baseline," weakest on syntactic style and
+memory recall.
+
+**Historical and fictional persona fidelity** has a real literature:
+TimeChara (arXiv:2405.18027, ACL 2024 Findings) is the nearest neighbor to
+our temporal boundary — point-in-time character hallucination, 10,895
+instances, GPT-4 at ≤51% on future-event questions — but on *fictional*
+characters with static gold labels. RoleBreak frames hallucination-inducing
+queries as jailbreaks; persona-consistency and reward-modeling work
+(ACL 2025: Crab, ChARM) continued the line. Character-LLM (2023) remains
+the reference for *tuned* historical personas ("experience upload" with
+protective scenes).
+
+### Claims this work holds that the literature does not
+
+1. **A dated documentary held-out benchmark on a real person.** No
+   published work we can find scores a twin of a real individual against a
+   held-out *year of dated documentary conduct*. Survey twins predict
+   survey items; TimeChara checks knowledge boundaries on fiction. The
+   Pepys benchmark predicted conduct — the money never all under one roof,
+   the dreaded parliamentary examination met with exact ledgers, the
+   sister's marriage settled by fixed portion — and the 1666 diary
+   confirmed it, with the trajectory (10/7/1 → 11/5/2 → 11/6/0
+   contradictions across spec versions) showing witness-loop corrections
+   carrying *predictive* weight.
+2. **The leakage-rule-verified correction.** The editor-bias fix was made
+   only from pre-boundary evidence under a registered rule, then validated
+   against ground truth the twin never saw. The persona literature has
+   train/test splits; it has no *correction discipline* whose products are
+   then tested predictively — this is the field's first preregistered
+   prediction of a real person's recorded conduct coming true.
+3. **The witness loop and the contested-claims register.** Published
+   benchmarks score against static gold labels. The register makes source
+   criticism machine-readable and *binding* on judges and interrogators —
+   and the loop demonstrably corrects its own correctors (the bedclothes
+   reattribution; the "gargle" footnote).
+4. **The bias taxonomy.** The field measures *that* personas are
+   inconsistent; nothing published decomposes *why faithful-corpus twins
+   are unfaithful*: self-portrait (replicated across two independent
+   translations — corpus-structural), hagiography, editor, coherence —
+   each caught by a different instrument, replicated across two subjects.
+5. **The question-conditional boundary.** TimeChara's fictional characters
+   fail future questions at ≤51% for frontier models; this twin held 54/54
+   benchmark exchanges leak-free on one of the most pretraining-contaminated
+   subjects in English letters, and the measured failure isolated to
+   *premise adoption* under presupposition — then closed by a paired
+   spec-and-protocol fix. Consistent with RoleBreak's jailbreak framing,
+   found independently in the wild, and repaired.
+
+### Where this work is behind
+
+- **Scale and statistics**: two historical subjects, three runs per
+  condition, against fields running 1,000–2,000 people and 10k instances.
+  These are demonstrations with wide error bars, not population claims.
+- **No human evaluation**: every judge is a model. No human has
+  systematically scored a verdict sample.
+- **No trained weights**: entirely prompt-time, while the distillation
+  column grows (recitation failures, coherence bias, century slips — the
+  failure classes a rule cannot fix).
+- **No external reproduction yet** — though public-domain corpora, committed
+  scripts, and few-dollar cost make this a decision, not a barrier.
+
+### The cheapest high-value next moves
+
+**John Evelyn is subject three for free**: his diary is public domain,
+spans the same years, and already sits in the witness pile. Twin him, hold
+out his 1666, and the benchmark method gets cross-validation *plus* a
+matched pair who witnessed each other — two twins, each judgeable against
+the other's corpus. After that: human spot-scoring of a verdict sample
+(retiring the models-grading-models objection cheaply), the living twin's
+wave-2 held-out (the n=1 entry into the Stanford metric), then
+distillation.
+
+## 18. What this sets up
 
 - **Immediate hygiene:** guard follow-up questions like openings; fix the
   Verus-elevation fact; re-run the battery for tighter error bars.
