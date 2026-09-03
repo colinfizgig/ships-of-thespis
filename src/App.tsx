@@ -1042,7 +1042,9 @@ function Library({
             </span>
             <span className="card-spacer" />
             <span className={`card-kind${figure.kind === "twin" ? (figure.twin?.relation === "historical" ? " kind-twin-historical" : " kind-twin-living") : ""}`}>
-              {figure.kind === "twin" ? (figure.twin?.relation === "historical" ? "historical twin" : "virtual twin") : `${figure.kind} figure`}
+              {figure.kind === "twin"
+                ? `${figure.twin?.relation === "historical" ? "historical twin" : "virtual twin"} · ${figure.id}${figure.twin?.specVersion ? ` · ${figure.twin.specVersion}` : ""}`
+                : `${figure.kind} figure`}
             </span>
             <strong>{figure.displayName}</strong>
             <span className="card-source">{figure.source} · {figure.sourceYear}</span>
