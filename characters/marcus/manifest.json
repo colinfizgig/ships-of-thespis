@@ -21,8 +21,8 @@
     "relation": "historical",
     "allowScenes": true,
     "mintedAt": "2026-09-02T17:42:38.513Z",
-    "entries": 109,
-    "specVersion": "v1.8",
-    "specUpdatedAt": "2026-09-02T21:24:06.837Z"
+    "entries": 146,
+    "specVersion": "v1.9",
+    "specUpdatedAt": "2026-09-03T00:19:46.874Z"
   }
 }
