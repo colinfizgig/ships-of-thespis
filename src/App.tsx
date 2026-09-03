@@ -1016,7 +1016,7 @@ function Library({
         {figures.map((figure, index) => (
           <div key={figure.id} className="figure-card-wrap">
           <button
-            className={`figure-card accent-${figure.accent} ${figure.availability}`}
+            className={`figure-card accent-${figure.accent} ${figure.availability}${figure.kind === "twin" ? (figure.twin?.relation === "historical" ? " twin-historical-card" : " twin-living-card") : ""}`}
             disabled={figure.availability !== "available"}
             onClick={() => onChoose(figure)}
             onMouseMove={cardSpotlight}
@@ -1238,7 +1238,7 @@ function Encounter(props: EncounterProps) {
         </div>
       </header>
 
-      <aside className={`figure-panel accent-${figure.accent}`}>
+      <aside className={`figure-panel accent-${figure.accent}${figure.kind === "twin" ? (figure.twin?.relation === "historical" ? " twin-historical-card" : " twin-living-card") : ""}`}>
         <div className="panel-number">{figureNumber}</div>
         <div className="figure-sigil" aria-hidden="true">
           <span>{figure.symbol || figure.displayName.charAt(0)}</span>

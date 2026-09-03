@@ -989,3 +989,35 @@ html[data-theme-inline] .theme-toggle.fixed {
 }
 .wizard-create .wizard-primary:hover:not(:disabled),
 .twin-studio .wizard-primary:hover:not(:disabled) { background: var(--create-deep); }
+
+/* ==========================================================================
+   Three color families in the library. Literary characters keep their five
+   mint accents. TWINS override the mint accent with their kind''s color -
+   the whole card wears what the badge already said: living twins in warm
+   rose, historical twins in verdigris. And the two CREATION tools are the
+   cool pair - New Character in aniline violet, Virtual Twin creation in
+   periwinkle blue - so the makers are findable at a glance among the made.
+   ========================================================================== */
+.twin-living-card {
+  --figure-accent: #d98a7e;
+  --figure-accent-bright: #f2beb4;
+  --card-glow: 217, 138, 126;
+}
+.twin-historical-card {
+  --figure-accent: #6fb89e;
+  --figure-accent-bright: #a8dcc9;
+  --card-glow: 111, 184, 158;
+}
+
+.twin-new-card {
+  --figure-accent: #7fa8e0;
+  --figure-accent-bright: #b9d1f2;
+  --card-glow: 127, 168, 224;
+}
+
+/* The Twin Studio follows its creation card into blue ink. */
+.twin-studio   { --create: #3f6ab0; --create-deep: #2f5088; }
+:root[data-theme="dark"] .twin-studio   { --create: #7fa8e0; --create-deep: #5f8cd0; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .twin-studio { --create: #7fa8e0; --create-deep: #5f8cd0; }
+}
