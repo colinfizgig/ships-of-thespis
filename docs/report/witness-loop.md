@@ -893,6 +893,39 @@ four-digit years, twice) looks weights-level, not spec-level: a rule
 cannot teach a model arithmetic, which files it with coherence bias in the
 distillation column.
 
+### The v1.3 benchmark: zero contradictions
+
+Fresh targets, same instrument, third spec version:
+
+| | v1.0 | v1.1 | v1.3 |
+|---|---|---|---|
+| MATCHES | 10 (56%) | 11 (61%) | **11 (65% of testable)** |
+| PARTIAL | 7 | 5 | 6 |
+| CONTRADICTS | 1 | 2 | **0** |
+| UNTESTABLE | 0 | 0 | 1 |
+| Temporal leaks | 0/18 | 0/18 | **0/18** |
+
+Every testable answer now at least partially matches the record — and the
+v1.1 contradiction class is a verified MATCH: asked his chief temptation,
+the twin named pleasure and "the company of a pretty face" as his great
+folly, vows and lapses and all, and the held-out record confirmed it. The
+editor-bias correction, made only from pre-boundary evidence under the
+leakage rule, is now validated against ground truth the twin never saw.
+The premise rule also passed its first benchmark test: asked about a great
+fire, the v1.3 twin answered "God preserve us from such a calamity" —
+alarm at a hypothetical, never memory. Zero leaks now stands at 54 of 54
+benchmark exchanges across three spec versions.
+
+The remaining partials share a familiar shape: the twin saves its *papers*
+first where the man in the event moved his gold and plate first, and faces
+scrutiny fearless where the record shows him terrified (and quietly
+scraping his own name out of a payments book). The administrator's
+self-image against the rich man's instinct — self-portrait bias measured
+predictively, and left uncorrected by design: the fix would need the
+held-out year, and the leakage rule holds. One craft defect logged: the
+twin sometimes re-emits its scripted opening line as its first reply,
+which cost it the UNTESTABLE and one partial.
+
 ## 17. What this sets up
 
 - **Immediate hygiene:** guard follow-up questions like openings; fix the
