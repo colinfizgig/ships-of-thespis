@@ -290,7 +290,7 @@ export function Wizard({ providerStatus, onClose, onCreated }: WizardProps) {
   const orderedSteps = steps.length ? steps : Object.keys(STEP_LABELS);
 
   return (
-    <main className="wizard-shell">
+    <main className="wizard-shell wizard-create">
       <header className="wizard-header">
         <div>
           <p className="eyebrow"><span>New character</span></p>

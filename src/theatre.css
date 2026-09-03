@@ -910,3 +910,82 @@ html[data-theme-inline] .theme-toggle.fixed {
 .kind-twin-living { color: #d98a7e !important; }
 .kind-twin-historical { color: #5fa58c !important; }
 .panel-kind.kind-twin-living, .panel-kind.kind-twin-historical { opacity: 0.95; }
+
+/* ==========================================================================
+   Character palettes on the dark house. Each figure card carries its own
+   accent (assigned at mint): the card status, kind, frame, and hover
+   spotlight all take the character''s light instead of uniform gilt. The
+   encounter side panel inherits the same tokens through .accent-*.
+   ========================================================================== */
+.figure-card { --card-glow: 242, 196, 109; }
+.accent-ice     { --figure-accent: #8fcfd6; --figure-accent-bright: #cdeef0; --card-glow: 143, 207, 214; }
+.accent-ember   { --figure-accent: #dd9a67; --figure-accent-bright: #f4c6a4; --card-glow: 221, 154, 103; }
+.accent-hearth  { --figure-accent: #d2a24a; --figure-accent-bright: #f0cf7a; --card-glow: 242, 196, 109; }
+.accent-rust    { --figure-accent: #d3705a; --figure-accent-bright: #eda68f; --card-glow: 211, 112, 90; }
+.accent-signal  { --figure-accent: #d494bc; --figure-accent-bright: #f0c6dd; --card-glow: 212, 148, 188; }
+
+.figure-card {
+  border-right-color: color-mix(in srgb, var(--figure-accent) 24%, transparent);
+  background: linear-gradient(170deg, color-mix(in srgb, var(--figure-accent) 7%, transparent), transparent 58%);
+}
+.figure-card::before {
+  border-color: color-mix(in srgb, var(--figure-accent) 20%, transparent);
+  box-shadow: inset 0 0 0 40px color-mix(in srgb, var(--figure-accent) 3%, transparent), inset 0 0 0 85px color-mix(in srgb, var(--figure-accent) 3%, transparent);
+}
+.figure-card::after { background: color-mix(in srgb, var(--figure-accent) 22%, transparent); }
+.figure-card .card-status {
+  color: var(--figure-accent);
+  border-bottom-color: color-mix(in srgb, var(--figure-accent) 60%, transparent);
+}
+.figure-card .card-kind { color: var(--figure-accent); }
+.figure-card .card-arrow { color: var(--figure-accent-bright); }
+.figure-card.available:hover {
+  background:
+    radial-gradient(360px 360px at var(--sx) var(--sy), rgba(var(--card-glow), 0.26), transparent 70%),
+    linear-gradient(180deg, var(--curtain-deep), var(--velvet));
+}
+.figure-card.available:hover::before { border-color: color-mix(in srgb, var(--figure-accent-bright) 42%, transparent); }
+.figure-card.available:hover strong,
+.figure-card.available:hover .card-status { color: var(--figure-accent-bright); }
+
+/* ==========================================================================
+   Creation objects: the two cards that MAKE things stand apart from the
+   company - blueprint-dashed frames in their own hues, matching the studios
+   they open. New character = aniline violet (the wizard''s ink); virtual
+   twin = the living rose already worn by twin badges.
+   ========================================================================== */
+.new-character-card {
+  --figure-accent: #b79ae0;
+  --figure-accent-bright: #ddc9f5;
+  --card-glow: 183, 154, 224;
+  border: 1px dashed color-mix(in srgb, var(--figure-accent) 55%, transparent) !important;
+}
+.twin-new-card {
+  --figure-accent: #d98a7e;
+  --figure-accent-bright: #f2beb4;
+  --card-glow: 217, 138, 126;
+}
+
+/* ==========================================================================
+   The studios follow their creation cards: the character wizard writes in
+   violet ink, the twin studio in living rose-clay. Scan, evaluate, and
+   worlds keep the house crimson.
+   ========================================================================== */
+.wizard-create { --create: #6d3fa0; --create-deep: #55307e; }
+.twin-studio   { --create: #b05546; --create-deep: #8f4238; }
+:root[data-theme="dark"] .wizard-create { --create: #a983d6; --create-deep: #8a5fc0; }
+:root[data-theme="dark"] .twin-studio   { --create: #d98a7e; --create-deep: #c06a5c; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .wizard-create { --create: #a983d6; --create-deep: #8a5fc0; }
+  :root:not([data-theme="light"]) .twin-studio   { --create: #d98a7e; --create-deep: #c06a5c; }
+}
+.wizard-create .eyebrow, .wizard-create .eyebrow span,
+.twin-studio .eyebrow, .twin-studio .eyebrow span { color: var(--create); }
+.wizard-create .wizard-primary, .wizard-create .wizard-tabs button.active,
+.twin-studio .wizard-primary, .twin-studio .wizard-tabs button.active {
+  border-color: var(--create);
+  background: var(--create);
+  color: #fbf3e2;
+}
+.wizard-create .wizard-primary:hover:not(:disabled),
+.twin-studio .wizard-primary:hover:not(:disabled) { background: var(--create-deep); }
