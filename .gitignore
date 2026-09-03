@@ -16,3 +16,5 @@ coverage/
 # Claude Code session config
 .claude/
 dist-demo/
+
+docs/specs/
