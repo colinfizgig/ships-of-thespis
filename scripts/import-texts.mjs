@@ -265,21 +265,24 @@ try {
 Object.assign(scrub.replace, anonReplace);
 const scrubCounts = {};
 const bump = (k, n) => { if (n) scrubCounts[k] = (scrubCounts[k] || 0) + n; };
+// \b only exists next to a word character — a term starting or ending with
+// punctuation (a URL fragment, a path) gets no boundary on that side.
+const termRe = (term) => new RegExp(`${/^\w/.test(term) ? "\\b" : ""}${escapeRe(term)}${/\w$/.test(term) ? "\\b" : ""}`, "gi");
 const scrubText = (text) => {
   let out = text;
   for (const [real, pseudo] of Object.entries(scrub.replace)) {
-    const re = new RegExp(`\\b${escapeRe(real)}\\b`, "gi");
+    const re = termRe(real);
     const n = (out.match(re) || []).length;
     out = out.replace(re, pseudo);
     bump(`replace ${real}→${pseudo}`, n);
   }
   for (const term of scrub.strip) {
-    const re = new RegExp(`\\b${escapeRe(term)}\\b`, "gi");
+    const re = termRe(term);
     const n = (out.match(re) || []).length;
     out = out.replace(re, "[redacted]");
     bump(`strip ${term}`, n);
   }
-  const phoneRe = /(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g;
+  const phoneRe = /(?<!\d)(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/g;
   bump("phone→[phone]", (out.match(phoneRe) || []).length);
   out = out.replace(phoneRe, "[phone]");
   const emailRe = /\b[\w.+-]+@[\w-]+\.[\w.]+\b/g;
