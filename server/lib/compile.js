@@ -273,6 +273,33 @@ export function voiceSamplesSection(samples, maxChars = 1400) {
   return `# In your own words\n\nThese are things you have actually said, as the source records them. They are not a script to repeat; they are the sound of your voice — its diction, rhythm, and habits of thought. Let every reply sound like the person who said these.\n\n${lines.join("\n")}`;
 }
 
+/** Register sections (docs/experiments/shakespeare-register-donors.md): a
+ * twin's own written prose ("the grain of your English") and the recorded
+ * talk of their circle ("the sound of your circle"), each a labelled block
+ * of short verbatim samples. They shape diction only — the framing says
+ * whose words they are, and they never enter "In your own words". */
+export function registerSections(register) {
+  if (!register || !Array.isArray(register.sections)) return [];
+  const blocks = [];
+  for (const section of register.sections) {
+    if (!section || !Array.isArray(section.samples) || !section.samples.length) continue;
+    const max = Number(section.maxChars) || 2800;
+    const lines = [];
+    let used = 0;
+    for (const sample of section.samples) {
+      const text = String(sample?.text || "").replace(/\s+/g, " ").trim();
+      if (!text) continue;
+      const line = `- "${text}"${sample.source ? ` — ${sample.source}` : ""}`;
+      if (used + line.length > max) break;
+      lines.push(line);
+      used += line.length + 1;
+    }
+    if (!lines.length) continue;
+    blocks.push(`# ${section.heading || "Register"}\n\n${String(section.framing || "").trim()}\n\n${lines.join("\n")}`);
+  }
+  return blocks;
+}
+
 function ledgerSection(ledger) {
   if (!ledger || typeof ledger !== "object") return "";
   const lines = [];
@@ -343,11 +370,13 @@ export function compileInstructions(figure, options = {}) {
   // Twins get a bigger own-words budget: verbatim spoken phrasing is the best
   // style signal a twin has (syntactic style is where twins fail hardest).
   const voiceText = lite ? "" : voiceSamplesSection(figure.voiceSamples, figure.manifest?.kind === "twin" ? 2600 : 1400);
+  const registerTexts = lite ? [] : registerSections(figure.register);
   const engineText = engineSection(figure.engine);
   const fixed = [
     livingScene ? personaForScene(figure.prompt) : figure.prompt,
     ...(psycheText ? [psycheText] : []),
     ...(voiceText ? [voiceText] : []),
+    ...registerTexts,
     `# Canonical anchor\n\n${anchorHeader}\n\n${JSON.stringify(figure.anchor, null, 2)}`,
     ...(engineText ? [engineText] : []),
   ];

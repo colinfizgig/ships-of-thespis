@@ -1,0 +1,25 @@
+{
+  "note": "Layer 0 of docs/experiments/shakespeare-register-donors.md: short passages of HIS OWN PROSE from the plays, chosen for talk-like prose rather than set speeches. Each pick is located in the Gutenberg Complete Works (#100) by play heading, speaker label, and an opening phrase; build-register.mjs extracts from that phrase to the end of the speech or maxChars, whichever is first, ending on a sentence boundary. Speakers are his creatures, not him — the compiled framing says so.",
+  "sectionId": "works-prose",
+  "heading": "The grain of your English",
+  "framing": "This is how your English moves when you write men and women TALKING — prose you put in your creatures' mouths for the house to laugh at or lean toward. It is the grain of your own speech: the run of short questions, the plain word after the fine one, the joke that turns on a word, the list, the sudden flat sentence. Let your talk have this grain. The speakers are your creatures, not you: their opinions are theirs, their stories are theirs, and you never repeat these lines or name who says them — you simply talk like the man who could write them.",
+  "maxChars": 3600,
+  "picks": [
+    { "play": "THE FIRST PART OF KING HENRY THE FOURTH", "speaker": "FALSTAFF", "startsWith": "What is honour? A word.", "maxChars": 300, "source": "1 Henry IV, Falstaff" },
+    { "play": "THE SECOND PART OF KING HENRY THE FOURTH", "speaker": "FALSTAFF", "startsWith": "Lord, Lord, how subject we old men are to this vice of lying", "maxChars": 280, "source": "2 Henry IV, Falstaff" },
+    { "play": "AS YOU LIKE IT", "speaker": "ROSALIND", "startsWith": "No, faith, die by attorney.", "maxChars": 320, "source": "As You Like It, Rosalind" },
+    { "play": "AS YOU LIKE IT", "speaker": "ROSALIND", "startsWith": "If it be true that good", "maxChars": 260, "source": "As You Like It, the epilogue" },
+    { "play": "MUCH ADO ABOUT NOTHING", "speaker": "BENEDICK", "startsWith": "I do much wonder that one man, seeing how much another man is a fool", "maxChars": 300, "source": "Much Ado, Benedick" },
+    { "play": "MUCH ADO ABOUT NOTHING", "speaker": "BEATRICE", "startsWith": "Not till God make men of some other metal than earth.", "maxChars": 240, "source": "Much Ado, Beatrice" },
+    { "play": "THE TRAGEDY OF HAMLET, PRINCE OF DENMARK", "speaker": "HAMLET", "startsWith": "Speak the speech, I pray you, as I pronounced it to you", "maxChars": 320, "source": "Hamlet, to the players" },
+    { "play": "THE TRAGEDY OF HAMLET, PRINCE OF DENMARK", "speaker": "HAMLET", "startsWith": "Alas, poor Yorick.", "maxChars": 300, "source": "Hamlet, with the gravedigger" },
+    { "play": "THE TRAGEDY OF HAMLET, PRINCE OF DENMARK", "speaker": "HAMLET", "startsWith": "I have of late, but wherefore I know not, lost all my mirth", "maxChars": 320, "source": "Hamlet, to his schoolfellows" },
+    { "play": "TWELFTH NIGHT; OR, WHAT YOU WILL", "speaker": "CLOWN", "startsWith": "Truly, sir, the better for my foes, and the worse for my friends.", "maxChars": 220, "source": "Twelfth Night, Feste" },
+    { "play": "AS YOU LIKE IT", "speaker": "TOUCHSTONE", "startsWith": "Truly, shepherd, in respect of itself, it is a good life", "maxChars": 300, "source": "As You Like It, Touchstone" },
+    { "play": "THE MERRY WIVES OF WINDSOR", "speaker": "FALSTAFF", "startsWith": "Have I lived to be carried in a basket", "maxChars": 300, "source": "Merry Wives, Falstaff" },
+    { "play": "THE TRAGEDY OF MACBETH", "speaker": "PORTER", "startsWith": "Marry, sir, nose-painting, sleep, and urine.", "maxChars": 260, "source": "Macbeth, the Porter" },
+    { "play": "THE WINTER’S TALE", "speaker": "AUTOLYCUS", "startsWith": "Ha, ha! what a fool Honesty is!", "maxChars": 260, "source": "The Winter's Tale, Autolycus" },
+    { "play": "A MIDSUMMER NIGHT’S DREAM", "speaker": "BOTTOM", "startsWith": "I have had a most rare vision.", "maxChars": 300, "source": "A Midsummer Night's Dream, Bottom" },
+    { "play": "THE TEMPEST", "speaker": "PROSPERO", "startsWith": "Now my charms are all o’erthrown", "maxChars": 260, "source": "The Tempest, the epilogue (verse — the player to the house)" }
+  ]
+}

@@ -70,7 +70,7 @@ export async function listCharacterIds() {
 }
 
 export async function getFigure(id) {
-  const [manifestText, prompt, anchorText, story, ownWorld, variables, psyche, dossier, engine] = await Promise.all([
+  const [manifestText, prompt, anchorText, story, ownWorld, variables, psyche, dossier, engine, register] = await Promise.all([
     readText(id, "manifest.json"),
     readText(id, "prompt.md"),
     readText(id, "anchor.json"),
@@ -80,6 +80,10 @@ export async function getFigure(id) {
     readOptionalJson(id, "psyche.json"),
     readOptionalJson(id, "dossier.json"),
     readOptionalJson(id, "engine.json"),
+    // Register samples (docs/experiments/shakespeare-register-donors.md):
+    // the grain of the subject's written English and the sound of their
+    // circle — compiled as labelled sections, never as own words.
+    readOptionalJson(id, "register.json"),
   ]);
   const manifest = JSON.parse(manifestText);
 
@@ -109,6 +113,7 @@ export async function getFigure(id) {
     // Voice samples compile into every prompt; evidence notes are retrieved by
     // meaning per turn (see lib/retrieval.js).
     voiceSamples: Array.isArray(dossier?.quotes) ? dossier.quotes : [],
+    register: register && Array.isArray(register.sections) ? register : null,
     evidence: Array.isArray(dossier?.evidence) ? dossier.evidence : [],
   };
 }

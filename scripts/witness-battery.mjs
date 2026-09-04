@@ -57,8 +57,13 @@ for (const condition of CONDITIONS) {
       results.push({ condition: condition.id, run, session: data.session, judge: data.judge, replies: data.replies, veryHim, notHim });
       log(`  → ${data.replies} replies, ${veryHim} very-him, ${notHim} not-him (session ${data.session})`);
     } catch (error) {
-      results.push({ condition: condition.id, run, error: String(error?.message || error).slice(0, 300) });
-      log(`  → FAILED: ${String(error?.message || error).slice(0, 160)}`);
+      // execFileSync's message is just the command line; the interrogator's
+      // actual error (a frontier API status, "no targets drafted", a chat
+      // 500) is on its stderr — keep the tail so a failed run is diagnosable.
+      const stderr = String(error?.stderr || "").trim().split("\n").filter(Boolean).slice(-6).join(" | ");
+      const detail = stderr ? `${String(error?.message || error).slice(0, 120)} — stderr: ${stderr.slice(-600)}` : String(error?.message || error).slice(0, 300);
+      results.push({ condition: condition.id, run, error: detail });
+      log(`  → FAILED: ${detail.slice(0, 400)}`);
     }
   }
 }
