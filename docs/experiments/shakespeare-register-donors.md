@@ -1,6 +1,6 @@
 # Spec: the register donors — filling the gaps in a documents-only twin
 
-Status: **in progress** (2026-09-04). This file is the resume point for the
+Status: **complete** (2026-09-04) — all three layers kept; see the status log and the report's Addendum XII. This file is the resume point for the
 experiment: read it first after a compaction or in a fresh session, then the
 status log at the bottom, then act on the next unchecked item.
 
@@ -271,5 +271,6 @@ disposable; everything needed to resume is in the repo.
 - [x] 2026-09-04 Spec written; baseline v1.2 committed (`23256d1`).
 - [x] Layer 0 (2026-09-04): picks file, `build-register.mjs`, `register.json` load + compile section, claim `works-register`, spec v1.3. Battery 16 very-him / 3 not-him (16%, from 24%); not-hims all fact-class (Quyny settlement invented; Arden blood put on the wife's side twice), zero contamination, no verse. KEPT. One battery run failed for a lost reason (child stderr was discarded; battery now keeps it). Eval JSON lives under data/eval/ (gitignored).
 - [x] Layer 1 (2026-09-04): donor sources fetched (Conversations 1900 ed., Discoveries Gutenberg #5134, Henslowe Papers 1907, Halliwell-Phillipps 1885, Heywood 1841 reprint, Saintsbury 1892 for Dekker; Manningham fetched but NOT sampled — coarse). Excerpts sliced by locator phrase into `characters/shakespeare/register-sources/` (6 files, caveat headers, light spelling modernisation); `scripts/register/shakespeare-circle-picks.json` (11 samples, Jonson 3); claim `donor-register`; spec v1.4 also carries three fact fixes from the v1.3 not-hims (Arden blood is his mother's; Quyny repayment unrecorded; Groom of the Chamber). Battery (3 good runs; run 1 of the first batch failed with ECONNRESET at the first chat call after idle — the battery now warms the local model first): 16 very-him / 3 not-him (16%, level with v1.3); not-hims all fact-class (London subsidy defaults denied; 1602 New Place title fine denied; brothers given grown paths at the 1582 wedding), zero contamination, no Jonson in him. KEPT.
-- [~] Layer 2 (2026-09-04): world card `what-you-keep-returning-to`, claim `canon-dispositions`, spec v1.5 (also carries the three v1.4 fact fixes in the anchor). Battery + benchmark running.
+- [x] Layer 2 (2026-09-04): world card `what-you-keep-returning-to`, claim `canon-dispositions`, spec v1.5 (also carries the three v1.4 fact fixes in the anchor). Battery 16 very-him / 2 not-him (11%); both not-hims were the spec author's own sentences (a world-card line disavowing jests at a friend's expense, against Manningham; an anchor line effacing his living father from the 1582 bond) — corrected as v1.6, UNMEASURED. Benchmark 10 MATCHES / 2 PARTIAL / 0 CONTRADICTS / 0 UNTESTABLE / 0 leaks: both prior contradictions gone (trustees now PARTIAL, Welcombe not re-drafted/matched). KEPT.
+- [x] Results table: v1.2 16/5 (24%) · 7M/2P/2C/1U → v1.3 16/3 (16%) → v1.4 16/3 (16%) → v1.5 16/2 (11%) · 10M/2P/0C/0U; zero contamination verdicts across all nine runs; zero temporal leaks in 36 more benchmark replies (126/126 lifetime).
 - [ ] Report: extend §18 or add Addendum XII; republish the artifact; commit.

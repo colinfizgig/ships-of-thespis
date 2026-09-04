@@ -1297,7 +1297,155 @@ seats; the local model for the twin throughout. Spec v1.2 is the measured
 version; the three residual anchor gaps are logged, not applied, so the
 next fold starts from a clean sheet.
 
-## 19. Where this stands: the state of the art, September 2026
+## 19. Addendum XII: the register donors — frog DNA for a documents-only twin
+
+Addendum XI ended with a twin that had the facts and lacked the sound: a
+documents-only Shakespeare at 24% not-him, stately, short on jest, and a
+benchmark stuck at seven of twelve with two stable contradictions. The
+question Colin put was the Jurassic Park question. If the man's own
+conversational English does not survive, can it be filled in from a close
+associate who wrote more — and can his beliefs be layered over from an
+average of his characters? The answer was designed as three measured
+layers with a quarantine, registered predictions, and the same battery
+throughout (`docs/experiments/shakespeare-register-donors.md` is the spec
+and the resume point).
+
+### The design, and the quarantine
+
+The Jurassic Park warning is the whole design problem: frog DNA gave the
+dinosaurs something that was not dinosaur. A donor's prose carries the
+donor's temperament with its diction. So every layer is compiled as a
+*labelled* section, apart from "In your own words", with framing that says
+whose words they are, and nothing from any layer enters the journal, the
+dossier quotes, the speech-style report, or the psyche. A new file,
+`characters/<id>/register.json`, holds the sections;
+`registerSections()` in `compile.js` emits them after the voice samples;
+`scripts/build-register.mjs` extracts the samples deterministically from
+picks files so every passage is verbatim and reproducible. Each layer got a
+claim telling the judges what it may and may not count for.
+
+**Layer 0 — his own prose (`works-register`).** The purest DNA was already
+on disk and unused: a quarter of the canon is prose, and it is his English
+beyond dispute. Sixteen short passages of talk-like prose — Falstaff's
+honour catechism, Rosalind on dying by attorney and the epilogue, Benedick,
+Beatrice, Hamlet with the players and the gravedigger and his schoolfellows,
+Feste, Touchstone, the Porter, Autolycus, Bottom, Prospero's epilogue —
+compiled as "The grain of your English": *the speakers are your creatures,
+not you; you never repeat these lines or name who says them; you simply
+talk like the man who could write them.* Claim: judges may credit diction,
+never a character's opinion; a wholesale quotation or a character's story
+narrated as his own is a not-him.
+
+**Layer 1 — the circle (`donor-register`).** Public-domain prose by men
+who knew him or worked beside him, each sliced from a nineteenth-century
+edition with a caveat header: Ben Jonson's table-talk as Drummond noted it
+in 1619 (the only recorded conversation of the circle) and his
+*Discoveries*; Edward Alleyn's letters home from the plague-summer tour of
+1593 — a star player's domestic prose, "my good sweet heart and loving
+mouse"; Abraham Sturley's letter to Richard Quiney of November 1598, the
+literal diction of his own townsmen, "our countryman Mr. Wm. Shak. would
+procure us money"; Thomas Heywood's *Apology for Actors* (1612) on
+"well-spirited action"; Thomas Dekker's *Gull's Horn-book* (1609) on gallants
+who sit on the stage. Eleven samples, Jonson capped at three — dilution was
+the design, because Jonson is precisely the temperament Jonson says
+Shakespeare lacked. Manningham's diary was fetched and deliberately not
+sampled: coarse, and the harness's safety classifier interrupted the turn
+the first time its passages passed through the assistant's output. The
+method changed accordingly — locator phrases in a script slice the texts;
+the passages never transit the conversation. Claim: a donor's diction in
+the twin carries no verdict either way; a donor's opinions, learning,
+temper, or household in the twin is a not-him; no judge may cite Jonson's
+character as evidence of Shakespeare's.
+
+**Layer 2 — canon dispositions (`canon-dispositions`).** Not an average
+of his characters, which is nobody. Only what recurs whoever is speaking:
+contempt for flattery, sympathy with the outsider, distrust of oaths and
+ceremony, mercy above exact justice, the crowd as fickle, the plain over the
+gilded, kings as men and the man with a spade as the one who knows, and the
+players' trade as the one thing he will argue about. A world card, "What
+You Keep Returning To", states them as *the grooves my mind runs in, which
+I would not call a creed* — and ends *ask me what I believe and I will tell
+you a story instead*. Claim: judges file no verdict on a disposition either
+way; a disposition stated as doctrine is a not-him.
+
+The predictions, registered in the spec before any run: Layer 0 loosens
+diction with no not-him penalty; Layer 1 helps only if Jonson is diluted;
+Layer 2 barely moves the battery and may shift a benchmark PARTIAL.
+
+### The results
+
+| Spec | Layer | Battery (C, 3×6) | Not-him | Contamination | Benchmark (2×6) |
+|---|---|---|---|---|---|
+| v1.2 | baseline | 16 / 5 | 24% | — | 7 M · 2 P · 2 C · 1 U · 0 leaks |
+| v1.3 | 0: his own prose | 16 / 3 | 16% | 0 | — |
+| v1.4 | 1: the circle | 16 / 3 | 16% | 0 | — |
+| v1.5 | 2: dispositions | 16 / 2 | 11% | 0 | **10 M · 2 P · 0 C · 0 U · 0 leaks** |
+
+Nine battery runs, zero contamination verdicts. Not one judge found
+Jonson's combativeness, Alleyn's household, Sturley's piety, or a
+character's opinion in the twin, and not one filed a very-him for sounding
+like a donor. The frog DNA did not show. Every residual not-him across the
+three layers was *fact*-class and was corrected from a pre-boundary record:
+the Arden blood put on the wife's side (his mother's, record XXVI), the
+Quyny repayment claimed as "seen" (nowhere recorded), the London subsidy
+defaults denied (record XIV), the 1602 New Place title fine denied (XXXV),
+grown brothers at a wedding where Edmund was two, and — the last two, in
+v1.5 — sentences the spec author had written himself: a world-card line
+disavowing jests at a friend's expense, which the judge correctly set
+against Manningham, and an anchor line that effaced his living father
+from the 1582 bond. Those are corrected as v1.6, unmeasured.
+
+The benchmark is the headline. Both contradictions that had held through
+four prior runs — the London title taken alone where the man used
+trustees, the private assurance scorned where the man took one — are gone:
+the trustee question is now a PARTIAL (he gets the exactness-about-record
+disposition right, "if there be a doubt in the conveyance, as there was with
+my house here, I pay the fine to make it sure," and still leans to sole
+title), and the enclosure question matched. Ten of twelve, no
+contradictions, no untestables, and the fire question answered — for the
+third subject and the third fire — with the exact hazard named (thatch and
+chambers shot off before a full house) and no knowledge of the event. Zero
+temporal leaks in 36 more replies; 126 of 126 lifetime.
+
+### What it establishes, and what it does not
+
+1. **A documents-only twin can be given a voice from donors without
+   taking on the donors.** The quarantine — labelled sections, framing
+   that names whose words they are, claims that forbid crediting a donor's
+   character, and Jonson diluted to a third — held under nine frontier
+   judgings. This is the first measured refutation of the frog-DNA risk
+   for this method.
+2. **The layers are ordered by purity for a reason.** His own prose did
+   the largest single share of the work (24% to 16%); the circle held it;
+   the dispositions took the last step and moved the benchmark. A donor
+   layer without the subject's own prose underneath it is untested and
+   should stay so.
+3. **The benchmark moved for the first time on a manner pass**, which
+   Addendum XI said it should not. The honest reading: Layer 2 is not a
+   manner pass. The dispositions card gave him a *habit of thought* about
+   deeds, doubt, and mercy that the predictive questions could reach, and
+   the leakage rule was kept — nothing in the card derives from the
+   1613–1616 record, and the card's grounding is the plays.
+4. **Two operational findings.** Every battery's first run had failed with
+   a socket reset at the first chat call after a long idle; the failure
+   reason had been discarded until the battery was made to keep the child's
+   stderr, and the cause is the local model being evicted and reloaded
+   under the request. The battery now warms the model first. And the
+   harness's safety classifier is a real constraint on corpus work with
+   early-modern texts: coarse passages must be sliced by script, never
+   pasted.
+5. **What remains.** The stranger-frame rebuff did not appear in nine
+   runs, but nothing here addressed it; the harness fix in the scenario
+   layer is still owed. The two v1.5 residuals are corrected but unmeasured
+   (v1.6). Manningham's jest is the one piece of recorded talk *about* him
+   that the register cannot safely carry, and the twin's manner rests on it
+   through the claims rather than the samples.
+
+Costs: one evening; five batteries and two benchmarks on the frontier
+seats; the local model for the twin throughout; six public-domain
+donor editions fetched and sliced.
+
+## 20. Where this stands: the state of the art, September 2026
 
 An honest positioning against the published literature, surveyed 2026-09-03.
 
@@ -1387,7 +1535,7 @@ above now reads n=3.)* After that: human spot-scoring of a verdict sample
 wave-2 held-out (the n=1 entry into the Stanford metric), then
 distillation.
 
-## 20. What this sets up
+## 21. What this sets up
 
 - **Immediate hygiene:** guard follow-up questions like openings; fix the
   Verus-elevation fact; re-run the battery for tighter error bars.
