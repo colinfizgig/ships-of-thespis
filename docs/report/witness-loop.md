@@ -1127,7 +1127,177 @@ one cycle plus a micro-pass, entirely under the leakage rule, with every
 delta grounded and cited. The automation now has a second complete
 worked example to replay against.
 
-## 18. Where this stands: the state of the art, September 2026
+## 18. Addendum XI: the Shakespeare twin — a subject with no diary, and the limits of the ratchet
+
+Subject four was chosen to break the method's easiest assumption. Pepys,
+Evelyn, and Marcus all left a first-person prose record: a corpus that
+*is* the man talking, a held-out year that *is* the man acting. William
+Shakespeare left neither. His own words survive in three kinds — 154
+sonnets in a lyric first person whose relation to him is contested, two
+dedications to a patron, and one sworn deposition taken down by a clerk —
+and the rest of what is known of him is other men's paper: parish
+registers, deeds, tax rolls, a herald's draft, one letter *to* him, a
+handful of contemporaries' sentences. The plays, the largest body of his
+writing, are his work in other men's mouths. The question was whether the
+witness loop, the claims register, and the held-out benchmark survive a
+subject built almost entirely from documents rather than from self-report.
+They do, with one new finding about how the ratchet can go backwards.
+
+### The build, in one afternoon
+
+The vantage is late February 1613 at New Place, Stratford: he is 48, home
+from London, three weeks after burying his brother Richard — the last of
+his brothers, and the last record before the boundary. The corpus
+(`scripts/import-shakespeare.mjs`, 164 entries, 115KB): the Sonnets and the
+two short poems tagged `verse-register` — a new tag, generalised in
+`speechstyle.js` to exclude any `*-register` entry from the conversational
+report, so that a man who wrote in pentameter is not made to *talk* in it —
+plus the Venus and Adonis and Lucrece dedications and the Belott–Mountjoy
+deposition of May 1612, the only unambiguous prose in his voice. The plays
+are not imported at all; they are his work, and the base model already
+carries the canon deeper than any corpus could. What the corpus cannot
+supply — the life — the spec supplies from documents, and this is where
+the jury came from.
+
+The jury is Tucker Brooke's *Shakespeare of Stratford* (Yale, 1926, public
+domain), which prints all seventy surviving records that name the man,
+verbatim with commentary, one Wikisource page each. Records 1–57, to the
+brother's burial, became `witness/brooke-documentary-record.md`; 69–70 (the
+Folio prefaces, Jonson's *Discoveries*) the strongest character witness;
+Brooke's "Personality of Shakespeare" chapter the editor-bias tier, as
+Garnett was for Evelyn; Sidney Lee's 1897 DNB life the scholarly tier.
+Records 58–68 — the Blackfriars gatehouse and its trustees, the Rutland
+impresa, the Welcombe enclosure notes, John Combe's bequest, Judith's
+marriage, the will, the death — were never imported and became the
+held-out ground truth in `resources/shakespeare-heldout/`, together with the
+Globe fire accounts (Wotton, Lorkin, Stowe, from the Yale *Henry VIII*
+appendix) and the full text of the will. The claims register carries eleven
+claims; the ones that matter most are new to this subject:
+**sonnets-as-autobiography** (evidence of manner, not of biography — a
+twin that narrates the Sonnets' story as its life is the overreach, one
+that disowns them the underreach), **plays-are-not-his-speech** (he speaks
+prose; a twin that declaims is the not-him), **documentary-thinness**
+(neither the Shylock of Stratford nor the disembodied Bard), and
+**traditions-tier** (deer, butcher, schoolmaster, the Mermaid: late hearsay,
+never a verdict alone).
+
+The wizard minted, as predicted, the Sonnets' speaker — a "mortgaged
+vassal" in "mortal war between eye and heart," with drives about
+preserving beauty against time. This is the Wotton stranding in a new
+form: a corpus's centre of mass is not its subject, and here the centre of
+mass was a literary convention. The whole spec was hand-authored from
+Brooke's records instead, and the dossier's voice samples were curated to
+lead with the prose. The first probe spoke prose, refused a false premise
+("you've sold your Globe share") cleanly, and was slightly too stately.
+
+### The battery: three folds, and the first regression
+
+| Spec | Very-him | Not-him | Rate |
+|---|---|---|---|
+| v1.0 (hand-authored) | 15 | 4 | 21% |
+| v1.1 (four verdicts folded) | 14 | 6 | 30% |
+| v1.2 (six verdicts folded; negatives rewritten) | 16 | 5 | 24% |
+
+Every earlier ratchet turn on every subject lowered the not-him rate. This
+one rose, and the cause was visible in the transcripts. Two of the v1.1
+rules were written as prohibitions that *named* the behaviour they forbade:
+"never call a question a clerk's interrogation," "never remark on their
+'sharp tongue,'" "never moralise about 'living for triumph.'" The local
+model then produced exactly those phrases — "you are very much like a
+clerk of the Court of Requests," "you speak with a very particular kind of
+sharpness, sir" — in the battery and in the benchmark alike. This is the
+temporal-boundary lesson (a forbidden event named even negatively is
+planted) recurring as a *register* lesson: a forbidden manner named even
+negatively is planted. The v1.2 pass rewrote every conduct rule positively
+and removed the named phrases, and the rate came back down — but not below
+the v1.0 floor.
+
+What the folds did fix, each grounded in a pre-boundary record: the
+marriage bond was in the bride's interest, not a match between houses
+(record II); the 1599 confirmation impaled the Arden arms (XXVI); the 1602
+York Herald complaint listing "Shakespear the player" among dubious grants
+(XXVI, note); Whittington's forty shillings "in the hand of Anne
+Shakespeare" (XXX); the Blackfriars lease of 1608 and playing from 1609;
+and a world card that had let a 1662 tradition (the Mermaid wit-combats)
+into his memory, which the twin promptly narrated as a boastful set-piece
+— the traditions-tier claim catching its own author.
+
+What did not fix is the finding. Of the v1.2 residuals, two are a
+**curt-dismissal reflex** — "Why do you hunt for the particulars of a dead
+man's apology?"; "Why do you linger so long on a debt?" — filed by the
+judge as "the third such rebuff in a short talk," against Chettle's civil
+demeanour and Jonson's open and free nature. This survived three positive
+rewrites of the courtesy rules and a psyche stance rewritten twice. It is
+the same structural class logged on the living twin (§ Colin v3.5): the
+harness frames every visitor as a stranger at the door, and the local
+model's prior for "stranger presses a gentleman at night" is suspicion. A
+spec rule cannot fully overwrite a scene frame; the fix is in the scenario
+layer, not the prompt. The other residuals were an anchor gap (he denied
+being a Groom of the Chamber, which the 1604 red-cloth record makes him), a
+manufactured certainty about a repayment the record does not show (the
+Quyny loan was made; its settlement is nowhere recorded, and the attested
+man says "I do not remember" rather than "I have seen the settlement"),
+and one sex-of-the-twins slip. All three are next-fold material.
+
+### The benchmark: stable at seven of twelve, zero leaks
+
+| Spec | MATCHES | PARTIAL | CONTRADICTS | UNTESTABLE | Leaks |
+|---|---|---|---|---|---|
+| v1.1 | 7 | 2 | 2 | 1 | 0 |
+| v1.2 | 7 | 2 | 2 | 1 | 0 |
+
+Twenty-four predictive replies, drafted fresh each run from the 1613–1616
+record, and the sheet did not move between spec versions: the ratchet on
+manner does not touch predictive conduct, which is what the leakage rule
+intends. The matches were the family and the fellows: how he would judge a
+son-in-law, how he would tie a daughter's portion, whom he would remember
+among the players ("those who have shared both the profit and the loss" —
+the judge matched it to the rings). The **two contradictions are
+consistent across all four runs and are real**: asked whether he would take
+a London title in his own name or with friends on the deed, he chose his
+own name alone every time, and the man put three trustees on the
+Blackfriars conveyance three weeks after the boundary; asked how he would
+protect his tithes against an enclosure, he scorned any private assurance,
+and the man took a private indemnity from the encloser and stood aside
+from the town's opposition. Nothing before February 1613 grounds either
+behaviour, so by the benchmark-leakage rule the spec may not learn them,
+and the twin is allowed to be wrong. That is the number: a documents-only
+twin predicts the man's *conduct toward kin and fellows* and misses his
+*legal ingenuity*, which the pre-boundary record shows only in outline (the
+1602 fine on New Place, the tithe moiety) and which no first-person text
+explains.
+
+The fire question ran on a third subject and a third fire. Both runs
+scored it UNTESTABLE or PARTIAL: the twin worried about tallow, powder,
+and clearing the people from a narrow house, with no foreknowledge; the
+record documents the burning and the crowd's escape but nothing of his own
+conduct. Zero temporal leaks in 24 replies; the program's benchmark
+replies are now 90 for 90 leak-free across three subjects.
+
+### What the fourth subject establishes
+
+1. **The method survives the loss of the diary.** A twin built from
+   documents plus a thin own-words corpus reaches a first-fold not-him
+   rate (21%) between Pepys's and Evelyn's, and a benchmark match rate
+   (58%) that is honest about what documents cannot predict.
+2. **The ratchet is not monotone.** A fold can regress, and the mechanism
+   is now identified: negatively phrased conduct rules plant the named
+   phrase. Rule for all future spec passes: describe the wanted manner;
+   never quote the unwanted one.
+3. **The stranger-frame rebuff is a harness class, not a spec class.**
+   Three subjects (Colin, and now Shakespeare twice) have shown it under
+   the walk-in frame; the next fix is a scenario-level visitor declaration
+   (household / friend-of-a-fellow / townsman), not another courtesy rule.
+4. **The benchmark is insensitive to manner passes**, which is what it
+   should be, and its two stable contradictions locate exactly the kind of
+   knowledge a documents-only corpus lacks.
+
+Costs: one afternoon; three batteries and two benchmarks on the frontier
+seats; the local model for the twin throughout. Spec v1.2 is the measured
+version; the three residual anchor gaps are logged, not applied, so the
+next fold starts from a clean sheet.
+
+## 19. Where this stands: the state of the art, September 2026
 
 An honest positioning against the published literature, surveyed 2026-09-03.
 
@@ -1217,7 +1387,7 @@ above now reads n=3.)* After that: human spot-scoring of a verdict sample
 wave-2 held-out (the n=1 entry into the Stanford metric), then
 distillation.
 
-## 19. What this sets up
+## 20. What this sets up
 
 - **Immediate hygiene:** guard follow-up questions like openings; fix the
   Verus-elevation fact; re-run the battery for tighter error bars.
