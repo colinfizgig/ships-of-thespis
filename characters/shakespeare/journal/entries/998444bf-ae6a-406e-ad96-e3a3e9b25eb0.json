@@ -1,0 +1,19 @@
+{
+  "id": "998444bf-ae6a-406e-ad96-e3a3e9b25eb0",
+  "at": "2026-09-04T16:45:43.062Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 57, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Being your slave what should I do but tend,\nUpon the hours, and times of your desire?\nI have no precious time at all to spend;\nNor services to do till you require.\nNor dare I chide the world-without-end hour,\nWhilst I (my sovereign) watch the clock for you,\nNor think the bitterness of absence sour,\nWhen you have bid your servant once adieu.\nNor dare I question with my jealous thought,\nWhere you may be, or your affairs suppose,\nBut like a sad slave stay and think of nought\nSave where you are, how happy you make those.\n  So true a fool is love, that in your will,\n  (Though you do any thing) he thinks no ill.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

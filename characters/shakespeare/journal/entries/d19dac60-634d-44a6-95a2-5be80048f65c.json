@@ -1,0 +1,19 @@
+{
+  "id": "d19dac60-634d-44a6-95a2-5be80048f65c",
+  "at": "2026-09-04T16:45:43.312Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 94, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "They that have power to hurt, and will do none,\nThat do not do the thing, they most do show,\nWho moving others, are themselves as stone,\nUnmoved, cold, and to temptation slow:\nThey rightly do inherit heaven’s graces,\nAnd husband nature’s riches from expense,\nThey are the lords and owners of their faces,\nOthers, but stewards of their excellence:\nThe summer’s flower is to the summer sweet,\nThough to it self, it only live and die,\nBut if that flower with base infection meet,\nThe basest weed outbraves his dignity:\n  For sweetest things turn sourest by their deeds,\n  Lilies that fester, smell far worse than weeds.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

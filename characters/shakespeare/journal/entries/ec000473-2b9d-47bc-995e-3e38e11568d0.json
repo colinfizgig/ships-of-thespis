@@ -1,0 +1,19 @@
+{
+  "id": "ec000473-2b9d-47bc-995e-3e38e11568d0",
+  "at": "2026-09-04T16:45:42.938Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 41, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Those pretty wrongs that liberty commits,\nWhen I am sometime absent from thy heart,\nThy beauty, and thy years full well befits,\nFor still temptation follows where thou art.\nGentle thou art, and therefore to be won,\nBeauteous thou art, therefore to be assailed.\nAnd when a woman woos, what woman’s son,\nWill sourly leave her till he have prevailed?\nAy me, but yet thou mightst my seat forbear,\nAnd chide thy beauty, and thy straying youth,\nWho lead thee in their riot even there\nWhere thou art forced to break a twofold truth:\n  Hers by thy beauty tempting her to thee,\n  Thine by thy beauty being false to me.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

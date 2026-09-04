@@ -1,0 +1,19 @@
+{
+  "id": "e6acd101-db8e-4ee4-be42-59556af2c046",
+  "at": "2026-09-04T16:45:43.232Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 82, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "I grant thou wert not married to my muse,\nAnd therefore mayst without attaint o’erlook\nThe dedicated words which writers use\nOf their fair subject, blessing every book.\nThou art as fair in knowledge as in hue,\nFinding thy worth a limit past my praise,\nAnd therefore art enforced to seek anew,\nSome fresher stamp of the time-bettering days.\nAnd do so love, yet when they have devised,\nWhat strained touches rhetoric can lend,\nThou truly fair, wert truly sympathized,\nIn true plain words, by thy true-telling friend.\n  And their gross painting might be better used,\n  Where cheeks need blood, in thee it is abused.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

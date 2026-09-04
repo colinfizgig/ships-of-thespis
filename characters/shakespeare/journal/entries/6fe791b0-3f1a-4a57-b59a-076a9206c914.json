@@ -1,0 +1,19 @@
+{
+  "id": "6fe791b0-3f1a-4a57-b59a-076a9206c914",
+  "at": "2026-09-04T16:45:43.219Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 80, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "O how I faint when I of you do write,\nKnowing a better spirit doth use your name,\nAnd in the praise thereof spends all his might,\nTo make me tongue-tied speaking of your fame.\nBut since your worth, wide as the ocean is,\nThe humble as the proudest sail doth bear,\nMy saucy bark (inferior far to his)\nOn your broad main doth wilfully appear.\nYour shallowest help will hold me up afloat,\nWhilst he upon your soundless deep doth ride,\nOr (being wrecked) I am a worthless boat,\nHe of tall building, and of goodly pride.\n  Then if he thrive and I be cast away,\n  The worst was this: my love was my decay.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

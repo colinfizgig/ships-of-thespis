@@ -1,0 +1,19 @@
+{
+  "id": "d43a58b1-c4a8-4934-b8e9-fb75108af6cf",
+  "at": "2026-09-04T16:45:43.003Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 49, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Against that time (if ever that time come)\nWhen I shall see thee frown on my defects,\nWhen as thy love hath cast his utmost sum,\nCalled to that audit by advised respects,\nAgainst that time when thou shalt strangely pass,\nAnd scarcely greet me with that sun thine eye,\nWhen love converted from the thing it was\nShall reasons find of settled gravity;\nAgainst that time do I ensconce me here\nWithin the knowledge of mine own desert,\nAnd this my hand, against my self uprear,\nTo guard the lawful reasons on thy part,\n  To leave poor me, thou hast the strength of laws,\n  Since why to love, I can allege no cause.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

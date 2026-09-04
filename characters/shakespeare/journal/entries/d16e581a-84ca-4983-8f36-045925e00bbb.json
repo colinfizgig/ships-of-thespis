@@ -1,0 +1,19 @@
+{
+  "id": "d16e581a-84ca-4983-8f36-045925e00bbb",
+  "at": "2026-09-04T16:45:42.848Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 28, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "How can I then return in happy plight\nThat am debarred the benefit of rest?\nWhen day’s oppression is not eased by night,\nBut day by night and night by day oppressed.\nAnd each (though enemies to either’s reign)\nDo in consent shake hands to torture me,\nThe one by toil, the other to complain\nHow far I toil, still farther off from thee.\nI tell the day to please him thou art bright,\nAnd dost him grace when clouds do blot the heaven:\nSo flatter I the swart-complexioned night,\nWhen sparkling stars twire not thou gild’st the even.\n  But day doth daily draw my sorrows longer,\n  And night doth nightly make grief’s length seem stronger",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

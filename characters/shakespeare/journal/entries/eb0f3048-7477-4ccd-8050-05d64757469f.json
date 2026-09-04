@@ -1,0 +1,19 @@
+{
+  "id": "eb0f3048-7477-4ccd-8050-05d64757469f",
+  "at": "2026-09-04T16:45:42.877Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 32, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "If thou survive my well-contented day,\nWhen that churl death my bones with dust shall cover\nAnd shalt by fortune once more re-survey\nThese poor rude lines of thy deceased lover:\nCompare them with the bett’ring of the time,\nAnd though they be outstripped by every pen,\nReserve them for my love, not for their rhyme,\nExceeded by the height of happier men.\nO then vouchsafe me but this loving thought,\n’Had my friend’s Muse grown with this growing age,\nA dearer birth than this his love had brought\nTo march in ranks of better equipage:\n  But since he died and poets better prove,\n  Theirs for their style I’ll read, his for his love’.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

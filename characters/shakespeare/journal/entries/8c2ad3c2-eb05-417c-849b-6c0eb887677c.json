@@ -1,0 +1,19 @@
+{
+  "id": "8c2ad3c2-eb05-417c-849b-6c0eb887677c",
+  "at": "2026-09-04T16:45:43.646Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 143, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Lo as a careful huswife runs to catch,\nOne of her feathered creatures broke away,\nSets down her babe and makes all swift dispatch\nIn pursuit of the thing she would have stay:\nWhilst her neglected child holds her in chase,\nCries to catch her whose busy care is bent,\nTo follow that which flies before her face:\nNot prizing her poor infant’s discontent;\nSo run’st thou after that which flies from thee,\nWhilst I thy babe chase thee afar behind,\nBut if thou catch thy hope turn back to me:\nAnd play the mother’s part, kiss me, be kind.\n  So will I pray that thou mayst have thy Will,\n  If thou turn back and my loud crying still.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ca1979f8-410c-4176-ab7f-ec04ddd5e3ee",
+  "at": "2026-09-04T16:45:43.318Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 95, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "How sweet and lovely dost thou make the shame,\nWhich like a canker in the fragrant rose,\nDoth spot the beauty of thy budding name!\nO in what sweets dost thou thy sins enclose!\nThat tongue that tells the story of thy days,\n(Making lascivious comments on thy sport)\nCannot dispraise, but in a kind of praise,\nNaming thy name, blesses an ill report.\nO what a mansion have those vices got,\nWhich for their habitation chose out thee,\nWhere beauty’s veil doth cover every blot,\nAnd all things turns to fair, that eyes can see!\n  Take heed (dear heart) of this large privilege,\n  The hardest knife ill-used doth lose his edge.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

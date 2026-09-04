@@ -1,0 +1,19 @@
+{
+  "id": "a8843633-5f7d-4730-9534-3f27f52a5cd9",
+  "at": "2026-09-04T16:45:43.688Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 149, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Canst thou O cruel, say I love thee not,\nWhen I against my self with thee partake?\nDo I not think on thee when I forgot\nAm of my self, all-tyrant, for thy sake?\nWho hateth thee that I do call my friend,\nOn whom frown’st thou that I do fawn upon,\nNay if thou lour’st on me do I not spend\nRevenge upon my self with present moan?\nWhat merit do I in my self respect,\nThat is so proud thy service to despise,\nWhen all my best doth worship thy defect,\nCommanded by the motion of thine eyes?\n  But love hate on for now I know thy mind,\n  Those that can see thou lov’st, and I am blind.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

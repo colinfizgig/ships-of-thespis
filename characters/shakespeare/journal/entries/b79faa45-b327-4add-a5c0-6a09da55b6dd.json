@@ -1,0 +1,19 @@
+{
+  "id": "b79faa45-b327-4add-a5c0-6a09da55b6dd",
+  "at": "2026-09-04T16:45:43.199Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 77, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Thy glass will show thee how thy beauties wear,\nThy dial how thy precious minutes waste,\nThese vacant leaves thy mind’s imprint will bear,\nAnd of this book, this learning mayst thou taste.\nThe wrinkles which thy glass will truly show,\nOf mouthed graves will give thee memory,\nThou by thy dial’s shady stealth mayst know,\nTime’s thievish progress to eternity.\nLook what thy memory cannot contain,\nCommit to these waste blanks, and thou shalt find\nThose children nursed, delivered from thy brain,\nTo take a new acquaintance of thy mind.\n  These offices, so oft as thou wilt look,\n  Shall profit thee, and much enrich thy book.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

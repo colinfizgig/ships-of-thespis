@@ -1,0 +1,19 @@
+{
+  "id": "9bdfe3f7-07c7-469a-b9dd-20ba7d566bf8",
+  "at": "2026-09-04T16:45:43.452Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 115, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Those lines that I before have writ do lie,\nEven those that said I could not love you dearer,\nYet then my judgement knew no reason why,\nMy most full flame should afterwards burn clearer,\nBut reckoning time, whose millioned accidents\nCreep in ’twixt vows, and change decrees of kings,\nTan sacred beauty, blunt the sharp’st intents,\nDivert strong minds to the course of alt’ring things:\nAlas why fearing of time’s tyranny,\nMight I not then say ‘Now I love you best,’\nWhen I was certain o’er incertainty,\nCrowning the present, doubting of the rest?\n  Love is a babe, then might I not say so\n  To give full growth to that which still doth grow.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

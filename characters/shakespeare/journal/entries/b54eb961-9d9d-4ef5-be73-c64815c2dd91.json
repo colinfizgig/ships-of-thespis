@@ -1,0 +1,19 @@
+{
+  "id": "b54eb961-9d9d-4ef5-be73-c64815c2dd91",
+  "at": "2026-09-04T16:45:43.385Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 105, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Let not my love be called idolatry,\nNor my beloved as an idol show,\nSince all alike my songs and praises be\nTo one, of one, still such, and ever so.\nKind is my love to-day, to-morrow kind,\nStill constant in a wondrous excellence,\nTherefore my verse to constancy confined,\nOne thing expressing, leaves out difference.\nFair, kind, and true, is all my argument,\nFair, kind, and true, varying to other words,\nAnd in this change is my invention spent,\nThree themes in one, which wondrous scope affords.\n  Fair, kind, and true, have often lived alone.\n  Which three till now, never kept seat in one.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

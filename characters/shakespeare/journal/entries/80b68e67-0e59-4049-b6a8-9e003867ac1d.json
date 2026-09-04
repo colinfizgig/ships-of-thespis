@@ -1,0 +1,19 @@
+{
+  "id": "80b68e67-0e59-4049-b6a8-9e003867ac1d",
+  "at": "2026-09-04T16:45:43.358Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 101, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "O truant Muse what shall be thy amends,\nFor thy neglect of truth in beauty dyed?\nBoth truth and beauty on my love depends:\nSo dost thou too, and therein dignified:\nMake answer Muse, wilt thou not haply say,\n’Truth needs no colour with his colour fixed,\nBeauty no pencil, beauty’s truth to lay:\nBut best is best, if never intermixed’?\nBecause he needs no praise, wilt thou be dumb?\nExcuse not silence so, for’t lies in thee,\nTo make him much outlive a gilded tomb:\nAnd to be praised of ages yet to be.\n  Then do thy office Muse, I teach thee how,\n  To make him seem long hence, as he shows now.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "60193c78-6106-4dd6-b71c-5ad67e0e693f",
+  "at": "2026-09-04T16:45:43.331Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 97, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "How like a winter hath my absence been\nFrom thee, the pleasure of the fleeting year!\nWhat freezings have I felt, what dark days seen!\nWhat old December’s bareness everywhere!\nAnd yet this time removed was summer’s time,\nThe teeming autumn big with rich increase,\nBearing the wanton burden of the prime,\nLike widowed wombs after their lords’ decease:\nYet this abundant issue seemed to me\nBut hope of orphans, and unfathered fruit,\nFor summer and his pleasures wait on thee,\nAnd thou away, the very birds are mute.\n  Or if they sing, ’tis with so dull a cheer,\n  That leaves look pale, dreading the winter’s near.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "49a09454-4937-4170-804a-b91197ce6ee8",
+  "at": "2026-09-04T16:45:43.351Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 100, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Where art thou Muse that thou forget’st so long,\nTo speak of that which gives thee all thy might?\nSpend’st thou thy fury on some worthless song,\nDarkening thy power to lend base subjects light?\nReturn forgetful Muse, and straight redeem,\nIn gentle numbers time so idly spent,\nSing to the ear that doth thy lays esteem,\nAnd gives thy pen both skill and argument.\nRise resty Muse, my love’s sweet face survey,\nIf time have any wrinkle graven there,\nIf any, be a satire to decay,\nAnd make time’s spoils despised everywhere.\n  Give my love fame faster than Time wastes life,\n  So thou prevent’st his scythe, and crooked knife.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

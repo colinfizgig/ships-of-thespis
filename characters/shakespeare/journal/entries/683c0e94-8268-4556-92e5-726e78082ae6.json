@@ -1,0 +1,19 @@
+{
+  "id": "683c0e94-8268-4556-92e5-726e78082ae6",
+  "at": "2026-09-04T16:45:43.034Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 53, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "What is your substance, whereof are you made,\nThat millions of strange shadows on you tend?\nSince every one, hath every one, one shade,\nAnd you but one, can every shadow lend:\nDescribe Adonis and the counterfeit,\nIs poorly imitated after you,\nOn Helen’s cheek all art of beauty set,\nAnd you in Grecian tires are painted new:\nSpeak of the spring, and foison of the year,\nThe one doth shadow of your beauty show,\nThe other as your bounty doth appear,\nAnd you in every blessed shape we know.\n  In all external grace you have some part,\n  But you like none, none you for constant heart.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

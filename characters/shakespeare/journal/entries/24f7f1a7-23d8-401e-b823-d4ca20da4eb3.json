@@ -1,0 +1,19 @@
+{
+  "id": "24f7f1a7-23d8-401e-b823-d4ca20da4eb3",
+  "at": "2026-09-04T16:45:43.213Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 79, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Whilst I alone did call upon thy aid,\nMy verse alone had all thy gentle grace,\nBut now my gracious numbers are decayed,\nAnd my sick muse doth give an other place.\nI grant (sweet love) thy lovely argument\nDeserves the travail of a worthier pen,\nYet what of thee thy poet doth invent,\nHe robs thee of, and pays it thee again,\nHe lends thee virtue, and he stole that word,\nFrom thy behaviour, beauty doth he give\nAnd found it in thy cheek: he can afford\nNo praise to thee, but what in thee doth live.\n  Then thank him not for that which he doth say,\n  Since what he owes thee, thou thyself dost pay.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

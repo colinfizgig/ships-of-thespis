@@ -1,0 +1,19 @@
+{
+  "id": "75b9d8c5-f445-4ba5-bf04-aca56543603b",
+  "at": "2026-09-04T16:45:43.259Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 86, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Was it the proud full sail of his great verse,\nBound for the prize of (all too precious) you,\nThat did my ripe thoughts in my brain inhearse,\nMaking their tomb the womb wherein they grew?\nWas it his spirit, by spirits taught to write,\nAbove a mortal pitch, that struck me dead?\nNo, neither he, nor his compeers by night\nGiving him aid, my verse astonished.\nHe nor that affable familiar ghost\nWhich nightly gulls him with intelligence,\nAs victors of my silence cannot boast,\nI was not sick of any fear from thence.\n  But when your countenance filled up his line,\n  Then lacked I matter, that enfeebled mine.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "87459dcb-2c10-4545-9fb1-de6ed34c19f5",
+  "at": "2026-09-04T16:45:42.699Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 6, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Then let not winter’s ragged hand deface,\nIn thee thy summer ere thou be distilled:\nMake sweet some vial; treasure thou some place,\nWith beauty’s treasure ere it be self-killed:\nThat use is not forbidden usury,\nWhich happies those that pay the willing loan;\nThat’s for thyself to breed another thee,\nOr ten times happier be it ten for one,\nTen times thyself were happier than thou art,\nIf ten of thine ten times refigured thee:\nThen what could death do if thou shouldst depart,\nLeaving thee living in posterity?\n  Be not self-willed for thou art much too fair,\n  To be death’s conquest and make worms thine heir.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

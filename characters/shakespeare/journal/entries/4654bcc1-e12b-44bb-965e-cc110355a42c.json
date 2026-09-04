@@ -1,0 +1,19 @@
+{
+  "id": "4654bcc1-e12b-44bb-965e-cc110355a42c",
+  "at": "2026-09-04T16:45:42.726Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 10, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "For shame deny that thou bear’st love to any\nWho for thyself art so unprovident.\nGrant if thou wilt, thou art beloved of many,\nBut that thou none lov’st is most evident:\nFor thou art so possessed with murd’rous hate,\nThat ’gainst thyself thou stick’st not to conspire,\nSeeking that beauteous roof to ruinate\nWhich to repair should be thy chief desire:\nO change thy thought, that I may change my mind,\nShall hate be fairer lodged than gentle love?\nBe as thy presence is gracious and kind,\nOr to thyself at least kind-hearted prove,\n  Make thee another self for love of me,\n  That beauty still may live in thine or thee.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

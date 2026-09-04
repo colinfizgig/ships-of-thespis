@@ -1,0 +1,19 @@
+{
+  "id": "e68abcac-2215-4259-a60c-471ba8309ccf",
+  "at": "2026-09-04T16:45:42.833Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 26, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Lord of my love, to whom in vassalage\nThy merit hath my duty strongly knit;\nTo thee I send this written embassage\nTo witness duty, not to show my wit.\nDuty so great, which wit so poor as mine\nMay make seem bare, in wanting words to show it;\nBut that I hope some good conceit of thine\nIn thy soul’s thought (all naked) will bestow it:\nTill whatsoever star that guides my moving,\nPoints on me graciously with fair aspect,\nAnd puts apparel on my tattered loving,\nTo show me worthy of thy sweet respect,\n  Then may I dare to boast how I do love thee,\n  Till then, not show my head where thou mayst prove me.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

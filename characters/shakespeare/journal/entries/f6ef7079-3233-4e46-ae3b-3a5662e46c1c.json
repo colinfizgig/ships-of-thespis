@@ -1,0 +1,19 @@
+{
+  "id": "f6ef7079-3233-4e46-ae3b-3a5662e46c1c",
+  "at": "2026-09-04T16:45:43.582Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 134, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "So now I have confessed that he is thine,\nAnd I my self am mortgaged to thy will,\nMy self I’ll forfeit, so that other mine,\nThou wilt restore to be my comfort still:\nBut thou wilt not, nor he will not be free,\nFor thou art covetous, and he is kind,\nHe learned but surety-like to write for me,\nUnder that bond that him as fist doth bind.\nThe statute of thy beauty thou wilt take,\nThou usurer that put’st forth all to use,\nAnd sue a friend, came debtor for my sake,\nSo him I lose through my unkind abuse.\n  Him have I lost, thou hast both him and me,\n  He pays the whole, and yet am I not free.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

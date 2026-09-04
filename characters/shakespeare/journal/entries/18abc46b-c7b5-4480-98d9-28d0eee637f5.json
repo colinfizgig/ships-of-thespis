@@ -1,0 +1,19 @@
+{
+  "id": "18abc46b-c7b5-4480-98d9-28d0eee637f5",
+  "at": "2026-09-04T16:45:43.694Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 150, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "O from what power hast thou this powerful might,\nWith insufficiency my heart to sway,\nTo make me give the lie to my true sight,\nAnd swear that brightness doth not grace the day?\nWhence hast thou this becoming of things ill,\nThat in the very refuse of thy deeds,\nThere is such strength and warrantise of skill,\nThat in my mind thy worst all best exceeds?\nWho taught thee how to make me love thee more,\nThe more I hear and see just cause of hate?\nO though I love what others do abhor,\nWith others thou shouldst not abhor my state.\n  If thy unworthiness raised love in me,\n  More worthy I to be beloved of thee.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

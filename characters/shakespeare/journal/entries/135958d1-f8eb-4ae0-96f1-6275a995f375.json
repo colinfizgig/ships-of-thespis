@@ -1,0 +1,19 @@
+{
+  "id": "135958d1-f8eb-4ae0-96f1-6275a995f375",
+  "at": "2026-09-04T16:45:42.912Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 37, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "As a decrepit father takes delight,\nTo see his active child do deeds of youth,\nSo I, made lame by Fortune’s dearest spite\nTake all my comfort of thy worth and truth.\nFor whether beauty, birth, or wealth, or wit,\nOr any of these all, or all, or more\nEntitled in thy parts, do crowned sit,\nI make my love engrafted to this store:\nSo then I am not lame, poor, nor despised,\nWhilst that this shadow doth such substance give,\nThat I in thy abundance am sufficed,\nAnd by a part of all thy glory live:\n  Look what is best, that best I wish in thee,\n  This wish I have, then ten times happy me.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

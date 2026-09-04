@@ -1,0 +1,19 @@
+{
+  "id": "e66e3e61-23a7-426a-87e7-cf7a37e52231",
+  "at": "2026-09-04T16:45:43.674Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 147, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "My love is as a fever longing still,\nFor that which longer nurseth the disease,\nFeeding on that which doth preserve the ill,\nTh’ uncertain sickly appetite to please:\nMy reason the physician to my love,\nAngry that his prescriptions are not kept\nHath left me, and I desperate now approve,\nDesire is death, which physic did except.\nPast cure I am, now reason is past care,\nAnd frantic-mad with evermore unrest,\nMy thoughts and my discourse as mad men’s are,\nAt random from the truth vainly expressed.\n  For I have sworn thee fair, and thought thee bright,\n  Who art as black as hell, as dark as night.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

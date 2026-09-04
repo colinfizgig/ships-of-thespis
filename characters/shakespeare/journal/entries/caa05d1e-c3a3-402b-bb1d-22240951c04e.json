@@ -1,0 +1,19 @@
+{
+  "id": "caa05d1e-c3a3-402b-bb1d-22240951c04e",
+  "at": "2026-09-04T16:45:42.952Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 43, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "When most I wink then do mine eyes best see,\nFor all the day they view things unrespected,\nBut when I sleep, in dreams they look on thee,\nAnd darkly bright, are bright in dark directed.\nThen thou whose shadow shadows doth make bright\nHow would thy shadow’s form, form happy show,\nTo the clear day with thy much clearer light,\nWhen to unseeing eyes thy shade shines so!\nHow would (I say) mine eyes be blessed made,\nBy looking on thee in the living day,\nWhen in dead night thy fair imperfect shade,\nThrough heavy sleep on sightless eyes doth stay!\n  All days are nights to see till I see thee,\n  And nights bright days when dreams do show thee me.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "31b4802d-4309-4e5d-b7ab-b6e4d9d07968",
+  "at": "2026-09-04T16:45:43.602Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 137, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Thou blind fool Love, what dost thou to mine eyes,\nThat they behold and see not what they see?\nThey know what beauty is, see where it lies,\nYet what the best is, take the worst to be.\nIf eyes corrupt by over-partial looks,\nBe anchored in the bay where all men ride,\nWhy of eyes’ falsehood hast thou forged hooks,\nWhereto the judgement of my heart is tied?\nWhy should my heart think that a several plot,\nWhich my heart knows the wide world’s common place?\nOr mine eyes seeing this, say this is not\nTo put fair truth upon so foul a face?\n  In things right true my heart and eyes have erred,\n  And to this false plague are they now transferred.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

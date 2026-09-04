@@ -1,0 +1,19 @@
+{
+  "id": "34e03d3d-bedb-4483-96d5-cf320bb7c0c1",
+  "at": "2026-09-04T16:45:43.639Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 142, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Love is my sin, and thy dear virtue hate,\nHate of my sin, grounded on sinful loving,\nO but with mine, compare thou thine own state,\nAnd thou shalt find it merits not reproving,\nOr if it do, not from those lips of thine,\nThat have profaned their scarlet ornaments,\nAnd sealed false bonds of love as oft as mine,\nRobbed others’ beds’ revenues of their rents.\nBe it lawful I love thee as thou lov’st those,\nWhom thine eyes woo as mine importune thee,\nRoot pity in thy heart that when it grows,\nThy pity may deserve to pitied be.\n  If thou dost seek to have what thou dost hide,\n  By self-example mayst thou be denied.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

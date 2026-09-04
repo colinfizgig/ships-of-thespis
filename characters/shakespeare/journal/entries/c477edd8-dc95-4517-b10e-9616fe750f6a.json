@@ -1,0 +1,19 @@
+{
+  "id": "c477edd8-dc95-4517-b10e-9616fe750f6a",
+  "at": "2026-09-04T16:45:42.861Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 30, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "When to the sessions of sweet silent thought,\nI summon up remembrance of things past,\nI sigh the lack of many a thing I sought,\nAnd with old woes new wail my dear time’s waste:\nThen can I drown an eye (unused to flow)\nFor precious friends hid in death’s dateless night,\nAnd weep afresh love’s long since cancelled woe,\nAnd moan th’ expense of many a vanished sight.\nThen can I grieve at grievances foregone,\nAnd heavily from woe to woe tell o’er\nThe sad account of fore-bemoaned moan,\nWhich I new pay as if not paid before.\n  But if the while I think on thee (dear friend)\n  All losses are restored, and sorrows end.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

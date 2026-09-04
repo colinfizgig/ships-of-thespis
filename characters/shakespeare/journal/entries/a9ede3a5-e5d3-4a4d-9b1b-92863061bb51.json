@@ -1,0 +1,19 @@
+{
+  "id": "a9ede3a5-e5d3-4a4d-9b1b-92863061bb51",
+  "at": "2026-09-04T16:45:43.285Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 90, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Then hate me when thou wilt, if ever, now,\nNow while the world is bent my deeds to cross,\njoin with the spite of fortune, make me bow,\nAnd do not drop in for an after-loss:\nAh do not, when my heart hath ’scaped this sorrow,\nCome in the rearward of a conquered woe,\nGive not a windy night a rainy morrow,\nTo linger out a purposed overthrow.\nIf thou wilt leave me, do not leave me last,\nWhen other petty griefs have done their spite,\nBut in the onset come, so shall I taste\nAt first the very worst of fortune’s might.\n  And other strains of woe, which now seem woe,\n  Compared with loss of thee, will not seem so.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

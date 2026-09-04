@@ -1,0 +1,19 @@
+{
+  "id": "b33fa016-dbec-4a2a-b4a5-522cb4290af8",
+  "at": "2026-09-04T16:45:42.994Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 48, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "How careful was I when I took my way,\nEach trifle under truest bars to thrust,\nThat to my use it might unused stay\nFrom hands of falsehood, in sure wards of trust!\nBut thou, to whom my jewels trifles are,\nMost worthy comfort, now my greatest grief,\nThou best of dearest, and mine only care,\nArt left the prey of every vulgar thief.\nThee have I not locked up in any chest,\nSave where thou art not, though I feel thou art,\nWithin the gentle closure of my breast,\nFrom whence at pleasure thou mayst come and part,\n  And even thence thou wilt be stol’n I fear,\n  For truth proves thievish for a prize so dear.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

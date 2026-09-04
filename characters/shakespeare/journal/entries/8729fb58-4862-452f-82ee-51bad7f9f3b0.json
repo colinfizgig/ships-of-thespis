@@ -1,0 +1,19 @@
+{
+  "id": "8729fb58-4862-452f-82ee-51bad7f9f3b0",
+  "at": "2026-09-04T16:45:43.493Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 121, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "’Tis better to be vile than vile esteemed,\nWhen not to be, receives reproach of being,\nAnd the just pleasure lost, which is so deemed,\nNot by our feeling, but by others’ seeing.\nFor why should others’ false adulterate eyes\nGive salutation to my sportive blood?\nOr on my frailties why are frailer spies,\nWhich in their wills count bad what I think good?\nNo, I am that I am, and they that level\nAt my abuses, reckon up their own,\nI may be straight though they themselves be bevel;\nBy their rank thoughts, my deeds must not be shown\n  Unless this general evil they maintain,\n  All men are bad and in their badness reign.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

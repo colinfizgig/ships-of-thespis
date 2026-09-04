@@ -1,0 +1,19 @@
+{
+  "id": "5b0bdb36-ca61-42b0-bc9b-d27c5fca080e",
+  "at": "2026-09-04T16:45:42.984Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 47, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Betwixt mine eye and heart a league is took,\nAnd each doth good turns now unto the other,\nWhen that mine eye is famished for a look,\nOr heart in love with sighs himself doth smother;\nWith my love’s picture then my eye doth feast,\nAnd to the painted banquet bids my heart:\nAnother time mine eye is my heart’s guest,\nAnd in his thoughts of love doth share a part.\nSo either by thy picture or my love,\nThyself away, art present still with me,\nFor thou not farther than my thoughts canst move,\nAnd I am still with them, and they with thee.\n  Or if they sleep, thy picture in my sight\n  Awakes my heart, to heart’s and eye’s delight.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

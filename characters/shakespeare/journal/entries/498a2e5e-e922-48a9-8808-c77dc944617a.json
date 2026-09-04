@@ -1,0 +1,19 @@
+{
+  "id": "498a2e5e-e922-48a9-8808-c77dc944617a",
+  "at": "2026-09-04T16:45:43.412Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 109, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "O never say that I was false of heart,\nThough absence seemed my flame to qualify,\nAs easy might I from my self depart,\nAs from my soul which in thy breast doth lie:\nThat is my home of love, if I have ranged,\nLike him that travels I return again,\nJust to the time, not with the time exchanged,\nSo that my self bring water for my stain,\nNever believe though in my nature reigned,\nAll frailties that besiege all kinds of blood,\nThat it could so preposterously be stained,\nTo leave for nothing all thy sum of good:\n  For nothing this wide universe I call,\n  Save thou my rose, in it thou art my all.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

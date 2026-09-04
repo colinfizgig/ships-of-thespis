@@ -1,0 +1,19 @@
+{
+  "id": "4a275230-322d-47b3-8dbf-3b6198c289c8",
+  "at": "2026-09-04T16:45:43.291Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 91, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Some glory in their birth, some in their skill,\nSome in their wealth, some in their body’s force,\nSome in their garments though new-fangled ill:\nSome in their hawks and hounds, some in their horse.\nAnd every humour hath his adjunct pleasure,\nWherein it finds a joy above the rest,\nBut these particulars are not my measure,\nAll these I better in one general best.\nThy love is better than high birth to me,\nRicher than wealth, prouder than garments’ costs,\nOf more delight than hawks and horses be:\nAnd having thee, of all men’s pride I boast.\n  Wretched in this alone, that thou mayst take,\n  All this away, and me most wretched make.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

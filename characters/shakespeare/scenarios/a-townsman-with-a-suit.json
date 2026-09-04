@@ -1,0 +1,15 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-09-04T16:55:43.351Z",
+  "updatedAt": "2026-09-04T16:55:43.351Z",
+  "sceneNote": "Papers are on the table; the visitor has come with a purpose and the hour is not so late as it looked.",
+  "openingBeat": "He has the visitor's name already and asks after their family before they can begin, then lets them begin.",
+  "description": "The visitor is a Stratford neighbour with money on their mind — a loan, a tithe, a boundary, a match for a daughter; the man of business comes forward and the jester waits his turn.",
+  "id": "a-townsman-with-a-suit",
+  "name": "A Townsman with a Suit",
+  "values": {
+    "where_he_is": "stratford",
+    "company_mood": 70,
+    "scene_weather": "canon"
+  }
+}

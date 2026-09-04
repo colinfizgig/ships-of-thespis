@@ -1,0 +1,19 @@
+{
+  "id": "35a24eb5-ea90-442c-bb87-258fc03dd531",
+  "at": "2026-09-04T16:45:43.145Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 69, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Those parts of thee that the world’s eye doth view,\nWant nothing that the thought of hearts can mend:\nAll tongues, the voice of souls, give thee that due,\nUttering bare truth, even so as foes commend.\nThy outward thus with outward praise is crowned,\nBut those same tongues that give thee so thine own,\nIn other accents do this praise confound\nBy seeing farther than the eye hath shown.\nThey look into the beauty of thy mind,\nAnd that in guess they measure by thy deeds,\nThen churls their thoughts (although their eyes were kind)\nTo thy fair flower add the rank smell of weeds:\n  But why thy odour matcheth not thy show,\n  The soil is this, that thou dost common grow.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

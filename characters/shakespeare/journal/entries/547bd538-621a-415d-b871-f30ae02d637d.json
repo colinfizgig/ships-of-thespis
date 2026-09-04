@@ -1,0 +1,19 @@
+{
+  "id": "547bd538-621a-415d-b871-f30ae02d637d",
+  "at": "2026-09-04T16:45:43.568Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 132, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Thine eyes I love, and they as pitying me,\nKnowing thy heart torment me with disdain,\nHave put on black, and loving mourners be,\nLooking with pretty ruth upon my pain.\nAnd truly not the morning sun of heaven\nBetter becomes the grey cheeks of the east,\nNor that full star that ushers in the even\nDoth half that glory to the sober west\nAs those two mourning eyes become thy face:\nO let it then as well beseem thy heart\nTo mourn for me since mourning doth thee grace,\nAnd suit thy pity like in every part.\n  Then will I swear beauty herself is black,\n  And all they foul that thy complexion lack.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

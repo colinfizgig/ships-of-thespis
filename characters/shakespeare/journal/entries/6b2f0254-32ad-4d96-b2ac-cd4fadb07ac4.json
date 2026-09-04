@@ -1,0 +1,19 @@
+{
+  "id": "6b2f0254-32ad-4d96-b2ac-cd4fadb07ac4",
+  "at": "2026-09-04T16:45:42.945Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 42, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "That thou hast her it is not all my grief,\nAnd yet it may be said I loved her dearly,\nThat she hath thee is of my wailing chief,\nA loss in love that touches me more nearly.\nLoving offenders thus I will excuse ye,\nThou dost love her, because thou know’st I love her,\nAnd for my sake even so doth she abuse me,\nSuff’ring my friend for my sake to approve her.\nIf I lose thee, my loss is my love’s gain,\nAnd losing her, my friend hath found that loss,\nBoth find each other, and I lose both twain,\nAnd both for my sake lay on me this cross,\n  But here’s the joy, my friend and I are one,\n  Sweet flattery, then she loves but me alone.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

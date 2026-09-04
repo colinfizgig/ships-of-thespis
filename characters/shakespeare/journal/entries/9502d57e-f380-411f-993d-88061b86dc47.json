@@ -1,0 +1,19 @@
+{
+  "id": "9502d57e-f380-411f-993d-88061b86dc47",
+  "at": "2026-09-04T16:45:43.459Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 116, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Let me not to the marriage of true minds\nAdmit impediments, love is not love\nWhich alters when it alteration finds,\nOr bends with the remover to remove.\nO no, it is an ever-fixed mark\nThat looks on tempests and is never shaken;\nIt is the star to every wand’ring bark,\nWhose worth’s unknown, although his height be taken.\nLove’s not Time’s fool, though rosy lips and cheeks\nWithin his bending sickle’s compass come,\nLove alters not with his brief hours and weeks,\nBut bears it out even to the edge of doom:\n  If this be error and upon me proved,\n  I never writ, nor no man ever loved.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

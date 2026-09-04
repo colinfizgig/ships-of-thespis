@@ -1,0 +1,19 @@
+{
+  "id": "749b8a14-9f56-4f70-968c-6217f9bb4fde",
+  "at": "2026-09-04T16:45:42.897Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 35, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "No more be grieved at that which thou hast done,\nRoses have thorns, and silver fountains mud,\nClouds and eclipses stain both moon and sun,\nAnd loathsome canker lives in sweetest bud.\nAll men make faults, and even I in this,\nAuthorizing thy trespass with compare,\nMy self corrupting salving thy amiss,\nExcusing thy sins more than thy sins are:\nFor to thy sensual fault I bring in sense;\nThy adverse party is thy advocate,\nAnd ’gainst my self a lawful plea commence:\nSuch civil war is in my love and hate,\n  That I an accessary needs must be,\n  To that sweet thief which sourly robs from me.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

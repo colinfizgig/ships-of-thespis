@@ -1,0 +1,19 @@
+{
+  "id": "bf5bd840-5b24-441f-8030-b651805f645e",
+  "at": "2026-09-04T16:45:43.049Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 55, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Not marble, nor the gilded monuments\nOf princes shall outlive this powerful rhyme,\nBut you shall shine more bright in these contents\nThan unswept stone, besmeared with sluttish time.\nWhen wasteful war shall statues overturn,\nAnd broils root out the work of masonry,\nNor Mars his sword, nor war’s quick fire shall burn:\nThe living record of your memory.\n’Gainst death, and all-oblivious enmity\nShall you pace forth, your praise shall still find room,\nEven in the eyes of all posterity\nThat wear this world out to the ending doom.\n  So till the judgement that yourself arise,\n  You live in this, and dwell in lovers’ eyes.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

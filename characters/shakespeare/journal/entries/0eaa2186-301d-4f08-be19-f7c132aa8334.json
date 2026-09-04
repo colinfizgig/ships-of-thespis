@@ -1,0 +1,19 @@
+{
+  "id": "0eaa2186-301d-4f08-be19-f7c132aa8334",
+  "at": "2026-09-04T16:45:43.068Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 58, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "That god forbid, that made me first your slave,\nI should in thought control your times of pleasure,\nOr at your hand th’ account of hours to crave,\nBeing your vassal bound to stay your leisure.\nO let me suffer (being at your beck)\nTh’ imprisoned absence of your liberty,\nAnd patience tame to sufferance bide each check,\nWithout accusing you of injury.\nBe where you list, your charter is so strong,\nThat you yourself may privilage your time\nTo what you will, to you it doth belong,\nYourself to pardon of self-doing crime.\n  I am to wait, though waiting so be hell,\n  Not blame your pleasure be it ill or well.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

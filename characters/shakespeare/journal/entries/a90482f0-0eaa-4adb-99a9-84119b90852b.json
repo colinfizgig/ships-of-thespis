@@ -1,0 +1,19 @@
+{
+  "id": "a90482f0-0eaa-4adb-99a9-84119b90852b",
+  "at": "2026-09-04T16:45:42.884Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 33, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Full many a glorious morning have I seen,\nFlatter the mountain tops with sovereign eye,\nKissing with golden face the meadows green;\nGilding pale streams with heavenly alchemy:\nAnon permit the basest clouds to ride,\nWith ugly rack on his celestial face,\nAnd from the forlorn world his visage hide\nStealing unseen to west with this disgrace:\nEven so my sun one early morn did shine,\nWith all triumphant splendour on my brow,\nBut out alack, he was but one hour mine,\nThe region cloud hath masked him from me now.\n  Yet him for this, my love no whit disdaineth,\n  Suns of the world may stain, when heaven’s sun staineth.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "14037cfa-f0a1-416f-9354-976d8dae52fa",
+  "at": "2026-09-04T16:45:43.392Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 106, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "When in the chronicle of wasted time,\nI see descriptions of the fairest wights,\nAnd beauty making beautiful old rhyme,\nIn praise of ladies dead, and lovely knights,\nThen in the blazon of sweet beauty’s best,\nOf hand, of foot, of lip, of eye, of brow,\nI see their antique pen would have expressed,\nEven such a beauty as you master now.\nSo all their praises are but prophecies\nOf this our time, all you prefiguring,\nAnd for they looked but with divining eyes,\nThey had not skill enough your worth to sing:\n  For we which now behold these present days,\n  Have eyes to wonder, but lack tongues to praise.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

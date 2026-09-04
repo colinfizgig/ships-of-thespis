@@ -1,0 +1,19 @@
+{
+  "id": "ca11b841-197a-4c14-b3eb-d62adb4d99b6",
+  "at": "2026-09-04T16:45:43.652Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 144, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Two loves I have, of comfort and despair,\nWhich, like two spirits, do suggest me still:\nThe better angel is a man right fair,\nThe worser spirit a woman coloured ill.\nTo win me soon to hell my female evil\nTempteth my better angel from my side,\nAnd would corrupt my saint to be a devil,\nWooing his purity with her foul pride.\nAnd whether that my angel be turned fiend\nSuspect I may, yet not directly tell;\nBut being both from me both to each friend,\nI guess one angel in another’s hell.\n  Yet this shall I ne’er know, but live in doubt,\n  Till my bad angel fire my good one out.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

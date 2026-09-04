@@ -1,0 +1,19 @@
+{
+  "id": "e7e22878-6aa1-4d69-94fd-948c3e266451",
+  "at": "2026-09-04T16:45:43.265Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 87, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Farewell! thou art too dear for my possessing,\nAnd like enough thou know’st thy estimate,\nThe charter of thy worth gives thee releasing:\nMy bonds in thee are all determinate.\nFor how do I hold thee but by thy granting,\nAnd for that riches where is my deserving?\nThe cause of this fair gift in me is wanting,\nAnd so my patent back again is swerving.\nThyself thou gav’st, thy own worth then not knowing,\nOr me to whom thou gav’st it, else mistaking,\nSo thy great gift upon misprision growing,\nComes home again, on better judgement making.\n  Thus have I had thee as a dream doth flatter,\n  In sleep a king, but waking no such matter.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

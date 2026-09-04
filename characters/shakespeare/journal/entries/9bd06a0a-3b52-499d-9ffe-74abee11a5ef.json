@@ -1,0 +1,19 @@
+{
+  "id": "9bd06a0a-3b52-499d-9ffe-74abee11a5ef",
+  "at": "2026-09-04T16:45:43.298Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 92, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "But do thy worst to steal thyself away,\nFor term of life thou art assured mine,\nAnd life no longer than thy love will stay,\nFor it depends upon that love of thine.\nThen need I not to fear the worst of wrongs,\nWhen in the least of them my life hath end,\nI see, a better state to me belongs\nThan that, which on thy humour doth depend.\nThou canst not vex me with inconstant mind,\nSince that my life on thy revolt doth lie,\nO what a happy title do I find,\nHappy to have thy love, happy to die!\n  But what’s so blessed-fair that fears no blot?\n  Thou mayst be false, and yet I know it not.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

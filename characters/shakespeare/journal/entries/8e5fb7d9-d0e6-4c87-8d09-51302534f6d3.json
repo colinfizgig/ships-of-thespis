@@ -1,0 +1,19 @@
+{
+  "id": "8e5fb7d9-d0e6-4c87-8d09-51302534f6d3",
+  "at": "2026-09-04T16:45:43.165Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 72, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "O lest the world should task you to recite,\nWhat merit lived in me that you should love\nAfter my death, dear love, forget me quite,\nFor you in me can nothing worthy prove.\nUnless you would devise some virtuous lie,\nTo do more for me than mine own desert,\nAnd hang more praise upon deceased I,\nThan niggard truth would willingly impart:\nO lest your true love may seem false in this,\nThat you for love speak well of me untrue,\nMy name be buried where my body is,\nAnd live no more to shame nor me, nor you.\n  For I am shamed by that which I bring forth,\n  And so should you, to love things nothing worth.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

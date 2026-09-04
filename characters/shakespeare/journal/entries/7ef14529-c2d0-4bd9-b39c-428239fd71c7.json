@@ -1,0 +1,19 @@
+{
+  "id": "7ef14529-c2d0-4bd9-b39c-428239fd71c7",
+  "at": "2026-09-04T16:45:43.344Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 99, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "The forward violet thus did I chide,\nSweet thief, whence didst thou steal thy sweet that smells,\nIf not from my love’s breath? The purple pride\nWhich on thy soft cheek for complexion dwells,\nIn my love’s veins thou hast too grossly dyed.\nThe lily I condemned for thy hand,\nAnd buds of marjoram had stol’n thy hair,\nThe roses fearfully on thorns did stand,\nOne blushing shame, another white despair:\nA third nor red, nor white, had stol’n of both,\nAnd to his robbery had annexed thy breath,\nBut for his theft in pride of all his growth\nA vengeful canker eat him up to death.\n  More flowers I noted, yet I none could see,\n  But sweet, or colour it had stol’n from thee.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

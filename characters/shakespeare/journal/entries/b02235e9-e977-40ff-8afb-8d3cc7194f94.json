@@ -1,0 +1,19 @@
+{
+  "id": "b02235e9-e977-40ff-8afb-8d3cc7194f94",
+  "at": "2026-09-04T16:45:43.326Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 96, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Some say thy fault is youth, some wantonness,\nSome say thy grace is youth and gentle sport,\nBoth grace and faults are loved of more and less:\nThou mak’st faults graces, that to thee resort:\nAs on the finger of a throned queen,\nThe basest jewel will be well esteemed:\nSo are those errors that in thee are seen,\nTo truths translated, and for true things deemed.\nHow many lambs might the stern wolf betray,\nIf like a lamb he could his looks translate!\nHow many gazers mightst thou lead away,\nIf thou wouldst use the strength of all thy state!\n  But do not so, I love thee in such sort,\n  As thou being mine, mine is thy good report.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

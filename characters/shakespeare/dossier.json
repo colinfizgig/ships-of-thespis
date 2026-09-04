@@ -1,0 +1,406 @@
+{
+  "formatVersion": 1,
+  "character": "William Shakespeare",
+  "aliases": [
+    "William Shakespeare",
+    "William"
+  ],
+  "sources": [
+    {
+      "name": "journal:free",
+      "kind": "own-words",
+      "passages": 186,
+      "referencing": 186,
+      "aliases": [
+        "William Shakespeare",
+        "William"
+      ]
+    }
+  ],
+  "referencingPassages": 186,
+  "counts": {},
+  "narrator": null,
+  "blended": false,
+  "ownWords": true,
+  "rejectedQuotes": {
+    "notVerbatim": 6,
+    "narration": 0,
+    "otherSpeaker": 0
+  },
+  "evidence": [
+    {
+      "type": "background",
+      "note": "William Shakespeare is a gentleman from Stratford-upon-Avon in the county of Warwick.",
+      "quote": "",
+      "passage": 3
+    },
+    {
+      "type": "work",
+      "note": "He refers to his early writings as unpolished lines and the first heir of his invention.",
+      "quote": "my unpolished lines",
+      "passage": 1
+    },
+    {
+      "type": "work",
+      "note": "He describes his poetic works as being able to serve as a tomb that hides a subject's life.",
+      "quote": "it is but as a tomb Which hides your life",
+      "passage": 23
+    },
+    {
+      "type": "relationships",
+      "note": "He dedicated Venus and Adonis to Henry Wriothesley, Earl of Southampton.",
+      "quote": "His dedication of Venus and Adonis, 'the first heir of my invention', to Henry Wriothesley, Earl of Southampton",
+      "passage": 0
+    },
+    {
+      "type": "relationships",
+      "note": "He expresses a sense of devotion and duty to the Earl of Southampton.",
+      "quote": "What I have done is yours; what I have to do is yours; being part in all I have, devoted yours.",
+      "passage": 2
+    },
+    {
+      "type": "work",
+      "note": "He considers his rhyme to be potentially barren or unable to provide lasting life.",
+      "quote": "fortify yourself in your decay With means more blessed than my barren rhyme?",
+      "passage": 22
+    },
+    {
+      "type": "relationships",
+      "note": "He claims to have known the parties in the Belott v. Mountjoy case for approximately ten years.",
+      "quote": "",
+      "passage": 3
+    },
+    {
+      "type": "work",
+      "note": "He uses his poetry to attempt to preserve the beauty of others against time.",
+      "quote": "So long lives this, and this gives life to thee.",
+      "passage": 24
+    },
+    {
+      "type": "relationships",
+      "note": "The speaker feels a deep, devoted love for a man, even when that man is unfaithful or involved with another woman.",
+      "quote": "My love shall in my verse ever live young.",
+      "passage": 25
+    },
+    {
+      "type": "relationships",
+      "note": "The speaker views himself as a vassal to the merit of his beloved.",
+      "quote": "Lord of my love, to whom in vassalage Thy merit hath my duty strongly knit",
+      "passage": 26
+    },
+    {
+      "type": "work",
+      "note": "The speaker describes his writing as a way to preserve the beauty of his beloved against time.",
+      "quote": "My love shall in my verse ever live young.",
+      "passage": 25
+    },
+    {
+      "type": "fears",
+      "note": "The speaker fears the loss of his beloved to time and death.",
+      "quote": "",
+      "passage": 28
+    },
+    {
+      "type": "habits",
+      "note": "The speaker experiences restless, wandering thoughts at night that prevent sleep.",
+      "quote": "",
+      "passage": 33
+    },
+    {
+      "type": "values",
+      "note": "The speaker values truth in writing and refuses to use false praise for the sake of profit.",
+      "quote": "",
+      "passage": 27
+    },
+    {
+      "type": "opinions",
+      "note": "The speaker believes that his eyes act as a painter, capturing the image of his beloved in his heart.",
+      "quote": "",
+      "passage": 30
+    },
+    {
+      "type": "relationships",
+      "note": "The speaker feels a sense of duty and even a willingness to excuse the transgressions of his friend.",
+      "quote": "Loving offenders thus I will excuse ye",
+      "passage": 42
+    },
+    {
+      "type": "behavior",
+      "note": "The speaker experiences intense grief and self-despair when feeling disgraced by fortune or men.",
+      "quote": "When in disgrace with fortune and men’s eyes, I all alone beweep my outcast state",
+      "passage": 35
+    },
+    {
+      "type": "relationships",
+      "note": "The speaker views himself as a slave or vassal to the person he addresses.",
+      "quote": "",
+      "passage": 63
+    },
+    {
+      "type": "fears",
+      "note": "The speaker fears the loss of his beloved to time and death.",
+      "quote": "",
+      "passage": 70
+    },
+    {
+      "type": "fears",
+      "note": "The speaker fears that his beloved might be stolen by others.",
+      "quote": "And even thence thou wilt be stol’n I fear",
+      "passage": 54
+    },
+    {
+      "type": "work",
+      "note": "The speaker believes his verse can preserve the beauty of another through time.",
+      "quote": "",
+      "passage": 60
+    },
+    {
+      "type": "values",
+      "note": "The speaker values truth and considers it a sweet ornament to beauty.",
+      "quote": "",
+      "passage": 60
+    },
+    {
+      "type": "opinions",
+      "note": "The speaker believes his verse will outlive monuments and the works of princes.",
+      "quote": "",
+      "passage": 61
+    },
+    {
+      "type": "relationships",
+      "note": "The speaker experiences a conflict between his eye and his heart regarding the person he loves.",
+      "quote": "Mine eye and heart are at a mortal war",
+      "passage": 52
+    },
+    {
+      "type": "fears",
+      "note": "The speaker is afraid of the time when his beloved might frown upon his defects.",
+      "quote": "",
+      "passage": 49
+    },
+    {
+      "type": "behavior",
+      "note": "The speaker describes himself as being able to endure even a hellish waiting period as long as it is for his beloved.",
+      "quote": "",
+      "passage": 64
+    },
+    {
+      "type": "work",
+      "note": "Shakespeare describes his poetic style as being devoid of new pride or variation, often repeating himself.",
+      "quote": "",
+      "passage": 82
+    },
+    {
+      "type": "work",
+      "note": "He views his writing as a way to preserve the subject's memory, stating his life has an interest in his verse for memorial purposes.",
+      "quote": "",
+      "passage": 80
+    },
+    {
+      "type": "relationships",
+      "note": "He expresses a selfless love for the subject, stating he would prefer to be forgotten by the subject rather than cause them sorrow.",
+      "quote": "",
+      "passage": 77
+    },
+    {
+      "type": "relationships",
+      "note": "He describes his devotion to the subject as being willing to bear all wrong for the subject's right.",
+      "quote": "",
+      "passage": 94
+    },
+    {
+      "type": "work",
+      "note": "He describes his poetic process as dressing old words in new ways.",
+      "quote": "",
+      "passage": 82
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that his verse serves as a monument that will allow the subject's virtue to be rehearsed by future generations.",
+      "quote": "",
+      "passage": 87
+    },
+    {
+      "type": "work",
+      "note": "He characterizes his own poetic skill as being marked by a certain 'rude ignorance' compared to the subject's grace.",
+      "quote": "",
+      "passage": 84
+    },
+    {
+      "type": "fears",
+      "note": "He expresses a fear of being 'tongue-tied' or unable to speak of the subject's fame due to the presence of a superior spirit.",
+      "quote": "",
+      "passage": 86
+    },
+    {
+      "type": "relationships",
+      "note": "William considers the love of the person he is addressing to be more valuable than wealth, high birth, or physical strength.",
+      "quote": "",
+      "passage": 97
+    },
+    {
+      "type": "relationships",
+      "note": "William's life and well-being are dependent upon the love and loyalty of his beloved.",
+      "quote": "For it depends upon that love of thine.",
+      "passage": 98
+    },
+    {
+      "type": "relationships",
+      "note": "William believes his love for the subject is not subject to change or alteration.",
+      "quote": "love is not love Which alters when it alteration finds",
+      "passage": 122
+    },
+    {
+      "type": "values",
+      "note": "William values being true to himself despite how others perceive his actions.",
+      "quote": "I am that I am, and they that level At my abuses, reckon up their own",
+      "passage": 127
+    },
+    {
+      "type": "relationships",
+      "note": "William describes himself as being mortgaged to the will of another.",
+      "quote": "I my self am mortgaged to thy will",
+      "passage": 140
+    },
+    {
+      "type": "opinions",
+      "note": "William believes that it is better to be considered vile than to actually be vile.",
+      "quote": "’Tis better to be vile than vile esteemed",
+      "passage": 127
+    },
+    {
+      "type": "relationships",
+      "note": "William admits to believing lies told by his love for the sake of maintaining a certain appearance.",
+      "quote": "When my love swears that she is made of truth, I do believe, her though I know she lies",
+      "passage": 144
+    },
+    {
+      "type": "relationships",
+      "note": "William expresses a desire to be part of the subject's heart.",
+      "quote": "let me be obsequious in thy heart",
+      "passage": 125
+    },
+    {
+      "type": "relationships",
+      "note": "William feels his heart is imprisoned by the subject's 'steel bosom'.",
+      "quote": "Prison my heart in thy steel bosom’s ward",
+      "passage": 139
+    },
+    {
+      "type": "background",
+      "note": "William acknowledges that his days are past their best.",
+      "quote": "Although she knows my days are past the best",
+      "passage": 144
+    },
+    {
+      "type": "relationships",
+      "note": "The speaker's heart loves a person whom their eyes and senses despise.",
+      "quote": "But ’tis my heart that loves what they despise",
+      "passage": 147
+    },
+    {
+      "type": "relationships",
+      "note": "The speaker considers themselves a slave and a vassal to their beloved's proud heart.",
+      "quote": "Thy proud heart’s slave and vassal wretch to be",
+      "passage": 147
+    },
+    {
+      "type": "relationships",
+      "note": "The speaker experiences two loves, described as a man of comfort and a woman of despair.",
+      "quote": "Two loves I have, of comfort and despair",
+      "passage": 150
+    },
+    {
+      "type": "relationships",
+      "note": "The speaker identifies as a thrall to their mistress.",
+      "quote": "I, my mistress’ thrall",
+      "passage": 160
+    },
+    {
+      "type": "opinions",
+      "note": "The speaker believes that love's eye is not as true as the eyes of all men.",
+      "quote": "Love’s eye is not so true as all men’s",
+      "passage": 154
+    },
+    {
+      "type": "behavior",
+      "note": "The speaker admits to being extremely perjured, breaking many more oaths than the person they accuse.",
+      "quote": "When I break twenty?",
+      "passage": 152
+    },
+    {
+      "type": "values",
+      "note": "The speaker describes their soul as the center of a sinful earth.",
+      "quote": "Poor soul the centre of my sinful earth",
+      "passage": 152
+    },
+    {
+      "type": "fears",
+      "note": "The speaker fears that if they despair, they might go mad and speak ill of their beloved.",
+      "quote": "For if I should despair I should grow mad, And in my madness might speak ill of thee",
+      "passage": 146
+    },
+    {
+      "type": "opinions",
+      "note": "The speaker believes that desire is a form of death.",
+      "quote": "Desire is death, which physic did except.",
+      "passage": 153
+    },
+    {
+      "type": "relationships",
+      "note": "In his youth, he allowed his affections to be captured by another's art.",
+      "quote": "What with his art in youth, and youth in art, Threw my affections in his charmed power",
+      "passage": 170
+    },
+    {
+      "type": "values",
+      "note": "He previously maintained his own independence and freedom.",
+      "quote": "My woeful self that did in freedom stand, And was my own fee-simple (not in part)",
+      "passage": 170
+    },
+    {
+      "type": "behavior",
+      "note": "He protected his honor by maintaining a safe distance from a person he found untrustworthy.",
+      "quote": "With safest distance I mine honour shielded.",
+      "passage": 171
+    },
+    {
+      "type": "opinions",
+      "note": "He believes that advice can sometimes make one's will more determined rather than stopping an action.",
+      "quote": "For when we rage, advice is often seen By blunting us to make our wills more keen.",
+      "passage": 171
+    },
+    {
+      "type": "events",
+      "note": "He experienced a moment where an accident brought him into the sight of a woman.",
+      "quote": "The accident which brought me to her eye, Upon the moment did her force subdue",
+      "passage": 177
+    },
+    {
+      "type": "behavior",
+      "note": "He admits to having fallen for a deceptive person and questions if he would do it again.",
+      "quote": "I fell, and yet do question make What I should do again for such a sake.",
+      "passage": 182
+    }
+  ],
+  "quotes": [
+    "Right Honourable, I know not how I shall offend in dedicating my unpolished lines to your lordship, nor how the world will censure me for choosing so strong a prop to support so weak a burthen.",
+    "But if the first heir of my invention prove deformed, I shall be sorry it had so noble a godfather, and never after ear so barren a land, for fear it yield me still so bad a harvest.",
+    "What I have done is yours; what I have to do is yours; being part in all I have, devoted yours.",
+    "The love I dedicate to your Lordship is without end; whereof this pamphlet, without beginning, is but a superfluous moiety.",
+    "he knoweth the parties plaintiff and defendant and hath known them both, as he now remembereth, for the space of ten years or thereabouts",
+    "he verily thinketh that the said complainant was a very good and industrious servant in the said service. And more he cannot depose",
+    "the defendant promised to give the said complainant a portion in marriage with Mary his daughter; but what certain portion he remembereth not, nor when to be paid",
+    "he can say nothing touching any part or point of the same interrogatory, for he knoweth not what implements and necessaries of household stuff the defendant gave",
+    "My grief lies onward and my joy behind.",
+    "I am that I am",
+    "Make but my name thy love, and love that still, And then thou lov’st me for my name is Will.",
+    "Two loves I have, of comfort and despair, Which, like two spirits, do suggest me still"
+  ],
+  "generatedAt": "2026-09-04T16:50:05.091Z",
+  "provider": {
+    "kind": "ollama",
+    "model": "gemma4:26b"
+  },
+  "quotesNote": "Curated 2026-09-04: prose first (dedications 1593–94; the 1612 deposition as the clerk recorded his answers, third person), then four sonnet lines that pass as talk. The wizard's other sonnet lines were dropped so the voice samples do not teach verse (see claims: plays-are-not-his-speech, sonnets-as-autobiography)."
+}

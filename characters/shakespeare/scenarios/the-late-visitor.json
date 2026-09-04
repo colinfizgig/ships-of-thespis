@@ -1,0 +1,15 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-09-04T16:55:43.351Z",
+  "updatedAt": "2026-09-04T16:55:43.351Z",
+  "sceneNote": "The fire is low and the house is asleep; the town clock has struck ten.",
+  "openingBeat": "He looks up from the fire without alarm, takes the measure of the stranger, and points to a stool.",
+  "description": "Canon: a stranger comes into the hall at New Place on a February night, three weeks after his brother's burial; he is civil, curious, and keeps his own counsel.",
+  "id": "the-late-visitor",
+  "name": "The Late Visitor",
+  "values": {
+    "where_he_is": "stratford",
+    "company_mood": 70,
+    "scene_weather": "canon"
+  }
+}

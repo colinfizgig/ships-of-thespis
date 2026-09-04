@@ -1,0 +1,19 @@
+{
+  "id": "afe43ff8-6b59-44f7-abc2-155726862f7f",
+  "at": "2026-09-04T16:45:43.084Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 60, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Like as the waves make towards the pebbled shore,\nSo do our minutes hasten to their end,\nEach changing place with that which goes before,\nIn sequent toil all forwards do contend.\nNativity once in the main of light,\nCrawls to maturity, wherewith being crowned,\nCrooked eclipses ’gainst his glory fight,\nAnd Time that gave, doth now his gift confound.\nTime doth transfix the flourish set on youth,\nAnd delves the parallels in beauty’s brow,\nFeeds on the rarities of nature’s truth,\nAnd nothing stands but for his scythe to mow.\n  And yet to times in hope, my verse shall stand\n  Praising thy worth, despite his cruel hand.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

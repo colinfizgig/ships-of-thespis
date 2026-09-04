@@ -1,0 +1,19 @@
+{
+  "id": "ac29dcd1-ba62-4092-932d-5b50792d1e99",
+  "at": "2026-09-04T16:45:43.192Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 76, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Why is my verse so barren of new pride?\nSo far from variation or quick change?\nWhy with the time do I not glance aside\nTo new-found methods, and to compounds strange?\nWhy write I still all one, ever the same,\nAnd keep invention in a noted weed,\nThat every word doth almost tell my name,\nShowing their birth, and where they did proceed?\nO know sweet love I always write of you,\nAnd you and love are still my argument:\nSo all my best is dressing old words new,\nSpending again what is already spent:\n  For as the sun is daily new and old,\n  So is my love still telling what is told.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

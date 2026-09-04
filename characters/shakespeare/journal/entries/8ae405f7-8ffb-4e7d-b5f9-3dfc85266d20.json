@@ -1,0 +1,19 @@
+{
+  "id": "8ae405f7-8ffb-4e7d-b5f9-3dfc85266d20",
+  "at": "2026-09-04T16:45:43.681Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 148, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "O me! what eyes hath love put in my head,\nWhich have no correspondence with true sight,\nOr if they have, where is my judgement fled,\nThat censures falsely what they see aright?\nIf that be fair whereon my false eyes dote,\nWhat means the world to say it is not so?\nIf it be not, then love doth well denote,\nLove’s eye is not so true as all men’s: no,\nHow can it? O how can love’s eye be true,\nThat is so vexed with watching and with tears?\nNo marvel then though I mistake my view,\nThe sun it self sees not, till heaven clears.\n  O cunning love, with tears thou keep’st me blind,\n  Lest eyes well-seeing thy foul faults should find.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

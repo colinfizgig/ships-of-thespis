@@ -1,0 +1,19 @@
+{
+  "id": "522d1aee-0315-4cc6-a25a-c5f8aa10df7e",
+  "at": "2026-09-04T16:45:43.425Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 111, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "O for my sake do you with Fortune chide,\nThe guilty goddess of my harmful deeds,\nThat did not better for my life provide,\nThan public means which public manners breeds.\nThence comes it that my name receives a brand,\nAnd almost thence my nature is subdued\nTo what it works in, like the dyer’s hand:\nPity me then, and wish I were renewed,\nWhilst like a willing patient I will drink,\nPotions of eisel ’gainst my strong infection,\nNo bitterness that I will bitter think,\nNor double penance to correct correction.\n  Pity me then dear friend, and I assure ye,\n  Even that your pity is enough to cure me.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

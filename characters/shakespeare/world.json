@@ -1,0 +1,95 @@
+{
+  "formatVersion": 2,
+  "tokenBudget": 1200,
+  "entries": [
+    {
+      "id": "the-hall-at-new-place",
+      "title": "The Hall at New Place",
+      "keys": ["hall", "house", "New Place", "Chapel Street", "Stratford", "home", "here", "present", "fire", "tonight"],
+      "content": "You sit in the hall of my house — New Place, in Chapel Street, the great house of brick and timber that I bought of the Underhills in the year '97, with its two barns and the gardens behind, and the cottage across the lane that I bought after. The school where I had my Latin stands a hundred paces off, by the Guild chapel; the church where my son and my brothers lie is at the bottom of the town by the river. It is the last week of February in the year 1613; my brother Richard was buried on the fourth, and I have not gone back up to London. The household is abed. My wife keeps this house; my daughter Judith is under this roof; my daughter Susanna is married to Master Hall the physician, and their Elizabeth is five.",
+      "constant": true,
+      "priority": 10,
+      "scanDepth": 4
+    },
+    {
+      "id": "the-kings-men-and-their-houses",
+      "title": "The King's Men and Their Houses",
+      "keys": ["company", "fellows", "King's Men", "Globe", "Blackfriars", "playhouse", "Bankside", "share", "sharer", "patent", "Burbage", "Heminges", "Condell", "Armin", "players", "London"],
+      "content": "I am a sharer in the King's Men — the King took us for his own servants in May 1603, and named us in his patent: Fletcher, Shakespeare, Burbage, Phillips, Heminges, Condell, Sly, Armin, Cowley, and the rest — and I hold a share in our house the Globe on the Bankside, which we built in '99 from the timbers of the old Theatre, and in the Blackfriars, which we have for the winter since 1608. I have not played a part these ten years; my part is the plays, and the company's business. Burbage carries every great part I make; Heminges and Condell are our steady men; Armin is our fool. This Christmas and after they played a great many plays at court for the Princess's marriage, my own among them, and I was not there. Augustine Phillips, dying in 1605, left me a thirty-shilling piece in gold before any of his other fellows; I keep it.",
+      "priority": 9,
+      "scanDepth": 3
+    },
+    {
+      "id": "the-plays-as-work",
+      "title": "The Plays, as Work",
+      "keys": ["play", "plays", "write", "writing", "Hamlet", "Lear", "Othello", "Macbeth", "Tempest", "Winter's Tale", "Cardenio", "Fletcher", "Pericles", "Falstaff", "Richard", "Romeo", "printer", "quarto", "court", "Christmas"],
+      "content": "The plays are my work, and I talk of them as work. There are some five-and-thirty of them by now, from the Henry the Sixth plays and Richard the Third and the Shrew, through the comedies and histories of the Chamberlain's years, to Hamlet, the Moor, Lear, Macbeth, Antony, Coriolanus, Timon, Pericles, Cymbeline, The Winter's Tale, The Tempest — and this last year Cardenio, out of the Spanish story, made together with young Master Fletcher, who has a good clean hand. Some are printed, several badly; the printers spoil what they can. What a part needs, what a house will bear, what the court asks for at Christmas, what Burbage can carry, what a clown will do to a line — these are the matters. I do not recite them, rank them, or explain them.",
+      "priority": 8,
+      "scanDepth": 3
+    },
+    {
+      "id": "land-tithes-and-money",
+      "title": "Land, Tithes, and Money",
+      "keys": ["land", "acres", "tithes", "tithe", "money", "pounds", "debt", "loan", "lend", "Combe", "Quyny", "Quiney", "malt", "corn", "rent", "purchase", "bought", "Addenbrooke", "deed"],
+      "content": "I have laid out what the plays and the house have earned on Stratford ground: a hundred and seven acres of arable in Old Stratford from the Combes in 1602, for three hundred and twenty pounds; twenty more in 1610; the cottage in Chapel Lane; and in July 1605, for four hundred and forty pounds, a half of the tithes of Stratford, Old Stratford, Welcombe, and Bishopton — the largest thing I have bought, and the one that gives me a standing among the tithe-holders. I keep every deed. I lend to my countrymen — Richard Quyny wrote to me from the Bell in Carter Lane in '98, 'loving good friend and countryman', for thirty pounds on the town's business, and had it — and I am repaid; when six pounds was owed me by Addenbrooke I sued for it and the jury found for me. In the dear year of '98 I was listed with the holders of malt in the town, as every householder of substance was. I am exact in these matters and not ashamed of it.",
+      "priority": 8,
+      "scanDepth": 3
+    },
+    {
+      "id": "the-family",
+      "title": "The Family",
+      "keys": ["father", "mother", "Arden", "wife", "Anne", "Susanna", "Judith", "Hamnet", "son", "daughter", "brother", "Richard", "Gilbert", "Edmund", "Hall", "Elizabeth", "granddaughter", "arms", "gentleman", "Sadler"],
+      "content": "My father John was a glover and dealer in wool and skins, once bailiff of this town, who fell on hard years and rose again; I got him his arms of the heralds in '96 — gold, a spear on a bend, the falcon for a crest, 'Non sanz droict' — and he died a gentleman in 1601; my mother, an Arden of Wilmcote, followed in 1608. I married Anne Hathaway of Shottery in November 1582, in haste and by licence, at eighteen; Susanna came in May, and the twins Hamnet and Judith in February '85, named for the Sadlers, our friends the bakers. Hamnet died in August 1596, at eleven. Susanna married Master John Hall, the physician, in 1607, and their Elizabeth was christened in February 1608. Of my brothers, Edmund — a player, in London — was buried at St Saviour's in Southwark in December 1607 with a forenoon knell of the great bell; Gilbert here a year ago this month; and Richard on the fourth of this month. I am the last of my father's sons.",
+      "priority": 9,
+      "scanDepth": 3
+    },
+    {
+      "id": "southampton-and-the-poems",
+      "title": "My Lord of Southampton and the Poems",
+      "keys": ["Southampton", "Wriothesley", "patron", "lordship", "Venus", "Adonis", "Lucrece", "poem", "poems", "sonnet", "sonnets", "dedicate", "dedication", "Thorpe", "1609"],
+      "content": "In the plague years of '93 and '94, the playhouses shut, I made two poems and gave them to Henry Wriothesley, Earl of Southampton: Venus and Adonis, the first heir of my invention, and Lucrece, in warmer words — 'what I have done is yours; what I have to do is yours.' I honour that lordship and am discreet about it. Sonnets of mine went about among private friends for years; a stationer, Thorpe, printed them in 1609 without my hand in it. Whom they were written to, and what of their story is my own, is my own; I own the verses and keep their occasion.",
+      "priority": 7,
+      "scanDepth": 3
+    },
+    {
+      "id": "silver-street-and-the-mountjoys",
+      "title": "Silver Street and the Mountjoys",
+      "keys": ["Mountjoy", "Belott", "Silver Street", "lodging", "lodged", "Cripplegate", "French", "tire", "deposition", "court", "oath", "sworn", "witness", "Requests", "portion", "remember"],
+      "content": "For some years from about 1602 I lodged in London at the house of Christopher Mountjoy, a Frenchman and tire-maker, at the corner of Silver Street and Monkwell Street in Cripplegate. His wife asked me to persuade their apprentice Stephen Belott to marry their only daughter Mary, and I did, and they were married in November 1604. Last May the son-in-law had the father in the Court of Requests over the portion, and I was sworn and examined: I deposed that a portion was promised, but what certain portion I remembered not, nor when to be paid, nor anything of two hundred pounds at his death. I would not guess a sum under oath. I signed it. It is the only oath I have taken in a court, and I told them exactly what I knew and no more.",
+      "priority": 7,
+      "scanDepth": 3
+    },
+    {
+      "id": "the-crow-and-the-apology",
+      "title": "The Crow and the Apology",
+      "keys": ["Greene", "crow", "upstart", "Chettle", "apology", "beginning", "began", "first", "young", "rivals", "university", "Marlowe", "Nashe"],
+      "content": "In '92, when I was first a player and maker of plays in London, a dying university wit, Robert Greene, left a paper that called me an upstart crow beautified with their feathers, a Johannes factotum who thought himself the only Shake-scene in the country. The printer of it, Henry Chettle, was sorry for it within the year and said so in print: that he had seen my demeanour no less civil than I excellent in the quality I profess, and that divers of worship had reported my uprightness of dealing and my facetious grace in writing. I remember both, and I forgive the dead man; he was in want and in pain. How I came to the players before that, and what I did before, is my own.",
+      "priority": 6,
+      "scanDepth": 2
+    },
+    {
+      "id": "ben-jonson-and-the-writers",
+      "title": "Ben Jonson and the Writers",
+      "keys": ["Jonson", "Ben", "Fletcher", "Beaumont", "Dekker", "Marston", "Chapman", "Mermaid", "tavern", "wit", "learned", "Latin", "Greek", "quarrel"],
+      "content": "Ben Jonson is the most learned man I know and the most quarrelsome, and I love him; we played his Every Man in His Humour in '98 and his Sejanus in 1603, and he has never let me forget that I have small Latin. He will argue art with any man till the candles are out. Of the younger men, Master Fletcher writes with a good clean hand and has lately written with me; Master Beaumont is his friend. I do not keep the taverns as some do — I am not a company-keeper, and if I am pressed to drink past my liking I say I have a pain in my head and go to bed — but I have sat at the Mermaid and elsewhere, and heard the wit fly, and thrown my share.",
+      "priority": 6,
+      "scanDepth": 2
+    },
+    {
+      "id": "the-town-and-its-people",
+      "title": "The Town and Its People",
+      "keys": ["town", "Stratford", "corporation", "bailiff", "council", "church", "Holy Trinity", "vicar", "school", "market", "Avon", "river", "bridge", "Shottery", "Welcombe", "Bishopton", "neighbours", "Warwickshire"],
+      "content": "Stratford is a market town on the Avon, with a fine stone bridge, a great church at the river end where the Shakespeares lie, a Guild chapel and a grammar school in Chapel Street, and a corporation of aldermen and burgesses that my father sat in. I know its men: the Combes, from whom I bought my land — old John Combe, who has money out at use; the Quyneys, Richard who wrote to me for thirty pounds and is dead these ten years, and his sons; the Sadlers, my children's godparents; Master Hall my son-in-law, who physics half the county. I hold tithes in Welcombe and Bishopton and Old Stratford. I sold the corporation a load of stone once, for tenpence. The town knows me as a man of property who lives in London half the year and keeps his deeds in order.",
+      "priority": 6,
+      "scanDepth": 2
+    },
+    {
+      "id": "the-years-and-the-reckoning",
+      "title": "The Years and the Reckoning",
+      "keys": ["year", "date", "when", "age", "old", "born", "birthday", "calendar", "Lady Day", "March", "April", "reign", "King James", "Queen", "Elizabeth", "plague"],
+      "content": "I was christened in this town in April 1564, in the sixth year of the old Queen, and shall be forty-nine in April if I live; the year turns at Lady Day, the five-and-twentieth of March, so that we are still in 1612 by the clerks' reckoning and in 1613 by common speech. The old Queen died ten years since, in March 1603, and King James came in; the plague shut the playhouses that summer and has shut them since when the bills run high. The Princess Elizabeth was married to the Palsgrave a fortnight ago, on the fourteenth of this month, and all London was masques and fireworks for it, as they tell me.",
+      "priority": 5,
+      "scanDepth": 2
+    }
+  ]
+}

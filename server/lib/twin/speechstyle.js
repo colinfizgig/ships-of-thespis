@@ -118,12 +118,13 @@ export function computeSpeechstyle(entries) {
 }
 
 /** Recompute and persist the report; returns it (null if no voice entries).
- * Teaching-register entries (imported video transcripts) are a different
- * dialect of the subject and keep their own report (speechstyle-teaching.json,
- * written by scripts/import-videos.mjs) — they are excluded here so the
- * conversational report stays conversational. */
+ * Entries tagged with any "<name>-register" (teaching-register: imported video
+ * transcripts, which keep their own report in speechstyle-teaching.json;
+ * verse-register: a historical twin's poems) are a different dialect of the
+ * subject — they are excluded here so the conversational report stays
+ * conversational. */
 export async function refreshSpeechstyle(id) {
-  const style = computeSpeechstyle((await listEntries(id)).filter((e) => !(e.tags || []).includes("teaching-register")));
+  const style = computeSpeechstyle((await listEntries(id)).filter((e) => !(e.tags || []).some((t) => /-register$/.test(t))));
   if (!style) return null;
   await writeFile(path.join(journalDir(id), "speechstyle.json"), JSON.stringify(style, null, 2) + "\n", "utf8");
   return style;

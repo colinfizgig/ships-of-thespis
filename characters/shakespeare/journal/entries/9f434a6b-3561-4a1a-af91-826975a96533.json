@@ -1,0 +1,19 @@
+{
+  "id": "9f434a6b-3561-4a1a-af91-826975a96533",
+  "at": "2026-09-04T16:45:43.225Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 81, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Or I shall live your epitaph to make,\nOr you survive when I in earth am rotten,\nFrom hence your memory death cannot take,\nAlthough in me each part will be forgotten.\nYour name from hence immortal life shall have,\nThough I (once gone) to all the world must die,\nThe earth can yield me but a common grave,\nWhen you entombed in men’s eyes shall lie,\nYour monument shall be my gentle verse,\nWhich eyes not yet created shall o’er-read,\nAnd tongues to be, your being shall rehearse,\nWhen all the breathers of this world are dead,\n  You still shall live, such virtue hath my pen,\n  Where breath most breathes, even in the mouths of men.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

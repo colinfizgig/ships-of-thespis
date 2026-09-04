@@ -1,0 +1,19 @@
+{
+  "id": "ec4c31f7-add2-4a48-a473-ecff88217133",
+  "at": "2026-09-04T16:45:42.688Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 4, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Unthrifty loveliness why dost thou spend,\nUpon thyself thy beauty’s legacy?\nNature’s bequest gives nothing but doth lend,\nAnd being frank she lends to those are free:\nThen beauteous niggard why dost thou abuse,\nThe bounteous largess given thee to give?\nProfitless usurer why dost thou use\nSo great a sum of sums yet canst not live?\nFor having traffic with thyself alone,\nThou of thyself thy sweet self dost deceive,\nThen how when nature calls thee to be gone,\nWhat acceptable audit canst thou leave?\n  Thy unused beauty must be tombed with thee,\n  Which used lives th’ executor to be.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

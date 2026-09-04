@@ -1,0 +1,19 @@
+{
+  "id": "de939abb-f72f-4af9-8da4-8a2bb3f92f7e",
+  "at": "2026-09-04T16:45:42.905Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 36, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Let me confess that we two must be twain,\nAlthough our undivided loves are one:\nSo shall those blots that do with me remain,\nWithout thy help, by me be borne alone.\nIn our two loves there is but one respect,\nThough in our lives a separable spite,\nWhich though it alter not love’s sole effect,\nYet doth it steal sweet hours from love’s delight.\nI may not evermore acknowledge thee,\nLest my bewailed guilt should do thee shame,\nNor thou with public kindness honour me,\nUnless thou take that honour from thy name:\n  But do not so, I love thee in such sort,\n  As thou being mine, mine is thy good report.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

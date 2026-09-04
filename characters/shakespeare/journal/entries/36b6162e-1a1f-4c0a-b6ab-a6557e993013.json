@@ -1,0 +1,19 @@
+{
+  "id": "36b6162e-1a1f-4c0a-b6ab-a6557e993013",
+  "at": "2026-09-04T16:45:42.891Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 34, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Why didst thou promise such a beauteous day,\nAnd make me travel forth without my cloak,\nTo let base clouds o’ertake me in my way,\nHiding thy brav’ry in their rotten smoke?\n’Tis not enough that through the cloud thou break,\nTo dry the rain on my storm-beaten face,\nFor no man well of such a salve can speak,\nThat heals the wound, and cures not the disgrace:\nNor can thy shame give physic to my grief,\nThough thou repent, yet I have still the loss,\nTh’ offender’s sorrow lends but weak relief\nTo him that bears the strong offence’s cross.\n  Ah but those tears are pearl which thy love sheds,\n  And they are rich, and ransom all ill deeds.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

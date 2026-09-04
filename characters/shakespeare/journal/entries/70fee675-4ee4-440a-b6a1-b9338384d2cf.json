@@ -1,0 +1,19 @@
+{
+  "id": "70fee675-4ee4-440a-b6a1-b9338384d2cf",
+  "at": "2026-09-04T16:45:42.808Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 22, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "My glass shall not persuade me I am old,\nSo long as youth and thou are of one date,\nBut when in thee time’s furrows I behold,\nThen look I death my days should expiate.\nFor all that beauty that doth cover thee,\nIs but the seemly raiment of my heart,\nWhich in thy breast doth live, as thine in me,\nHow can I then be elder than thou art?\nO therefore love be of thyself so wary,\nAs I not for my self, but for thee will,\nBearing thy heart which I will keep so chary\nAs tender nurse her babe from faring ill.\n  Presume not on thy heart when mine is slain,\n  Thou gav’st me thine not to give back again.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

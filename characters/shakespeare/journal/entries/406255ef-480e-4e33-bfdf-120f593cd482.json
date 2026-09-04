@@ -1,0 +1,19 @@
+{
+  "id": "406255ef-480e-4e33-bfdf-120f593cd482",
+  "at": "2026-09-04T16:45:42.694Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 5, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Those hours that with gentle work did frame\nThe lovely gaze where every eye doth dwell\nWill play the tyrants to the very same,\nAnd that unfair which fairly doth excel:\nFor never-resting time leads summer on\nTo hideous winter and confounds him there,\nSap checked with frost and lusty leaves quite gone,\nBeauty o’er-snowed and bareness every where:\nThen were not summer’s distillation left\nA liquid prisoner pent in walls of glass,\nBeauty’s effect with beauty were bereft,\nNor it nor no remembrance what it was.\n  But flowers distilled though they with winter meet,\n  Leese but their show, their substance still lives sweet.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

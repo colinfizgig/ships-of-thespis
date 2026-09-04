@@ -1,0 +1,19 @@
+{
+  "id": "e2977c97-0ea3-4ffb-93fc-24c2fa7e1502",
+  "at": "2026-09-04T16:45:43.398Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 107, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Not mine own fears, nor the prophetic soul,\nOf the wide world, dreaming on things to come,\nCan yet the lease of my true love control,\nSupposed as forfeit to a confined doom.\nThe mortal moon hath her eclipse endured,\nAnd the sad augurs mock their own presage,\nIncertainties now crown themselves assured,\nAnd peace proclaims olives of endless age.\nNow with the drops of this most balmy time,\nMy love looks fresh, and death to me subscribes,\nSince spite of him I’ll live in this poor rhyme,\nWhile he insults o’er dull and speechless tribes.\n  And thou in this shalt find thy monument,\n  When tyrants’ crests and tombs of brass are spent.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

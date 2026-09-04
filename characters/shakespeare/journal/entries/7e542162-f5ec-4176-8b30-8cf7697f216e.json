@@ -1,0 +1,19 @@
+{
+  "id": "7e542162-f5ec-4176-8b30-8cf7697f216e",
+  "at": "2026-09-04T16:45:43.660Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 145, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Those lips that Love’s own hand did make,\nBreathed forth the sound that said ‘I hate’,\nTo me that languished for her sake:\nBut when she saw my woeful state,\nStraight in her heart did mercy come,\nChiding that tongue that ever sweet,\nWas used in giving gentle doom:\nAnd taught it thus anew to greet:\n‘I hate’ she altered with an end,\nThat followed it as gentle day,\nDoth follow night who like a fiend\nFrom heaven to hell is flown away.\n  ‘I hate’, from hate away she threw,\n  And saved my life saying ‘not you’.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

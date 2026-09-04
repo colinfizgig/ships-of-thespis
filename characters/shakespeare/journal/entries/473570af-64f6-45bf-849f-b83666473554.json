@@ -1,0 +1,19 @@
+{
+  "id": "473570af-64f6-45bf-849f-b83666473554",
+  "at": "2026-09-04T16:45:43.091Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 61, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Is it thy will, thy image should keep open\nMy heavy eyelids to the weary night?\nDost thou desire my slumbers should be broken,\nWhile shadows like to thee do mock my sight?\nIs it thy spirit that thou send’st from thee\nSo far from home into my deeds to pry,\nTo find out shames and idle hours in me,\nThe scope and tenure of thy jealousy?\nO no, thy love though much, is not so great,\nIt is my love that keeps mine eye awake,\nMine own true love that doth my rest defeat,\nTo play the watchman ever for thy sake.\n  For thee watch I, whilst thou dost wake elsewhere,\n  From me far off, with others all too near.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

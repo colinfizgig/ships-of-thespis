@@ -1,0 +1,19 @@
+{
+  "id": "011410a5-97cd-4c0b-92ac-1adb45d098c0",
+  "at": "2026-09-04T16:45:43.522Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 125, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Were’t aught to me I bore the canopy,\nWith my extern the outward honouring,\nOr laid great bases for eternity,\nWhich proves more short than waste or ruining?\nHave I not seen dwellers on form and favour\nLose all, and more by paying too much rent\nFor compound sweet; forgoing simple savour,\nPitiful thrivers in their gazing spent?\nNo, let me be obsequious in thy heart,\nAnd take thou my oblation, poor but free,\nWhich is not mixed with seconds, knows no art,\nBut mutual render, only me for thee.\n  Hence, thou suborned informer, a true soul\n  When most impeached, stands least in thy control.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

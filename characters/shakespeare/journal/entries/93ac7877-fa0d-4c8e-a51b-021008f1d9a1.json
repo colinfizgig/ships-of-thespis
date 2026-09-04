@@ -1,0 +1,19 @@
+{
+  "id": "93ac7877-fa0d-4c8e-a51b-021008f1d9a1",
+  "at": "2026-09-04T16:45:43.507Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 123, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "No! Time, thou shalt not boast that I do change,\nThy pyramids built up with newer might\nTo me are nothing novel, nothing strange,\nThey are but dressings of a former sight:\nOur dates are brief, and therefore we admire,\nWhat thou dost foist upon us that is old,\nAnd rather make them born to our desire,\nThan think that we before have heard them told:\nThy registers and thee I both defy,\nNot wond’ring at the present, nor the past,\nFor thy records, and what we see doth lie,\nMade more or less by thy continual haste:\n  This I do vow and this shall ever be,\n  I will be true despite thy scythe and thee.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

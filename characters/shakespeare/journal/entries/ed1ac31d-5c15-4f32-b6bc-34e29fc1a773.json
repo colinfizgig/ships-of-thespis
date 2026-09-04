@@ -1,0 +1,19 @@
+{
+  "id": "ed1ac31d-5c15-4f32-b6bc-34e29fc1a773",
+  "at": "2026-09-04T16:45:43.466Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 117, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Accuse me thus, that I have scanted all,\nWherein I should your great deserts repay,\nForgot upon your dearest love to call,\nWhereto all bonds do tie me day by day,\nThat I have frequent been with unknown minds,\nAnd given to time your own dear-purchased right,\nThat I have hoisted sail to all the winds\nWhich should transport me farthest from your sight.\nBook both my wilfulness and errors down,\nAnd on just proof surmise, accumulate,\nBring me within the level of your frown,\nBut shoot not at me in your wakened hate:\n  Since my appeal says I did strive to prove\n  The constancy and virtue of your love.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "8d7cefe0-0dbe-4eea-818d-4a4d63c29493",
+  "at": "2026-09-04T16:45:42.766Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 16, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "But wherefore do not you a mightier way\nMake war upon this bloody tyrant Time?\nAnd fortify yourself in your decay\nWith means more blessed than my barren rhyme?\nNow stand you on the top of happy hours,\nAnd many maiden gardens yet unset,\nWith virtuous wish would bear you living flowers,\nMuch liker than your painted counterfeit:\nSo should the lines of life that life repair\nWhich this (Time’s pencil) or my pupil pen\nNeither in inward worth nor outward fair\nCan make you live yourself in eyes of men.\n  To give away yourself, keeps yourself still,\n  And you must live drawn by your own sweet skill.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

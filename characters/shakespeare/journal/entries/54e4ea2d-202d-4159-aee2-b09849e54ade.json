@@ -1,0 +1,19 @@
+{
+  "id": "54e4ea2d-202d-4159-aee2-b09849e54ade",
+  "at": "2026-09-04T16:45:43.515Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 124, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "If my dear love were but the child of state,\nIt might for Fortune’s bastard be unfathered,\nAs subject to time’s love or to time’s hate,\nWeeds among weeds, or flowers with flowers gathered.\nNo it was builded far from accident,\nIt suffers not in smiling pomp, nor falls\nUnder the blow of thralled discontent,\nWhereto th’ inviting time our fashion calls:\nIt fears not policy that heretic,\nWhich works on leases of short-numbered hours,\nBut all alone stands hugely politic,\nThat it nor grows with heat, nor drowns with showers.\n  To this I witness call the fools of time,\n  Which die for goodness, who have lived for crime.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

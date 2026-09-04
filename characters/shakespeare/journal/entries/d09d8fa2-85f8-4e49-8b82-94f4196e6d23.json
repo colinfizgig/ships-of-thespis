@@ -1,0 +1,19 @@
+{
+  "id": "d09d8fa2-85f8-4e49-8b82-94f4196e6d23",
+  "at": "2026-09-04T16:45:43.172Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 73, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "That time of year thou mayst in me behold,\nWhen yellow leaves, or none, or few do hang\nUpon those boughs which shake against the cold,\nBare ruined choirs, where late the sweet birds sang.\nIn me thou seest the twilight of such day,\nAs after sunset fadeth in the west,\nWhich by and by black night doth take away,\nDeath’s second self that seals up all in rest.\nIn me thou seest the glowing of such fire,\nThat on the ashes of his youth doth lie,\nAs the death-bed, whereon it must expire,\nConsumed with that which it was nourished by.\n  This thou perceiv’st, which makes thy love more strong,\n  To love that well, which thou must leave ere long.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

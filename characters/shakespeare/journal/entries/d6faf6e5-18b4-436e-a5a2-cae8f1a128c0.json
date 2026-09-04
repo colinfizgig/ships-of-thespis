@@ -1,0 +1,19 @@
+{
+  "id": "d6faf6e5-18b4-436e-a5a2-cae8f1a128c0",
+  "at": "2026-09-04T16:45:43.306Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 93, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "So shall I live, supposing thou art true,\nLike a deceived husband, so love’s face,\nMay still seem love to me, though altered new:\nThy looks with me, thy heart in other place.\nFor there can live no hatred in thine eye,\nTherefore in that I cannot know thy change,\nIn many’s looks, the false heart’s history\nIs writ in moods and frowns and wrinkles strange.\nBut heaven in thy creation did decree,\nThat in thy face sweet love should ever dwell,\nWhate’er thy thoughts, or thy heart’s workings be,\nThy looks should nothing thence, but sweetness tell.\n  How like Eve’s apple doth thy beauty grow,\n  If thy sweet virtue answer not thy show.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

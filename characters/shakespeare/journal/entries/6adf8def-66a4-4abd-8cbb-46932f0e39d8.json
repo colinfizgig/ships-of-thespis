@@ -1,0 +1,19 @@
+{
+  "id": "6adf8def-66a4-4abd-8cbb-46932f0e39d8",
+  "at": "2026-09-04T16:45:42.841Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 27, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Weary with toil, I haste me to my bed,\nThe dear respose for limbs with travel tired,\nBut then begins a journey in my head\nTo work my mind, when body’s work’s expired.\nFor then my thoughts, from far where I abide,\nIntend a zealous pilgrimage to thee,\nAnd keep my drooping eyelids open wide,\nLooking on darkness which the blind do see.\nSave that my soul’s imaginary sight\nPresents thy shadow to my sightless view,\nWhich like a jewel (hung in ghastly night)\nMakes black night beauteous, and her old face new.\n  Lo thus by day my limbs, by night my mind,\n  For thee, and for my self, no quiet find.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

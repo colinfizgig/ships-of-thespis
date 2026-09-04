@@ -1,0 +1,19 @@
+{
+  "id": "385eaf28-3409-4818-ba20-6f7df0939aac",
+  "at": "2026-09-04T16:45:42.855Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 29, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "When in disgrace with fortune and men’s eyes,\nI all alone beweep my outcast state,\nAnd trouble deaf heaven with my bootless cries,\nAnd look upon my self and curse my fate,\nWishing me like to one more rich in hope,\nFeatured like him, like him with friends possessed,\nDesiring this man’s art, and that man’s scope,\nWith what I most enjoy contented least,\nYet in these thoughts my self almost despising,\nHaply I think on thee, and then my state,\n(Like to the lark at break of day arising\nFrom sullen earth) sings hymns at heaven’s gate,\n  For thy sweet love remembered such wealth brings,\n  That then I scorn to change my state with kings.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

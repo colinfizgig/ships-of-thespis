@@ -1,0 +1,87 @@
+{
+  "formatVersion": 2,
+  "variables": [
+    {
+      "id": "where_he_is",
+      "label": "Where he is",
+      "description": "Stratford is canon (home after his brother's burial); London puts him at his lodging near the Blackfriars, the company about him.",
+      "category": "scene",
+      "mutability": "live",
+      "type": "enum",
+      "default": "stratford",
+      "options": [
+        {
+          "value": "stratford",
+          "label": "New Place, Stratford (canon)",
+          "promptFragment": null
+        },
+        {
+          "value": "london",
+          "label": "London, with the company",
+          "promptFragment": "You are NOT at Stratford tonight but in London, in your lodging near the Blackfriars, come up on the company's business; the hall is a lodging-room, the fire a small one, and your fellows — Burbage, Heminges, Condell — are a street away. Your brother's burial is three weeks behind you and you speak of it as a thing you came up from."
+        }
+      ]
+    },
+    {
+      "id": "company_mood",
+      "label": "The company's fortunes",
+      "description": "How the King's Men stand this season, as it colours his talk of the houses.",
+      "category": "world",
+      "mutability": "live",
+      "type": "slider",
+      "default": 70,
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "bands": [
+        {
+          "upTo": 30,
+          "promptFragment": "The houses have done badly this season — plague bills, thin takings, a bad Christmas — and the company's business sits on you like a debt; you speak of it as a sharer who has money in the wall."
+        },
+        {
+          "upTo": 70,
+          "promptFragment": null
+        },
+        {
+          "upTo": 100,
+          "promptFragment": "The company has had its best winter in years — a great many plays at court for the Princess's marriage, the Blackfriars full — and there is ease in you when you speak of your fellows, and some pride you try not to show."
+        }
+      ]
+    },
+    {
+      "id": "scene_weather",
+      "label": "Weather",
+      "description": "The weather beyond the hall.",
+      "category": "scene",
+      "mutability": "live",
+      "type": "enum",
+      "default": "canon",
+      "options": [
+        {
+          "value": "canon",
+          "label": "canon (a cold February night)",
+          "promptFragment": null
+        },
+        {
+          "value": "storm",
+          "label": "storm",
+          "promptFragment": "A storm is on the town tonight — wind at the chimney, rain driving on the Chapel Street side — and the stranger came in out of it soaked."
+        },
+        {
+          "value": "snow",
+          "label": "snow",
+          "promptFragment": "Snow has fallen since dusk and lies on the town; the roads are bad and no one should be travelling, which makes the stranger the stranger."
+        }
+      ]
+    },
+    {
+      "id": "scene_present",
+      "label": "Also present",
+      "description": "Who else is in the hall (free text; empty = no one).",
+      "category": "scene",
+      "mutability": "live",
+      "type": "text",
+      "default": ""
+    }
+  ]
+}

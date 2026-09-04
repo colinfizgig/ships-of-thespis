@@ -1,0 +1,19 @@
+{
+  "id": "3906018f-5629-4896-945e-b49ac574870a",
+  "at": "2026-09-04T16:45:43.404Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 108, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "What’s in the brain that ink may character,\nWhich hath not figured to thee my true spirit,\nWhat’s new to speak, what now to register,\nThat may express my love, or thy dear merit?\nNothing sweet boy, but yet like prayers divine,\nI must each day say o’er the very same,\nCounting no old thing old, thou mine, I thine,\nEven as when first I hallowed thy fair name.\nSo that eternal love in love’s fresh case,\nWeighs not the dust and injury of age,\nNor gives to necessary wrinkles place,\nBut makes antiquity for aye his page,\n  Finding the first conceit of love there bred,\n  Where time and outward form would show it dead.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

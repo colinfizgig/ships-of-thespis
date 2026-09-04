@@ -1,0 +1,19 @@
+{
+  "id": "34cc5eaf-797b-453e-85e1-bbb9aa5f04ea",
+  "at": "2026-09-04T16:45:43.097Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 62, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Sin of self-love possesseth all mine eye,\nAnd all my soul, and all my every part;\nAnd for this sin there is no remedy,\nIt is so grounded inward in my heart.\nMethinks no face so gracious is as mine,\nNo shape so true, no truth of such account,\nAnd for my self mine own worth do define,\nAs I all other in all worths surmount.\nBut when my glass shows me my self indeed\nbeated and chopt with tanned antiquity,\nMine own self-love quite contrary I read:\nSelf, so self-loving were iniquity.\n  ’Tis thee, myself, that for myself I praise,\n  Painting my age with beauty of thy days.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

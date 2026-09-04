@@ -1,0 +1,19 @@
+{
+  "id": "4e848867-42da-4436-a73c-8f2950e8feb2",
+  "at": "2026-09-04T16:45:43.480Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 119, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "What potions have I drunk of Siren tears\nDistilled from limbecks foul as hell within,\nApplying fears to hopes, and hopes to fears,\nStill losing when I saw my self to win!\nWhat wretched errors hath my heart committed,\nWhilst it hath thought it self so blessed never!\nHow have mine eyes out of their spheres been fitted\nIn the distraction of this madding fever!\nO benefit of ill, now I find true\nThat better is, by evil still made better.\nAnd ruined love when it is built anew\nGrows fairer than at first, more strong, far greater.\n  So I return rebuked to my content,\n  And gain by ills thrice more than I have spent.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

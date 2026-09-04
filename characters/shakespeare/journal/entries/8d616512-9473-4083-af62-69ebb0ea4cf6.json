@@ -1,0 +1,19 @@
+{
+  "id": "8d616512-9473-4083-af62-69ebb0ea4cf6",
+  "at": "2026-09-04T16:45:43.020Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 51, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Thus can my love excuse the slow offence,\nOf my dull bearer, when from thee I speed,\nFrom where thou art, why should I haste me thence?\nTill I return of posting is no need.\nO what excuse will my poor beast then find,\nWhen swift extremity can seem but slow?\nThen should I spur though mounted on the wind,\nIn winged speed no motion shall I know,\nThen can no horse with my desire keep pace,\nTherefore desire (of perfect’st love being made)\nShall neigh no dull flesh in his fiery race,\nBut love, for love, thus shall excuse my jade:\n  Since from thee going, he went wilful-slow,\n  Towards thee I’ll run, and give him leave to go.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

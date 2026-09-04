@@ -1,0 +1,19 @@
+{
+  "id": "105521fa-6274-4183-9264-29e9d6dc76d5",
+  "at": "2026-09-04T16:45:43.056Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 56, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Sweet love renew thy force, be it not said\nThy edge should blunter be than appetite,\nWhich but to-day by feeding is allayed,\nTo-morrow sharpened in his former might.\nSo love be thou, although to-day thou fill\nThy hungry eyes, even till they wink with fulness,\nTo-morrow see again, and do not kill\nThe spirit of love, with a perpetual dulness:\nLet this sad interim like the ocean be\nWhich parts the shore, where two contracted new,\nCome daily to the banks, that when they see:\nReturn of love, more blest may be the view.\n  Or call it winter, which being full of care,\n  Makes summer’s welcome, thrice more wished, more rare.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

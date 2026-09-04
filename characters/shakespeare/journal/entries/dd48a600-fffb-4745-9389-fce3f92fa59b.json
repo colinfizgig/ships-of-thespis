@@ -1,0 +1,19 @@
+{
+  "id": "dd48a600-fffb-4745-9389-fce3f92fa59b",
+  "at": "2026-09-04T16:45:43.589Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 135, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Whoever hath her wish, thou hast thy will,\nAnd Will to boot, and Will in overplus,\nMore than enough am I that vex thee still,\nTo thy sweet will making addition thus.\nWilt thou whose will is large and spacious,\nNot once vouchsafe to hide my will in thine?\nShall will in others seem right gracious,\nAnd in my will no fair acceptance shine?\nThe sea all water, yet receives rain still,\nAnd in abundance addeth to his store,\nSo thou being rich in will add to thy will\nOne will of mine to make thy large will more.\n  Let no unkind, no fair beseechers kill,\n  Think all but one, and me in that one Will.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "d477db35-6a65-4b2e-a9b4-09873390493c",
+  "at": "2026-09-04T16:45:43.617Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 139, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "O call not me to justify the wrong,\nThat thy unkindness lays upon my heart,\nWound me not with thine eye but with thy tongue,\nUse power with power, and slay me not by art,\nTell me thou lov’st elsewhere; but in my sight,\nDear heart forbear to glance thine eye aside,\nWhat need’st thou wound with cunning when thy might\nIs more than my o’erpressed defence can bide?\nLet me excuse thee, ah my love well knows,\nHer pretty looks have been mine enemies,\nAnd therefore from my face she turns my foes,\nThat they elsewhere might dart their injuries:\n  Yet do not so, but since I am near slain,\n  Kill me outright with looks, and rid my pain.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

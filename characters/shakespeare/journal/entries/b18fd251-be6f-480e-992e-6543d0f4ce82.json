@@ -1,0 +1,19 @@
+{
+  "id": "b18fd251-be6f-480e-992e-6543d0f4ce82",
+  "at": "2026-09-04T16:45:43.419Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 110, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Alas ’tis true, I have gone here and there,\nAnd made my self a motley to the view,\nGored mine own thoughts, sold cheap what is most dear,\nMade old offences of affections new.\nMost true it is, that I have looked on truth\nAskance and strangely: but by all above,\nThese blenches gave my heart another youth,\nAnd worse essays proved thee my best of love.\nNow all is done, have what shall have no end,\nMine appetite I never more will grind\nOn newer proof, to try an older friend,\nA god in love, to whom I am confined.\n  Then give me welcome, next my heaven the best,\n  Even to thy pure and most most loving breast.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

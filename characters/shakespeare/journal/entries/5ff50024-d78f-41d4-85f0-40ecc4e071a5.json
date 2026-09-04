@@ -1,0 +1,19 @@
+{
+  "id": "5ff50024-d78f-41d4-85f0-40ecc4e071a5",
+  "at": "2026-09-04T16:45:42.827Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 25, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Let those who are in favour with their stars,\nOf public honour and proud titles boast,\nWhilst I whom fortune of such triumph bars\nUnlooked for joy in that I honour most;\nGreat princes’ favourites their fair leaves spread,\nBut as the marigold at the sun’s eye,\nAnd in themselves their pride lies buried,\nFor at a frown they in their glory die.\nThe painful warrior famoused for fight,\nAfter a thousand victories once foiled,\nIs from the book of honour razed quite,\nAnd all the rest forgot for which he toiled:\n  Then happy I that love and am beloved\n  Where I may not remove nor be removed.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

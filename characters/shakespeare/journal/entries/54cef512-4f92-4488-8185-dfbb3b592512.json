@@ -1,0 +1,19 @@
+{
+  "id": "54cef512-4f92-4488-8185-dfbb3b592512",
+  "at": "2026-09-04T16:45:43.179Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 74, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "But be contented when that fell arrest,\nWithout all bail shall carry me away,\nMy life hath in this line some interest,\nWhich for memorial still with thee shall stay.\nWhen thou reviewest this, thou dost review,\nThe very part was consecrate to thee,\nThe earth can have but earth, which is his due,\nMy spirit is thine the better part of me,\nSo then thou hast but lost the dregs of life,\nThe prey of worms, my body being dead,\nThe coward conquest of a wretch’s knife,\nToo base of thee to be remembered,\n  The worth of that, is that which it contains,\n  And that is this, and this with thee remains.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

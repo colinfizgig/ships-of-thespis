@@ -1,0 +1,19 @@
+{
+  "id": "587bc92c-f094-4864-8d43-0039a2524388",
+  "at": "2026-09-04T16:45:43.432Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 112, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Your love and pity doth th’ impression fill,\nWhich vulgar scandal stamped upon my brow,\nFor what care I who calls me well or ill,\nSo you o’er-green my bad, my good allow?\nYou are my all the world, and I must strive,\nTo know my shames and praises from your tongue,\nNone else to me, nor I to none alive,\nThat my steeled sense or changes right or wrong.\nIn so profound abysm I throw all care\nOf others’ voices, that my adder’s sense,\nTo critic and to flatterer stopped are:\nMark how with my neglect I do dispense.\n  You are so strongly in my purpose bred,\n  That all the world besides methinks are dead.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

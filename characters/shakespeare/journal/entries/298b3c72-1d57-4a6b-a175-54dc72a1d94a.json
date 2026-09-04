@@ -1,0 +1,19 @@
+{
+  "id": "298b3c72-1d57-4a6b-a175-54dc72a1d94a",
+  "at": "2026-09-04T16:45:42.918Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 38, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "How can my Muse want subject to invent\nWhile thou dost breathe that pour’st into my verse,\nThine own sweet argument, too excellent,\nFor every vulgar paper to rehearse?\nO give thyself the thanks if aught in me,\nWorthy perusal stand against thy sight,\nFor who’s so dumb that cannot write to thee,\nWhen thou thyself dost give invention light?\nBe thou the tenth Muse, ten times more in worth\nThan those old nine which rhymers invocate,\nAnd he that calls on thee, let him bring forth\nEternal numbers to outlive long date.\n  If my slight Muse do please these curious days,\n  The pain be mine, but thine shall be the praise.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

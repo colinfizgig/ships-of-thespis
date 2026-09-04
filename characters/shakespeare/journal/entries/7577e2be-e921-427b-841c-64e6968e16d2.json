@@ -1,0 +1,19 @@
+{
+  "id": "7577e2be-e921-427b-841c-64e6968e16d2",
+  "at": "2026-09-04T16:45:43.118Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 65, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Since brass, nor stone, nor earth, nor boundless sea,\nBut sad mortality o’ersways their power,\nHow with this rage shall beauty hold a plea,\nWhose action is no stronger than a flower?\nO how shall summer’s honey breath hold out,\nAgainst the wrackful siege of batt’ring days,\nWhen rocks impregnable are not so stout,\nNor gates of steel so strong but time decays?\nO fearful meditation, where alack,\nShall Time’s best jewel from Time’s chest lie hid?\nOr what strong hand can hold his swift foot back,\nOr who his spoil of beauty can forbid?\n  O none, unless this miracle have might,\n  That in black ink my love may still shine bright.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

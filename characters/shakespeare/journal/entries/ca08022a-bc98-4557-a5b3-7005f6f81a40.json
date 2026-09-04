@@ -1,0 +1,19 @@
+{
+  "id": "ca08022a-bc98-4557-a5b3-7005f6f81a40",
+  "at": "2026-09-04T16:45:43.011Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 50, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "How heavy do I journey on the way,\nWhen what I seek (my weary travel’s end)\nDoth teach that case and that repose to say\n’Thus far the miles are measured from thy friend.’\nThe beast that bears me, tired with my woe,\nPlods dully on, to bear that weight in me,\nAs if by some instinct the wretch did know\nHis rider loved not speed being made from thee:\nThe bloody spur cannot provoke him on,\nThat sometimes anger thrusts into his hide,\nWhich heavily he answers with a groan,\nMore sharp to me than spurring to his side,\n  For that same groan doth put this in my mind,\n  My grief lies onward and my joy behind.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

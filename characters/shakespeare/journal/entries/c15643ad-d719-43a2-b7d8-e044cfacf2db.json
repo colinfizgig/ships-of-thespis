@@ -1,0 +1,19 @@
+{
+  "id": "c15643ad-d719-43a2-b7d8-e044cfacf2db",
+  "at": "2026-09-04T16:45:43.666Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 146, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Poor soul the centre of my sinful earth,\nMy sinful earth these rebel powers array,\nWhy dost thou pine within and suffer dearth\nPainting thy outward walls so costly gay?\nWhy so large cost having so short a lease,\nDost thou upon thy fading mansion spend?\nShall worms inheritors of this excess\nEat up thy charge? is this thy body’s end?\nThen soul live thou upon thy servant’s loss,\nAnd let that pine to aggravate thy store;\nBuy terms divine in selling hours of dross;\nWithin be fed, without be rich no more,\n  So shall thou feed on death, that feeds on men,\n  And death once dead, there’s no more dying then.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

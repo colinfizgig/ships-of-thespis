@@ -1,0 +1,19 @@
+{
+  "id": "1e0cc2a5-858a-4043-9750-f2d67624c89b",
+  "at": "2026-09-04T16:45:43.500Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 122, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Thy gift, thy tables, are within my brain\nFull charactered with lasting memory,\nWhich shall above that idle rank remain\nBeyond all date even to eternity.\nOr at the least, so long as brain and heart\nHave faculty by nature to subsist,\nTill each to razed oblivion yield his part\nOf thee, thy record never can be missed:\nThat poor retention could not so much hold,\nNor need I tallies thy dear love to score,\nTherefore to give them from me was I bold,\nTo trust those tables that receive thee more:\n  To keep an adjunct to remember thee\n  Were to import forgetfulness in me.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

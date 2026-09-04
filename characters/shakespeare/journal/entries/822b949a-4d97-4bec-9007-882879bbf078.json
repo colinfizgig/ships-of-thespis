@@ -1,0 +1,19 @@
+{
+  "id": "822b949a-4d97-4bec-9007-882879bbf078",
+  "at": "2026-09-04T16:45:43.609Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 138, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "When my love swears that she is made of truth,\nI do believe, her though I know she lies,\nThat she might think me some untutored youth,\nUnlearned in the world’s false subtleties.\nThus vainly thinking that she thinks me young,\nAlthough she knows my days are past the best,\nSimply I credit her false-speaking tongue;\nOn both sides thus is simple truth suppressed.\nBut wherefore says she not she is unjust?\nAnd wherefore say not I that I am old?\nO love’s best habit is in seeming trust,\nAnd age in love loves not to have years told.\n  Therefore I lie with her, and she with me,\n  And in our faults by lies we flattered be.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "7939a891-7056-478b-b62c-890b1fae4282",
+  "at": "2026-09-04T16:45:42.868Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 31, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Thy bosom is endeared with all hearts,\nWhich I by lacking have supposed dead,\nAnd there reigns love and all love’s loving parts,\nAnd all those friends which I thought buried.\nHow many a holy and obsequious tear\nHath dear religious love stol’n from mine eye,\nAs interest of the dead, which now appear,\nBut things removed that hidden in thee lie.\nThou art the grave where buried love doth live,\nHung with the trophies of my lovers gone,\nWho all their parts of me to thee did give,\nThat due of many, now is thine alone.\n  Their images I loved, I view in thee,\n  And thou, all they, hast all the all of me.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

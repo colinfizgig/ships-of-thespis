@@ -1,0 +1,19 @@
+{
+  "id": "a05d1369-ea9b-498f-bbd2-c87e12fbeb93",
+  "at": "2026-09-04T16:45:43.158Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 71, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "No longer mourn for me when I am dead,\nThan you shall hear the surly sullen bell\nGive warning to the world that I am fled\nFrom this vile world with vilest worms to dwell:\nNay if you read this line, remember not,\nThe hand that writ it, for I love you so,\nThat I in your sweet thoughts would be forgot,\nIf thinking on me then should make you woe.\nO if, I say, you look upon this verse,\nWhen I (perhaps) compounded am with clay,\nDo not so much as my poor name rehearse;\nBut let your love even with my life decay.\n  Lest the wise world should look into your moan,\n  And mock you with me after I am gone.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "b267c3d7-8550-4f51-b2be-e9166a3bd1b7",
+  "at": "2026-09-04T16:45:42.648Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "His dedication of Venus and Adonis, 'the first heir of my invention', to Henry Wriothesley, Earl of Southampton (1593; imported, own words, prose)",
+  "modality": "typed",
+  "transcript": "HENRY WRIOTHESLEY,  EARL OF SOUTHAMPTON,\nand Baron of Titchfield.\n\nRight Honourable, I know not how I shall offend in dedicating my\nunpolished lines to your lordship, nor how the world will censure me\nfor choosing so strong a prop to support so weak a burthen: only, if\nyour honour seem but pleased, I account myself highly praised, and vow\nto take advantage of all idle hours, till I have honoured you with some\ngraver labour. But if the first heir of my invention prove deformed, I\nshall be sorry it had so noble a godfather, and never after ear so\nbarren a land, for fear it yield me still so bad a harvest. I leave it\nto your honourable survey, and your honour to your heart’s content;\nwhich I wish may always answer your own wish and the world’s hopeful\nexpectation.\n\nYour honour’s in all duty,\nWILLIAM SHAKESPEARE.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "prose",
+    "dedication",
+    "1593"
+  ]
+}

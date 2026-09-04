@@ -1,0 +1,19 @@
+{
+  "id": "bcb92647-beaf-4078-a00f-0ed61553d8f3",
+  "at": "2026-09-04T16:45:43.555Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 130, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "My mistress’ eyes are nothing like the sun,\nCoral is far more red, than her lips red,\nIf snow be white, why then her breasts are dun:\nIf hairs be wires, black wires grow on her head:\nI have seen roses damasked, red and white,\nBut no such roses see I in her cheeks,\nAnd in some perfumes is there more delight,\nThan in the breath that from my mistress reeks.\nI love to hear her speak, yet well I know,\nThat music hath a far more pleasing sound:\nI grant I never saw a goddess go;\nMy mistress when she walks treads on the ground.\n  And yet by heaven I think my love as rare,\n  As any she belied with false compare.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

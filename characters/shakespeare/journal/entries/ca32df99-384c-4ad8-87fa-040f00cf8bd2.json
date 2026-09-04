@@ -1,0 +1,19 @@
+{
+  "id": "ca32df99-384c-4ad8-87fa-040f00cf8bd2",
+  "at": "2026-09-04T16:45:43.721Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 154, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "The little Love-god lying once asleep,\nLaid by his side his heart-inflaming brand,\nWhilst many nymphs that vowed chaste life to keep,\nCame tripping by, but in her maiden hand,\nThe fairest votary took up that fire,\nWhich many legions of true hearts had warmed,\nAnd so the general of hot desire,\nWas sleeping by a virgin hand disarmed.\nThis brand she quenched in a cool well by,\nWhich from Love’s fire took heat perpetual,\nGrowing a bath and healthful remedy,\nFor men diseased; but I, my mistress’ thrall,\n  Came there for cure and this by that I prove,\n  Love’s fire heats water, water cools not love.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-09-04T16:55:43.351Z",
+  "updatedAt": "2026-09-04T16:55:43.351Z",
+  "sceneNote": "The visitor is road-stained and the fire has been built up for them.",
+  "openingBeat": "He is on his feet before they have sat, asking what the court asked for and how the Blackfriars filled.",
+  "description": "The visitor has come down from London with word of the King's Men — the court plays, the houses, the printers — and he is all sharer and craftsman, asking after takings and Burbage's voice.",
+  "id": "news-from-the-company",
+  "name": "News from the Company",
+  "values": {
+    "where_he_is": "stratford",
+    "company_mood": 80,
+    "scene_weather": "storm"
+  }
+}

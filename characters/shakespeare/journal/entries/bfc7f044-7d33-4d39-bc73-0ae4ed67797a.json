@@ -1,0 +1,19 @@
+{
+  "id": "bfc7f044-7d33-4d39-bc73-0ae4ed67797a",
+  "at": "2026-09-04T16:45:42.794Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 20, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "A woman’s face with nature’s own hand painted,\nHast thou the master mistress of my passion,\nA woman’s gentle heart but not acquainted\nWith shifting change as is false women’s fashion,\nAn eye more bright than theirs, less false in rolling:\nGilding the object whereupon it gazeth,\nA man in hue all hues in his controlling,\nWhich steals men’s eyes and women’s souls amazeth.\nAnd for a woman wert thou first created,\nTill nature as she wrought thee fell a-doting,\nAnd by addition me of thee defeated,\nBy adding one thing to my purpose nothing.\n  But since she pricked thee out for women’s pleasure,\n  Mine be thy love and thy love’s use their treasure.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "04c8471f-5333-4bce-8395-56dabc4cfbad",
+  "at": "2026-09-04T16:45:43.486Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 120, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "That you were once unkind befriends me now,\nAnd for that sorrow, which I then did feel,\nNeeds must I under my transgression bow,\nUnless my nerves were brass or hammered steel.\nFor if you were by my unkindness shaken\nAs I by yours, y’have passed a hell of time,\nAnd I a tyrant have no leisure taken\nTo weigh how once I suffered in your crime.\nO that our night of woe might have remembered\nMy deepest sense, how hard true sorrow hits,\nAnd soon to you, as you to me then tendered\nThe humble salve, which wounded bosoms fits!\n  But that your trespass now becomes a fee,\n  Mine ransoms yours, and yours must ransom me.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

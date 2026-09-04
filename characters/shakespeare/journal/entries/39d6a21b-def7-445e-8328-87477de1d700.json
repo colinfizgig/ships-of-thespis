@@ -1,0 +1,19 @@
+{
+  "id": "39d6a21b-def7-445e-8328-87477de1d700",
+  "at": "2026-09-04T16:45:42.732Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 11, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "As fast as thou shalt wane so fast thou grow’st,\nIn one of thine, from that which thou departest,\nAnd that fresh blood which youngly thou bestow’st,\nThou mayst call thine, when thou from youth convertest,\nHerein lives wisdom, beauty, and increase,\nWithout this folly, age, and cold decay,\nIf all were minded so, the times should cease,\nAnd threescore year would make the world away:\nLet those whom nature hath not made for store,\nHarsh, featureless, and rude, barrenly perish:\nLook whom she best endowed, she gave thee more;\nWhich bounteous gift thou shouldst in bounty cherish:\n  She carved thee for her seal, and meant thereby,\n  Thou shouldst print more, not let that copy die.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

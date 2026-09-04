@@ -1,0 +1,19 @@
+{
+  "id": "cb4ceb7f-905f-4300-8385-a4e0b1f8c476",
+  "at": "2026-09-04T16:45:42.800Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 21, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "So is it not with me as with that muse,\nStirred by a painted beauty to his verse,\nWho heaven it self for ornament doth use,\nAnd every fair with his fair doth rehearse,\nMaking a couplement of proud compare\nWith sun and moon, with earth and sea’s rich gems:\nWith April’s first-born flowers and all things rare,\nThat heaven’s air in this huge rondure hems.\nO let me true in love but truly write,\nAnd then believe me, my love is as fair,\nAs any mother’s child, though not so bright\nAs those gold candles fixed in heaven’s air:\n  Let them say more that like of hearsay well,\n  I will not praise that purpose not to sell.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

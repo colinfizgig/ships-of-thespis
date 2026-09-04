@@ -1,0 +1,19 @@
+{
+  "id": "4c35ccb2-58ff-4960-8a9f-35bd63497a5a",
+  "at": "2026-09-04T16:45:42.931Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 40, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Take all my loves, my love, yea take them all,\nWhat hast thou then more than thou hadst before?\nNo love, my love, that thou mayst true love call,\nAll mine was thine, before thou hadst this more:\nThen if for my love, thou my love receivest,\nI cannot blame thee, for my love thou usest,\nBut yet be blamed, if thou thyself deceivest\nBy wilful taste of what thyself refusest.\nI do forgive thy robbery gentle thief\nAlthough thou steal thee all my poverty:\nAnd yet love knows it is a greater grief\nTo bear greater wrong, than hate’s known injury.\n  Lascivious grace, in whom all ill well shows,\n  Kill me with spites yet we must not be foes.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

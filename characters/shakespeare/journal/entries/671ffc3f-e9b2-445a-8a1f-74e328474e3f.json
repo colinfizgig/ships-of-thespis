@@ -1,0 +1,19 @@
+{
+  "id": "671ffc3f-e9b2-445a-8a1f-74e328474e3f",
+  "at": "2026-09-04T16:45:43.542Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 128, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "How oft when thou, my music, music play’st,\nUpon that blessed wood whose motion sounds\nWith thy sweet fingers when thou gently sway’st\nThe wiry concord that mine ear confounds,\nDo I envy those jacks that nimble leap,\nTo kiss the tender inward of thy hand,\nWhilst my poor lips which should that harvest reap,\nAt the wood’s boldness by thee blushing stand.\nTo be so tickled they would change their state\nAnd situation with those dancing chips,\nO’er whom thy fingers walk with gentle gait,\nMaking dead wood more blest than living lips,\n  Since saucy jacks so happy are in this,\n  Give them thy fingers, me thy lips to kiss.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

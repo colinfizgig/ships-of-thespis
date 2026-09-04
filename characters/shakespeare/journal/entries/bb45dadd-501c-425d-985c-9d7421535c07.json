@@ -1,0 +1,19 @@
+{
+  "id": "bb45dadd-501c-425d-985c-9d7421535c07",
+  "at": "2026-09-04T16:45:43.473Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 118, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Like as to make our appetite more keen\nWith eager compounds we our palate urge,\nAs to prevent our maladies unseen,\nWe sicken to shun sickness when we purge.\nEven so being full of your ne’er-cloying sweetness,\nTo bitter sauces did I frame my feeding;\nAnd sick of welfare found a kind of meetness,\nTo be diseased ere that there was true needing.\nThus policy in love t’ anticipate\nThe ills that were not, grew to faults assured,\nAnd brought to medicine a healthful state\nWhich rank of goodness would by ill be cured.\n  But thence I learn and find the lesson true,\n  Drugs poison him that so fell sick of you.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

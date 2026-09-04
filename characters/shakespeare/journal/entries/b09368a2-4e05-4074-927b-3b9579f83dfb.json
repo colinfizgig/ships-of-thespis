@@ -1,0 +1,19 @@
+{
+  "id": "b09368a2-4e05-4074-927b-3b9579f83dfb",
+  "at": "2026-09-04T16:45:43.631Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 141, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "In faith I do not love thee with mine eyes,\nFor they in thee a thousand errors note,\nBut ’tis my heart that loves what they despise,\nWho in despite of view is pleased to dote.\nNor are mine ears with thy tongue’s tune delighted,\nNor tender feeling to base touches prone,\nNor taste, nor smell, desire to be invited\nTo any sensual feast with thee alone:\nBut my five wits, nor my five senses can\nDissuade one foolish heart from serving thee,\nWho leaves unswayed the likeness of a man,\nThy proud heart’s slave and vassal wretch to be:\n  Only my plague thus far I count my gain,\n  That she that makes me sin, awards me pain.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

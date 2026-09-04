@@ -1,0 +1,19 @@
+{
+  "id": "1380d177-4c25-4d9c-9291-2af02b832c61",
+  "at": "2026-09-04T16:45:43.028Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 52, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "So am I as the rich whose blessed key,\nCan bring him to his sweet up-locked treasure,\nThe which he will not every hour survey,\nFor blunting the fine point of seldom pleasure.\nTherefore are feasts so solemn and so rare,\nSince seldom coming in that long year set,\nLike stones of worth they thinly placed are,\nOr captain jewels in the carcanet.\nSo is the time that keeps you as my chest\nOr as the wardrobe which the robe doth hide,\nTo make some special instant special-blest,\nBy new unfolding his imprisoned pride.\n  Blessed are you whose worthiness gives scope,\n  Being had to triumph, being lacked to hope.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

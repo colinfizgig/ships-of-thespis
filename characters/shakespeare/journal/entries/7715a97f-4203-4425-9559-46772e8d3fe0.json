@@ -1,0 +1,19 @@
+{
+  "id": "7715a97f-4203-4425-9559-46772e8d3fe0",
+  "at": "2026-09-04T16:45:43.377Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 104, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "To me fair friend you never can be old,\nFor as you were when first your eye I eyed,\nSuch seems your beauty still: three winters cold,\nHave from the forests shook three summers’ pride,\nThree beauteous springs to yellow autumn turned,\nIn process of the seasons have I seen,\nThree April perfumes in three hot Junes burned,\nSince first I saw you fresh which yet are green.\nAh yet doth beauty like a dial hand,\nSteal from his figure, and no pace perceived,\nSo your sweet hue, which methinks still doth stand\nHath motion, and mine eye may be deceived.\n  For fear of which, hear this thou age unbred,\n  Ere you were born was beauty’s summer dead.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

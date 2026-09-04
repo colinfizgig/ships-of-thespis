@@ -1,0 +1,19 @@
+{
+  "id": "c1892dab-d418-4ad5-b6fe-acad86a51e63",
+  "at": "2026-09-04T16:45:43.206Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 78, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "So oft have I invoked thee for my muse,\nAnd found such fair assistance in my verse,\nAs every alien pen hath got my use,\nAnd under thee their poesy disperse.\nThine eyes, that taught the dumb on high to sing,\nAnd heavy ignorance aloft to fly,\nHave added feathers to the learned’s wing,\nAnd given grace a double majesty.\nYet be most proud of that which I compile,\nWhose influence is thine, and born of thee,\nIn others’ works thou dost but mend the style,\nAnd arts with thy sweet graces graced be.\n  But thou art all my art, and dost advance\n  As high as learning, my rude ignorance.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

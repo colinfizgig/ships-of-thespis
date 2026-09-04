@@ -1,0 +1,19 @@
+{
+  "id": "eb9344ae-8035-4631-9fab-53df7ea5187b",
+  "at": "2026-09-04T16:45:43.439Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 113, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Since I left you, mine eye is in my mind,\nAnd that which governs me to go about,\nDoth part his function, and is partly blind,\nSeems seeing, but effectually is out:\nFor it no form delivers to the heart\nOf bird, of flower, or shape which it doth latch,\nOf his quick objects hath the mind no part,\nNor his own vision holds what it doth catch:\nFor if it see the rud’st or gentlest sight,\nThe most sweet favour or deformed’st creature,\nThe mountain, or the sea, the day, or night:\nThe crow, or dove, it shapes them to your feature.\n  Incapable of more, replete with you,\n  My most true mind thus maketh mine untrue.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

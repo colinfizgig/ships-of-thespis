@@ -1,0 +1,19 @@
+{
+  "id": "75da294d-a276-4d1c-8e99-bd7f4d5915ee",
+  "at": "2026-09-04T16:45:43.138Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 68, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Thus is his cheek the map of days outworn,\nWhen beauty lived and died as flowers do now,\nBefore these bastard signs of fair were born,\nOr durst inhabit on a living brow:\nBefore the golden tresses of the dead,\nThe right of sepulchres, were shorn away,\nTo live a second life on second head,\nEre beauty’s dead fleece made another gay:\nIn him those holy antique hours are seen,\nWithout all ornament, it self and true,\nMaking no summer of another’s green,\nRobbing no old to dress his beauty new,\n  And him as for a map doth Nature store,\n  To show false Art what beauty was of yore.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

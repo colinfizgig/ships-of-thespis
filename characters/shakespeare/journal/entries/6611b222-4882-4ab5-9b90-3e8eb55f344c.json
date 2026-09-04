@@ -1,0 +1,19 @@
+{
+  "id": "6611b222-4882-4ab5-9b90-3e8eb55f344c",
+  "at": "2026-09-04T16:45:42.788Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 19, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Devouring Time blunt thou the lion’s paws,\nAnd make the earth devour her own sweet brood,\nPluck the keen teeth from the fierce tiger’s jaws,\nAnd burn the long-lived phoenix, in her blood,\nMake glad and sorry seasons as thou fleet’st,\nAnd do whate’er thou wilt swift-footed Time\nTo the wide world and all her fading sweets:\nBut I forbid thee one most heinous crime,\nO carve not with thy hours my love’s fair brow,\nNor draw no lines there with thine antique pen,\nHim in thy course untainted do allow,\nFor beauty’s pattern to succeeding men.\n  Yet do thy worst, old Time; despite thy wrong,\n  My love shall in my verse ever live young.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

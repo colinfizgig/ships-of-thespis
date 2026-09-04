@@ -1,0 +1,19 @@
+{
+  "id": "852c8a7b-7128-495a-88da-a03efcfdf45e",
+  "at": "2026-09-04T16:45:43.528Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 126, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "O thou my lovely boy who in thy power,\nDost hold Time’s fickle glass his fickle hour:\nWho hast by waning grown, and therein show’st,\nThy lovers withering, as thy sweet self grow’st.\nIf Nature (sovereign mistress over wrack)\nAs thou goest onwards still will pluck thee back,\nShe keeps thee to this purpose, that her skill\nMay time disgrace, and wretched minutes kill.\nYet fear her O thou minion of her pleasure,\nShe may detain, but not still keep her treasure!\n  Her audit (though delayed) answered must be,\n  And her quietus is to render thee.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

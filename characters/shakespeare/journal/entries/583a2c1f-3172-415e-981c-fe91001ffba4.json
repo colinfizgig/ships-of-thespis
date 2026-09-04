@@ -1,0 +1,19 @@
+{
+  "id": "583a2c1f-3172-415e-981c-fe91001ffba4",
+  "at": "2026-09-04T16:45:42.814Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 23, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "As an unperfect actor on the stage,\nWho with his fear is put beside his part,\nOr some fierce thing replete with too much rage,\nWhose strength’s abundance weakens his own heart;\nSo I for fear of trust, forget to say,\nThe perfect ceremony of love’s rite,\nAnd in mine own love’s strength seem to decay,\nO’ercharged with burthen of mine own love’s might:\nO let my looks be then the eloquence,\nAnd dumb presagers of my speaking breast,\nWho plead for love, and look for recompense,\nMore than that tongue that more hath more expressed.\n  O learn to read what silent love hath writ,\n  To hear with eyes belongs to love’s fine wit.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

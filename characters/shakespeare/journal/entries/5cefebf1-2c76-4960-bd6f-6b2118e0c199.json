@@ -1,0 +1,19 @@
+{
+  "id": "5cefebf1-2c76-4960-bd6f-6b2118e0c199",
+  "at": "2026-09-04T16:45:43.279Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 89, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Say that thou didst forsake me for some fault,\nAnd I will comment upon that offence,\nSpeak of my lameness, and I straight will halt:\nAgainst thy reasons making no defence.\nThou canst not (love) disgrace me half so ill,\nTo set a form upon desired change,\nAs I’ll my self disgrace, knowing thy will,\nI will acquaintance strangle and look strange:\nBe absent from thy walks and in my tongue,\nThy sweet beloved name no more shall dwell,\nLest I, too much profane, should do it wrong,\nAnd haply of our old acquaintance tell.\n  For thee, against my self I’ll vow debate,\n  For I must ne’er love him whom thou dost hate.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

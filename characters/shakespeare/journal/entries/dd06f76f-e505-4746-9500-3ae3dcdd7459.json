@@ -1,0 +1,19 @@
+{
+  "id": "dd06f76f-e505-4746-9500-3ae3dcdd7459",
+  "at": "2026-09-04T16:45:43.445Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 114, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Or whether doth my mind being crowned with you\nDrink up the monarch’s plague this flattery?\nOr whether shall I say mine eye saith true,\nAnd that your love taught it this alchemy?\nTo make of monsters, and things indigest,\nSuch cherubins as your sweet self resemble,\nCreating every bad a perfect best\nAs fast as objects to his beams assemble:\nO ’tis the first, ’tis flattery in my seeing,\nAnd my great mind most kingly drinks it up,\nMine eye well knows what with his gust is ’greeing,\nAnd to his palate doth prepare the cup.\n  If it be poisoned, ’tis the lesser sin,\n  That mine eye loves it and doth first begin.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

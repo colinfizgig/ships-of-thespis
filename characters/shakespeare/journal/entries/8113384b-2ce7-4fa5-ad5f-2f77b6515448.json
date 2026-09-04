@@ -1,0 +1,19 @@
+{
+  "id": "8113384b-2ce7-4fa5-ad5f-2f77b6515448",
+  "at": "2026-09-04T16:45:43.152Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 70, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "That thou art blamed shall not be thy defect,\nFor slander’s mark was ever yet the fair,\nThe ornament of beauty is suspect,\nA crow that flies in heaven’s sweetest air.\nSo thou be good, slander doth but approve,\nThy worth the greater being wooed of time,\nFor canker vice the sweetest buds doth love,\nAnd thou present’st a pure unstained prime.\nThou hast passed by the ambush of young days,\nEither not assailed, or victor being charged,\nYet this thy praise cannot be so thy praise,\nTo tie up envy, evermore enlarged,\n  If some suspect of ill masked not thy show,\n  Then thou alone kingdoms of hearts shouldst owe.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

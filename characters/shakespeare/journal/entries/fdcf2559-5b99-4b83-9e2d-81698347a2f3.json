@@ -1,0 +1,19 @@
+{
+  "id": "fdcf2559-5b99-4b83-9e2d-81698347a2f3",
+  "at": "2026-09-04T16:45:42.707Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 7, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Lo in the orient when the gracious light\nLifts up his burning head, each under eye\nDoth homage to his new-appearing sight,\nServing with looks his sacred majesty,\nAnd having climbed the steep-up heavenly hill,\nResembling strong youth in his middle age,\nYet mortal looks adore his beauty still,\nAttending on his golden pilgrimage:\nBut when from highmost pitch with weary car,\nLike feeble age he reeleth from the day,\nThe eyes (fore duteous) now converted are\nFrom his low tract and look another way:\n  So thou, thyself out-going in thy noon:\n  Unlooked on diest unless thou get a son.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

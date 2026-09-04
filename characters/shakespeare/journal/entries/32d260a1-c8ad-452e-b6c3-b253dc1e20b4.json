@@ -1,0 +1,19 @@
+{
+  "id": "32d260a1-c8ad-452e-b6c3-b253dc1e20b4",
+  "at": "2026-09-04T16:45:43.041Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 54, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "O how much more doth beauty beauteous seem,\nBy that sweet ornament which truth doth give!\nThe rose looks fair, but fairer we it deem\nFor that sweet odour, which doth in it live:\nThe canker blooms have full as deep a dye,\nAs the perfumed tincture of the roses,\nHang on such thorns, and play as wantonly,\nWhen summer’s breath their masked buds discloses:\nBut for their virtue only is their show,\nThey live unwooed, and unrespected fade,\nDie to themselves. Sweet roses do not so,\nOf their sweet deaths, are sweetest odours made:\n  And so of you, beauteous and lovely youth,\n  When that shall fade, my verse distills your truth.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "2b06b98f-7c42-410c-9ee6-e0e25c99a5c4",
+  "at": "2026-09-04T16:45:43.272Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 88, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "When thou shalt be disposed to set me light,\nAnd place my merit in the eye of scorn,\nUpon thy side, against my self I’ll fight,\nAnd prove thee virtuous, though thou art forsworn:\nWith mine own weakness being best acquainted,\nUpon thy part I can set down a story\nOf faults concealed, wherein I am attainted:\nThat thou in losing me, shalt win much glory:\nAnd I by this will be a gainer too,\nFor bending all my loving thoughts on thee,\nThe injuries that to my self I do,\nDoing thee vantage, double-vantage me.\n  Such is my love, to thee I so belong,\n  That for thy right, my self will bear all wrong.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

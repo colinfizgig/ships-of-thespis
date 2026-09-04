@@ -1,0 +1,19 @@
+{
+  "id": "dfd4aae9-04f0-4a3f-bed9-b6a9d0c46d40",
+  "at": "2026-09-04T16:45:42.975Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 46, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Mine eye and heart are at a mortal war,\nHow to divide the conquest of thy sight,\nMine eye, my heart thy picture’s sight would bar,\nMy heart, mine eye the freedom of that right,\nMy heart doth plead that thou in him dost lie,\nA closet never pierced with crystal eyes;\nBut the defendant doth that plea deny,\nAnd says in him thy fair appearance lies.\nTo side this title is impanelled\nA quest of thoughts, all tenants to the heart,\nAnd by their verdict is determined\nThe clear eye’s moiety, and the dear heart’s part.\n  As thus, mine eye’s due is thy outward part,\n  And my heart’s right, thy inward love of heart.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

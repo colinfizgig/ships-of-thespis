@@ -1,0 +1,19 @@
+{
+  "id": "f247364d-a04c-4dbe-8f26-84af5df203d7",
+  "at": "2026-09-04T16:45:42.960Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 44, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "If the dull substance of my flesh were thought,\nInjurious distance should not stop my way,\nFor then despite of space I would be brought,\nFrom limits far remote, where thou dost stay,\nNo matter then although my foot did stand\nUpon the farthest earth removed from thee,\nFor nimble thought can jump both sea and land,\nAs soon as think the place where he would be.\nBut ah, thought kills me that I am not thought\nTo leap large lengths of miles when thou art gone,\nBut that so much of earth and water wrought,\nI must attend, time’s leisure with my moan.\n  Receiving nought by elements so slow,\n  But heavy tears, badges of either’s woe.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

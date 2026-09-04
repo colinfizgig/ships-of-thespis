@@ -1,0 +1,19 @@
+{
+  "id": "9c25881c-bbbd-4bb4-8d37-972211c9291c",
+  "at": "2026-09-04T16:45:43.104Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 63, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Against my love shall be as I am now\nWith Time’s injurious hand crushed and o’erworn,\nWhen hours have drained his blood and filled his brow\nWith lines and wrinkles, when his youthful morn\nHath travelled on to age’s steepy night,\nAnd all those beauties whereof now he’s king\nAre vanishing, or vanished out of sight,\nStealing away the treasure of his spring:\nFor such a time do I now fortify\nAgainst confounding age’s cruel knife,\nThat he shall never cut from memory\nMy sweet love’s beauty, though my lover’s life.\n  His beauty shall in these black lines be seen,\n  And they shall live, and he in them still green.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

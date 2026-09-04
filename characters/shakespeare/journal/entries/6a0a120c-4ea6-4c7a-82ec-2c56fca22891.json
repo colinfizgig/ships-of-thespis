@@ -1,0 +1,19 @@
+{
+  "id": "6a0a120c-4ea6-4c7a-82ec-2c56fca22891",
+  "at": "2026-09-04T16:45:43.131Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 67, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Ah wherefore with infection should he live,\nAnd with his presence grace impiety,\nThat sin by him advantage should achieve,\nAnd lace it self with his society?\nWhy should false painting imitate his cheek,\nAnd steal dead seeming of his living hue?\nWhy should poor beauty indirectly seek,\nRoses of shadow, since his rose is true?\nWhy should he live, now nature bankrupt is,\nBeggared of blood to blush through lively veins,\nFor she hath no exchequer now but his,\nAnd proud of many, lives upon his gains?\n  O him she stores, to show what wealth she had,\n  In days long since, before these last so bad.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "8fa001eb-30bd-4f3b-9010-a970e7105101",
+  "at": "2026-09-04T16:45:43.252Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 85, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "My tongue-tied muse in manners holds her still,\nWhile comments of your praise richly compiled,\nReserve their character with golden quill,\nAnd precious phrase by all the Muses filed.\nI think good thoughts, whilst other write good words,\nAnd like unlettered clerk still cry Amen,\nTo every hymn that able spirit affords,\nIn polished form of well refined pen.\nHearing you praised, I say ’tis so, ’tis true,\nAnd to the most of praise add something more,\nBut that is in my thought, whose love to you\n(Though words come hindmost) holds his rank before,\n  Then others, for the breath of words respect,\n  Me for my dumb thoughts, speaking in effect.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

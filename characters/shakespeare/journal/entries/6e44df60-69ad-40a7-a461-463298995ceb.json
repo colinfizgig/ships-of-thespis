@@ -1,0 +1,19 @@
+{
+  "id": "6e44df60-69ad-40a7-a461-463298995ceb",
+  "at": "2026-09-04T16:45:42.760Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 15, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "When I consider everything that grows\nHolds in perfection but a little moment.\nThat this huge stage presenteth nought but shows\nWhereon the stars in secret influence comment.\nWhen I perceive that men as plants increase,\nCheered and checked even by the self-same sky:\nVaunt in their youthful sap, at height decrease,\nAnd wear their brave state out of memory.\nThen the conceit of this inconstant stay,\nSets you most rich in youth before my sight,\nWhere wasteful Time debateth with Decay\nTo change your day of youth to sullied night,\n  And all in war with Time for love of you,\n  As he takes from you, I engraft you new.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

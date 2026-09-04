@@ -1,0 +1,19 @@
+{
+  "id": "5af754ac-c922-4613-84f8-037862678a1e",
+  "at": "2026-09-04T16:45:43.624Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 140, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Be wise as thou art cruel, do not press\nMy tongue-tied patience with too much disdain:\nLest sorrow lend me words and words express,\nThe manner of my pity-wanting pain.\nIf I might teach thee wit better it were,\nThough not to love, yet love to tell me so,\nAs testy sick men when their deaths be near,\nNo news but health from their physicians know.\nFor if I should despair I should grow mad,\nAnd in my madness might speak ill of thee,\nNow this ill-wresting world is grown so bad,\nMad slanderers by mad ears believed be.\n  That I may not be so, nor thou belied,\n  Bear thine eyes straight, though thy proud heart go wide.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "25060b92-28b6-48d1-bd32-1f417af46a7e",
+  "at": "2026-09-04T16:45:42.720Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 9, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Is it for fear to wet a widow’s eye,\nThat thou consum’st thyself in single life?\nAh, if thou issueless shalt hap to die,\nThe world will wail thee like a makeless wife,\nThe world will be thy widow and still weep,\nThat thou no form of thee hast left behind,\nWhen every private widow well may keep,\nBy children’s eyes, her husband’s shape in mind:\nLook what an unthrift in the world doth spend\nShifts but his place, for still the world enjoys it;\nBut beauty’s waste hath in the world an end,\nAnd kept unused the user so destroys it:\n  No love toward others in that bosom sits\n  That on himself such murd’rous shame commits.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

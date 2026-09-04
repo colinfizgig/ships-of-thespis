@@ -1,0 +1,19 @@
+{
+  "id": "0a32fbce-9c8c-4624-a16b-715e1f8ec745",
+  "at": "2026-09-04T16:45:42.747Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 13, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "O that you were your self, but love you are\nNo longer yours, than you yourself here live,\nAgainst this coming end you should prepare,\nAnd your sweet semblance to some other give.\nSo should that beauty which you hold in lease\nFind no determination, then you were\nYourself again after yourself’s decease,\nWhen your sweet issue your sweet form should bear.\nWho lets so fair a house fall to decay,\nWhich husbandry in honour might uphold,\nAgainst the stormy gusts of winter’s day\nAnd barren rage of death’s eternal cold?\n  O none but unthrifts, dear my love you know,\n  You had a father, let your son say so.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

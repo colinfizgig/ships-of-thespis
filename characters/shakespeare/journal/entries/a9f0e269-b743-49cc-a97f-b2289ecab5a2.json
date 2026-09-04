@@ -1,0 +1,19 @@
+{
+  "id": "a9f0e269-b743-49cc-a97f-b2289ecab5a2",
+  "at": "2026-09-04T16:45:43.535Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 127, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "In the old age black was not counted fair,\nOr if it were it bore not beauty’s name:\nBut now is black beauty’s successive heir,\nAnd beauty slandered with a bastard shame,\nFor since each hand hath put on nature’s power,\nFairing the foul with art’s false borrowed face,\nSweet beauty hath no name, no holy bower,\nBut is profaned, if not lives in disgrace.\nTherefore my mistress’ eyes are raven black,\nHer eyes so suited, and they mourners seem\nAt such who not born fair no beauty lack,\nSlandering creation with a false esteem,\n  Yet so they mourn becoming of their woe,\n  That every tongue says beauty should look so.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "bc98165d-79fd-4752-ac10-fd3b63bd8ee6",
+  "at": "2026-09-04T16:45:42.681Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 3, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Look in thy glass and tell the face thou viewest,\nNow is the time that face should form another,\nWhose fresh repair if now thou not renewest,\nThou dost beguile the world, unbless some mother.\nFor where is she so fair whose uneared womb\nDisdains the tillage of thy husbandry?\nOr who is he so fond will be the tomb\nOf his self-love to stop posterity?\nThou art thy mother’s glass and she in thee\nCalls back the lovely April of her prime,\nSo thou through windows of thine age shalt see,\nDespite of wrinkles this thy golden time.\n  But if thou live remembered not to be,\n  Die single and thine image dies with thee.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

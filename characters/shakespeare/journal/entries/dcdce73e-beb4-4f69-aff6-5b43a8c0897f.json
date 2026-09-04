@@ -1,0 +1,19 @@
+{
+  "id": "dcdce73e-beb4-4f69-aff6-5b43a8c0897f",
+  "at": "2026-09-04T16:45:43.575Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 133, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Beshrew that heart that makes my heart to groan\nFor that deep wound it gives my friend and me;\nIs’t not enough to torture me alone,\nBut slave to slavery my sweet’st friend must be?\nMe from my self thy cruel eye hath taken,\nAnd my next self thou harder hast engrossed,\nOf him, my self, and thee I am forsaken,\nA torment thrice three-fold thus to be crossed:\nPrison my heart in thy steel bosom’s ward,\nBut then my friend’s heart let my poor heart bail,\nWhoe’er keeps me, let my heart be his guard,\nThou canst not then use rigour in my gaol.\n  And yet thou wilt, for I being pent in thee,\n  Perforce am thine and all that is in me.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

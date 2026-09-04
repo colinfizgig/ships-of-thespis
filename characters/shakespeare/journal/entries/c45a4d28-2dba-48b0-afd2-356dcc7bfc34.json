@@ -1,0 +1,19 @@
+{
+  "id": "c45a4d28-2dba-48b0-afd2-356dcc7bfc34",
+  "at": "2026-09-04T16:45:43.185Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 75, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "So are you to my thoughts as food to life,\nOr as sweet-seasoned showers are to the ground;\nAnd for the peace of you I hold such strife\nAs ’twixt a miser and his wealth is found.\nNow proud as an enjoyer, and anon\nDoubting the filching age will steal his treasure,\nNow counting best to be with you alone,\nThen bettered that the world may see my pleasure,\nSometime all full with feasting on your sight,\nAnd by and by clean starved for a look,\nPossessing or pursuing no delight\nSave what is had, or must from you be took.\n  Thus do I pine and surfeit day by day,\n  Or gluttoning on all, or all away.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

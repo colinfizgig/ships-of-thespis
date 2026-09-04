@@ -1,0 +1,19 @@
+{
+  "id": "7a977361-5d03-4fde-93a0-9fd806b7f11a",
+  "at": "2026-09-04T16:45:43.239Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 83, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "I never saw that you did painting need,\nAnd therefore to your fair no painting set,\nI found (or thought I found) you did exceed,\nThat barren tender of a poet’s debt:\nAnd therefore have I slept in your report,\nThat you yourself being extant well might show,\nHow far a modern quill doth come too short,\nSpeaking of worth, what worth in you doth grow.\nThis silence for my sin you did impute,\nWhich shall be most my glory being dumb,\nFor I impair not beauty being mute,\nWhen others would give life, and bring a tomb.\n  There lives more life in one of your fair eyes,\n  Than both your poets can in praise devise.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

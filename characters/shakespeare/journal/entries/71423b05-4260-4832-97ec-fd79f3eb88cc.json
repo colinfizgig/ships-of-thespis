@@ -1,0 +1,19 @@
+{
+  "id": "71423b05-4260-4832-97ec-fd79f3eb88cc",
+  "at": "2026-09-04T16:45:43.701Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 151, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Love is too young to know what conscience is,\nYet who knows not conscience is born of love?\nThen gentle cheater urge not my amiss,\nLest guilty of my faults thy sweet self prove.\nFor thou betraying me, I do betray\nMy nobler part to my gross body’s treason,\nMy soul doth tell my body that he may,\nTriumph in love, flesh stays no farther reason,\nBut rising at thy name doth point out thee,\nAs his triumphant prize, proud of this pride,\nHe is contented thy poor drudge to be,\nTo stand in thy affairs, fall by thy side.\n  No want of conscience hold it that I call,\n  Her love, for whose dear love I rise and fall.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

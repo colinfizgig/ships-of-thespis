@@ -1,0 +1,19 @@
+{
+  "id": "d226072b-a2fe-432c-8d53-7f6b3ab362fe",
+  "at": "2026-09-04T16:45:42.774Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 17, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Who will believe my verse in time to come\nIf it were filled with your most high deserts?\nThough yet heaven knows it is but as a tomb\nWhich hides your life, and shows not half your parts:\nIf I could write the beauty of your eyes,\nAnd in fresh numbers number all your graces,\nThe age to come would say this poet lies,\nSuch heavenly touches ne’er touched earthly faces.\nSo should my papers (yellowed with their age)\nBe scorned, like old men of less truth than tongue,\nAnd your true rights be termed a poet’s rage,\nAnd stretched metre of an antique song.\n  But were some child of yours alive that time,\n  You should live twice,—in it, and in my rhyme.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

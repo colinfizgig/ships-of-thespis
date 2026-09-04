@@ -1,0 +1,19 @@
+{
+  "id": "3ebd375f-c3b7-402b-9ac7-73a7fe93ddce",
+  "at": "2026-09-04T16:45:42.924Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 39, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "O how thy worth with manners may I sing,\nWhen thou art all the better part of me?\nWhat can mine own praise to mine own self bring:\nAnd what is’t but mine own when I praise thee?\nEven for this, let us divided live,\nAnd our dear love lose name of single one,\nThat by this separation I may give:\nThat due to thee which thou deserv’st alone:\nO absence what a torment wouldst thou prove,\nWere it not thy sour leisure gave sweet leave,\nTo entertain the time with thoughts of love,\nWhich time and thoughts so sweetly doth deceive.\n  And that thou teachest how to make one twain,\n  By praising him here who doth hence remain.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

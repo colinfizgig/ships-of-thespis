@@ -1,0 +1,19 @@
+{
+  "id": "3c4a620a-3895-411a-835b-b38e8dc4fef8",
+  "at": "2026-09-04T16:45:43.247Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 84, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Who is it that says most, which can say more,\nThan this rich praise: that you alone are you,\nIn whose confine immured is the store,\nWhich should example where your equal grew.\nLean penury within that pen doth dwell,\nThat to his subject lends not some small glory,\nBut he that writes of you, if he can tell,\nThat you are you, so dignifies his story.\nLet him but copy what in you is writ,\nNot making worse what nature made so clear,\nAnd such a counterpart shall fame his wit,\nMaking his style admired every where.\n  You to your beauteous blessings add a curse,\n  Being fond on praise, which makes your praises worse.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

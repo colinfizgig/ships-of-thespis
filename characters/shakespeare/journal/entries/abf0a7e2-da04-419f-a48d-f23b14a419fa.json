@@ -1,0 +1,19 @@
+{
+  "id": "abf0a7e2-da04-419f-a48d-f23b14a419fa",
+  "at": "2026-09-04T16:45:43.077Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 59, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "If there be nothing new, but that which is,\nHath been before, how are our brains beguiled,\nWhich labouring for invention bear amiss\nThe second burthen of a former child!\nO that record could with a backward look,\nEven of five hundred courses of the sun,\nShow me your image in some antique book,\nSince mind at first in character was done.\nThat I might see what the old world could say,\nTo this composed wonder of your frame,\nWhether we are mended, or whether better they,\nOr whether revolution be the same.\n  O sure I am the wits of former days,\n  To subjects worse have given admiring praise.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

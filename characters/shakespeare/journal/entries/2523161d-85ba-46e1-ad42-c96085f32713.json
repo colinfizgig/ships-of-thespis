@@ -1,0 +1,19 @@
+{
+  "id": "2523161d-85ba-46e1-ad42-c96085f32713",
+  "at": "2026-09-04T16:45:42.821Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 24, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Mine eye hath played the painter and hath stelled,\nThy beauty’s form in table of my heart,\nMy body is the frame wherein ’tis held,\nAnd perspective it is best painter’s art.\nFor through the painter must you see his skill,\nTo find where your true image pictured lies,\nWhich in my bosom’s shop is hanging still,\nThat hath his windows glazed with thine eyes:\nNow see what good turns eyes for eyes have done,\nMine eyes have drawn thy shape, and thine for me\nAre windows to my breast, where-through the sun\nDelights to peep, to gaze therein on thee;\n  Yet eyes this cunning want to grace their art,\n  They draw but what they see, know not the heart.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

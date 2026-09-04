@@ -1,0 +1,19 @@
+{
+  "id": "e8a0a8aa-6083-447e-89f2-765ab7b6d825",
+  "at": "2026-09-04T16:45:43.124Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 66, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Tired with all these, for restful death I cry:\nAs to behold desert a beggar born,\nAnd needy nothing trimmed in jollity,\nAnd purest faith unhappily forsworn,\nAnd gilded honour shamefully misplaced,\nAnd maiden virtue rudely strumpeted,\nAnd right perfection wrongfully disgraced,\nAnd strength by limping sway disabled\nAnd art made tongue-tied by authority,\nAnd folly, doctor-like, controlling skill,\nAnd simple truth miscalled simplicity,\nAnd captive good attending captain ill.\n  Tired with all these, from these would I be gone,\n  Save that to die, I leave my love alone.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

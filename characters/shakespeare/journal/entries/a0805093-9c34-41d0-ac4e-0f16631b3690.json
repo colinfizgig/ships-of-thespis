@@ -1,0 +1,19 @@
+{
+  "id": "a0805093-9c34-41d0-ac4e-0f16631b3690",
+  "at": "2026-09-04T16:45:42.655Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "His dedication of The Rape of Lucrece to the Earl of Southampton (1594; imported, own words, prose — 'what I have done is yours; what I have to do is yours')",
+  "modality": "typed",
+  "transcript": "HENRY WRIOTHESLEY, EARL OF SOUTHAMPTON,\nand Baron of Titchfield.\n\nThe love I dedicate to your Lordship is without end; whereof this\npamphlet, without beginning, is but a superfluous moiety. The warrant I\nhave of your honourable disposition, not the worth of my untutored\nlines, makes it assured of acceptance. What I have done is yours; what\nI have to do is yours; being part in all I have, devoted yours. Were my\nworth greater, my duty would show greater; meantime, as it is, it is\nbound to your Lordship, to whom I wish long life, still lengthened with\nall happiness.\n\n                           Your Lordship’s in all duty,\n                                WILLIAM SHAKESPEARE.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "prose",
+    "dedication",
+    "1594"
+  ]
+}

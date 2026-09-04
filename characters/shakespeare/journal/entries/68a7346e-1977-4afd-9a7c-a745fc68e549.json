@@ -1,0 +1,19 @@
+{
+  "id": "68a7346e-1977-4afd-9a7c-a745fc68e549",
+  "at": "2026-09-04T16:45:42.714Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 8, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Music to hear, why hear’st thou music sadly?\nSweets with sweets war not, joy delights in joy:\nWhy lov’st thou that which thou receiv’st not gladly,\nOr else receiv’st with pleasure thine annoy?\nIf the true concord of well-tuned sounds,\nBy unions married do offend thine ear,\nThey do but sweetly chide thee, who confounds\nIn singleness the parts that thou shouldst bear:\nMark how one string sweet husband to another,\nStrikes each in each by mutual ordering;\nResembling sire, and child, and happy mother,\nWho all in one, one pleasing note do sing:\n  Whose speechless song being many, seeming one,\n  Sings this to thee, ‘Thou single wilt prove none’.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

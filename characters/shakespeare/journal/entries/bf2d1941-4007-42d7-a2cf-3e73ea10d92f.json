@@ -1,0 +1,19 @@
+{
+  "id": "bf2d1941-4007-42d7-a2cf-3e73ea10d92f",
+  "at": "2026-09-04T16:45:43.337Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 98, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "From you have I been absent in the spring,\nWhen proud-pied April (dressed in all his trim)\nHath put a spirit of youth in every thing:\nThat heavy Saturn laughed and leaped with him.\nYet nor the lays of birds, nor the sweet smell\nOf different flowers in odour and in hue,\nCould make me any summer’s story tell:\nOr from their proud lap pluck them where they grew:\nNor did I wonder at the lily’s white,\nNor praise the deep vermilion in the rose,\nThey were but sweet, but figures of delight:\nDrawn after you, you pattern of all those.\n  Yet seemed it winter still, and you away,\n  As with your shadow I with these did play.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

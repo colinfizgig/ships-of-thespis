@@ -1,0 +1,19 @@
+{
+  "id": "e2fdbd1c-a0ee-4582-9683-54bcada11b64",
+  "at": "2026-09-04T16:45:43.715Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 153, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "Cupid laid by his brand and fell asleep,\nA maid of Dian’s this advantage found,\nAnd his love-kindling fire did quickly steep\nIn a cold valley-fountain of that ground:\nWhich borrowed from this holy fire of Love,\nA dateless lively heat still to endure,\nAnd grew a seething bath which yet men prove,\nAgainst strange maladies a sovereign cure:\nBut at my mistress’ eye Love’s brand new-fired,\nThe boy for trial needs would touch my breast,\nI sick withal the help of bath desired,\nAnd thither hied a sad distempered guest.\n  But found no cure, the bath for my help lies,\n  Where Cupid got new fire; my mistress’ eyes.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

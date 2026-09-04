@@ -1,0 +1,19 @@
+{
+  "id": "c1f785ad-d822-44d4-bb48-4bb5505d20f5",
+  "at": "2026-09-04T16:45:43.364Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 102, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "My love is strengthened though more weak in seeming,\nI love not less, though less the show appear,\nThat love is merchandized, whose rich esteeming,\nThe owner’s tongue doth publish every where.\nOur love was new, and then but in the spring,\nWhen I was wont to greet it with my lays,\nAs Philomel in summer’s front doth sing,\nAnd stops her pipe in growth of riper days:\nNot that the summer is less pleasant now\nThan when her mournful hymns did hush the night,\nBut that wild music burthens every bough,\nAnd sweets grown common lose their dear delight.\n  Therefore like her, I sometime hold my tongue:\n  Because I would not dull you with my song.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}

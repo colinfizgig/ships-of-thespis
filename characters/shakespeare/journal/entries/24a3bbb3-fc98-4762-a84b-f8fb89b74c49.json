@@ -1,0 +1,19 @@
+{
+  "id": "24a3bbb3-fc98-4762-a84b-f8fb89b74c49",
+  "at": "2026-09-04T16:45:43.111Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Sonnet 64, as printed in the 1609 quarto (imported, own words, verse — the speaker is the poet's lyric 'I', whose relation to the man is contested; see the claims register)",
+  "modality": "typed",
+  "transcript": "When I have seen by Time’s fell hand defaced\nThe rich-proud cost of outworn buried age,\nWhen sometime lofty towers I see down-rased,\nAnd brass eternal slave to mortal rage.\nWhen I have seen the hungry ocean gain\nAdvantage on the kingdom of the shore,\nAnd the firm soil win of the watery main,\nIncreasing store with loss, and loss with store.\nWhen I have seen such interchange of State,\nOr state it self confounded, to decay,\nRuin hath taught me thus to ruminate:\nThat Time will come and take my love away.\n  This thought is as a death which cannot choose\n  But weep to have, that which it fears to lose.",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words",
+    "verse-register",
+    "sonnets",
+    "1609"
+  ]
+}
