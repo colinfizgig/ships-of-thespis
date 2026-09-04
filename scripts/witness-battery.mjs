@@ -39,6 +39,26 @@ const t0 = Date.now();
 const log = (...a) => console.log(`[${Math.round((Date.now() - t0) / 1000)}s]`, ...a);
 log(`battery: ${CONDITIONS.length} conditions × ${runsPer} runs × ${targets} targets → ${outDir}`);
 
+// Warm the local voice model before the first run. Every battery's run 1 has
+// failed with ECONNRESET at the first chat request after a long idle: Ollama
+// evicts the 26B weights after five minutes, the reload outlives the server's
+// request, and the socket drops. A one-token generate with a long keep_alive
+// loads the weights and keeps them for the whole battery.
+try {
+  const { getSettings } = await import(new URL("../server/lib/settings.js", import.meta.url));
+  const settings = await getSettings();
+  const model = settings?.local?.model;
+  const baseUrl = settings?.local?.baseUrl || "http://localhost:11434";
+  if (model) {
+    log(`warming ${model} …`);
+    const started = Date.now();
+    await fetch(`${baseUrl.replace(/\/$/, "")}/api/generate`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model, prompt: "warm", stream: false, keep_alive: "45m", options: { num_predict: 1 } }) });
+    log(`  warm in ${Math.round((Date.now() - started) / 1000)}s`);
+  }
+} catch (error) {
+  log(`  warm-up skipped: ${String(error?.message || error).slice(0, 120)}`);
+}
+
 const results = [];
 for (const condition of CONDITIONS) {
   for (let run = 1; run <= runsPer; run++) {
