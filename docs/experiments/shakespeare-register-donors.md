@@ -269,7 +269,7 @@ disposable; everything needed to resume is in the repo.
 ## Part D — Status log
 
 - [x] 2026-09-04 Spec written; baseline v1.2 committed (`23256d1`).
-- [ ] Layer 0: picks file, `build-register.mjs`, `register.json` load + compile section, claim `works-register`, spec v1.3, battery.
-- [ ] Layer 1: fetch + verify donor sources, samples, claim `donor-register`, spec v1.4, battery.
+- [x] Layer 0 (2026-09-04): picks file, `build-register.mjs`, `register.json` load + compile section, claim `works-register`, spec v1.3. Battery 16 very-him / 3 not-him (16%, from 24%); not-hims all fact-class (Quyny settlement invented; Arden blood put on the wife's side twice), zero contamination, no verse. KEPT. One battery run failed for a lost reason (child stderr was discarded; battery now keeps it). Eval JSON lives under data/eval/ (gitignored).
+- [~] Layer 1 (2026-09-04): donor sources fetched (Conversations 1900 ed., Discoveries Gutenberg #5134, Henslowe Papers 1907, Halliwell-Phillipps 1885, Heywood 1841 reprint, Saintsbury 1892 for Dekker; Manningham fetched but NOT sampled — coarse). Excerpts sliced by locator phrase into `characters/shakespeare/register-sources/` (6 files, caveat headers, light spelling modernisation); `scripts/register/shakespeare-circle-picks.json` (11 samples, Jonson 3); claim `donor-register`; spec v1.4 also carries three fact fixes from the v1.3 not-hims (Arden blood is his mother's; Quyny repayment unrecorded; Groom of the Chamber). Battery running.
 - [ ] Layer 2: dispositions card, claim `canon-dispositions`, spec v1.5, battery + benchmark.
 - [ ] Report: extend §18 or add Addendum XII; republish the artifact; commit.

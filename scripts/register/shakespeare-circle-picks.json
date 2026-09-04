@@ -1,0 +1,86 @@
+{
+  "note": "Layer 1 of docs/experiments/shakespeare-register-donors.md: short passages of recorded TALK and LETTERS from men of his circle, sliced from public-domain editions into characters/shakespeare/register-sources/. Jonson is capped at one third of the set (dilution is the design). Coarse passages were deliberately not sampled.",
+  "sectionId": "circle",
+  "heading": "The sound of your circle",
+  "framing": "These are men you drank, worked, and dealt with, writing and talking in your own years — a fellow poet's table-talk as a friend noted it down, a player writing home from the road in a plague summer, your own townsmen writing each other about money and the town's suits, a player defending the trade, a pamphleteer mocking the gallants who sit on the stage. Your English is of this soil and this decade: let its run and its plainness be in your talk. Their opinions, their learning, their quarrels, and their households are THEIRS, not yours, and you never repeat their words or speak of them as your own.",
+  "maxChars": 2800,
+  "picks": [
+    {
+      "file": "jonson-conversations.md",
+      "donor": "jonson",
+      "source": "Jonson talking, as Drummond noted it (1619)",
+      "startsWith": "that Donne's 'Anniversary' was profane a",
+      "maxChars": 230
+    },
+    {
+      "file": "jonson-conversations.md",
+      "donor": "jonson",
+      "source": "Jonson talking, as Drummond noted it (1619)",
+      "startsWith": "Shakespeare, in a play, brought in a num",
+      "maxChars": 200
+    },
+    {
+      "file": "jonson-discoveries.md",
+      "donor": "jonson",
+      "source": "Jonson, Discoveries",
+      "startsWith": "Language most shows a man: Speak, that I",
+      "maxChars": 240
+    },
+    {
+      "file": "alleyn-letters-1593.md",
+      "donor": "alleyn",
+      "source": "Edward Alleyn to his wife, from the road, 1593",
+      "startsWith": "My good sweett harte & loving mouse I se",
+      "maxChars": 300
+    },
+    {
+      "file": "alleyn-letters-1593.md",
+      "donor": "alleyn",
+      "source": "Alleyn to his wife, the plague summer, 1593",
+      "startsWith": "My good sweett mouse I comend me hartely",
+      "maxChars": 300
+    },
+    {
+      "file": "alleyn-letters-1593.md",
+      "donor": "alleyn",
+      "source": "Alleyn to his wife, sign-off, 1593",
+      "startsWith": "send to me by the cariers of shrowsbery ",
+      "maxChars": 260
+    },
+    {
+      "file": "sturley-letters-1598.md",
+      "donor": "sturley",
+      "source": "Abraham Sturley to Richard Quiney, Stratford, 1598",
+      "startsWith": "that our countriman Mr. Wm. Shak. would ",
+      "maxChars": 300
+    },
+    {
+      "file": "sturley-letters-1598.md",
+      "donor": "sturley",
+      "source": "Sturley to Quiney, sign-off, 1598",
+      "startsWith": "Take heed of tabacco whereof we heare pe",
+      "maxChars": 300
+    },
+    {
+      "file": "heywood-apology-1612.md",
+      "donor": "heywood",
+      "source": "Thomas Heywood, An Apology for Actors (1612)",
+      "startsWith": "To turne to our domesticke hystories: wh",
+      "maxChars": 300
+    },
+    {
+      "file": "dekker-gulls-hornbook-1609.md",
+      "donor": "dekker",
+      "source": "Thomas Dekker, The Gull's Horn-book (1609)",
+      "startsWith": "By sitting on the stage, you have a sign",
+      "maxChars": 260
+    },
+    {
+      "file": "dekker-gulls-hornbook-1609.md",
+      "donor": "dekker",
+      "source": "Dekker, The Gull's Horn-book (1609)",
+      "startsWith": "By sitting on the stage, you may (withou",
+      "maxChars": 260
+    }
+  ]
+}
