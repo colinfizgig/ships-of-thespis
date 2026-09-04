@@ -1,0 +1,292 @@
+# Spec: workshop mode — a new play from the Shakespeare twin, without letting him hold the pen
+
+Status: **specced, not built** (2026-09-04). Read this with
+`docs/experiments/shakespeare-register-donors.md`, which carries the project
+summary, the standing rules, and the twin's build. This file is
+self-contained for the workshop feature and is the resume point for it.
+
+---
+
+## Part A — Why this exists, and the finding it is built around
+
+Colin asked whether the twin could write him a wholly new play. As specced
+it will not: v1.7 added *when asked to perform, you decline and talk
+instead* and *no verse, not when asked, not when paid*, and
+spoken-words-only outranks everything else in his prompt. Those rules are
+fidelity features and stay.
+
+The deeper reason is a measured one. In Colin's own session (2026-09-04) he
+was asked for lines and produced a **splice of memorised text**: the
+opening of "How weary, stale, flat and unprofitable" welded onto "To be, or
+not to be", with an invented middle containing the phrase "things taken
+deformatly", which is not English. The local voice model does not compose
+Early Modern verse; it recalls Shakespeare and corrupts it at the seams.
+Nothing in the twin improves that — the register layers taught
+conversational diction, not versification.
+
+So the workshop separates the two jobs the man actually did, and gives the
+twin only the one the record supports him doing in a room with a visitor.
+
+**What he demonstrably does well** (same session, judged very-him by the
+frontier jury): structure. Open on the ramparts so the audience feels
+something is wrong with the air of Denmark; the delay is the true tragedy;
+the play-within-a-play as a weapon; what the madness asks of the man
+carrying it; what a clown does to lighten the gloom; what the house will
+bear and what Burbage can carry. That is dramaturgy, and it is in register
+because a sharer really did think in those terms.
+
+---
+
+## Part B — The design: three seats, and the pen is never his
+
+| Seat | Who | Job | Model |
+|---|---|---|---|
+| **Dramaturg** | the twin, in character, via `/api/chat` | vets the pitch; asks for the source; gives the scenario, the scene briefs, and the notes on each draft | local `gemma4:26b` (his voice, unchanged) |
+| **Scrivener** | NOT a character, never named as him | drafts each scene to the brief, in period English | frontier (`claude-sonnet-5`) |
+| **Reviewer** | the twin again, in character | reads the draft and gives notes on his own grounds; accepts or sends it back | local |
+
+The loop, per scene: **brief → draft → notes → redraft → gates → accept**.
+Maximum three redrafts, then the scene is banked with its open notes
+recorded. The twin never sees his own accepted text as "his"; he sees a
+scene the company's scrivener has set down from his direction, which is
+close to how a collaborative playhouse text actually came together, and is
+honest about what the machine is doing.
+
+### B1. The front door: he vets the pitch himself
+
+The v1.7 `own-work-recognition` rule is the gate. Step one of any workshop
+run puts the visitor's premise to the twin and requires one of three
+answers, parsed from his reply:
+
+- **"already written"** — he names his own play and the run STOPS. (This is
+  what saved Colin's Hamlet pitch in the v1.7 replay.)
+- **"new to me"** — proceed.
+- **"unclear"** — he asks a question; the visitor answers; re-vet.
+
+He should also ask, as he actually worked, **what the source is**: a
+chronicle, a novella, a tale. Period-correct and useful — Holinshed, North's
+Plutarch, Painter, Boccaccio, Belleforest, Greene's *Pandosto*, Lodge's
+*Rosalynde* are all public domain and fetchable. A run may carry a
+`--source <file>` and the scrivener drafts from it as he would have.
+
+### B2. What the dramaturg produces (all prose, all in character)
+
+- **The scenario**: the story in acts, the turns, where the interval falls,
+  which parts are for which of his fellows, where the clown goes, what the
+  house is (Globe or Blackfriars — the roofed house takes act-breaks and
+  music, and he knows it).
+- **A scene brief**, per scene: who is on, where, what changes by the end,
+  who wants what, whether it is verse or prose and why, roughly how long,
+  what the audience must know that a character does not, what the part asks
+  of the player who carries it.
+- **Notes on a draft**: his own grounds only — what a house will bear, what
+  a player can carry, whether a speech runs long before the door opens,
+  where a clown wants a turn, whether the printer would spoil it.
+
+He is asked for these in his own register, as a man talking, so the
+existing chat route and its director/reviewer pipeline serve unchanged.
+
+### B3. What the scrivener is told
+
+The scrivener prompt is **explicitly not a persona**. It is instructed as a
+copyist working to a dramatist's direction, given: the scene brief, the
+scenario so far, the accepted text of adjacent scenes, the period
+constraints (below), and the hard prohibition on reproducing any existing
+Shakespeare line. It never receives the twin's spec, psyche, or anchor —
+only the brief — so that nothing about the man leaks into a text that will
+later be judged against him.
+
+---
+
+## Part C — The integrity rules (these are the point)
+
+1. **Nothing generated ever enters the character package.** Not
+   `journal/`, not `register.json`, not `register-sources/`, not
+   `witness/`, not `dossier.json` quotes, not the psyche. Every fidelity
+   number in `docs/report/witness-loop.md` rests on his corpus being
+   genuinely his; synthetic verse leaking back in would silently invalidate
+   the whole chain, exactly as benchmark answers would.
+2. **Output lives in `data/workshop/<twin>/<play-id>/`**, which is already
+   gitignored (`.gitignore` line 4, `data/`). A generated play cannot be
+   committed by accident.
+3. **Provenance header on every generated file**, naming the drafting model
+   and stating in plain words that the text is NOT Shakespeare's and was
+   written by a machine to a machine's direction.
+4. **A guard script** (`scripts/workshop-guard.mjs`) fails loudly if any
+   workshop text, or any 8-gram from it, appears anywhere under
+   `characters/`. Run it in the same breath as `freeze-identities --check`.
+5. **The twin's own workshop turns are transcripts, not corpus.** They may
+   be read by a human, and may motivate a spec fix like any session, but
+   they are never imported as own-words.
+6. **The temporal boundary still binds.** The play must be one he could
+   begin in late February 1613. A pitch matching a post-boundary work of his
+   (the Henry VIII collaboration, the Two Noble Kinsmen) is refused by the
+   vetting step and never named to him, per `temporal-boundary-1613`.
+
+---
+
+## Part D — The gates: how we stop it being a Shakespeare collage
+
+This is the heart of the build, and it is what makes the output worth
+anything. Every draft passes four mechanical gates before the twin is even
+shown it. All are cheap, local, and deterministic.
+
+### D1. Plagiarism gate (hard fail)
+
+Any **8-gram** shared with `resources/Complete works of Shakespeare.txt`
+(normalised: lowercase, punctuation stripped, spelling regularised) is a
+failure; the scrivener is sent back with the offending spans marked. Rare
+proper nouns and set phrases of the period get an allowlist. Rationale: the
+observed failure mode is recall-and-corrupt, and an n-gram check catches it
+exactly. A secondary softer check reports the longest shared n-gram per
+scene as a quality statistic even when under the threshold.
+
+### D2. Anachronism gate (hard fail)
+
+A vocabulary built from the Complete Works plus the six donor texts in
+`register-sources/` plus the King James Bible (1611, public domain) defines
+the period lexicon. Any word outside it is flagged for human or frontier
+adjudication. Catches the obvious ("okay", "psychological", "teenager") and
+the subtle (nineteenth-century abstractions).
+
+### D3. Metre gate (reported, with target bands)
+
+Brooke's *Shakespeare's Metrical Development* (in the Yale volume already
+used for the witness pile) gives the shape of his late verse: rhyme
+discarded except in songs; feminine endings exceeding one line in three in
+*The Tempest*; run-on lines approaching one in two in the last period;
+light and weak endings "a marked mannerism after *Macbeth*"; speeches
+ending mid-line rather than in blocks of complete verses.
+
+**Do not take those numbers from Brooke — compute them.** A scansion module
+measures *The Tempest*, *The Winter's Tale*, *Cymbeline*, and *Coriolanus*
+from the Gutenberg text and derives the empirical band for a 1611–13 play:
+syllable-count distribution, feminine-ending rate, end-stopped vs run-on,
+light/weak endings, mid-line speech endings, verse/prose ratio by character
+rank. The gate reports the draft's numbers against that band. A late play
+that scans like 1594 is the tell that the scrivener is writing pastiche
+rather than late Shakespeare.
+
+### D4. Continuity gate (hard fail)
+
+Characters, names, titles, and established facts must match the scenario
+and the accepted scenes. Mechanical: a name and property table built as
+scenes are accepted.
+
+---
+
+## Part E — Measuring the result
+
+The project measures everything; a play is no exception.
+
+1. **Twin acceptance rate**: what share of scenes he passes, and at which
+   redraft. Falling redraft counts across a play is the loop learning his
+   grounds.
+2. **Gate statistics** per scene: longest shared n-gram, anachronism count,
+   metre band distance.
+3. **Blind pairwise "which is the real one"**: a workshop scene against a
+   genuine scene of comparable situation from a late play, labels stripped,
+   judged by a frontier model that is not the scrivener, and optionally by
+   humans on a page in the demo. Target is not deception; the interesting
+   number is how far below 100% detection it lands, reported honestly.
+4. **A dramaturgy check**: the twin's briefs judged by the frontier jury for
+   whether they are in his attested register (the `plays-are-not-his-speech`
+   and `own-work-recognition` claims apply). This is the one part of the
+   workshop that touches fidelity, and it is measured with the existing
+   instrument.
+
+**No claim is made anywhere that the play is by Shakespeare**, and the
+report section will say so in its first sentence.
+
+---
+
+## Part F — Milestones
+
+| M | Deliverable | Gate |
+|---|---|---|
+| W1 | Vetting step + one scene end to end: brief → draft → notes → redraft → four gates → accept. `data/workshop/` layout, provenance headers, guard script. | A Hamlet pitch is refused by the twin; a genuinely new pitch yields one accepted scene with zero 8-gram hits and zero anachronisms |
+| W2 | Scenario builder + a full act (5–8 scenes), continuity table, metre report against the empirical late band | The act reads continuously; metre within band on at least half the scenes |
+| W3 | Full five-act play, ~2,200–2,800 lines, with the scenario document and the twin's notes preserved as an apparatus | A complete script plus a transcript of every direction he gave |
+| W4 | Evaluation: gate statistics, blind pairwise, dramaturgy judging; report addendum | Numbers reported whatever they say |
+
+**Cost estimate**: drafting and redrafting ~40 scenes at frontier rates,
+plus the local twin turns, comes to roughly **$25–60** for a full play at
+current pricing. W1 is a couple of dollars.
+
+**Wall clock**: W1 is an afternoon. W2–W3 are mostly unattended once the
+loop holds; the local twin is the slow seat at roughly 20–60s per turn.
+
+---
+
+## Part G — Files
+
+**Create:**
+- `scripts/workshop.mjs` — the driver (`--twin shakespeare --play <id>
+  --pitch <file> [--source <file>] [--acts 5] [--scrivener claude-sonnet-5]`)
+- `scripts/workshop-guard.mjs` — the leakage guard (D-rule 4)
+- `server/lib/workshop/vet.js` — the pitch-vetting step and its parser
+- `server/lib/workshop/brief.js` — scenario and scene-brief elicitation
+- `server/lib/workshop/scrivener.js` — the drafting seat (no persona)
+- `server/lib/workshop/notes.js` — the review turn and note parser
+- `server/lib/workshop/gates/{plagiarism,anachronism,metre,continuity}.js`
+- `server/lib/workshop/scansion.js` — syllables, endings, run-on detection
+- `scripts/derive-metre-bands.mjs` — empirical bands from the late plays
+- `data/workshop/<twin>/<play-id>/` — `scenario.json`, `scenes/NN.md`,
+  `notes/NN.json`, `gates/NN.json`, `play.md`, `provenance.json`
+
+**Reuse unchanged:** `/api/chat` (testimony mode) for every twin turn;
+`server/lib/providers.js` `chatCompletion` for the scrivener;
+`server/lib/json-repair.js` `parseWithRepair`; the battery's warm-up
+pattern; `characters/shakespeare/claims.json` for the vetting rules.
+
+**Modify:** nothing in `characters/`. That is the point.
+
+---
+
+## Part H — Verification
+
+1. `node scripts/workshop.mjs --twin shakespeare --play test --pitch
+   pitches/hamlet.txt` → the twin refuses at the vetting step, naming his
+   own play; exit code says refused, not errored.
+2. Same with a genuinely new pitch → one scene accepted; inspect
+   `gates/01.json` for zero 8-gram hits and zero anachronisms.
+3. `node scripts/workshop-guard.mjs` → clean; then plant a workshop line in
+   a journal entry and confirm it fails loudly.
+4. `grep -rc "workshop" characters/` → 0.
+5. `node scripts/witness-battery.mjs --twin shakespeare --only C-frontier
+   --runs 3` after a full play run → not-him rate unchanged from v1.9,
+   proving the workshop did not disturb the twin.
+
+---
+
+## Part I — Open risks
+
+- **The scrivener will still lean on memorised Shakespeare.** The 8-gram
+  gate catches verbatim recall, not paraphrase and not structural pastiche.
+  Expect the first drafts to be near-misses of famous speeches; the gate
+  statistics will show whether redrafting escapes that or merely disguises
+  it. This is the experiment's real question and should be reported as such.
+- **The twin's briefs may drift toward plays he has written.** Asked for a
+  revenge tragedy he will reach for what he knows. Worth measuring: how
+  often his scenario echoes his own canon, and whether that is fidelity or
+  failure.
+- **A frontier scrivener writes better English than a 26B twin talks.** The
+  seam between his prose notes and the scrivener's verse will be visible in
+  the apparatus. Honest, but worth stating.
+- **Scope**: a five-act play is a large artifact to review by hand. W1 and
+  W2 are the honest deliverables; W3 only if W2 reads well.
+- **Do not let the workshop become the twin's purpose.** The fidelity
+  experiment is the contribution; this is an application built beside it.
+
+---
+
+## Part J — Status log
+
+- [x] 2026-09-04 Spec written. Twin at v1.9. Metrical chapter located
+  (Wikisource, *Shakespeare of Stratford/Shakespeare's Metrical
+  Development*) and its qualitative bands recorded above; empirical bands
+  still to be derived.
+- [ ] W1 vetting + one scene + gates + guard
+- [ ] W2 scenario + full act + metre bands
+- [ ] W3 full play
+- [ ] W4 evaluation + report addendum
