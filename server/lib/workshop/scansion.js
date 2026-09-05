@@ -136,8 +136,17 @@ export function speechesFrom(text) {
     const body = trimmed.replace(/^([A-Z][A-Z .'’]+)\.\s+/, (m, s) => { speaker = s.trim(); return ""; });
     const lines = body.split("\n").map((l) => l.trim()).filter(Boolean);
     if (!lines.length) continue;
+    // Verse vs prose by LINE LENGTH IN SYLLABLES, not by capitalisation.
+    // The Gutenberg text capitalises every verse line, but a model writing to
+    // direction does not, and an earlier capitalisation heuristic read whole
+    // verse scenes as 98% prose. A verse line is a metrical unit of about ten
+    // syllables; prose wraps to a right margin at fifteen to twenty.
+    const counts = lines.map((l) => syllablesInLine(l)).filter((n) => n > 0).sort((a, b) => a - b);
+    const median = counts.length ? counts[Math.floor(counts.length / 2)] : 0;
     const uppercaseStarts = lines.filter((l) => /^[A-Z]/.test(l)).length;
-    const isVerse = lines.length > 1 ? uppercaseStarts / lines.length >= 0.8 : /^[A-Z]/.test(lines[0]);
+    const isVerse = lines.length > 1
+      ? (median >= 7 && median <= 13) || (median === 0 && uppercaseStarts / lines.length >= 0.8)
+      : syllablesInLine(lines[0]) <= 13;
     speeches.push({ speaker, isVerse, lines });
   }
   return speeches;
