@@ -15,7 +15,7 @@ import path from "node:path";
 
 import { newState, say } from "./twin.js";
 import { vetPitch } from "./vet.js";
-import { getScenario, getSceneBrief } from "./brief.js";
+import { getActScenes, getScenario, getSceneBrief } from "./brief.js";
 import { draftScene } from "./scrivener.js";
 import { reviewDraft } from "./notes.js";
 import { checkPlagiarism } from "./gates/plagiarism.js";
@@ -194,6 +194,24 @@ export async function advance(run, deps) {
       const guidance = run.pendingNote ? `Your patron adds: "${run.pendingNote}". ` : "";
       run.pendingNote = null;
       run.scenario = await getScenario(run.conversation, guidance + run.pitch, twinDeps);
+      // Break every act into scenes with one small ask per act. The
+      // whole-scenario extraction reliably returns one vague scene (or none)
+      // per act; the per-act answer is richer every time, so it replaces the
+      // sketch wholesale rather than only filling gaps.
+      for (const act of run.scenario?.acts || []) {
+        const filled = await getActScenes(run.conversation, { act: act.act, summary: act.summary || null }, twinDeps);
+        if (filled.scenes.length) {
+          act.scenes = filled.scenes.map((sc, i) => ({ scene: sc.scene ?? i + 1, where: sc.where || null, who: sc.who || null, change: sc.change || null }));
+        }
+        note(run, "act-scenes", { act: act.act, scenes: (act.scenes || []).length });
+      }
+      // A run must not outlive its grid: plannedScene invents past the end,
+      // and a 25-scene request on a 16-scene play should stop at 16.
+      const gridTotal = (run.scenario?.acts || []).reduce((n, a) => n + (a.scenes || []).length, 0);
+      if (gridTotal > 0 && run.limits.scenes > gridTotal) {
+        note(run, "scenes-clamped", { requested: run.limits.scenes, grid: gridTotal });
+        run.limits.scenes = gridTotal;
+      }
       run.cursor.step = "brief";
       const event = note(run, "scenario", {
         title: run.scenario.title,

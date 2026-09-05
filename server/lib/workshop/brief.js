@@ -24,6 +24,28 @@ const BRIEF_SHAPE = {
   partAsks: "what the scene asks of the player carrying it",
 };
 
+const ACT_SHAPE = {
+  scenes: [{ scene: 1, where: "the place", who: ["NAMES"], change: "what is different by the end" }],
+};
+
+/** The whole-scenario extraction reliably returns acts with EMPTY scene
+ * lists (a big nested target for a 4B utility model), which made a run walk
+ * one scene per act instead of filling any. Asking act by act gives the
+ * extractor a small target and the twin a question he actually answers. */
+export async function getActScenes(state, { act, summary }, deps) {
+  const prose = await say(
+    state,
+    `Now break act ${act} into its scenes for me${summary ? ` — the act where ${summary}` : ""}. For each scene in order: where it plays, who is on, and what is different by the end of it. Three or four scenes, as the matter wants.`,
+  );
+  const parsed = (await extract({
+    prose,
+    instruction: `A playwright has just broken one act into scenes. Extract them in order.`,
+    shape: ACT_SHAPE,
+    ...deps,
+  })) || {};
+  return { scenes: Array.isArray(parsed.scenes) ? parsed.scenes.filter(Boolean) : [], prose };
+}
+
 export async function getScenario(state, pitch, deps) {
   const prose = await say(
     state,
@@ -41,7 +63,7 @@ export async function getScenario(state, pitch, deps) {
 export async function getSceneBrief(state, { act, scene, scenarioNote }, deps) {
   const prose = await say(
     state,
-    `Now the first of it. Give me your direction for act ${act}, scene ${scene}${scenarioNote ? ` — ${scenarioNote}` : ""}: who is on, where, what each of them is after, what is different by the end, whether it runs in verse or prose and why, roughly how long, what the house must know that the people on stage do not, and what the part asks of the man who carries it.`,
+    `Now the next of it. Give me your direction for act ${act}, scene ${scene}${scenarioNote ? ` — ${scenarioNote}` : ""}: who is on, where, what each of them is after, what is different by the end, whether it runs in verse or prose and why, roughly how many lines, what the house must know that the people on stage do not, and what the part asks of the man who carries it. And tell me the thing that is NOT said aloud in the scene — what each keeps behind the teeth — for that is where the playing lives.`,
   );
   const parsed = (await extract({
     prose,
@@ -49,5 +71,9 @@ export async function getSceneBrief(state, { act, scene, scenarioNote }, deps) {
     shape: BRIEF_SHAPE,
     ...deps,
   })) || {};
-  return { act, scene, ...parsed, prose };
+  // The extractor habitually returns nulls for the number fields; the
+  // scrivener needs real values, not "~null lines" in its direction.
+  const lengthLines = Number(parsed.lengthLines) || 80;
+  const verseOrProse = typeof parsed.verseOrProse === "string" && parsed.verseOrProse ? parsed.verseOrProse : "verse";
+  return { act, scene, ...parsed, lengthLines, verseOrProse, prose };
 }
