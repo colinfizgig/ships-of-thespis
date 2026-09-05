@@ -1,6 +1,6 @@
 # Spec: workshop mode — a new play from the Shakespeare twin, without letting him hold the pen
 
-Status: **W1 built and run** (2026-09-04); W2-W4 open. Read this with
+Status: **W1 done, engine + routes + screen built** (2026-09-04); W2-W4 open. Read this with
 `docs/experiments/shakespeare-register-donors.md`, which carries the project
 summary, the standing rules, and the twin's build. This file is
 self-contained for the workshop feature and is the resume point for it.
@@ -293,6 +293,13 @@ pattern; `characters/shakespeare/claims.json` for the vetting rules.
   - Guard clean: no generated 8-gram under characters/, nothing tracked by git.
   - FIVE BUGS found by the shakedown, all in the gates rather than the text: (1) metre scored a prose scene; (2) the scrivener writes verse with lowercase continuations, so the Gutenberg-calibrated verse/prose detector read a verse scene as 98% prose — fixed by instructing Folio-style capitalisation of every verse line; (3) the dramaturg names parts descriptively ("his daughter"), so continuity must bank speech prefixes from the first scene and never judge against descriptions; (4) the anachronism lexicon needed morphology and hyphen-splitting, plus the pitch's own vocabulary as the play's domain; (5) the chat route caps a message at 4,000 chars, so a scene is read to him in parts rather than raising the app's guard.
   - Metre finding: the scrivener's run-on rate (35.9%) and mid-line speech endings (21.4%) land inside the late band, but feminine endings run LOW (14.6% vs 21-23%) and light/weak endings run HIGH (16.5% vs 9.5-12.6%). A measurable stylistic signature gap, and the first thing for W2 to push on.
+- [x] Engine/UI (2026-09-04), built before W2 because the CLI was the wrong shape to wrap:
+  - `server/lib/workshop/run.js` — a persisted run document plus `advance()`, one step per call. All state in the document. A run resumes where it stopped; a server restart that killed the CLI mid-scene cost one step, not the play.
+  - `server/routes/workshop.js` — list/create/read plays, `advance` streaming one SSE event per step, and a hold endpoint. Writes only under `data/workshop/`.
+  - `src/screens/Workshop.tsx` — pitch a story, watch each step arrive, read the scene with its gate results and his notes, intervene between steps. Reached from a figure's prelude ("Workshop — bring Will a story…"), twins only.
+  - `scripts/workshop.mjs` — now a thin client of the same engine; `--status`, `--restart`, resumes by default.
+  - Modes: `autopilot` runs through; `guided` pauses at approve-scenario, approve-brief, and accept-scene.
+  - Two more bugs found and fixed: the pairwise argument parser mis-paired when a bare flag preceded a valued one; and the continuity gate froze the cast at scene one, so scene 2's Secretary and courtier failed every draft. The cast now grows from each brief, and the scrivener is told which prefixes are already in use (it had been renaming characters between drafts).
 - [ ] W2 scenario + full act + metre bands
 - [ ] W3 full play
 - [ ] W4 evaluation + report addendum
