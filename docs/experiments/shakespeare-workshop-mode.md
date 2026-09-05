@@ -311,6 +311,15 @@ pattern; `characters/shakespeare/claims.json` for the vetting rules.
     3. **The mid-line metric was contaminated in the CANON.** "ACT I", "ARIEL, an airy Spirit" and "Enter Mariners." were scoring as short verse speeches. The band survives the clean-up nearly unchanged, so the target was about right, but it now measures what it claims to.
     4. The anachronism gate rejected "unstirred" and "unpersuaded" — the playwright's own coinage habit — and burned whole redraft budgets on it. Productive `un-/re-/over-` prefixes and `-ness/-less` suffixes on known stems now pass.
     5. The scene planner always read act one; it now walks the scenario's whole act/scene grid.
+- [x] Review pass before W3 (2026-09-04): six issues found and fixed, verified by probe.
+  1. **Path traversal** (integrity-class): only the create route validated `playId`; read/advance/hold joined URL params into a path, and advance() writes there. A crafted id could have put a run document under `characters/`. Now validated in every route and refused by `runDir` itself. Probed: `..%2F` ids return 400.
+  2. **No concurrency guard**: double-clicking "Carry on" (or CLI + UI together) interleaved two advance loops on one run document. Per-play lock; probed: concurrent advances return 200 + 409.
+  3. **Plagiarism gate 3.4s per draft** (a minute of gate time per act): the longest-run statistic scanned the 5.6MB canon with ~1,200 `includes` per size. Rebuilt as sorted Uint32Arrays of rolling gram hashes for sizes 3-8: warm 3,419ms → 4ms, build 4.8s → 0.8s, verdicts unchanged on probes.
+  4. **Unbounded twin conversation**: each review read the whole scene into the chat history, re-processed by the local model on every later turn; a full play would hit the 200-message cap. Read-aloud turns now compact to one short pair after the notes come back; full text kept in transcript.json.
+  5. Guided-mode "Send it round again" was a no-op for scenario/brief holds; it now re-asks the twin with the patron's note carried into the ask.
+  6. Small: dead ternary in the syllable counter; vet parser exact-matches its verdict (an echoed enum could have read as a refusal).
+  - **Measurement caveat, documented not changed**: single-line speeches of ≤13 syllables count as verse, so prose-scene interjections in the canon inflate the mid-line band somewhat. Both sides are measured with the same instrument, but the 19-26% target may be a couple of points generous.
+  - **Memory note**: the canon index (~22MB of hash arrays + the 5.6MB normalised text) stays resident in the server process once the workshop is used.
 - [ ] W3 full play — first fix shared lines (make mid-line a hard gate?) and the scenario's empty per-act scene lists (acts come back with no scenes, so a run walks one scene per act instead of filling one)
 - [ ] W3 full play
 - [ ] W4 evaluation + report addendum
