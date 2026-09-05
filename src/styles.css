@@ -665,6 +665,11 @@ a:focus-visible {
   min-height: 0;
   display: flex;
   flex-direction: column;
+  /* The prelude is taller than this panel on a short viewport (789px of
+     content in 642px), and .encounter-shell hides the overflow — which put
+     the scan, evaluate, and workshop buttons out of reach entirely. The panel
+     scrolls its own content instead. */
+  overflow-y: auto;
   background:
     linear-gradient(90deg, rgba(15, 50, 51, 0.025) 1px, transparent 1px),
     var(--white);
