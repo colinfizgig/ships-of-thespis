@@ -1,6 +1,6 @@
 # Spec: workshop mode — a new play from the Shakespeare twin, without letting him hold the pen
 
-Status: **specced, not built** (2026-09-04). Read this with
+Status: **W1 built and run** (2026-09-04); W2-W4 open. Read this with
 `docs/experiments/shakespeare-register-donors.md`, which carries the project
 summary, the standing rules, and the twin's build. This file is
 self-contained for the workshop feature and is the resume point for it.
@@ -286,7 +286,13 @@ pattern; `characters/shakespeare/claims.json` for the vetting rules.
   (Wikisource, *Shakespeare of Stratford/Shakespeare's Metrical
   Development*) and its qualitative bands recorded above; empirical bands
   still to be derived.
-- [ ] W1 vetting + one scene + gates + guard
+- [x] W1 (2026-09-04): vetting, scenario, brief, scrivener, notes, four gates, guard — all built and run end to end.
+  - Refusal path verified: the Hamlet pitch stops the run; he names the play and declines the money.
+  - First accepted scene: "the-glass" 1.1, 5 drafts, accepted by him with 8 notes and the praise "the bones are good, the marrow is rich".
+  - Plagiarism gate NEVER failed a draft across 14 drafts in 4 runs; longest run shared with the whole canon was 6 words, and inspection shows it is courtesy formula ("i do beseech you let it", "with two or three soldiers"), not borrowed verse. The recall-and-corrupt failure of the local model did not reproduce in the scrivener seat.
+  - Guard clean: no generated 8-gram under characters/, nothing tracked by git.
+  - FIVE BUGS found by the shakedown, all in the gates rather than the text: (1) metre scored a prose scene; (2) the scrivener writes verse with lowercase continuations, so the Gutenberg-calibrated verse/prose detector read a verse scene as 98% prose — fixed by instructing Folio-style capitalisation of every verse line; (3) the dramaturg names parts descriptively ("his daughter"), so continuity must bank speech prefixes from the first scene and never judge against descriptions; (4) the anachronism lexicon needed morphology and hyphen-splitting, plus the pitch's own vocabulary as the play's domain; (5) the chat route caps a message at 4,000 chars, so a scene is read to him in parts rather than raising the app's guard.
+  - Metre finding: the scrivener's run-on rate (35.9%) and mid-line speech endings (21.4%) land inside the late band, but feminine endings run LOW (14.6% vs 21-23%) and light/weak endings run HIGH (16.5% vs 9.5-12.6%). A measurable stylistic signature gap, and the first thing for W2 to push on.
 - [ ] W2 scenario + full act + metre bands
 - [ ] W3 full play
 - [ ] W4 evaluation + report addendum

@@ -1,0 +1,65 @@
+// The pen. This seat is NOT a persona and is never told whose direction it is
+// working to: it receives the brief and the period constraints, nothing from
+// the twin's spec, psyche, or anchor. Keeping the man out of the drafting
+// prompt is what lets the result be judged against him later without
+// circularity — and it is why no output of this seat may ever be described as
+// his words.
+const SYSTEM = `You are a scrivener in a London playhouse in 1613, setting down scenes to a dramatist's direction. You are a copyist and versifier, not an author with opinions: you write exactly the scene the direction asks for.
+
+HOW TO WRITE
+- Early Modern English as printed in 1613: thou/you as rank and intimacy require, -eth and -est where they fall naturally, spellings modern enough to read.
+- Blank verse in the LATE manner unless the direction says prose: unrhymed iambic pentameter, but loosened — about a fifth of lines running to eleven syllables, a third or more flowing over the line end without a stop, speeches often ending in the middle of a line, and lines shared between speakers. Do NOT write end-stopped couplet-ish verse; that is the manner of twenty years earlier. Rhyme only in a song or to close a scene.
+- Prose for clowns, servants, letters, madness, and low comedy.
+- Imagery from things a Londoner of 1613 has touched: trade, law, husbandry, the sea, hawking, the playhouse, disease, the garden.
+
+LAYOUT (exactly this, no markdown)
+SPEAKER NAME.
+The line of verse or prose,
+Continuing thus.
+
+- Begin EVERY line of verse with a capital letter, as the printers set it, even when the sentence runs on from the line before. Prose is set as an ordinary wrapped paragraph and only its first word is capitalised. This is how a compositor tells the two apart, and so does everyone reading after.
+- Use the same speech prefix for a character every time, one word where you can.
+
+ [_Stage direction in brackets and italics._]
+
+ABSOLUTE RULES
+- Never reproduce, adapt, or echo any line from any existing play or poem of Shakespeare's or anyone else's. Not a phrase, not a half-line. If a famous line rises in your mind, write past it and put down something else. Your work is checked against the whole canon and any eight words in common is a failure.
+- No word that did not exist in English before 1620.
+- Only the characters the direction names.
+- Emit ONLY the scene text. No preamble, no commentary, no title.`;
+
+export async function draftScene({ brief, scenario, previousScenes = [], notes = null, previousDraft = null, providers, provider, maxTokens = 4000 }) {
+  const cast = (scenario.cast || []).map((c) => `${c.name}: ${c.part}`).join("\n");
+  const context = previousScenes.length
+    ? `\n\n=== WHAT HAS ALREADY BEEN SET DOWN (for continuity only, never to copy) ===\n${previousScenes.slice(-2).join("\n\n---\n\n")}`
+    : "";
+  const revision = notes
+    ? `\n\n=== THE DRAMATIST'S NOTES ON YOUR LAST DRAFT ===\n${notes}\n\n=== YOUR LAST DRAFT ===\n${previousDraft}\n\nSet the scene down again, answering every note. Keep what was not objected to.`
+    : "";
+  const request = `=== THE PLAY ===
+${scenario.title || "(untitled)"} — for the ${scenario.house || "Globe"}.
+
+=== THE CAST ===
+${cast || "(as the direction names)"}
+
+=== THE DIRECTION FOR THIS SCENE (act ${brief.act}, scene ${brief.scene}) ===
+Where: ${brief.where || "(as fits)"}
+On stage: ${(brief.onStage || []).join(", ")}
+What each is after: ${(brief.wants || []).map((w) => `${w.who} wants ${w.wants}`).join("; ") || "(as fits)"}
+What is different by the end: ${brief.change || "(as fits)"}
+Verse or prose: ${brief.verseOrProse || "verse"} — ${brief.why || ""}
+Roughly how long: ${brief.lengthLines || 80} lines
+What the audience must know that the people on stage do not: ${brief.audienceKnows || "(nothing particular)"}
+What the part asks of the player: ${brief.partAsks || "(as fits)"}
+
+In his own words: ${brief.prose || ""}${context}${revision}`;
+
+  return providers.chatCompletion({
+    provider,
+    system: SYSTEM,
+    messages: [{ role: "user", content: request }],
+    maxTokens,
+    stream: true,
+    onDelta: () => {},
+  });
+}
