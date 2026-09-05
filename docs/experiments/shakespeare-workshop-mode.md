@@ -1,6 +1,6 @@
 # Spec: workshop mode — a new play from the Shakespeare twin, without letting him hold the pen
 
-Status: **W1 done, engine + routes + screen built** (2026-09-04); W2-W4 open. Read this with
+Status: **W1-W2 done, engine + routes + screen built** (2026-09-04); W3-W4 open. Read this with
 `docs/experiments/shakespeare-register-donors.md`, which carries the project
 summary, the standing rules, and the twin's build. This file is
 self-contained for the workshop feature and is the resume point for it.
@@ -300,6 +300,17 @@ pattern; `characters/shakespeare/claims.json` for the vetting rules.
   - `scripts/workshop.mjs` — now a thin client of the same engine; `--status`, `--restart`, resumes by default.
   - Modes: `autopilot` runs through; `guided` pauses at approve-scenario, approve-brief, and accept-scene.
   - Two more bugs found and fixed: the pairwise argument parser mis-paired when a bare flag preceded a valued one; and the continuity gate froze the cast at scene one, so scene 2's Secretary and courtier failed every draft. The cast now grows from each brief, and the scrivener is told which prefixes are already in use (it had been renaming characters between drafts).
-- [ ] W2 scenario + full act + metre bands
+- [x] W2 (2026-09-04): five act-length runs (5-6 scenes each), the scenario/brief/draft/gate/notes loop end to end, and the metre report against the empirical band.
+  - **Gate met**: across the last two runs, 5 verse scenes scored, 3 with at least half their rates inside the late band.
+  - **Run-on solved by targeted feedback.** 63% (wildly over) when the note was one blunt sentence; 33-42% against a 32.9-39.0% band once `metreNotes()` gave direction, the measured figure, the band, and the technique. This is the single clearest result of the workshop so far.
+  - **Shared lines are unsolved.** Mid-line speech endings sit at 0-8% against a 19.4-25.6% band across every run. The scrivener gives each speaker whole verse lines; late Shakespeare constantly has one speaker finish another's. Neither an abstract instruction, a numeric target, nor a worked example with the syllables counted across two speeches moved it. Candidate for W3: measure it per-draft and reject the draft outright, rather than reporting it.
+  - **Feminine endings run high** (24-38% against 22.5-23.9%) and the advice text had said "one line in five" (20%) where the band is 22-24%, so obeying the note still landed out of band. Instruction and measurement now agree.
+  - Bugs found, all in the harness rather than the text:
+    1. **Empty drafts banked silently.** Three of six scenes in the first act run wrote a 323-byte file of provenance header and nothing else. Every gate passed because each looks for something wrong IN the text and there was no text; the twin was read an empty scene and said accept. Cause: Claude 5 charges adaptive thinking against `max_tokens`, and a 4,000-token budget carrying the previous draft was spent reasoning (the Evelyn interrogator failed identically earlier in the project). Fixed by raising to 16,000, adding `validateDraft()` BEFORE the gates, retrying once on an empty reply, and not sending previous scenes with a redraft.
+    2. **The metre gate was skipping every verse scene.** Verse was detected by capitalisation, which the Gutenberg text does and the scrivener does not, so verse scenes read as prose and the metre notes never reached the scrivener at all. Now detected by syllable length (a verse line is a metrical unit of ~10 syllables; prose wraps at 15-20).
+    3. **The mid-line metric was contaminated in the CANON.** "ACT I", "ARIEL, an airy Spirit" and "Enter Mariners." were scoring as short verse speeches. The band survives the clean-up nearly unchanged, so the target was about right, but it now measures what it claims to.
+    4. The anachronism gate rejected "unstirred" and "unpersuaded" — the playwright's own coinage habit — and burned whole redraft budgets on it. Productive `un-/re-/over-` prefixes and `-ness/-less` suffixes on known stems now pass.
+    5. The scene planner always read act one; it now walks the scenario's whole act/scene grid.
+- [ ] W3 full play — first fix shared lines (make mid-line a hard gate?) and the scenario's empty per-act scene lists (acts come back with no scenes, so a run walks one scene per act instead of filling one)
 - [ ] W3 full play
 - [ ] W4 evaluation + report addendum
