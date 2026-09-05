@@ -293,7 +293,12 @@ export async function advance(run, deps) {
       }
 
       const cast = [...run.establishedCast, ...((run.scenario?.cast || []).map((c) => c.name).filter(Boolean))];
-      const properNouns = [...cast, ...(scene.brief.onStage || []), ...((run.scenario?.cast || []).map((c) => c.part || "")), ...pitchVocabulary];
+      // The dramaturg speaks as a man of 1613; every word of HIS brief is
+      // period vocabulary by definition ("workshop" was flagged while being
+      // the twin's own word for the setting).
+      const briefWords = [scene.brief.prose, scene.brief.where, scene.brief.change, scene.brief.partAsks, scene.brief.audienceKnows]
+        .flatMap((t) => String(t || "").toLowerCase().match(/[a-z']{3,}/g) || []);
+      const properNouns = [...cast, ...(scene.brief.onStage || []), ...((run.scenario?.cast || []).map((c) => c.part || "")), ...pitchVocabulary, ...briefWords];
       const gates = {
         plagiarism: await checkPlagiarism(text, gateOpts),
         anachronism: await checkAnachronism(text, { ...gateOpts, properNouns }),
@@ -309,9 +314,16 @@ export async function advance(run, deps) {
       if (!gates.plagiarism.pass) failures.push(`These runs of words are lifted from existing plays and must be rewritten entirely: ${gates.plagiarism.hits.slice(0, 8).map((h) => `"${h.ngram}"`).join("; ")}`);
       if (!gates.anachronism.pass) failures.push(`These words did not exist in 1613 and must be replaced: ${gates.anachronism.flagged.slice(0, 20).join(", ")}`);
       if (!gates.continuity.pass) failures.push(`Characters not in the direction: ${gates.continuity.unknownSpeakers.join(", ") || "none"}. Named but absent: ${gates.continuity.silent.join(", ") || "none"}.`);
+      // Metre is REPORTED, not a hard gate (its own header says so, and the
+      // driver treating it as hard made scene 11 oscillate between the metre
+      // and anachronism gates until the budget burned): one dedicated redraft,
+      // after that it only rides along with other failures.
       if (!gates.metre.pass) {
         const notes = metreNotes(gates.metre.distance);
-        if (notes.length) failures.push(["The verse does not yet move like a play of 1613. Mend these, and change nothing else about the sense:"].concat(notes.map((n) => "- " + n)).join("\n"));
+        scene.metreAttempts = (scene.metreAttempts || 0) + 1;
+        if (notes.length && (failures.length || scene.metreAttempts <= 1)) {
+          failures.push(["The verse does not yet move like a play of 1613. Mend these, and change nothing else about the sense:"].concat(notes.map((n) => "- " + n)).join("\n"));
+        }
       }
 
       const event = note(run, "draft", {
