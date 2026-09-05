@@ -69,6 +69,13 @@ const dir = runDir(ROOT, twinId, playId);
 const ledger = JSON.parse(await readFile(path.join(dir, "ledger.json"), "utf8").catch(() => {
   throw new Error("no ledger.json — run scripts/workshop-ledger.mjs first");
 }));
+// --house <file>: a W6 rehearsal report replaces the scholarly act critique
+// as the findings source — the house's behaviour is the one instrument the
+// dramaturg natively reads (spec Part L.3: the reading with the critique
+// seat recast).
+const houseReport = args.house
+  ? JSON.parse(await readFile(path.isAbsolute(String(args.house)) ? String(args.house) : path.join(dir, String(args.house)), "utf8"))
+  : null;
 const bands = JSON.parse(await readFile(path.join(ROOT, "resources", "arc-bands.json"), "utf8"));
 
 const judge = args.judge === "sonnet"
@@ -128,27 +135,62 @@ if (saved) {
   unlandedIds = unlanded.map((p) => p.id);
   for (const p of unlanded) log(`  ledger: UNLANDED ${p.id} — ${p.text}`);
 
-  // Per-act critique on the W4 tells. The rubric describes what the late
-  // manner DOES; the judge names at most three moments per act and never
-  // quotes any existing play.
-  log(`phase 1b: act critique (judge: ${judge.model || judge.kind})`);
-  const CRITIQUE_SYSTEM = `You are reading one act of a new play written in the manner of the London stage of 1613, marking where the craft falls short of that manner. The late manner: registers mix inside a single scene (a song, a bawdy or low turn, a clown's business inside grave matter); stage directions are functional (entrances, exits, actions — never a novelist's atmosphere); prose wit builds periodically and lands on a pun; small parts populate the world around the principals. Name AT MOST THREE moments in this act where the writing departs from that manner, each tied to a scene. Never quote or echo any line of any existing play. Return JSON only: { "observations": [{ "scene": "<act>.<scene>", "note": "one plain sentence on what the manner would have there" }] }`;
   critique = [];
-  const acts = [...new Set(run.scenes.filter((s) => s.text).map((s) => s.act))].sort((a, b) => a - b);
-  for (const act of acts) {
-    const actText = run.scenes.filter((s) => s.act === act && s.text)
-      .map((s) => `=== ACT ${s.act}, SCENE ${s.scene} ===\n${s.text.slice(0, 4000)}`).join("\n\n");
-    const raw = await providers.chatCompletion({ provider: judge, system: CRITIQUE_SYSTEM, messages: [{ role: "user", content: actText.slice(0, 12000) }], maxTokens: 3000, stream: true, onDelta: () => {} });
-    const { parsed } = await parseWithRepair({ raw, provider: judge });
-    for (const o of parsed?.observations || []) {
-      if (o?.scene && o?.note) critique.push({ scene: String(o.scene), note: String(o.note) });
+  if (houseReport) {
+    // The rehearsal's findings, in the house's own behavioural terms: the
+    // scenes where nobody laughed and minds wandered, the hisses, and what
+    // DID land (he directs better knowing both).
+    log(`phase 1b: the house report (${houseReport.house}, ${houseReport.version})`);
+    const worst = [...houseReport.scenes]
+      .filter((s) => s.restless >= 2 || (s.laughter === 0 && s.restless >= 1))
+      .sort((a, b) => (b.restless - b.laughter) - (a.restless - a.laughter)).slice(0, 4);
+    for (const s of worst) {
+      const detail = s.restlessAt[0] ? ` — one said: "${String(s.restlessAt[0]).slice(0, 120)}"` : "";
+      critique.push({ scene: s.scene, note: `the house grew restless and no man laughed${detail}` });
+    }
+    for (const s of houseReport.scenes.filter((x) => x.hisses.length).slice(0, 2)) {
+      critique.push({ scene: s.scene, note: `the house hissed: "${String(s.hisses[0]).slice(0, 120)}"` });
+    }
+    const landed = houseReport.scenes.filter((s) => s.laughter >= 2 || s.repeats.length);
+    if (landed.length) {
+      arcObservations.push(`Not all is against us: the house laughed in ${landed.map((s) => s.scene).join(", ")}${landed[0].repeats[0] ? `, and a line is already carried into the yard: "${String(landed[0].repeats[0]).slice(0, 90)}"` : ""}.`);
+    }
+    const yard = houseReport.verdicts.map((v) => `the ${v.persona.replace(/-/g, " ")} ${v.applause ? "clapped" : "sat on his hands"}${v.yardVerdict ? ` — "${String(v.yardVerdict).slice(0, 100)}"` : ""}`).join("; ");
+    arcObservations.push(`At the end the applause stood ${houseReport.totals.applause}: ${yard}.`);
+  } else {
+    // Per-act critique on the W4 tells (the pre-W6 seat). The rubric
+    // describes what the late manner DOES; the judge names at most three
+    // moments per act and never quotes any existing play.
+    log(`phase 1b: act critique (judge: ${judge.model || judge.kind})`);
+    const CRITIQUE_SYSTEM = `You are reading one act of a new play written in the manner of the London stage of 1613, marking where the craft falls short of that manner. The late manner: registers mix inside a single scene (a song, a bawdy or low turn, a clown's business inside grave matter); stage directions are functional (entrances, exits, actions — never a novelist's atmosphere); prose wit builds periodically and lands on a pun; small parts populate the world around the principals. Name AT MOST THREE moments in this act where the writing departs from that manner, each tied to a scene. Never quote or echo any line of any existing play. Return JSON only: { "observations": [{ "scene": "<act>.<scene>", "note": "one plain sentence on what the manner would have there" }] }`;
+    const acts = [...new Set(run.scenes.filter((s) => s.text).map((s) => s.act))].sort((a, b) => a - b);
+    for (const act of acts) {
+      const actText = run.scenes.filter((s) => s.act === act && s.text)
+        .map((s) => `=== ACT ${s.act}, SCENE ${s.scene} ===\n${s.text.slice(0, 4000)}`).join("\n\n");
+      const raw = await providers.chatCompletion({ provider: judge, system: CRITIQUE_SYSTEM, messages: [{ role: "user", content: actText.slice(0, 12000) }], maxTokens: 3000, stream: true, onDelta: () => {} });
+      const { parsed } = await parseWithRepair({ raw, provider: judge });
+      for (const o of parsed?.observations || []) {
+        if (o?.scene && o?.note) critique.push({ scene: String(o.scene), note: String(o.note) });
+      }
     }
   }
-  for (const c of critique) log(`  critique ${c.scene}: ${c.note}`);
+  for (const c of critique) log(`  ${houseReport ? "house" : "critique"} ${c.scene}: ${c.note}`);
 
   // ---------- phase 2: the dramaturg answers, in his own conversation ----------
   log("phase 2: reading the findings to the dramaturg (resuming his conversation)");
-  if ((state.messages || []).length > 160) log(`  NOTE: his conversation is at ${state.messages.length} messages (route cap 200)`);
+  // A long-directed play fills the session (route cap 200; reviews add ~4
+  // messages each). Keep the opening exchanges that carry the play's
+  // identity (vetting, scenario) and fold the sittings between into one
+  // pair — the same compaction philosophy as the read-alouds, applied to
+  // history. His decisions all live in the run document regardless.
+  if (!dry && (state.messages || []).length > 140) {
+    const keep = 8;
+    const removed = state.messages.length - keep;
+    state.messages.splice(keep, removed,
+      { role: "user", text: "(Across many sittings since, you directed every scene of the play to its fair copy, gave your notes on each, heard the whole read through more than once, and gave directions on the mendings; all were taken down in the book and done.)" },
+      { role: "assistant", text: "(He directed the play through; the book holds all of it.)", speaker: state.twinId });
+    log(`  compacted his history: ${removed} messages folded, now ${state.messages.length}`);
+  }
   const phase2Start = state.messages.length;
   const sceneIndex = run.scenes.filter((s) => s.text)
     .map((s) => `${s.act}.${s.scene} — ${(s.brief?.change || s.brief?.where || "").slice(0, 60)}`)
@@ -250,9 +292,12 @@ if (saved) {
   const strongest = critique.slice(0, 4);
   for (let i = 0; i < strongest.length; i += 2) {
     const pair = strongest.slice(i, i + 2);
+    const particulars = pair.map((c) => `In act ${c.scene.split(".")[0]}, scene ${c.scene.split(".")[1]}: ${c.note}`).join(" And: ");
     await askMends(
-      `Two of the players came to me after the reading with their own troubles. ${pair.map((c) => `In act ${c.scene.split(".")[0]}, scene ${c.scene.split(".")[1]}: ${c.note}`).join(" And: ")} What is your direction on each — name the scene and the very trick of the mending, or say it stands well as it is.`,
-      `critique:${pair.map((c) => c.scene).join("+")}`,
+      houseReport
+        ? `We played it to a small house got in for the purpose, master, and I watched them through the acts. ${particulars} What is your direction on each — name the scene and the very trick of the mending (a part for whom, a song of what burden, a quibble upon which word, what business), or say the house was wrong and it stands.`
+        : `Two of the players came to me after the reading with their own troubles. ${particulars} What is your direction on each — name the scene and the very trick of the mending, or say it stands well as it is.`,
+      `${houseReport ? "house" : "critique"}:${pair.map((c) => c.scene).join("+")}`,
     );
   }
 
