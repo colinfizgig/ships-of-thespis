@@ -34,6 +34,19 @@ const judgeModel = args.judge || "claude-opus-5";
 const dir = path.join(ROOT, "data", "workshop", twinId, playId);
 const run = JSON.parse(await readFile(path.join(dir, "run.json"), "utf8"));
 const judge = { kind: "anthropic", model: judgeModel, apiKey: process.env.ANTHROPIC_API_KEY || null, contextTokens: 200000, supportsJsonMode: false };
+
+// --version v1 evaluates the play AS FIRST ASSEMBLED, before any reading
+// pass, by taking each scene's last draft that carries no `pass` mark. The
+// current version is the default. Output files are version- and judge-tagged
+// unless this is the default Opus run on the current text, so the W4 record
+// (evaluation.json) is never clobbered by a comparison run.
+const version = args.version === "v1" ? "v1" : "current";
+const finalDraft = (s) => (version === "v1"
+  ? [...s.drafts].filter((d) => !d.pass).pop()
+  : s.drafts[s.drafts.length - 1]) || null;
+const sceneText = (s) => (version === "v1" ? finalDraft(s)?.text || "" : s.text || "");
+const outName = version === "current" && !args.judge ? "evaluation.json"
+  : `evaluation-${version}-${judgeModel.replace(/[^a-z0-9]+/gi, "-")}.json`;
 const t0 = Date.now();
 const log = (...a) => console.log(`[${Math.round((Date.now() - t0) / 1000)}s]`, ...a);
 
@@ -45,7 +58,7 @@ async function ask(system, user, maxTokens = 6000) {
 
 // ---------- 1. gate statistics ----------
 const gateStats = run.scenes.map((s) => {
-  const g = s.drafts[s.drafts.length - 1]?.gates || {};
+  const g = finalDraft(s)?.gates || {};
   return {
     scene: `${s.act}.${s.scene}`,
     asked: s.brief?.verseOrProse || null,
@@ -53,7 +66,7 @@ const gateStats = run.scenes.map((s) => {
     accepted: s.review?.verdict === "accept",
     longestBorrow: g.plagiarism?.longest ?? null,
     metre: g.metre?.skipped ? "prose" : `${g.metre?.inBand}/${g.metre?.of}`,
-    lines: (s.text || "").split("\n").filter((l) => l.trim()).length,
+    lines: sceneText(s).split("\n").filter((l) => l.trim()).length,
   };
 });
 
@@ -65,7 +78,7 @@ function canonExcerpt(startPhrase, maxChars) {
   if (at < 0) throw new Error(`canon phrase not found: ${startPhrase}`);
   return works.slice(at, at + maxChars).trim();
 }
-const sceneByNumber = (n) => run.scenes.find((s) => s.n === n)?.text || "";
+const sceneByNumber = (n) => { const sc = run.scenes.find((s) => s.n === n); return sc ? sceneText(sc) : ""; };
 const PAIRS = [
   {
     id: "verse-court",
@@ -116,13 +129,14 @@ log(`  dramaturgy: ${dramaturgy?.verdict} — ${dramaturgy?.veryHim?.length || 0
 const report = {
   at: new Date().toISOString(),
   play: playId,
+  version,
   judge: judgeModel,
   totals: {
     scenes: run.scenes.length,
-    lines: run.scenes.reduce((n, s) => n + (s.text || "").split("\n").filter((l) => l.trim()).length, 0),
+    lines: run.scenes.reduce((n, s) => n + sceneText(s).split("\n").filter((l) => l.trim()).length, 0),
     drafts: run.scenes.reduce((n, s) => n + s.attempts, 0),
     acceptedByTwin: run.scenes.filter((s) => s.review?.verdict === "accept").length,
-    maxCanonBorrow: Math.max(...run.scenes.map((s) => s.drafts[s.drafts.length - 1]?.gates?.plagiarism?.longest || 0)),
+    maxCanonBorrow: Math.max(...run.scenes.map((s) => finalDraft(s)?.gates?.plagiarism?.longest || 0)),
   },
   gateStats,
   pairwise: {
@@ -132,5 +146,5 @@ const report = {
   },
   dramaturgy,
 };
-await writeFile(path.join(dir, "evaluation.json"), JSON.stringify(report, null, 2) + "\n", "utf8");
-console.log(`\nsaved ${path.join(dir, "evaluation.json")}`);
+await writeFile(path.join(dir, outName), JSON.stringify(report, null, 2) + "\n", "utf8");
+console.log(`\nsaved ${path.join(dir, outName)}`);

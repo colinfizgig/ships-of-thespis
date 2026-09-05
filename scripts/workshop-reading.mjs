@@ -149,6 +149,7 @@ if (saved) {
   // ---------- phase 2: the dramaturg answers, in his own conversation ----------
   log("phase 2: reading the findings to the dramaturg (resuming his conversation)");
   if ((state.messages || []).length > 160) log(`  NOTE: his conversation is at ${state.messages.length} messages (route cap 200)`);
+  const phase2Start = state.messages.length;
   const sceneIndex = run.scenes.filter((s) => s.text)
     .map((s) => `${s.act}.${s.scene} — ${(s.brief?.change || s.brief?.where || "").slice(0, 60)}`)
     .join("; ");
@@ -234,9 +235,13 @@ if (saved) {
     if (!placed && !(parsed.refused || []).length) decisions.push({ about, decision: "unplaced", prose });
     log(`  ${about}: ${placed} mending(s) placed${(parsed.refused || []).length ? `, ${(parsed.refused || []).length} refused` : ""}`);
   };
+  // The asks play a role that WANTS something (the human-session lesson):
+  // the sharers' bookkeeper fretting over the house, not an auditor with a
+  // ledger of counts — and they ask for the TRICK, the device-level answer
+  // his craft register gives best.
   if (arcObservations.length) {
     await askMends(
-      `Now the shape of the whole. ${arcObservations.slice(0, 3).join(" ")} Which scenes would you enlarge, and with whom and what business? Name each scene by act and scene, and say what grows there.`,
+      `Master, the sharers have been at me since the reading, fearful for the house. ${arcObservations.slice(0, 3).join(" ")} They say a thin play empties the galleries by the fourth act. For each scene you would mend, name it by act and scene, and name the very trick that grows there — a part for whom, a song of what burden, what business, a quibble upon which word.`,
       "arc",
     );
   }
@@ -246,7 +251,7 @@ if (saved) {
   for (let i = 0; i < strongest.length; i += 2) {
     const pair = strongest.slice(i, i + 2);
     await askMends(
-      `From the company's reading, two more particulars. ${pair.map((c) => `In act ${c.scene.split(".")[0]}, scene ${c.scene.split(".")[1]}: ${c.note}`).join(" And: ")} What is your direction on each — name the scene and the change, or say it stands well as it is.`,
+      `Two of the players came to me after the reading with their own troubles. ${pair.map((c) => `In act ${c.scene.split(".")[0]}, scene ${c.scene.split(".")[1]}: ${c.note}`).join(" And: ")} What is your direction on each — name the scene and the very trick of the mending, or say it stands well as it is.`,
       `critique:${pair.map((c) => c.scene).join("+")}`,
     );
   }
@@ -254,6 +259,18 @@ if (saved) {
   briefEntries = [...briefsByScene.entries()];
   done = [];
   log(`\n${briefEntries.length} scene(s) have revision briefs; ${decisions.filter((d) => d.decision === "strike").length} promise(s) struck`);
+
+  // COMPACTION (same pattern as the review read-alouds): the reading asks put
+  // ~12 messages into his conversation per pass, and the route caps a session
+  // at 200. His decisions are extracted and persisted; the conversation keeps
+  // one short pair. Full exchanges survive in state.turns.
+  if (!dry) {
+    const mendedRefs = briefEntries.map(([n]) => { const s = run.scenes.find((x) => x.n === n); return `${s.act}.${s.scene}`; }).join(", ");
+    state.messages.splice(phase2Start, state.messages.length - phase2Start,
+      { role: "user", text: `(The company read you the whole-play findings — the promises not yet staged, the shape of the whole, the players' particulars — and you gave your directions on each; they were taken down in the book. Scenes to be mended: ${mendedRefs || "none"}.)` },
+      { role: "assistant", text: "(He gave his directions on the reading, and they were taken down.)", speaker: state.twinId },
+    );
+  }
 
   if (dry) {
     await writeFile(path.join(dir, `reading-dry-${passN}.json`), JSON.stringify({ at: new Date().toISOString(), arcBefore, arcObservations, unlanded: unlandedIds, critique, decisions }, null, 2) + "\n", "utf8");

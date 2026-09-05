@@ -22,6 +22,7 @@ import { checkPlagiarism } from "./gates/plagiarism.js";
 import { checkAnachronism } from "./gates/anachronism.js";
 import { checkMetre, metreNotes } from "./gates/metre.js";
 import { checkContinuity } from "./gates/continuity.js";
+import { extractPromises, auditScene, actBoundaryNote, unlandedOf } from "./ledger.js";
 
 export const STEPS = ["vet", "scenario", "brief", "draft", "review", "bank", "done"];
 
@@ -212,6 +213,17 @@ export async function advance(run, deps) {
         note(run, "scenes-clamped", { requested: run.limits.scenes, grid: gridTotal });
         run.limits.scenes = gridTotal;
       }
+      // The promise ledger, LIVE: extracted here so the act-boundary reminders
+      // can fire while the tone is still wet. The Glass Full's clown died at
+      // brief time — promised in the scenario, attached to no scene, never in
+      // any brief — and by the retroactive reading the dramaturg (coherently)
+      // struck it. A ledger failure must never block a run.
+      try {
+        run.ledger = { promises: await extractPromises({ pitch: run.pitch, vetProse: run.vet?.prose, scenarioProse: run.scenario?.prose, deps: twinDeps }) };
+        note(run, "ledger", { promises: run.ledger.promises.length });
+      } catch (error) {
+        note(run, "ledger-error", { message: String(error?.message || error).slice(0, 200) });
+      }
       run.cursor.step = "brief";
       const event = note(run, "scenario", {
         title: run.scenario.title,
@@ -229,7 +241,13 @@ export async function advance(run, deps) {
       // the nth planned scene across all acts, so a run longer than act one
       // does not keep re-briefing act one.
       const planned = plannedScene(run.scenario, n);
-      const scenarioNote = [run.pendingNote ? `your patron asks: ${run.pendingNote}` : null, planned.change].filter(Boolean).join(" — ") || null;
+      // At an act boundary, remind him of promises not yet on any stage —
+      // this is the ledger's whole point as a LIVE instrument.
+      const previousScene = run.scenes.find((s) => s.n === n - 1);
+      const newAct = n === 1 || (previousScene && planned.act !== previousScene.act);
+      const ledgerNote = newAct && planned.act > 1 ? actBoundaryNote(run.ledger, planned.act) : null;
+      if (ledgerNote) note(run, "ledger-reminder", { act: planned.act, unlanded: unlandedOf(run.ledger).map((p) => p.id) });
+      const scenarioNote = [run.pendingNote ? `your patron asks: ${run.pendingNote}` : null, ledgerNote, planned.change].filter(Boolean).join(" — ") || null;
       run.pendingNote = null;
       const brief = await getSceneBrief(run.conversation, { act: planned.act, scene: planned.scene, scenarioNote }, twinDeps);
       let scene = currentScene(run);
@@ -382,6 +400,18 @@ export async function advance(run, deps) {
       await writeFile(path.join(dir, "scenes", `${nn}.md`), provenance + scene.text + "\n", "utf8");
       await writeFile(path.join(dir, "gates", `${nn}.json`), JSON.stringify(last?.gates || {}, null, 2) + "\n", "utf8");
       await writeFile(path.join(dir, "notes", `${nn}.json`), JSON.stringify({ brief: scene.brief, review: scene.review, attempts: scene.attempts, openGateFailures: scene.openGateFailures || null }, null, 2) + "\n", "utf8");
+
+      // Keep the ledger current: audit the banked text against the promises
+      // still unlanded, so the next act-boundary reminder names only what is
+      // truly not yet on a stage. Advisory bookkeeping — never blocks.
+      if (run.ledger) {
+        try {
+          const staged = await auditScene({ promises: unlandedOf(run.ledger), text: scene.text, label: `${scene.act}.${scene.scene}`, deps: twinDeps });
+          if (staged.length) note(run, "ledger-landed", { scene: `${scene.act}.${scene.scene}`, staged });
+        } catch (error) {
+          note(run, "ledger-error", { message: String(error?.message || error).slice(0, 200) });
+        }
+      }
 
       const event = note(run, "banked", { scene: scene.n, attempts: scene.attempts, accepted: scene.review?.verdict === "accept" });
       if (scene.n >= run.limits.scenes) {

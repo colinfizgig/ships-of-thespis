@@ -25,6 +25,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const providers = await import(new URL("../server/lib/providers.js", import.meta.url));
 const { getSettings } = await import(new URL("../server/lib/settings.js", import.meta.url));
 const { parseWithRepair } = await import(new URL("../server/lib/json-repair.js", import.meta.url));
+const { extractPromises, auditScene } = await import(new URL("../server/lib/workshop/ledger.js", import.meta.url));
 
 const args = {};
 for (let i = 2; i < process.argv.length; i++) {
@@ -58,41 +59,19 @@ if (judge.kind !== "anthropic" && settings?.local?.model) {
   }).catch(() => {});
 }
 
-async function ask(provider, system, user, maxTokens = 3000) {
-  const raw = await providers.chatCompletion({ provider, system, messages: [{ role: "user", content: user }], maxTokens, stream: true, onDelta: () => {} });
-  const { parsed } = await parseWithRepair({ raw, provider });
-  return parsed;
-}
+const deps = { providers, settings, parseWithRepair };
 
-// ---------- 1. extraction ----------
+// ---------- 1. extraction (shared lib; local utility) ----------
 log(`extracting promises (utility: ${utility.model || utility.kind})…`);
-const EXTRACT_SYSTEM = `You read planning documents for a stage play and list the CONCRETE PROMISES they make about what the finished play will contain. A promise is specific and checkable on stage: a device or wonder that must be SHOWN working (not merely talked about), a named character turn or piece of comic business, a promised scene or climax. General tone, theme, or structure notes are NOT promises. Never invent; only list what the text commits to. Return JSON only.`;
-const SHAPE = { promises: [{ text: "the promise in one sentence, concrete", window: "the act (1-5) by which it should have landed, as a number" }] };
-
-async function extractFrom(sourceName, text) {
-  const parsed = await ask(utility, EXTRACT_SYSTEM, `List the concrete promises in this ${sourceName}.\n\nReturn exactly this shape:\n${JSON.stringify(SHAPE, null, 2)}\n\n=== THE ${sourceName.toUpperCase()} ===\n${text}`);
-  return (parsed?.promises || []).filter((p) => p && p.text).map((p) => ({ text: String(p.text), window: Number(p.window) || 5, source: sourceName }));
-}
-
-const promises = [
-  ...(await extractFrom("pitch", run.pitch)),
-  ...(await extractFrom("scenario", `${run.vet?.prose || ""}\n\n${run.scenario?.prose || ""}`)),
-].map((p, i) => ({ id: `p${i + 1}`, ...p, landedIn: [], evidence: {} }));
+const promises = await extractPromises({ pitch: run.pitch, vetProse: run.vet?.prose, scenarioProse: run.scenario?.prose, deps });
 for (const p of promises) log(`  ${p.id} [${p.source}, by act ${p.window}] ${p.text}`);
 
-// ---------- 2. audit, scene by scene ----------
+// ---------- 2. audit, scene by scene (shared lib; pluggable judge) ----------
 const banked = run.scenes.filter((s) => s.status === "banked" && s.text);
-const AUDIT_SYSTEM = `You are auditing one scene of a play against a list of promises made in its planning. For each promise, decide whether THIS SCENE DRAMATIZES it ON STAGE: the thing happens in action or speech performed before the audience. A promise that is merely reported, remembered, discussed, or foreshadowed in the scene is NOT staged by it. Be strict. Return JSON only: { "staged": [{ "id": "p1", "evidence": "one sentence quoting or citing the moment" }] } — an empty list if nothing on the list is staged here.`;
-const promiseList = promises.map((p) => `${p.id}: ${p.text}`).join("\n");
-
 for (const scene of banked) {
   const label = `${scene.act}.${scene.scene}`;
   log(`auditing ${label} (judge: ${judge.model || judge.kind})…`);
-  const parsed = await ask(judge, AUDIT_SYSTEM, `=== THE PROMISES ===\n${promiseList}\n\n=== ACT ${scene.act}, SCENE ${scene.scene} ===\n${scene.text}`);
-  for (const hit of parsed?.staged || []) {
-    const p = promises.find((x) => x.id === hit.id);
-    if (p) { p.landedIn.push(label); p.evidence[label] = String(hit.evidence || ""); }
-  }
+  await auditScene({ promises, text: scene.text, label, judge, deps });
 }
 
 // ---------- report ----------

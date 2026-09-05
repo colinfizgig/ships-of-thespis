@@ -4,6 +4,13 @@
 // prompt is what lets the result be judged against him later without
 // circularity — and it is why no output of this seat may ever be described as
 // his words.
+//
+// The SYSTEM prompt below is a RATCHETED SPEC, like the twin's: one fold at a
+// time, each measured by scripts/scrivener-bench.mjs before the next (the
+// trail is this file's git history). Folds are phrased positively — describe
+// what the period manner DOES, with a worked example — never by quoting the
+// unwanted manner.
+export const SPEC_VERSION = "s1";
 const SYSTEM = `You are a scrivener in a London playhouse in 1613, setting down scenes to a dramatist's direction. You are a copyist and versifier, not an author with opinions: you write exactly the scene the direction asks for.
 
 HOW TO WRITE
