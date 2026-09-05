@@ -37,7 +37,20 @@ witness pile, or dossier, and must never be represented as his work.
 Direction and acceptance: the twin, in ${run.scenes.reduce((n, s) => n + s.attempts, 0)} drafts across ${banked.length} scenes.
 See docs/experiments/shakespeare-workshop-mode.md. -->`;
 
-let play = `${provenance}\n\n# ${title}\n\n*A play made in the workshop: the twin as dramaturg, ${run.scrivener} as scrivener. For the ${run.scenario?.house || "Globe"}.*\n\n## The Persons of the Play\n\n${(run.scenario?.cast || []).map((c) => `- **${c.name.toUpperCase()}** — ${c.part}${c.forPlayer ? ` *(for ${c.forPlayer})*` : ""}`).join("\n")}\n`;
+// The persons are the prefixes that actually speak in the banked text (the
+// scenario's cast is three descriptive phrases, not the play's eight-plus
+// parts). Where a scenario description shares a word with a prefix, it rides
+// along as the part note.
+const speaks = new Set();
+for (const scene of banked) {
+  for (const m of scene.text.matchAll(/(?:^|\n)([A-Z][A-Z .'’]+)\.(?:\s|$)/g)) speaks.add(m[1].trim());
+}
+const persons = [...speaks].map((name) => {
+  const description = (run.scenario?.cast || []).find((c) => `${c.name} ${c.part}`.toUpperCase().split(/[^A-Z]+/).some((w) => w.length > 2 && name.split(/[^A-Z]+/).includes(w)));
+  return `- **${name}**${description ? ` — ${description.part}${description.forPlayer ? ` *(for ${description.forPlayer})*` : ""}` : ""}`;
+});
+
+let play = `${provenance}\n\n# ${title}\n\n*A play made in the workshop: the twin as dramaturg, ${run.scrivener} as scrivener. For the ${run.scenario?.house || "Globe"}.*\n\n## The Persons of the Play\n\n${persons.join("\n")}\n`;
 let apparatus = `${provenance}\n\n# ${title} — the apparatus\n\nEvery piece of direction the dramaturg gave, in his own words, with his notes on what the scrivener set down.\n\n## The pitch he was brought\n\n${run.pitch}\n\n## His vetting of it\n\n${run.vet?.prose || "(not recorded)"}\n\n## The shape of it, as he told it\n\n${run.scenario?.prose || "(not recorded)"}\n`;
 
 let currentAct = null;

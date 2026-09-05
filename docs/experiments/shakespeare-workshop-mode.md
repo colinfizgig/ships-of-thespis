@@ -370,8 +370,26 @@ completion.
 | W5c | One full reading pass on The Glass Full → play-v2 | Every revised scene re-accepted by him; gates and guard clean; battery unchanged |
 | W5d | v2 vs v1: plausibility, tells, ledger completion, arc distances | Numbers reported whatever they say |
 
-**Cost**: instruments ~$2; a reading pass ~$10–20 (judge critique + 8–15
-rewrites); evaluation ~$5. Two passes ≈ $30–50.
+**Cost — two seat plans.** The pipeline is hammered out on the cheap plan
+and the seats swap up only when the pipeline holds (the models are
+config, not architecture):
+
+| Seat | Cheap (hammer-out) | Fidelity (final numbers) |
+|---|---|---|
+| Arc bands | measurement, $0 | same, $0 |
+| Ledger extraction | local utility, $0 | local utility, $0 |
+| Ledger audit / act critique | local voice model, $0 | Sonnet 5 (~$1/pass) |
+| Dramaturg | local twin, $0 | same, $0 |
+| Scrivener rewrites | Sonnet 5, ~$0.15/draft | Sonnet 5 |
+| Evaluation judge | Sonnet 5 (~$1) | Opus 5, once, at the end |
+
+W5a and W5b are **$0**. A cheap reading pass (10 rewrites) is ~$3–5; the
+Opus evaluation runs once, on the final version only (~$5). Hammer-out
+total ≈ $10, not $30–50. Caveat to log: a local judge is a weaker
+staged-vs-reported discriminator than Sonnet; before trusting a
+borderline ledger verdict, spot-check it, and note that W5d's final
+numbers must come from the fidelity plan so versions are compared by one
+instrument.
 
 ### K.5 Risks
 
