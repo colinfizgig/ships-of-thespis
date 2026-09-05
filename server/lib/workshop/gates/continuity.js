@@ -63,7 +63,11 @@ export function checkContinuity(draft, { cast = [], onStage = [] } = {}) {
   // mode and made it reject every legitimate speaker in the scene.
   const declared = [...new Set(cast.filter(isName).map((c) => c.toUpperCase()))];
   const speakers = [...speakersIn(draft)];
-  if (!declared.length && !onStage.length) {
+  if (!declared.length) {
+    // Nothing banked yet: the FIRST scene establishes the names. Holding it to
+    // the brief's descriptions cost two redrafts when the scrivener quite
+    // reasonably christened "his daughter" LUCIA; there is nothing for a new
+    // name to contradict until a cast exists.
     return { pass: true, establishing: true, unknownSpeakers: [], silent: [], speakers };
   }
   const allowed = allowedWords(declared, onStage);
