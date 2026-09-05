@@ -1,6 +1,6 @@
 # Spec: workshop mode — a new play from the Shakespeare twin, without letting him hold the pen
 
-Status: **COMPLETE — W1-W4 done** (2026-09-05). See the report's Addendum XIII. Read this with
+Status: **W1-W4 done (2026-09-05); W5 "the reading" specced, not built** — see Part K. See the report's Addendum XIII. Read this with
 `docs/experiments/shakespeare-register-donors.md`, which carries the project
 summary, the standing rules, and the twin's build. This file is
 self-contained for the workshop feature and is the resume point for it.
@@ -280,6 +280,120 @@ pattern; `characters/shakespeare/claims.json` for the vetting rules.
 
 ---
 
+## Part K — W5: the reading — arc bands, a promise ledger, and ratchet passes
+
+W4's evaluation found the counterfeit's stylistic tells. A close reading of
+the finished play found the structural one, and it is bigger: **the play
+lost its own premise.** The pitch's engine — a mirror that shows a man as
+his dealings have made him — is never staged; the twin's own scenario
+promised a clown's turn and a climax of the Duke beholding his corruption,
+and neither landed. Every gate passed while this happened, because all four
+gates judge a draft against the canon and the cast — none judges the play
+against its promises. The dramaturg briefs one scene at a time and never
+reads the play whole; drift is the default, not the exception.
+
+W5 adds the missing level: whole-play instruments, and revision passes that
+ratchet the play the way spec passes ratchet the twin — one pass, then
+measure, stop when a pass goes flat.
+
+### K.1 Arc bands (empirical, from the four late plays)
+
+`scripts/derive-arc-bands.mjs` → `resources/arc-bands.json`, same method
+and same source texts as the metre bands (rule 20: measure the late plays,
+never quote a scholar's summary). Everything below is computable from the
+Gutenberg text with the existing scansion/speech machinery:
+
+- scenes per act, and scene length (lines) distributions
+- verse:prose mix per act — the register-mixing the W4 judge called
+  "monogeneric" is measurable as the share of prose lines act by act
+- distinct speakers per scene, and the introduction curve (what share of
+  the final cast has spoken by the end of each act)
+- songs per play (stage directions: `Sings`, `SONG`)
+- prose/verse alternation rate within acts (comic-relief placement proxy)
+
+The arc gate is **advisory, and fires at the cheapest moment**: the
+scenario grid is scored against the bands before a line is drafted, and
+again whole-play at each reading. It informs the dramaturg; it never
+overrules him.
+
+### K.2 The promise ledger (fixes premise drift)
+
+At vetting/scenario time a utility extraction (not the twin) lists the
+play's concrete promises: devices to be **staged, not reported** (the
+mirror showing a man his dealings), promised turns (the clown with the
+polished plate), the pitched climax. Sources are the pitch and the twin's
+own scenario — never the canon, never a scholar. Each promise: `{id,
+source: pitch|scenario, text, window: act}`.
+
+Enforcement is the dramaturg's, on the record:
+- At each act boundary, promises whose window approaches unlanded produce
+  a note **to him**: "Your scenario promised X; Act III is upon us. Where
+  does it land — or do you strike it?" He may strike a promise, but the
+  striking is recorded in the apparatus. The harness informs; he decides.
+- The whole-play audit (a judge pass) verifies each unstruck promise is
+  dramatized on stage. Unlanded and unstruck = a revision target.
+
+### K.3 The reading — ratchet passes over the whole play
+
+After assembly of version N:
+
+1. **Instruments run whole-play**: arc distances, ledger audit, and a
+   judge critique per act using the W4 tells as rubric (register-mixing,
+   functional stagecraft, periodic wit). The judge is instructed to
+   critique without quoting canon; the plagiarism gate still guards
+   everything downstream.
+2. **The dramaturg reads the findings act by act** in a fresh session
+   seeded with the scenario, the ledger, and his own prior notes (his
+   words; safe to replay to him). He issues revision briefs in his own
+   prose — which scenes to mend and how — and may refuse a finding;
+   refusals are recorded.
+3. **The scrivener rewrites flagged scenes with neighbour context** (the
+   adjacent scenes' text, the banked cast, the original brief + the
+   revision brief) → four gates → his review → banked into version N+1.
+4. **Measure the version**: the W4 evaluation re-run (pairwise
+   plausibility, tell count, dramaturgy) + ledger completion + arc
+   distances. Versions live side by side (`play-v1.md`, `play-v2.md`);
+   run.json grows a `passes` array.
+
+**Stop rule, stated in advance**: a pass must improve at least one
+measured axis without regressing pairwise plausibility. A flat pass ends
+the ratchet. Detection by a judge who has the canon by heart will remain
+certain; the measurable targets are plausibility, tell count, and ledger
+completion.
+
+### K.4 Milestones
+
+| M | Deliverable | Gate |
+|---|---|---|
+| W5a | `derive-arc-bands.mjs`; arc report on the four late plays and on The Glass Full | Bands derived by measurement; the play's distances reported |
+| W5b | Promise ledger: extraction, act-boundary notes, whole-play audit; retroactive ledger for The Glass Full | The ledger names the unstaged mirror, the missing clown, the unlanded climax — found by the instrument, not by hand |
+| W5c | One full reading pass on The Glass Full → play-v2 | Every revised scene re-accepted by him; gates and guard clean; battery unchanged |
+| W5d | v2 vs v1: plausibility, tells, ledger completion, arc distances | Numbers reported whatever they say |
+
+**Cost**: instruments ~$2; a reading pass ~$10–20 (judge critique + 8–15
+rewrites); evaluation ~$5. Two passes ≈ $30–50.
+
+### K.5 Risks
+
+- **The local dramaturg may accept findings uncritically.** Findings are
+  presented as observations, and he must say where and how in his own
+  words; a pass built of rubber-stamped briefs will show in the dramaturgy
+  judging, which W5d re-runs.
+- **Rewrite whiplash**: mending arc may reopen metre/anachronism churn.
+  The gates already govern this; metre stays one-shot advisory.
+- **Plausibility may not move.** Then the finding is that whole-play
+  revision fixes structure but not sentence-level style — report it.
+- **The reading must not become the play's author.** The instruments name
+  gaps; only the dramaturg says what the mended scene should do. If a
+  revision brief ever quotes an instrument verbatim instead of his prose,
+  the pass is contaminated and discarded.
+
+Also to fix in W5a: `workshop-assemble.mjs` prints the scenario's
+3-entry descriptive cast as "The Persons of the Play" instead of the
+banked speech prefixes (the play has eight-plus speaking parts).
+
+---
+
 ## Part J — Status log
 
 - [x] 2026-09-04 Spec written. Twin at v1.9. Metrical chapter located
@@ -331,3 +445,4 @@ pattern; `characters/shakespeare/claims.json` for the vetting rules.
   - Dramaturgy (his briefs vs his attested register, claims binding): MIXED — 6 very-him (prose-vs-verse set scene by scene, lengths in lines, "dress a common laborer in a courtier's silk") / 9 not-him (five-headed memoranda, souls-and-destiny, "a crime scene", rehearsal-room jargon). Partly HARNESS-INDUCED: the structured brief ask pulls a 1613 sharer out of register — threats column, not the twin's.
   - Post-play battery: 16 very-him / 2 not-him (11%) — the program's best sheet, ON the twin that just directed the play. Guard clean over 44,679 generated 8-grams.
   - Report: witness-loop.md Addendum XIII (§20).
+- [ ] W5 specced (2026-09-05), Part K: a close reading of the finished play found the structural failure the tells only hinted at — **premise drift**. The pitch's engine (the soul-showing mirror) is never staged; the twin's own promised clown and corruption-climax never land; the ending ("there was never a mirror") deletes the premise rather than paying it off. No gate watches the play against its promises. W5 = empirical arc bands from the late plays + a promise ledger the dramaturg answers to on the record + whole-play reading passes that ratchet the play version by version, measured by the W4 instruments, with a pre-stated stop rule.
