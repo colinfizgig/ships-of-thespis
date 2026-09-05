@@ -412,6 +412,86 @@ banked speech prefixes (the play has eight-plus speaking parts).
 
 ---
 
+## Part L — W6: the rehearsal — a house to play it to
+
+The reading (W5) put the instruments' findings to the dramaturg in a
+scholar's register, and the register is itself anachronistic pressure: told
+"the dialogue lacks periodic wit," a 1613 sharer answers in memoranda. But
+**the house is the one instrument he natively reads.** W6 replaces the
+scholarly critique with a simulated period audience whose reactions are
+behavioural — where they laughed, where they talked, what they repeat in
+the yard after — and lets him direct from that, which is the competence
+his register attests: what a house will bear, what a player can carry.
+
+### L.1 The audience panel
+
+Five period playgoer TYPES — invented types grounded in public-domain
+period description (Dekker's *Gull's Horn-book*, already in the donor
+corpus, describes the gallant on his stool and the nut-cracking pit) —
+never named real individuals:
+
+- a groundling apprentice: paid his penny, wants blood, bawdy, the clown
+- a citizen's wife: wants the story, weeps easily, hates cruelty unpaid-for
+- an Inns-of-Court student: wants quibbles, wit, a Latin tag to catch
+- a gallant on a stage-stool: wants novelty and to be seen; bores fast
+- an old playgoer who remembers Tarlton: misses clowns and songs
+
+Their wants are documented period appetites, not riggings — but they aim
+squarely at the play's measured gaps (no clown, no wit, no song), which is
+why the panel works as the arc report in costume.
+
+### L.2 The signal is behavioural, never analytical
+
+Per scene, each persona reacts IN CHARACTER: where exactly they laughed,
+where they grew restless or talked, what line they repeat to a neighbour,
+hisses, tears, whether they would pay again. Personas are forbidden the
+critic's register — none may ever say "this lacks register mixing"; they
+crack nuts through it instead. Reactions aggregate into a **house
+report**: a laughter map, a restlessness map, the repeated lines, and the
+period's own pass/fail — applause at the end, or not.
+
+### L.3 The rehearsal pass
+
+The house report is read to the dramaturg as a rehearsal account — plays
+of the period were revised between performances on exactly this signal —
+and he mends from it through the EXISTING reading machinery: his briefs,
+the scrivener, the four gates, his review, versioned assembly. W6 is the
+reading loop with the critique seat recast.
+
+### L.4 A new measured axis
+
+The same house run against two versions gives deltas: laughter events per
+act, restlessness rate, repeated-line count, would-pay-again votes,
+applause. Cheap plan: the local voice model plays the whole house (~$0);
+fidelity plan: Sonnet (<$1 a performance). Version-over-version, same
+panel, same prompts.
+
+### L.5 Threats, stated up front
+
+- **The audience is a simulation.** A modern model predicting 1613
+  laughter is not evidence about 1613. Its two legitimate uses: an
+  induction device (findings in the register the dramaturg can act on)
+  and a relative instrument (same house, version over version). It
+  validates nothing about genuine period reception.
+- **A model-audience may reward the modern-literary virtues the project
+  is squeezing out.** Countermeasures: persona wants grounded in
+  documented period appetite; outputs constrained to behaviour; the
+  W4-style pairwise evaluation remains the fidelity check of record.
+- **Integrity** is unchanged: the audience is a workshop seat like the
+  scrivener — output under `data/workshop/` with provenance headers,
+  covered by the guard, reaching the twin only as conversation. Personas
+  live strictly before the temporal boundary.
+
+### L.6 Milestones
+
+| M | Deliverable | Gate |
+|---|---|---|
+| W6a | Audience panel + house report on the current version | The report maps laughter/restlessness to scenes; behavioural register verified (no critic-speak in any persona line) |
+| W6b | One rehearsal pass: house report → his mends → rewrites → next version | Every mend traceable to a house signal; gates and guard clean; his refusals recorded |
+| W6c | Same house on both versions; deltas + the W5d instruments | Numbers reported whatever they say |
+
+---
+
 ## Part J — Status log
 
 - [x] 2026-09-04 Spec written. Twin at v1.9. Metrical chapter located
