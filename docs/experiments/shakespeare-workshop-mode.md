@@ -1,6 +1,6 @@
 # Spec: workshop mode — a new play from the Shakespeare twin, without letting him hold the pen
 
-Status: **W1-W2 done, engine + routes + screen built** (2026-09-04); W3-W4 open. Read this with
+Status: **W1-W3 done** (2026-09-05); W4 (evaluation) open. Read this with
 `docs/experiments/shakespeare-register-donors.md`, which carries the project
 summary, the standing rules, and the twin's build. This file is
 self-contained for the workshop feature and is the resume point for it.
@@ -321,5 +321,9 @@ pattern; `characters/shakespeare/claims.json` for the vetting rules.
   - **Measurement caveat, documented not changed**: single-line speeches of ≤13 syllables count as verse, so prose-scene interjections in the canon inflate the mid-line band somewhat. Both sides are measured with the same instrument, but the 19-26% target may be a couple of points generous.
   - **Memory note**: the canon index (~22MB of hash arrays + the 5.6MB normalised text) stays resident in the server process once the workshop is used.
 - [ ] W3 full play — first fix shared lines (make mid-line a hard gate?) and the scenario's empty per-act scene lists (acts come back with no scenes, so a run walks one scene per act instead of filling one)
-- [ ] W3 full play
+- [x] W3 (2026-09-05): "The Glass" — five acts, fifteen scenes, 1,321 lines, 51 drafts, EVERY scene accepted by the twin. play.md + apparatus.md assembled by scripts/workshop-assemble.mjs (the apparatus carries his vetting, his scenario, and his direction and verdict for every scene, all in his own prose). Longest canon borrow anywhere: 6 words. Guard clean over all 40 generated scenes (44,679 8-grams, none under characters/). Conversation compaction held: 104 messages at play's end against the 200 cap.
+  - The run survived two outages by design: an Anthropic 500 mid-stream (resumed at scene 8, one step lost) and a gate-oscillation block at scene 11 (metre-vs-anachronism ping-pong; fixed and resumed). Total honest cost: 3 resumes.
+  - Fixes earned during the run: transient stream errors now retry once and can never crash the driver (step-error saves and returns); metre is one-shot advisory as its header always claimed, ending the oscillation; the anachronism allowlist includes every word of the twin's own brief (he speaks as 1613; "workshop" was being flagged while being his word for the setting).
+  - Honest gaps, for W4 to weigh: 1,321 lines against the spec's 2,200-2,800 (his scene lengths ran short — 30-50 line briefs); only 5 of 15 scenes verse/mixed (his call, scene by scene, but it thins the metre sample); verse half-in-band 1/5, with the shared-line and feminine gaps persisting in twin-briefed scenes (best scene: 10, at 2/4).
+  - Opus 5 refuses the scrivener seat outright (stop_reason: refusal, reproducible); not probed or worked around. Sonnet 5 wrote every line.
 - [ ] W4 evaluation + report addendum
