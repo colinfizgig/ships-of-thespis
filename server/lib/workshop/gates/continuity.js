@@ -41,7 +41,15 @@ function allowedWords(cast, onStage) {
   const words = new Set();
   const add = (phrase, skipStopwords) => {
     for (const w of String(phrase).toUpperCase().split(/[^A-Z]+/)) {
-      if (w.length > 2 && !(skipStopwords && STOPWORDS.includes(w))) words.add(w);
+      if (w.length > 2 && !(skipStopwords && STOPWORDS.includes(w))) {
+        words.add(w);
+        // Singular/plural must match both ways: a brief that brings in "the
+        // servants" licenses a SERVANT prefix (and FIRST CITIZEN under
+        // "citizens"). The reading pass's first rewrites lost every small
+        // part to this — the gate rejected the very people the dramaturg
+        // asked for, and the scrivener obediently cut them.
+        if (w.endsWith("S")) words.add(w.slice(0, -1)); else words.add(w + "S");
+      }
     }
   };
   for (const name of cast) add(name, false);

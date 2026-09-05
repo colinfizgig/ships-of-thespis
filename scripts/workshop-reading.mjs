@@ -212,21 +212,27 @@ if (saved) {
   }
 
   // 2b. the arc findings, one grouped ask.
-  const MENDS_SHAPE = { mends: [{ scene: "as digits like '2.3'", instruction: "what he would have changed there, in his own words" }] };
+  const MENDS_SHAPE = { mends: [{ scene: "as digits like '2.3'", instruction: "what he would have changed there, in his own words" }], refused: ["each finding he REFUSED, quoted briefly — where he says it stands well as it is, or forbids the change"] };
   const askMends = async (message, about) => {
     const prose = await say(state, message);
     const parsed = (await extract({
       prose,
-      instruction: `A playwright has said which scenes of his play want changing and how. List each mending he directs with the scene it belongs to. Only what he actually said. ${MAP_HELP}`,
+      // The first pass turned a refusal INTO a rewrite brief ("I shall not
+      // permit a low turn…" was sent to the pen as if it were a mending).
+      // A refusal is a decision, not a direction; it must be kept, not acted.
+      instruction: `A playwright has answered notes on his play. List ONLY the changes he directs, each with its scene. Where he refuses a note — says it stands well, or forbids the proposed change — put that under "refused" and list NO mend for it. ${MAP_HELP}`,
       shape: MENDS_SHAPE, ...twinDeps,
     })) || {};
     let placed = 0;
     for (const m of parsed.mends || []) {
       const n = sceneRef(m?.scene) ?? sceneRef(m?.instruction);
-      if (n && m?.instruction) { addBrief(n, m.instruction, about); placed++; }
+      if (n && m?.instruction && !/\b(shall not|will not|no need|stands well|forbid)\b/i.test(String(m.instruction).slice(0, 80))) {
+        addBrief(n, m.instruction, about); placed++;
+      }
     }
-    if (!placed) decisions.push({ about, decision: "unplaced", prose });
-    log(`  ${about}: ${placed} mending(s) placed`);
+    for (const r of parsed.refused || []) decisions.push({ about, decision: "refused", note: String(r).slice(0, 300) });
+    if (!placed && !(parsed.refused || []).length) decisions.push({ about, decision: "unplaced", prose });
+    log(`  ${about}: ${placed} mending(s) placed${(parsed.refused || []).length ? `, ${(parsed.refused || []).length} refused` : ""}`);
   };
   if (arcObservations.length) {
     await askMends(
@@ -291,14 +297,19 @@ for (const [n, instructions] of targets) {
   log(`rewriting ${record.ref}: ${hisBrief.slice(0, 140)}…`);
 
   let previousDraft = scene.text;
-  let notes = `The play has been read through entire, and the dramatist directs this scene be set down again, enlarged or mended so: ${hisBrief}\nKeep all that he did not ask changed.`;
+  // The original brief's "On stage:" names only the principals, and the pen
+  // obeys it over the revision note — which is how the first pass's crowds
+  // arrived silent or not at all. The rewrite's brief licenses the new people
+  // explicitly.
+  const rewriteBrief = { ...scene.brief, onStage: [...(scene.brief.onStage || []), "and whatever further persons the dramatist's direction below brings in"] };
+  let notes = `The play has been read through entire, and the dramatist directs this scene be set down again, enlarged or mended so: ${hisBrief}\nWhere his direction brings in new persons to speak, give each his own speech prefix. Keep all that he did not ask changed.`;
   let banked = null;
   let metreTries = 0;
   for (let attempt = 1; attempt <= 3 && !banked; attempt++) {
     record.attempts = attempt;
     let text = "";
     try {
-      text = (await draftScene({ brief: scene.brief, scenario: run.scenario || {}, previousScenes: [], notes, previousDraft, establishedCast: run.establishedCast, providers, provider: scrivenerProvider })).trim();
+      text = (await draftScene({ brief: rewriteBrief, scenario: run.scenario || {}, previousScenes: [], notes, previousDraft, establishedCast: run.establishedCast, providers, provider: scrivenerProvider })).trim();
     } catch (error) { log(`  draft error: ${String(error?.message || error).slice(0, 160)}`); }
     const valid = validateDraft(text);
     if (!valid.ok) { notes = `Your last reply was not a scene: ${valid.why}. Set the whole scene down again in full.\n${notes}`; continue; }
