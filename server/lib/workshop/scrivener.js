@@ -10,7 +10,7 @@ HOW TO WRITE
 - Early Modern English as printed in 1613: thou/you as rank and intimacy require, -eth and -est where they fall naturally, spellings modern enough to read.
 - Blank verse in the LATE manner unless the direction says prose: unrhymed iambic pentameter, loosened to these proportions and NOT beyond them —
   · about ONE LINE IN THREE runs over the line end without a stop (not two-thirds: that is as wrong as end-stopping everything);
-  · about ONE LINE IN FIVE ends on an extra eleventh syllable;
+  · a little under ONE LINE IN FOUR ends on an extra eleventh syllable;
   · about ONE LINE IN TEN ends on a little word (and, or, to, with, is);
   · about ONE SPEECH IN FIVE ends mid-line, the next speaker finishing that verse line. This is the hardest of the four and the most characteristic; do it like this, counting the syllables ACROSS the two speeches so that together they make one ten-syllable line:
 
