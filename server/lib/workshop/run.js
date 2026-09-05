@@ -79,6 +79,19 @@ const note = (run, event, detail) => {
   return { event, detail };
 };
 
+
+/** A draft must be a scene, not an empty string or a fragment. Every gate
+ * looks for something WRONG in the text, so all four pass trivially when there
+ * is no text at all: an empty draft once sailed through the gates, was read to
+ * the twin, "accepted", and banked as a 323-byte file of provenance header. */
+export function validateDraft(text) {
+  const body = String(text || "").trim();
+  if (body.length < 400) return { ok: false, why: `the scrivener returned ${body.length} characters — no scene at all` };
+  const prefixes = (body.match(/(?:^|\n)[A-Z][A-Z .'\u2019]+\.(?:\s|$)/g) || []).length;
+  if (prefixes < 2) return { ok: false, why: `only ${prefixes} speech prefix(es) — not a playable scene` };
+  return { ok: true };
+}
+
 const currentScene = (run) => run.scenes.find((s) => s.n === run.cursor.scene) || null;
 
 /** The nth scene of a run, mapped onto the scenario's act/scene grid. */
@@ -207,6 +220,19 @@ export async function advance(run, deps) {
       })).trim();
       scene.attempts += 1;
       scene.humanNote = null;
+
+      // Guard BEFORE the gates: a degenerate draft must never reach them.
+      const valid = validateDraft(text);
+      if (!valid.ok) {
+        scene.gateAttempts += 1;
+        scene.gateNotes = `Your last reply was not a scene: ${valid.why}. Set the whole scene down again in full, from the first stage direction to the last speech.`;
+        const failEvent = note(run, "draft-invalid", { scene: scene.n, attempt: scene.attempts, why: valid.why });
+        if (scene.gateAttempts >= run.limits.maxGateDrafts) {
+          run.status = "blocked";
+          scene.status = "failed";
+        }
+        return { run, event: failEvent };
+      }
 
       const cast = [...run.establishedCast, ...((run.scenario?.cast || []).map((c) => c.name).filter(Boolean))];
       const properNouns = [...cast, ...(scene.brief.onStage || []), ...((run.scenario?.cast || []).map((c) => c.part || "")), ...pitchVocabulary];

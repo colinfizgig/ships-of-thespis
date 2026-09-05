@@ -33,7 +33,11 @@ ABSOLUTE RULES
 - Only the characters the direction names.
 - Emit ONLY the scene text. No preamble, no commentary, no title.`;
 
-export async function draftScene({ brief, scenario, previousScenes = [], notes = null, previousDraft = null, establishedCast = [], providers, provider, maxTokens = 4000 }) {
+// 16000, not 4000: Claude 5's adaptive thinking is charged against max_tokens,
+// so a redraft carrying the previous 6,000-character draft spent the whole
+// budget reasoning and returned an EMPTY string. (The Evelyn interrogator
+// failed this way earlier in the project and was fixed the same way.)
+export async function draftScene({ brief, scenario, previousScenes = [], notes = null, previousDraft = null, establishedCast = [], providers, provider, maxTokens = 16000 }) {
   const cast = (scenario.cast || []).map((c) => `${c.name}: ${c.part}`).join("\n");
   const context = previousScenes.length
     ? `\n\n=== WHAT HAS ALREADY BEEN SET DOWN (for continuity only, never to copy) ===\n${previousScenes.slice(-2).join("\n\n---\n\n")}`
