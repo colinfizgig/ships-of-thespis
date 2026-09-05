@@ -27,6 +27,28 @@ const isName = (s) => {
   return /^[A-Za-z][A-Za-z .'’-]*$/.test(t);
 };
 
+// True function words only. "OLD", "YOUNG", "MEN" look generic but they do
+// identify a part ("the old glassmaker" -> OLD MAN), and stopwording them
+// failed a legitimate prefix.
+const STOPWORDS = ["THE", "AND", "HIS", "HER", "THEIR", "WHO", "WITH", "FOR", "TWO", "ONE", "SOME", "OTHER", "PERHAPS"];
+
+/** Every word a speech prefix may legitimately match: the banked cast, plus
+ * the words of the descriptions the dramaturg put on stage FOR THIS SCENE.
+ * A later scene properly introduces people the first scene never had — scene 2
+ * of the first two-scene run brought in the Secretary and a messenger — so the
+ * cast grows with each brief instead of being frozen at scene one. */
+function allowedWords(cast, onStage) {
+  const words = new Set();
+  const add = (phrase, skipStopwords) => {
+    for (const w of String(phrase).toUpperCase().split(/[^A-Z]+/)) {
+      if (w.length > 2 && !(skipStopwords && STOPWORDS.includes(w))) words.add(w);
+    }
+  };
+  for (const name of cast) add(name, false);
+  for (const phrase of onStage) add(phrase, true);
+  return words;
+}
+
 /**
  * @param {string} draft
  * @param {{cast?: string[], onStage?: string[]}} scene
@@ -34,22 +56,20 @@ const isName = (s) => {
  * When no real names have been declared yet the gate passes in "establishing"
  * mode and reports the speakers found, which the caller banks as the cast.
  */
-export function checkContinuity(draft, { cast = [] } = {}) {
-  // ONLY a banked cast of real speech prefixes counts. The dramaturg's
-  // descriptions ("his daughter", "a young apprentice") must never be used to
-  // reject a speaker: in the shakedown run one such phrase happened to look
-  // like a name, which switched the gate out of establishing mode and made it
-  // reject every other legitimate speaker in the scene.
+export function checkContinuity(draft, { cast = [], onStage = [] } = {}) {
+  // The dramaturg's descriptions ("his daughter", "the Secretary") are matched
+  // WORD BY WORD, never as whole names: in the first shakedown one such phrase
+  // happened to look like a name, which switched the gate out of establishing
+  // mode and made it reject every legitimate speaker in the scene.
   const declared = [...new Set(cast.filter(isName).map((c) => c.toUpperCase()))];
   const speakers = [...speakersIn(draft)];
-  if (!declared.length) {
+  if (!declared.length && !onStage.length) {
     return { pass: true, establishing: true, unknownSpeakers: [], silent: [], speakers };
   }
-  // A prefix matches a declared name if either contains the other (GIULIA vs
-  // GIULIA THE DAUGHTER), so a scrivener may qualify a prefix without failing.
-  const matches = (a, b) => a === b || a.includes(b) || b.includes(a);
-  const unknownSpeakers = speakers.filter((s) => !declared.some((d) => matches(s, d)));
-  const text = String(draft).toUpperCase();
-  const silent = declared.filter((d) => !speakers.some((s) => matches(s, d)) && !text.includes(d));
-  return { pass: unknownSpeakers.length === 0 && silent.length === 0, establishing: false, unknownSpeakers, silent, speakers };
+  const allowed = allowedWords(declared, onStage);
+  const known = (prefix) => String(prefix).split(/[^A-Z]+/).some((w) => w.length > 2 && allowed.has(w));
+  const unknownSpeakers = speakers.filter((s) => !known(s));
+  // No "silent" check: the dramaturg routinely names people in a brief who are
+  // present but wordless, and failing a draft for that is a false alarm.
+  return { pass: unknownSpeakers.length === 0, establishing: false, unknownSpeakers, silent: [], speakers };
 }

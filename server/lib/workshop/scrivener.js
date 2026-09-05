@@ -28,7 +28,7 @@ ABSOLUTE RULES
 - Only the characters the direction names.
 - Emit ONLY the scene text. No preamble, no commentary, no title.`;
 
-export async function draftScene({ brief, scenario, previousScenes = [], notes = null, previousDraft = null, providers, provider, maxTokens = 4000 }) {
+export async function draftScene({ brief, scenario, previousScenes = [], notes = null, previousDraft = null, establishedCast = [], providers, provider, maxTokens = 4000 }) {
   const cast = (scenario.cast || []).map((c) => `${c.name}: ${c.part}`).join("\n");
   const context = previousScenes.length
     ? `\n\n=== WHAT HAS ALREADY BEEN SET DOWN (for continuity only, never to copy) ===\n${previousScenes.slice(-2).join("\n\n---\n\n")}`
@@ -40,7 +40,9 @@ export async function draftScene({ brief, scenario, previousScenes = [], notes =
 ${scenario.title || "(untitled)"} — for the ${scenario.house || "Globe"}.
 
 === THE CAST ===
-${cast || "(as the direction names)"}
+${cast || "(as the direction names)"}${establishedCast.length ? `
+
+SPEECH PREFIXES ALREADY IN USE — reuse these EXACTLY for anyone who has spoken before, and choose one short prefix for anyone new: ${establishedCast.join(", ")}` : ""}
 
 === THE DIRECTION FOR THIS SCENE (act ${brief.act}, scene ${brief.scene}) ===
 Where: ${brief.where || "(as fits)"}

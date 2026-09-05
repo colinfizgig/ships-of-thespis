@@ -184,6 +184,7 @@ export async function advance(run, deps) {
         previousScenes: previous,
         notes: notesForScrivener,
         previousDraft: lastDraft?.text || null,
+        establishedCast: run.establishedCast,
         providers,
         provider: scrivenerProvider,
       })).trim();
@@ -196,10 +197,12 @@ export async function advance(run, deps) {
         plagiarism: await checkPlagiarism(text, gateOpts),
         anachronism: await checkAnachronism(text, { ...gateOpts, properNouns }),
         metre: await checkMetre(text, { ...gateOpts, verseOrProse: scene.brief.verseOrProse }),
-        continuity: checkContinuity(text, { cast: run.establishedCast }),
+        continuity: checkContinuity(text, { cast: run.establishedCast, onStage: scene.brief.onStage || [] }),
       };
       scene.drafts.push({ at: new Date().toISOString(), model: run.scrivener, text, gates });
-      if (gates.continuity.establishing && gates.continuity.speakers.length) run.establishedCast = gates.continuity.speakers;
+      if (gates.continuity.pass || gates.continuity.establishing) {
+        run.establishedCast = [...new Set([...run.establishedCast, ...gates.continuity.speakers])];
+      }
 
       const failures = [];
       if (!gates.plagiarism.pass) failures.push(`These runs of words are lifted from existing plays and must be rewritten entirely: ${gates.plagiarism.hits.slice(0, 8).map((h) => `"${h.ngram}"`).join("; ")}`);
