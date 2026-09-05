@@ -32,7 +32,15 @@ export const HOLDS = {
   review: "human:accept-scene",
 };
 
-export const runDir = (root, twinId, playId) => path.join(root, "data", "workshop", twinId, playId);
+const SAFE_ID = /^[a-z0-9-]{1,60}$/;
+export const runDir = (root, twinId, playId) => {
+  // Engine-level backstop for the corpus-isolation rule: a crafted id must
+  // never let a run document be written outside data/workshop/.
+  if (!SAFE_ID.test(String(twinId)) || !SAFE_ID.test(String(playId))) {
+    throw new Error(`unsafe workshop id: ${twinId}/${playId}`);
+  }
+  return path.join(root, "data", "workshop", twinId, playId);
+};
 const runFile = (root, twinId, playId) => path.join(runDir(root, twinId, playId), "run.json");
 
 export function createRun({ twinId, playId, pitch, scrivener = "claude-sonnet-5", mode = "autopilot", scenes = 1, maxGateDrafts = 4, maxNoteRounds = 2 }) {
@@ -62,7 +70,7 @@ export async function loadRun(root, twinId, playId) {
   try {
     return JSON.parse(await readFile(runFile(root, twinId, playId), "utf8"));
   } catch {
-    return null;
+    return null; // missing, unparsable, or an unsafe id — all read as "no run"
   }
 }
 
@@ -129,10 +137,22 @@ export function resolveHold(run, decision = {}) {
       }
     }
   }
-  if (held === HOLDS.scenario && decision.scenario) run.scenario = { ...run.scenario, ...decision.scenario };
-  if (held === HOLDS.brief && decision.brief) {
+  if (held === HOLDS.scenario) {
+    if (decision.scenario) run.scenario = { ...run.scenario, ...decision.scenario };
+    else if (decision.accept === false) {
+      // "Send it round again" was a silent no-op for this hold; now it re-asks
+      // the twin for the scenario, carrying the patron's note into the ask.
+      run.cursor.step = "scenario";
+      run.pendingNote = decision.note || null;
+    }
+  }
+  if (held === HOLDS.brief) {
     const scene = currentScene(run);
-    if (scene) scene.brief = { ...scene.brief, ...decision.brief };
+    if (decision.brief && scene) scene.brief = { ...scene.brief, ...decision.brief };
+    else if (decision.accept === false) {
+      run.cursor.step = "brief";
+      run.pendingNote = decision.note || null;
+    }
   }
   note(run, "human", { held, decision: Object.keys(decision) });
   return run;
@@ -171,7 +191,9 @@ export async function advance(run, deps) {
     }
 
     case "scenario": {
-      run.scenario = await getScenario(run.conversation, run.pitch, twinDeps);
+      const guidance = run.pendingNote ? `Your patron adds: "${run.pendingNote}". ` : "";
+      run.pendingNote = null;
+      run.scenario = await getScenario(run.conversation, guidance + run.pitch, twinDeps);
       run.cursor.step = "brief";
       const event = note(run, "scenario", {
         title: run.scenario.title,
@@ -189,7 +211,9 @@ export async function advance(run, deps) {
       // the nth planned scene across all acts, so a run longer than act one
       // does not keep re-briefing act one.
       const planned = plannedScene(run.scenario, n);
-      const brief = await getSceneBrief(run.conversation, { act: planned.act, scene: planned.scene, scenarioNote: planned.change }, twinDeps);
+      const scenarioNote = [run.pendingNote ? `your patron asks: ${run.pendingNote}` : null, planned.change].filter(Boolean).join(" — ") || null;
+      run.pendingNote = null;
+      const brief = await getSceneBrief(run.conversation, { act: planned.act, scene: planned.scene, scenarioNote }, twinDeps);
       let scene = currentScene(run);
       if (!scene) {
         scene = { n, act: planned.act, scene: planned.scene, status: "drafting", attempts: 0, gateAttempts: 0, noteRounds: 0, drafts: [], review: null };

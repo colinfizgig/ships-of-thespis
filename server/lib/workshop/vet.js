@@ -26,8 +26,14 @@ export async function vetPitch(state, pitch, deps) {
     shape: SHAPE,
     ...deps,
   })) || {};
-  const verdict = /already|written|mine|my own/i.test(String(parsed.verdict || "")) ? "already-written"
-    : /new/i.test(String(parsed.verdict || "")) ? "new"
-      : "unclear";
+  const raw = String(parsed.verdict || "").trim().toLowerCase();
+  // Exact values first; the fuzzy fallback once risked reading an echoed enum
+  // ("already-written | new | unclear") as a refusal.
+  const verdict = raw === "new" ? "new"
+    : raw === "already-written" ? "already-written"
+      : raw === "unclear" ? "unclear"
+        : /already|written|mine|my own/.test(raw) && !/new/.test(raw) ? "already-written"
+          : /new/.test(raw) && !/already/.test(raw) ? "new"
+            : "unclear";
   return { verdict, hisPlay: parsed.hisPlay || null, source: parsed.source || null, question: parsed.question || null, prose };
 }

@@ -19,6 +19,28 @@ import { advance, createRun, isWaiting, loadRun, resolveHold, runDir, saveRun } 
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
+const SAFE_ID = /^[a-z0-9-]{1,60}$/;
+/** Every route takes its ids from the URL; validate them at the door. The
+ * engine's runDir refuses unsafe ids too, but a crafted playId must never get
+ * as far as a path join — advance() WRITES where runDir points. */
+function params(req, { needPlay = true } = {}) {
+  const twinId = String(req.params.id || "");
+  const playId = String(req.params.playId || "");
+  if (!SAFE_ID.test(twinId)) throw apiError("Invalid twin id", 400);
+  if (needPlay && !SAFE_ID.test(playId)) throw apiError("Invalid play id", 400);
+  return { twinId, playId };
+}
+
+/** One advance (or hold) at a time per play: a double-click on "Carry on", or
+ * the CLI and the screen driving the same run, would interleave two loops on
+ * one document — duplicated model spend and a forked conversation. */
+const active = new Set();
+function acquire(key) {
+  if (active.has(key)) throw apiError("This play is already being advanced — wait for it to pause", 409);
+  active.add(key);
+  return () => active.delete(key);
+}
+
 function sendEvent(res, payload) {
   res.write(`data: ${JSON.stringify(payload)}\n\n`);
 }
@@ -84,7 +106,7 @@ function summarise(run) {
 export async function handleListPlays(req, res) {
   try {
     noStore(res);
-    const twinId = req.params.id;
+    const { twinId } = params(req, { needPlay: false });
     const base = path.join(ROOT, "data", "workshop", twinId);
     let names = [];
     try {
@@ -114,7 +136,7 @@ export async function handleListPlays(req, res) {
 export async function handleCreatePlay(req, res) {
   try {
     noStore(res);
-    const twinId = req.params.id;
+    const { twinId } = params(req, { needPlay: false });
     const consent = await requireConsent(twinId);
     if (consent.relation !== "historical") throw apiError("Workshop mode is for historical twins only", 400);
     const { playId, pitch, scenes, mode, scrivener } = req.body || {};
@@ -140,7 +162,8 @@ export async function handleCreatePlay(req, res) {
 export async function handleGetPlay(req, res) {
   try {
     noStore(res);
-    const run = await loadRun(ROOT, req.params.id, req.params.playId);
+    const { twinId, playId } = params(req);
+    const run = await loadRun(ROOT, twinId, playId);
     if (!run) throw apiError("No such play", 404);
     res.json({ run: summarise(run) });
   } catch (error) {
@@ -152,7 +175,8 @@ export async function handleGetPlay(req, res) {
 export async function handleGetScene(req, res) {
   try {
     noStore(res);
-    const run = await loadRun(ROOT, req.params.id, req.params.playId);
+    const { twinId, playId } = params(req);
+    const run = await loadRun(ROOT, twinId, playId);
     if (!run) throw apiError("No such play", 404);
     const scene = (run.scenes || []).find((s) => String(s.n) === String(req.params.n));
     if (!scene) throw apiError("No such scene", 404);
@@ -166,8 +190,11 @@ export async function handleGetScene(req, res) {
  * `steps` caps how far a single call will go, so the screen stays responsive. */
 export async function handleAdvancePlay(req, res) {
   let run = null;
+  let release = null;
   try {
-    run = await loadRun(ROOT, req.params.id, req.params.playId);
+    const { twinId, playId } = params(req);
+    release = acquire(`${twinId}/${playId}`);
+    run = await loadRun(ROOT, twinId, playId);
     if (!run) throw apiError("No such play", 404);
     const maxSteps = Math.max(1, Math.min(200, Number(req.body?.steps) || 50));
 
@@ -195,15 +222,20 @@ export async function handleAdvancePlay(req, res) {
     } else {
       sendApiError(res, error);
     }
+  } finally {
+    release?.();
   }
 }
 
 /** Resolve a hold: accept a scene, send it back with a note, or edit the
  * scenario or brief the twin gave. */
 export async function handleResolveHold(req, res) {
+  let release = null;
   try {
     noStore(res);
-    let run = await loadRun(ROOT, req.params.id, req.params.playId);
+    const { twinId, playId } = params(req);
+    release = acquire(`${twinId}/${playId}`);
+    let run = await loadRun(ROOT, twinId, playId);
     if (!run) throw apiError("No such play", 404);
     if (!isWaiting(run)) throw apiError("This run is not waiting for a decision", 409);
     const { accept, note, scenario, brief } = req.body || {};
@@ -212,5 +244,7 @@ export async function handleResolveHold(req, res) {
     res.json({ run: summarise(run) });
   } catch (error) {
     sendApiError(res, error);
+  } finally {
+    release?.();
   }
 }

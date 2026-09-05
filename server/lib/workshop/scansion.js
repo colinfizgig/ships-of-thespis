@@ -43,9 +43,11 @@ function spokenForm(word) {
 export function syllablesInWord(raw) {
   let w = spokenForm(raw);
   if (!w) return 0;
-  // an apostrophe standing for an elided vowel joins two vowel groups: o'er, e'en
-  const elided = /'/.test(w) && !/^'/.test(w) && !/'s$|'d$|'t$|'ll$|'re$|'ve$|'m$/.test(w);
-  w = w.replace(/'/g, elided ? "" : "");
+  // Dropping the apostrophe outright serves every case we meet: an elision
+  // marker joins its vowels (o'er -> oer, one group) and a clitic loses its
+  // letter (he's -> hes). A ternary here once pretended to distinguish the
+  // two while both arms produced the same string.
+  w = w.replace(/'/g, "");
   if (!w) return 0;
   let groups = w.match(new RegExp(`[${VOWELS}]+`, "g")) || [];
   let n = groups.length;

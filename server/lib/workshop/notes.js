@@ -33,6 +33,7 @@ function partsOf(draft) {
 
 export async function reviewDraft(state, { draft, brief }, deps) {
   const parts = partsOf(draft);
+  const firstPartIndex = state.messages.length;
   for (let i = 0; i < parts.length; i++) {
     const head = i === 0
       ? `The scrivener has set your direction for act ${brief.act}, scene ${brief.scene} into a fair copy. I shall read it to you${parts.length > 1 ? ` in ${parts.length} parts` : ""}; hear it through before you speak.\n\n`
@@ -44,6 +45,16 @@ export async function reviewDraft(state, { draft, brief }, deps) {
     state,
     "That is the whole of it. Now your notes, as you would give them in the tiring-house — what the house will bear, what the player can carry, where it runs long before the door opens, where the clown wants his turn, what a printer would spoil. Say plainly at the end whether it will serve as it stands or wants mending.",
   );
+  // COMPACTION: the read-aloud turns put the whole scene into the twin's
+  // conversation, and every later /api/chat call replays the whole history
+  // through the local model. Replace the part-turns with one short pair; the
+  // full exchange survives in state.turns (and transcript.json).
+  const partTurns = parts.length * 2;
+  state.messages.splice(firstPartIndex, partTurns,
+    { role: "user", text: `(The scrivener's fair copy of act ${brief.act}, scene ${brief.scene} was read to you in full, and you heard it through.)` },
+    { role: "assistant", text: "(He heard the whole scene read.)", speaker: state.twinId },
+  );
+
   const parsed = (await extract({
     prose,
     instruction:
