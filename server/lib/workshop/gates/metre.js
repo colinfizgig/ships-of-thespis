@@ -17,6 +17,48 @@ export async function loadBands(bandsPath) {
   return JSON.parse(await readFile(bandsPath, "utf8")).band;
 }
 
+/** What a scrivener must actually DO about each rate, in both directions.
+ * The first run's note was one blunt sentence ("run more lines over the line
+ * end") and the next draft overshot to a 63% run-on rate against a 33-38%
+ * band. A note must say which way, by how much, and by what technique. */
+const ADVICE = {
+  runOnRate: {
+    high: "Too many lines spill over. Let more lines close on their own sense, with a stop or a comma at the line end",
+    low: "Too many lines stop dead at their end. Let more sentences run past the line end without any pause",
+    how: "aim for about a third of lines running on, not two-thirds and not one-in-seven",
+  },
+  feminineRate: {
+    high: "Too many lines end on a weak extra syllable",
+    low: "Too few lines carry an extra unstressed syllable at the end",
+    how: "about one line in five should end on an eleventh syllable (…the QUESTion, …reMEMBer it)",
+  },
+  lightOrWeakRate: {
+    high: "Too many lines end on a little word — and, or, to, with, is, he",
+    low: "Almost no lines end on a little word",
+    how: "about one line in ten should end that way, no more",
+  },
+  midLineSpeechEndRate: {
+    high: "Too many speeches break off mid-line",
+    low: "Nearly every speech ends on a full line, which is the manner of twenty years earlier",
+    how: "about one speech in five should end mid-line, the next speaker completing that same verse line",
+  },
+};
+
+/** Turn the measured distances into instructions the scrivener can act on. */
+export function metreNotes(distance) {
+  const notes = [];
+  for (const [key, d] of Object.entries(distance || {})) {
+    if (!d.off) continue;
+    const advice = ADVICE[key];
+    if (!advice) continue;
+    const measured = Math.round(d.measured * 100);
+    const [lo, hi] = d.band.map((v) => Math.round(v * 100));
+    const direction = d.measured > d.band[1] ? advice.high : advice.low;
+    notes.push(`${direction} — you are at ${measured}% where the late plays run ${lo}–${hi}%; ${advice.how}.`);
+  }
+  return notes;
+}
+
 /** Measure a scene draft written in the same layout the plays use. */
 export function measureDraft(draft) {
   const speeches = speechesFrom(draft);

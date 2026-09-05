@@ -20,7 +20,7 @@ import { draftScene } from "./scrivener.js";
 import { reviewDraft } from "./notes.js";
 import { checkPlagiarism } from "./gates/plagiarism.js";
 import { checkAnachronism } from "./gates/anachronism.js";
-import { checkMetre } from "./gates/metre.js";
+import { checkMetre, metreNotes } from "./gates/metre.js";
 import { checkContinuity } from "./gates/continuity.js";
 
 export const STEPS = ["vet", "scenario", "brief", "draft", "review", "bank", "done"];
@@ -80,6 +80,21 @@ const note = (run, event, detail) => {
 };
 
 const currentScene = (run) => run.scenes.find((s) => s.n === run.cursor.scene) || null;
+
+/** The nth scene of a run, mapped onto the scenario's act/scene grid. */
+export function plannedScene(scenario, n) {
+  const flat = [];
+  for (const act of scenario?.acts || []) {
+    const scenes = act.scenes && act.scenes.length ? act.scenes : [{ scene: 1 }];
+    for (const scene of scenes) flat.push({ act: act.act || flat.length + 1, scene: scene.scene ?? flat.length + 1, change: scene.change || null, where: scene.where || null, who: scene.who || null });
+  }
+  if (flat[n - 1]) return flat[n - 1];
+  // The scenario named fewer scenes than the run asks for: carry on in the
+  // last act it described rather than silently re-briefing the first.
+  const lastAct = flat.length ? flat[flat.length - 1].act : 1;
+  return { act: lastAct, scene: n, change: null, where: null, who: null };
+}
+
 
 /** Is this run paused for a human decision? */
 export const isWaiting = (run) => Boolean(run.waitingFor);
@@ -157,12 +172,14 @@ export async function advance(run, deps) {
 
     case "brief": {
       const n = run.cursor.scene;
-      const act = (run.scenario?.acts || [])[0] || {};
-      const planned = (act.scenes || [])[n - 1] || {};
-      const brief = await getSceneBrief(run.conversation, { act: act.act || 1, scene: planned.scene || n, scenarioNote: planned.change || null }, twinDeps);
+      // Walk the scenario's whole act/scene grid: the nth scene of the run is
+      // the nth planned scene across all acts, so a run longer than act one
+      // does not keep re-briefing act one.
+      const planned = plannedScene(run.scenario, n);
+      const brief = await getSceneBrief(run.conversation, { act: planned.act, scene: planned.scene, scenarioNote: planned.change }, twinDeps);
       let scene = currentScene(run);
       if (!scene) {
-        scene = { n, status: "drafting", attempts: 0, gateAttempts: 0, noteRounds: 0, drafts: [], review: null };
+        scene = { n, act: planned.act, scene: planned.scene, status: "drafting", attempts: 0, gateAttempts: 0, noteRounds: 0, drafts: [], review: null };
         run.scenes.push(scene);
       }
       scene.brief = brief;
@@ -208,7 +225,10 @@ export async function advance(run, deps) {
       if (!gates.plagiarism.pass) failures.push(`These runs of words are lifted from existing plays and must be rewritten entirely: ${gates.plagiarism.hits.slice(0, 8).map((h) => `"${h.ngram}"`).join("; ")}`);
       if (!gates.anachronism.pass) failures.push(`These words did not exist in 1613 and must be replaced: ${gates.anachronism.flagged.slice(0, 20).join(", ")}`);
       if (!gates.continuity.pass) failures.push(`Characters not in the direction: ${gates.continuity.unknownSpeakers.join(", ") || "none"}. Named but absent: ${gates.continuity.silent.join(", ") || "none"}.`);
-      if (!gates.metre.pass) failures.push("The verse scans too regular and end-stopped for 1613. Run more lines over the line-end without a stop (aim above a third), let more speeches end mid-line, and let about a fifth of lines run to eleven syllables.");
+      if (!gates.metre.pass) {
+        const notes = metreNotes(gates.metre.distance);
+        if (notes.length) failures.push(["The verse does not yet move like a play of 1613. Mend these, and change nothing else about the sense:"].concat(notes.map((n) => "- " + n)).join("\n"));
+      }
 
       const event = note(run, "draft", {
         scene: scene.n,
