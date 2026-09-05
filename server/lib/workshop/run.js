@@ -260,13 +260,21 @@ export async function advance(run, deps) {
         providers,
         provider: scrivenerProvider,
       });
-      // An empty return is usually transient (the model spends its budget on
-      // thinking and emits nothing). Ask once more before spending a gate
-      // attempt on it — a whole act run blocked on a single empty reply.
-      let text = (await ask()).trim();
+      // Empty returns and thrown stream errors are both usually transient (a
+      // model that spends its budget thinking; an API 500 mid-stream that once
+      // killed a full-play run at scene 8). One retry before anything counts.
+      const askOnce = async () => {
+        try {
+          return (await ask()).trim();
+        } catch (error) {
+          note(run, "draft-error", { scene: scene.n, message: String(error?.message || error).slice(0, 200) });
+          return "";
+        }
+      };
+      let text = await askOnce();
       if (!validateDraft(text).ok) {
         note(run, "draft-retry", { scene: scene.n, attempt: scene.attempts + 1, chars: text.length });
-        text = (await ask()).trim();
+        text = await askOnce();
       }
       scene.attempts += 1;
       scene.humanNote = null;
@@ -383,8 +391,18 @@ export async function advance(run, deps) {
 /** Advance until the run finishes, blocks, or pauses for a human. */
 export async function advanceUntilPaused(run, deps, onEvent) {
   while (run.status === "open" && !isWaiting(run) && run.cursor.step !== "done") {
-    const { event } = await advance(run, deps);
-    if (onEvent) await onEvent(event, run);
+    try {
+      const { event } = await advance(run, deps);
+      if (onEvent) await onEvent(event, run);
+    } catch (error) {
+      // One step's failure must never crash the driver with the run's own
+      // record of it unsaved. The run stays "open" at the same cursor; a
+      // resume retries exactly this step.
+      const event = note(run, "step-error", { step: run.cursor.step, scene: run.cursor.scene, message: String(error?.message || error).slice(0, 300) });
+      if (onEvent) await onEvent(event, run);
+      await saveRun(deps.root, run);
+      return run;
+    }
     await saveRun(deps.root, run);
   }
   return run;
