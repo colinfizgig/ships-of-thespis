@@ -1,6 +1,6 @@
 # Spec: workshop mode — a new play from the Shakespeare twin, without letting him hold the pen
 
-Status: **W1-W3 done** (2026-09-05); W4 (evaluation) open. Read this with
+Status: **COMPLETE — W1-W4 done** (2026-09-05). See the report's Addendum XIII. Read this with
 `docs/experiments/shakespeare-register-donors.md`, which carries the project
 summary, the standing rules, and the twin's build. This file is
 self-contained for the workshop feature and is the resume point for it.
@@ -326,4 +326,8 @@ pattern; `characters/shakespeare/claims.json` for the vetting rules.
   - Fixes earned during the run: transient stream errors now retry once and can never crash the driver (step-error saves and returns); metre is one-shot advisory as its header always claimed, ending the oscillation; the anachronism allowlist includes every word of the twin's own brief (he speaks as 1613; "workshop" was being flagged while being his word for the setting).
   - Honest gaps, for W4 to weigh: 1,321 lines against the spec's 2,200-2,800 (his scene lengths ran short — 30-50 line briefs); only 5 of 15 scenes verse/mixed (his call, scene by scene, but it thins the metre sample); verse half-in-band 1/5, with the shared-line and feminine gaps persisting in twin-briefed scenes (best scene: 10, at 2/4).
   - Opus 5 refuses the scrivener seat outright (stop_reason: refusal, reproducible); not probed or worked around. Sonnet 5 wrote every line.
-- [ ] W4 evaluation + report addendum
+- [x] W4 (2026-09-05): scripts/workshop-evaluate.mjs → data/workshop/shakespeare/the-glass-full/evaluation.json.
+  - Blind pairwise (3 pairs, Opus judge, order randomised): detection 3/3 "certain", counterfeit plausibility 3-5/10 — expected, the judge has the canon by heart (one canon excerpt even leaked Gutenberg apparatus; instrument flaw recorded). The yield is the tells: the counterfeit is monogeneric (no song/bawdy/low comedy inside a serious scene), its stage directions novelistic where the period's are functional, its prefixes abstract types, its wit epigrammatic-modern rather than periodic-with-a-pun, its archaism a veneer over modern syntax.
+  - Dramaturgy (his briefs vs his attested register, claims binding): MIXED — 6 very-him (prose-vs-verse set scene by scene, lengths in lines, "dress a common laborer in a courtier's silk") / 9 not-him (five-headed memoranda, souls-and-destiny, "a crime scene", rehearsal-room jargon). Partly HARNESS-INDUCED: the structured brief ask pulls a 1613 sharer out of register — threats column, not the twin's.
+  - Post-play battery: 16 very-him / 2 not-him (11%) — the program's best sheet, ON the twin that just directed the play. Guard clean over 44,679 generated 8-grams.
+  - Report: witness-loop.md Addendum XIII (§20).
