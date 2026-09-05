@@ -133,7 +133,19 @@ export function speechesFrom(text) {
       speaker = label[1].trim();
       continue;
     }
-    const body = trimmed.replace(/^([A-Z][A-Z .'’]+)\.\s+/, (m, s) => { speaker = s.trim(); return ""; });
+    // Headings, cast lists, and unbracketed stage directions are not speech.
+    // They were being counted as short verse speeches, which inflated the
+    // canon's mid-line rate: "ACT I", "ARIEL, an airy Spirit" and "Enter
+    // Mariners." all scored as speeches ending mid-line.
+    if (/^(ACT|SCENE|DRAMATIS|PROLOGUE|EPILOGUE|CHORUS|THE END|Contents)/i.test(trimmed)) { speaker = null; continue; }
+    if (/^(Enter|Exit|Exeunt|Re-enter|Manet|Alarum|Flourish|Sennet|Aside|Within)/.test(trimmed)) continue;
+    // The prefix may open the speech ("MASTER. Boatswain!") rather than stand
+    // on its own line, so pull it out BEFORE deciding there is no speaker —
+    // guarding first silently emptied three whole plays.
+    let inlineSpeaker = null;
+    const body = trimmed.replace(/^([A-Z][A-Z .'’]+)\.\s+/, (m, s) => { inlineSpeaker = s.trim(); return ""; });
+    if (inlineSpeaker) speaker = inlineSpeaker;
+    if (!speaker) continue; // matter before anyone has spoken: cast list, argument
     const lines = body.split("\n").map((l) => l.trim()).filter(Boolean);
     if (!lines.length) continue;
     // Verse vs prose by LINE LENGTH IN SYLLABLES, not by capitalisation.
