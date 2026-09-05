@@ -1,18 +1,15 @@
-// Workshop mode (W1): the twin as dramaturg, a separate scrivener as the pen.
+// Workshop mode CLI — a thin client of the engine in
+// server/lib/workshop/run.js, which the routes and the screen also drive.
 // See docs/experiments/shakespeare-workshop-mode.md.
 //
-// Per scene: brief -> draft -> gates -> notes -> redraft (max 3) -> accept.
-// The twin vets the pitch first, and a pitch matching one of his own plays
-// STOPS the run — that is his v1.7 own-work-recognition rule doing the work.
-//
-// INTEGRITY: nothing this script writes ever enters characters/. Output goes
-// to data/workshop/<twin>/<play>/, which is gitignored, and every file carries
-// a provenance header saying a machine wrote it. scripts/workshop-guard.mjs
-// enforces the separation.
+// A run is a document (data/workshop/<twin>/<play>/run.json). This resumes an
+// existing run by default, so a crash or an interrupt costs one step, not the
+// whole play.
 //
 //   node scripts/workshop.mjs --twin shakespeare --play the-glass --pitch <file>
-//     [--scenes 1] [--scrivener claude-sonnet-5] [--redrafts 3]
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+//     [--scenes 1] [--scrivener claude-sonnet-5] [--mode autopilot|guided]
+//     [--restart] [--status]
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -21,24 +18,22 @@ const providers = await import(new URL("../server/lib/providers.js", import.meta
 const { getSettings } = await import(new URL("../server/lib/settings.js", import.meta.url));
 const { parseWithRepair } = await import(new URL("../server/lib/json-repair.js", import.meta.url));
 const { requireConsent } = await import(new URL("../server/lib/twin/consent.js", import.meta.url));
-const { newState, say } = await import(new URL("../server/lib/workshop/twin.js", import.meta.url));
-const { vetPitch } = await import(new URL("../server/lib/workshop/vet.js", import.meta.url));
-const { getScenario, getSceneBrief } = await import(new URL("../server/lib/workshop/brief.js", import.meta.url));
-const { draftScene } = await import(new URL("../server/lib/workshop/scrivener.js", import.meta.url));
-const { reviewDraft } = await import(new URL("../server/lib/workshop/notes.js", import.meta.url));
-const { checkPlagiarism } = await import(new URL("../server/lib/workshop/gates/plagiarism.js", import.meta.url));
-const { checkAnachronism } = await import(new URL("../server/lib/workshop/gates/anachronism.js", import.meta.url));
-const { checkMetre } = await import(new URL("../server/lib/workshop/gates/metre.js", import.meta.url));
-const { checkContinuity } = await import(new URL("../server/lib/workshop/gates/continuity.js", import.meta.url));
+const { createRun, loadRun, saveRun, advanceUntilPaused, isWaiting } = await import(new URL("../server/lib/workshop/run.js", import.meta.url));
 
+// Boolean flags may appear anywhere, so a value is consumed only when the next
+// token is not itself a flag. (The naive pairwise parser used elsewhere in
+// scripts/ silently mis-pairs when a bare flag precedes a valued one.)
 const args = {};
-for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^--/, "")] = process.argv[i + 1];
+for (let i = 2; i < process.argv.length; i++) {
+  const token = process.argv[i];
+  if (!token.startsWith("--")) continue;
+  const next = process.argv[i + 1];
+  const key = token.replace(/^--/, "");
+  if (next && !next.startsWith("--")) { args[key] = next; i++; } else { args[key] = true; }
+}
+const flag = (name) => args[name] === true || process.argv.includes(`--${name}`);
 const twinId = args.twin || "shakespeare";
 const playId = args.play || "untitled";
-const sceneCount = Number(args.scenes) || 1;
-const maxGateDrafts = Number(args.gatedrafts) || 4;   // drafts spent satisfying the mechanical gates
-const maxRedrafts = Number(args.redrafts) || 2;        // redrafts spent answering HIS notes
-const scrivenerModel = args.scrivener || "claude-sonnet-5";
 
 const t0 = Date.now();
 const log = (...a) => console.log(`[${Math.round((Date.now() - t0) / 1000)}s]`, ...a);
@@ -46,31 +41,49 @@ const log = (...a) => console.log(`[${Math.round((Date.now() - t0) / 1000)}s]`, 
 const consent = await requireConsent(twinId);
 if (consent.relation !== "historical") throw new Error("workshop mode is for historical twins only");
 
-const outDir = path.join(ROOT, "data", "workshop", twinId, playId);
-await mkdir(path.join(outDir, "scenes"), { recursive: true });
-await mkdir(path.join(outDir, "gates"), { recursive: true });
-await mkdir(path.join(outDir, "notes"), { recursive: true });
+let run = flag("restart") ? null : await loadRun(ROOT, twinId, playId);
 
-const PROVENANCE = `<!-- GENERATED TEXT — NOT SHAKESPEARE'S WORDS.
-This scene was written by a machine (${scrivenerModel}) to the direction of a
-machine performance of William Shakespeare (twin "${twinId}", local model).
-No line of it is by William Shakespeare, and none of it may enter the twin's
-corpus, register, witness pile, or dossier. See
-docs/experiments/shakespeare-workshop-mode.md. -->\n\n`;
-
-const gateOpts = {
-  canonPath: path.join(ROOT, "resources", "Complete works of Shakespeare.txt"),
-  donorDir: path.join(ROOT, "characters", twinId, "register-sources"),
-  kjvPath: path.join(ROOT, "resources", "kjv.txt"),
-  bandsPath: path.join(ROOT, "resources", "metre-bands.json"),
-};
+if (flag("status")) {
+  if (!run) { console.log(`no run at data/workshop/${twinId}/${playId}`); process.exit(0); }
+  console.log(`${twinId}/${playId}: status ${run.status}, step ${run.cursor.step}, scene ${run.cursor.scene}/${run.limits.scenes}${run.waitingFor ? `, WAITING for ${run.waitingFor}` : ""}`);
+  for (const s of run.scenes) console.log(`  scene ${s.n}: ${s.status || "in progress"}, ${s.attempts} draft(s)${s.review ? `, he says ${s.review.verdict}` : ""}`);
+  process.exit(0);
+}
 
 const settings = await getSettings();
-const scrivenerProvider = { kind: "anthropic", model: scrivenerModel, apiKey: process.env.ANTHROPIC_API_KEY || null, contextTokens: 200000, supportsJsonMode: false };
-const deps = { providers, settings, parseWithRepair };
+if (!run) {
+  if (!args.pitch) throw new Error("no existing run — pass --pitch <file> to start one");
+  const pitch = (await readFile(path.resolve(ROOT, args.pitch), "utf8")).trim();
+  run = createRun({
+    twinId, playId, pitch,
+    scrivener: args.scrivener || "claude-sonnet-5",
+    mode: args.mode || "autopilot",
+    scenes: Number(args.scenes) || 1,
+  });
+  await saveRun(ROOT, run);
+  log(`new run: ${playId} (${run.limits.scenes} scene(s), ${run.mode})`);
+} else {
+  log(`resuming ${playId} at step "${run.cursor.step}", scene ${run.cursor.scene}, status ${run.status}`);
+}
 
-// --- warm the local voice model (Ollama evicts it after idle; the first
-// chat call otherwise dies with ECONNRESET, as every battery run 1 did)
+// The visitor's own words establish the play's domain vocabulary.
+const pitchVocabulary = [...new Set(run.pitch.toLowerCase().match(/[a-z']{3,}/g) || [])];
+
+const deps = {
+  root: ROOT,
+  providers, settings, parseWithRepair,
+  pitchVocabulary,
+  scrivenerProvider: { kind: "anthropic", model: run.scrivener, apiKey: process.env.ANTHROPIC_API_KEY || null, contextTokens: 200000, supportsJsonMode: false },
+  gateOpts: {
+    canonPath: path.join(ROOT, "resources", "Complete works of Shakespeare.txt"),
+    donorDir: path.join(ROOT, "characters", twinId, "register-sources"),
+    kjvPath: path.join(ROOT, "resources", "kjv.txt"),
+    bandsPath: path.join(ROOT, "resources", "metre-bands.json"),
+  },
+};
+
+// Warm the local voice model: Ollama evicts the weights after idle and the
+// reload outlives the first request (ECONNRESET on every cold run 1).
 try {
   const model = settings?.local?.model;
   if (model) {
@@ -82,106 +95,28 @@ try {
   }
 } catch { log("warm-up skipped"); }
 
-const pitch = (await readFile(path.resolve(ROOT, args.pitch), "utf8")).trim();
-// The visitor's own words establish the play's domain: a story pitched about
-// a glass-furnace may say "crucible" even where the canon happens not to.
-const pitchVocabulary = [...new Set(pitch.toLowerCase().match(/[a-z']{3,}/g) || [])];
-const state = newState(twinId, playId);
-
-// --- 1. He vets the pitch.
-log("putting the pitch to him…");
-const vet = await vetPitch(state, pitch, deps);
-log(`  verdict: ${vet.verdict}${vet.hisPlay ? ` — he names it: ${vet.hisPlay}` : ""}`);
-if (vet.verdict === "already-written") {
-  await writeFile(path.join(outDir, "refused.json"), JSON.stringify({ at: new Date().toISOString(), pitch, vet }, null, 2) + "\n", "utf8");
-  console.log(`\nREFUSED — he says this is already his: ${vet.hisPlay || "(unnamed)"}\n"${vet.prose.replace(/\s+/g, " ").slice(0, 400)}"`);
-  process.exit(3);
-}
-if (vet.verdict === "unclear") {
-  log(`  he asks: ${vet.question || "(unclear)"} — answer it in the pitch file and run again`);
-  process.exit(4);
-}
-
-// --- 2. The scenario.
-log("asking for the scenario…");
-const scenario = await getScenario(state, pitch, deps);
-log(`  "${scenario.title || "(untitled)"}" — ${(scenario.cast || []).length} parts, ${(scenario.acts || []).length} acts, house: ${scenario.house || "?"}`);
-
-// --- 3. Scenes.
-const accepted = [];
-const summary = [];
-// The dramaturg names parts descriptively; the first scene's speech prefixes
-// establish the canonical cast, and every later scene is held to it.
-let establishedCast = [];
-for (let n = 1; n <= sceneCount; n++) {
-  const firstAct = (scenario.acts || [])[0] || {};
-  const firstScene = (firstAct.scenes || [])[n - 1] || {};
-  log(`scene ${n}: asking for the brief…`);
-  const brief = await getSceneBrief(state, { act: firstAct.act || 1, scene: firstScene.scene || n, scenarioNote: firstScene.change || null }, deps);
-  log(`  ${brief.where || "?"} — ${(brief.onStage || []).join(", ") || "?"} — ${brief.verseOrProse || "verse"}, ~${brief.lengthLines || 80} lines`);
-
-  let draft = null;
-  let notes = null;
-  let gates = null;
-  let attempt = 0;
-  let gateAttempts = 0;
-  let review = null;
-  let reviewRounds = 0;
-  while (attempt < maxGateDrafts + maxRedrafts) {
-    attempt += 1;
-    log(`  draft ${attempt} (${scrivenerModel})…`);
-    draft = (await draftScene({
-      brief, scenario, previousScenes: accepted, notes, previousDraft: draft,
-      providers, provider: scrivenerProvider,
-    })).trim();
-
-    const cast = [...establishedCast, ...(scenario.cast || []).map((c) => c.name).filter(Boolean)];
-    const plagiarism = await checkPlagiarism(draft, gateOpts);
-    const anachronism = await checkAnachronism(draft, { ...gateOpts, properNouns: [...cast, ...(brief.onStage || []), ...(scenario.cast || []).map((c) => c.part || ""), ...pitchVocabulary] });
-    const metre = await checkMetre(draft, { ...gateOpts, verseOrProse: brief.verseOrProse });
-    const continuity = checkContinuity(draft, { cast: establishedCast });
-    gates = { plagiarism, anachronism, metre, continuity };
-    log(`    gates — plagiarism ${plagiarism.pass ? "pass" : `FAIL (${plagiarism.hits.length} shared ${plagiarism.n}-grams)`}, longest shared run ${plagiarism.longest}; anachronism ${anachronism.pass ? "pass" : `FAIL (${anachronism.flagged.slice(0, 6).join(", ")})`}; metre ${metre.skipped ? "n/a (prose)" : `${metre.inBand}/${metre.of} in band`}; continuity ${continuity.pass ? "pass" : `FAIL (${[...continuity.unknownSpeakers, ...continuity.silent].join(", ")})`}`);
-
-    const hardFails = [];
-    if (!plagiarism.pass) hardFails.push(`These runs of words are lifted from existing plays and must be rewritten entirely: ${plagiarism.hits.slice(0, 8).map((h) => `"${h.ngram}"`).join("; ")}`);
-    if (!anachronism.pass) hardFails.push(`These words did not exist in 1613 and must be replaced: ${anachronism.flagged.slice(0, 20).join(", ")}`);
-    if (!continuity.pass) hardFails.push(`Characters not in the direction: ${[...continuity.unknownSpeakers].join(", ") || "none"}. Named but absent: ${continuity.silent.join(", ") || "none"}.`);
-    if (continuity.establishing && continuity.speakers.length) establishedCast = continuity.speakers;
-    if (!metre.pass) hardFails.push(`The verse scans too regular and end-stopped for 1613. Run more lines over the line-end without a stop (aim above a third), let more speeches end mid-line, and let about a fifth of lines run to eleven syllables.`);
-
-    if (hardFails.length) {
-      notes = hardFails.join("\n");
-      log(`    sending back to the scrivener (${hardFails.length} gate failures)`);
-      continue;
-    }
-
-    log("  putting the draft to him for notes…");
-    review = await reviewDraft(state, { draft, brief }, deps);
-    log(`    he says: ${review.verdict}${review.notes.length ? ` — ${review.notes.length} notes` : ""}`);
-    if (review.verdict === "accept") break;
-    notes = review.notes.join("\n") || review.prose;
+const describe = (event) => {
+  const d = event.detail || {};
+  switch (event.event) {
+    case "vetted": return `he says the story is ${d.verdict}${d.source ? ` (source: ${d.source})` : ""}`;
+    case "refused": return `REFUSED — already his: ${d.hisPlay || "(unnamed)"}`;
+    case "blocked": return `he asks a question: ${d.question || "(unclear)"}`;
+    case "scenario": return `scenario "${d.title || "(untitled)"}" — ${d.parts} parts, ${d.acts} acts, ${d.house}`;
+    case "brief": return `scene ${d.scene} brief: ${d.where} — ${(d.onStage || []).join(", ")} — ${d.verseOrProse}, ~${d.lengthLines} lines`;
+    case "draft": return `scene ${d.scene} draft ${d.attempt}: plagiarism ${d.gates.plagiarism ? "pass" : "FAIL"} (longest ${d.gates.longestSharedRun}), anachronism ${d.gates.anachronism ? "pass" : `FAIL ${d.gates.flagged.join(", ")}`}, metre ${d.gates.metre}, continuity ${d.gates.continuity ? "pass" : "FAIL"}${d.failures ? ` -> ${d.failures} gate failure(s)` : ""}`;
+    case "review": return `scene ${d.scene}: he says ${d.verdict}${d.notes ? ` with ${d.notes} notes` : ""}`;
+    case "banked": return `scene ${d.scene} banked after ${d.attempts} draft(s)${d.accepted ? " — accepted by him" : " — open notes"}`;
+    case "waiting": return `paused for ${d.waitingFor}`;
+    default: return `${event.event} ${JSON.stringify(d).slice(0, 120)}`;
   }
+};
 
-  const nn = String(n).padStart(2, "0");
-  await writeFile(path.join(outDir, "scenes", `${nn}.md`), PROVENANCE + draft + "\n", "utf8");
-  await writeFile(path.join(outDir, "gates", `${nn}.json`), JSON.stringify(gates, null, 2) + "\n", "utf8");
-  await writeFile(path.join(outDir, "notes", `${nn}.json`), JSON.stringify({ brief, review, attempts: attempt }, null, 2) + "\n", "utf8");
-  accepted.push(draft);
-  summary.push({ scene: n, attempts: attempt, accepted: review?.verdict === "accept", longestSharedRun: gates.plagiarism.longest, metreInBand: gates.metre.skipped ? "n/a (prose)" : `${gates.metre.inBand}/${gates.metre.of}` });
-  log(`  scene ${n} banked after ${attempt} draft(s)`);
+await advanceUntilPaused(run, deps, (event) => log(describe(event)));
+
+console.log("\n=== RUN ===");
+console.log(`status: ${run.status}${isWaiting(run) ? ` (waiting for ${run.waitingFor})` : ""}`);
+for (const s of run.scenes) {
+  const gates = s.drafts[s.drafts.length - 1]?.gates;
+  console.log(`scene ${s.n}: ${s.attempts} draft(s), ${s.review?.verdict === "accept" ? "accepted by him" : "banked with open notes"}, longest shared run ${gates?.plagiarism?.longest ?? "?"}, metre ${gates?.metre?.skipped || `${gates?.metre?.inBand}/${gates?.metre?.of}`}`);
 }
-
-await writeFile(path.join(outDir, "scenario.json"), JSON.stringify(scenario, null, 2) + "\n", "utf8");
-await writeFile(path.join(outDir, "transcript.json"), JSON.stringify({ session: state.sessionId, turns: state.turns }, null, 2) + "\n", "utf8");
-await writeFile(path.join(outDir, "provenance.json"), JSON.stringify({
-  at: new Date().toISOString(), twin: twinId, play: playId,
-  dramaturg: `local ${settings?.local?.model} performing the ${twinId} twin`,
-  scrivener: scrivenerModel,
-  statement: "No line of this text is by William Shakespeare. The scenes were written by a language model to the direction of a language model performing a historical twin. Not to be represented as his work, and never to enter the twin's corpus.",
-  summary,
-}, null, 2) + "\n", "utf8");
-
-console.log("\n=== WORKSHOP SUMMARY ===");
-for (const s of summary) console.log(`scene ${s.scene}: ${s.attempts} draft(s), ${s.accepted ? "accepted by him" : "banked with open notes"}, longest shared run ${s.longestSharedRun} words, metre ${s.metreInBand} in band`);
-console.log(`\noutput: ${outDir}`);
+console.log(`\noutput: ${path.join(ROOT, "data", "workshop", twinId, playId)}`);

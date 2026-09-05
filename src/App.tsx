@@ -11,6 +11,7 @@ import { briefIsEmpty, streamChat } from "./hooks/useStreamingChat";
 import { SourceScan } from "./screens/SourceScan";
 import { Evaluate } from "./screens/Evaluate";
 import { Wizard } from "./screens/Wizard";
+import { Workshop } from "./screens/Workshop";
 import { TwinStudio } from "./screens/TwinStudio";
 import { Worlds } from "./screens/Worlds";
 import type {
@@ -100,6 +101,7 @@ function App() {
       return next;
     });
   const [wizardOpen, setWizardOpen] = useState(false);
+  const [workshopOpen, setWorkshopOpen] = useState(false);
   const [scanOpen, setScanOpen] = useState(false);
   const [evalOpen, setEvalOpen] = useState(false);
   const [worldsOpen, setWorldsOpen] = useState(false);
@@ -708,6 +710,10 @@ The character's folder is moved to data/trash (not erased), so it can be restore
     return <Evaluate figure={selectedFigure} values={sandbox.values} onClose={() => setEvalOpen(false)} />;
   }
 
+  if (selectedFigure && workshopOpen) {
+    return <Workshop figure={selectedFigure} onClose={() => setWorkshopOpen(false)} />;
+  }
+
   if (selectedFigure && scanOpen) {
     return (
       <SourceScan
@@ -755,6 +761,7 @@ The character's folder is moved to data/trash (not erased), so it can be restore
       encounterMode: sandbox.encounterMode,
       onScanSources: () => setScanOpen(true),
       onEvaluate: () => setEvalOpen(true),
+      onWorkshop: () => setWorkshopOpen(true),
       demoMode,
       onBeat: () => void passBeat(1),
       onLetThemTalk: () => void passBeat(3),
@@ -1179,6 +1186,7 @@ interface EncounterProps {
   encounterMode: "testimony" | "scene";
   onScanSources: () => void;
   onEvaluate: () => void;
+  onWorkshop: () => void;
   onBeat: () => void;
   onLetThemTalk: () => void;
   /** A character is mid-line right now; the visitor may cut in. */
@@ -1223,6 +1231,7 @@ function Encounter(props: EncounterProps) {
     encounterMode,
     onScanSources,
     onEvaluate,
+    onWorkshop,
     onBeat,
     onLetThemTalk,
     speaking,
@@ -1290,6 +1299,7 @@ function Encounter(props: EncounterProps) {
             contextWarning={contextWarning}
             onScanSources={onScanSources}
             onEvaluate={onEvaluate}
+            onWorkshop={onWorkshop}
             demoMode={demoMode}
           />
         ) : (
@@ -1458,6 +1468,7 @@ function Prelude({
   contextWarning,
   onScanSources,
   onEvaluate,
+  onWorkshop,
 }: {
   figure: FigureManifest;
   onStart: (mode: ConversationMode) => void;
@@ -1468,6 +1479,7 @@ function Prelude({
   contextWarning: string | null;
   onScanSources: () => void;
   onEvaluate: () => void;
+  onWorkshop: () => void;
   demoMode?: boolean;
 }) {
   return (
@@ -1512,6 +1524,11 @@ function Prelude({
           <button className="prelude-scan" onClick={onEvaluate}>
             Evaluate {figure.shortName} — run the probes and score them
           </button>
+          {figure.kind === "twin" && (
+            <button className="prelude-scan" onClick={onWorkshop}>
+              Workshop — bring {figure.shortName} a story and have it set down
+            </button>
+          )}
         </>
       )}
       <p className="permission-note">

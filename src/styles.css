@@ -3250,3 +3250,68 @@ a:focus-visible {
   flex-direction: column;
   gap: 10px;
 }
+
+/* ── Workshop (generation mode) ─────────────────────────────────────────── */
+.workshop-shell { max-width: 1080px; }
+.workshop-banner {
+  margin: 0 0 18px; padding: 10px 14px; border-radius: 8px;
+  background: rgba(190, 120, 60, 0.12); border: 1px solid rgba(190, 120, 60, 0.35);
+  font-size: 0.86rem; line-height: 1.5;
+}
+.workshop-start { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; align-items: start; }
+@media (max-width: 860px) { .workshop-start { grid-template-columns: 1fr; } }
+.workshop-new label { display: block; margin: 0 0 12px; }
+.workshop-new label > span { display: block; font-size: 0.8rem; opacity: 0.75; margin-bottom: 4px; }
+.workshop-new input, .workshop-new textarea, .workshop-new select,
+.workshop-hold textarea {
+  width: 100%; padding: 8px 10px; border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(0, 0, 0, 0.22);
+  color: inherit; font: inherit;
+}
+.workshop-new textarea, .workshop-hold textarea { resize: vertical; line-height: 1.5; }
+.workshop-controls { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-top: 8px; }
+.workshop-controls label { margin: 0; }
+.workshop-controls input[type="number"] { width: 86px; }
+.workshop-hint { font-size: 0.82rem; opacity: 0.7; margin: 10px 0 0; }
+.workshop-list ul, .workshop-scenes nav { list-style: none; margin: 0; padding: 0; }
+.workshop-list li { margin-bottom: 8px; }
+.workshop-list button {
+  width: 100%; text-align: left; padding: 10px 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04); color: inherit;
+}
+.workshop-list button b { display: block; }
+.workshop-list button span { font-size: 0.78rem; opacity: 0.7; }
+.workshop-status { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.workshop-pill { padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(255, 255, 255, 0.1); }
+.workshop-pill.refused { background: rgba(190, 70, 60, 0.28); }
+.workshop-pill.done { background: rgba(80, 160, 110, 0.28); }
+.workshop-refused, .workshop-hold, .workshop-open-gates {
+  padding: 14px 16px; border-radius: 8px; margin-bottom: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04);
+}
+.workshop-refused h2, .workshop-hold h2 { margin: 0 0 8px; font-size: 1rem; }
+.workshop-live { margin: 0 0 18px; padding-left: 20px; font-size: 0.85rem; opacity: 0.85; }
+.workshop-live li { margin-bottom: 3px; }
+.workshop-scenario { margin-bottom: 18px; }
+.workshop-scenario summary { cursor: pointer; font-size: 0.9rem; }
+.workshop-scenario ul, .workshop-scenario ol { font-size: 0.86rem; line-height: 1.6; }
+.workshop-scenes nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.workshop-scenes nav button {
+  padding: 6px 12px; border-radius: 6px; cursor: pointer; color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04);
+}
+.workshop-scenes nav button.active { border-color: rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.1); }
+.workshop-scenes nav button span { display: block; font-size: 0.72rem; opacity: 0.65; }
+.workshop-gates { list-style: none; display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; padding: 0; }
+.workshop-gates li { padding: 6px 10px; border-radius: 6px; font-size: 0.78rem; border: 1px solid transparent; }
+.workshop-gates li b { display: block; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.7rem; }
+.workshop-gates .gate-ok { background: rgba(80, 160, 110, 0.14); border-color: rgba(80, 160, 110, 0.4); }
+.workshop-gates .gate-fail { background: rgba(190, 70, 60, 0.16); border-color: rgba(190, 70, 60, 0.45); }
+.workshop-text {
+  white-space: pre-wrap; font-family: "Iowan Old Style", Georgia, serif; font-size: 0.95rem;
+  line-height: 1.6; padding: 18px 20px; border-radius: 8px; max-height: 60vh; overflow-y: auto;
+  background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.workshop-notes { margin-top: 16px; }
+.workshop-notes h3, .workshop-open-gates h3 { font-size: 0.9rem; margin: 0 0 6px; }
+.workshop-notes ol, .workshop-open-gates ul { font-size: 0.86rem; line-height: 1.6; margin: 0; padding-left: 20px; }
