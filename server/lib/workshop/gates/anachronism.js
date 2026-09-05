@@ -60,7 +60,16 @@ function known(word, lexicon) {
     word.replace(/est$/, ""), word.replace(/er$/, ""), word.replace(/ly$/, ""),
     word.replace(/'d$/, "ed"), word.replace(/'d$/, ""),
   ];
-  return stems.some((s) => s && s !== word && lexicon.has(s));
+  if (stems.some((s) => s && s !== word && lexicon.has(s))) return true;
+  // Productive Elizabethan coinage: un-/re-/over-/out- on a known stem, and
+  // -ness/-less on one. The playwright coined words constantly, and an act run
+  // spent its whole redraft budget fighting the gate over "unstirred" and
+  // "unpersuaded", which are precisely his habit.
+  const prefixed = word.match(/^(un|re|over|out|fore|mis|dis)(.+)$/);
+  if (prefixed && known(prefixed[2], lexicon)) return true;
+  const suffixed = word.match(/^(.+?)(ness|less|like|ward|wards)$/);
+  if (suffixed && lexicon.has(suffixed[1])) return true;
+  return false;
 }
 
 export async function checkAnachronism(draft, { canonPath, donorDir, kjvPath, properNouns = [] } = {}) {

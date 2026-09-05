@@ -39,8 +39,11 @@ ABSOLUTE RULES
 // failed this way earlier in the project and was fixed the same way.)
 export async function draftScene({ brief, scenario, previousScenes = [], notes = null, previousDraft = null, establishedCast = [], providers, provider, maxTokens = 16000 }) {
   const cast = (scenario.cast || []).map((c) => `${c.name}: ${c.part}`).join("\n");
-  const context = previousScenes.length
-    ? `\n\n=== WHAT HAS ALREADY BEEN SET DOWN (for continuity only, never to copy) ===\n${previousScenes.slice(-2).join("\n\n---\n\n")}`
+  // Only a FIRST draft carries the earlier scenes for continuity; a redraft
+  // carries the draft it must mend instead. Sending both put ~25,000 characters
+  // into a redraft request and the reply came back empty.
+  const context = previousScenes.length && !notes
+    ? `\n\n=== WHAT HAS ALREADY BEEN SET DOWN (for continuity only, never to copy) ===\n${previousScenes.slice(-1).join("\n\n---\n\n")}`
     : "";
   const revision = notes
     ? `\n\n=== THE DRAMATIST'S NOTES ON YOUR LAST DRAFT ===\n${notes}\n\n=== YOUR LAST DRAFT ===\n${previousDraft}\n\nSet the scene down again, answering every note. Keep what was not objected to.`

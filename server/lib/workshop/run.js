@@ -208,7 +208,7 @@ export async function advance(run, deps) {
       const lastDraft = scene.drafts[scene.drafts.length - 1] || null;
       const notesForScrivener = [scene.gateNotes, scene.humanNote, scene.review && scene.review.verdict === "mend" ? (scene.review.notes || []).join("\n") : null]
         .filter(Boolean).join("\n") || null;
-      const text = (await draftScene({
+      const ask = () => draftScene({
         brief: scene.brief,
         scenario: run.scenario || {},
         previousScenes: previous,
@@ -217,7 +217,15 @@ export async function advance(run, deps) {
         establishedCast: run.establishedCast,
         providers,
         provider: scrivenerProvider,
-      })).trim();
+      });
+      // An empty return is usually transient (the model spends its budget on
+      // thinking and emits nothing). Ask once more before spending a gate
+      // attempt on it — a whole act run blocked on a single empty reply.
+      let text = (await ask()).trim();
+      if (!validateDraft(text).ok) {
+        note(run, "draft-retry", { scene: scene.n, attempt: scene.attempts + 1, chars: text.length });
+        text = (await ask()).trim();
+      }
       scene.attempts += 1;
       scene.humanNote = null;
 
