@@ -30,7 +30,7 @@ const ADVICE = {
   feminineRate: {
     high: "Too many lines end on a weak extra syllable",
     low: "Too few lines carry an extra unstressed syllable at the end",
-    how: "about one line in five should end on an eleventh syllable (…the QUESTion, …reMEMBer it)",
+    how: "a little under a quarter of lines — closer to one in four than one in three — should end on an eleventh syllable (…the QUESTion, …reMEMBer it)",
   },
   lightOrWeakRate: {
     high: "Too many lines end on a little word — and, or, to, with, is, he",
@@ -40,7 +40,7 @@ const ADVICE = {
   midLineSpeechEndRate: {
     high: "Too many speeches break off mid-line",
     low: "Nearly every speech ends on a full line, which is the manner of twenty years earlier",
-    how: "about one speech in five should end mid-line, the next speaker completing that same verse line",
+    how: "about one speech in five must end MID-LINE — stop a speech after three or four syllables and let the next speaker complete that same ten-syllable line, counting across the two speeches",
   },
 };
 

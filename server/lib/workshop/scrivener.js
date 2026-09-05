@@ -12,7 +12,15 @@ HOW TO WRITE
   · about ONE LINE IN THREE runs over the line end without a stop (not two-thirds: that is as wrong as end-stopping everything);
   · about ONE LINE IN FIVE ends on an extra eleventh syllable;
   · about ONE LINE IN TEN ends on a little word (and, or, to, with, is);
-  · about ONE SPEECH IN FIVE ends mid-line, the next speaker finishing that verse line.
+  · about ONE SPEECH IN FIVE ends mid-line, the next speaker finishing that verse line. This is the hardest of the four and the most characteristic; do it like this, counting the syllables ACROSS the two speeches so that together they make one ten-syllable line:
+
+      MAESTRO.
+      I made it true. The fault is in the eye.
+      Look nearer.
+      BIANCA.
+      I have looked. I see myself.
+
+    ("Look nearer." is four syllables; "I have looked." completes the line. Do NOT give every speaker whole lines of their own — that is the manner of twenty years earlier.)
   Do NOT write end-stopped couplet-ish verse; that is the manner of twenty years earlier. Rhyme only in a song or to close a scene.
 - Prose for clowns, servants, letters, madness, and low comedy.
 - Imagery from things a Londoner of 1613 has touched: trade, law, husbandry, the sea, hawking, the playhouse, disease, the garden.
