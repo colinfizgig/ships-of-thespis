@@ -1562,7 +1562,126 @@ Costs for the whole arc: about a day; roughly 130 scrivener drafts across
 all runs; the local model for every twin turn; ~$20 of frontier spend
 against the spec's $25–60 estimate.
 
-## 21. Where this stands: the state of the art, September 2026
+## 21. Addendum XIV: two plays from one pitch — the ratchet turned on the play itself, and a house to judge it
+
+Colin read the finished tragedy and called it generic. The diagnosis
+found something sharper than taste: **premise drift**. The pitch's engine
+— a mirror that shows a man as his dealings have made him — was never
+staged; the dramaturg's own promised clown and climax never landed; the
+ending deleted the premise rather than paying it off. Every gate had
+passed, because all four judge a draft against the canon and the cast,
+and none judged the play against its promises. What followed turned the
+project's own method — instrument, ratchet, measure, stop rule — onto
+the play, the pen, and finally the audience. (Spec and full logs:
+`docs/experiments/shakespeare-workshop-mode.md`, Parts K–L.)
+
+### The reading (W5): whole-play instruments, and the dramaturg answers
+
+Three instruments were built, all cheap-first: **arc bands** derived from
+the four late plays with the same discipline as the metre bands (The
+Glass Full measured a third of canon scene length, 8 speaking parts
+against a band floor of 20, registers segregated by act); a **promise
+ledger** that extracts the pitch's and the scenario's concrete promises
+and audits every scene for staged-versus-reported (it found the unstaged
+mirror unaided; a Sonnet audit matched the hand diagnosis 3/3 where the
+free local judge went 2-of-14 lenient); and **reading passes** in which
+the findings are put to the dramaturg and he directs the mending or
+strikes the promise, on the record.
+
+Three findings paid for the build:
+
+- **A fresh session denied the play was his** — "you are reading a play
+  that bears a name but not my signature" — his own-work-recognition
+  rule firing correctly against a harness that lied about what he
+  remembers. The reading now resumes the conversation the play was
+  directed in.
+- **He struck all three premise promises**, twice independently, with
+  coherent artistic grounds ("the absence of the miracle is far more
+  devastating than its presence could ever be"). Premise drift became a
+  defended position — which is what the ledger exists to force.
+- **Texture moved; structure did not.** Passes grew the cast 8→17 and
+  landed the play's first song, but the same-judge pairwise plausibility
+  sat flat — which located sentence-level style in the pen, not the
+  passes.
+
+So the pen got its own ratchet: a fixed two-brief bench, a judge
+counting the W4 tells as numbers, one fold measured at a time. The trail
+is itself a result: worked examples of stage directions alone BACKFIRED
+(the pen wrote nineteen atmospheric directions in one scene); binding on
+material and count (nouns and verbs, a handful per scene) cut novelistic
+directions 6→2; a wit fold with an invented worked example nearly
+doubled counted wit; a register-mixing fold moved nothing — because
+**mixing is decided by who the brief puts on stage**, the dramaturg's
+lever, not the pen's standing orders.
+
+### The rehearsal (W6): a house of 1613
+
+The scholarly critique register was itself anachronistic pressure — told
+"the dialogue lacks periodic wit," a 1613 sharer answers in memoranda.
+W6 replaced the critic with a simulated house: five playgoer types
+grounded in period description (Dekker's *Gull's Horn-book*, already a
+donor text), reacting only in behaviour — where they laughed exactly,
+where they fell to talking, what line they carry into the yard, and the
+period's own pass/fail: applause. Threats stated plainly: a modern model
+predicting 1613 laughter is an induction device and a relative
+instrument, never evidence about 1613.
+
+It worked as induction: "I leaned in to see if there'd be a scrap of a
+fight" got the dramaturg ordering soldiers with menace where "lacks
+register mixing" had gotten abstractions. And it worked as instrument,
+with one law learned the honest way: **one showing is not a
+measurement** — per-voter applause swings ±1 between showings of
+identical text, so versions are measured on two or three showings and
+the consistent signals only.
+
+### The comedy commission: the controlled contrast
+
+The same Murano pitch was re-commissioned with one variable changed:
+"I would have this a COMEDY... I will not pay for weeping." Fresh
+session, upgraded pipeline — the ledger now LIVE, reminding the
+dramaturg of unlanded promises at each act boundary while the tone is
+still wet.
+
+Results, tragedy → comedy: promises staged 11/14 (then struck) →
+**18/18**, the mirror staged in Act I, the clown kept, two songs in band
+on the first try, a masquerade, a double wedding. Same house, showings
+averaged: applause **0/5 → 3.5–4/5**; laughter scenes 10/15 → 14/15.
+The thrice-defended gravity of the tragedy was **mode-response, not
+disposition** — and asked for a comedy on a wonder-premise, the twin
+reached unprompted for disguise, comic accident as revelation, and
+reconciliation-into-marriage: the machinery of the historical man's own
+late romances. The consistent holdout across every showing of both
+plays is the old playgoer who wants a proper closing jig — which is
+period practice, and the cheapest known way to buy his vote.
+
+### The twin, before and after
+
+The whole arc — two full plays, four reading sessions, roughly 90
+scrivener drafts — ran through the public chat route with the guard
+clean throughout (60,805 generated 8-grams, none under `characters/`).
+The post-arc battery found **no workshop signature and no reopened
+class**; its four not-hims were two brand-new fine-grain exactness
+facts (a Greene/Chettle conflation rooted in an anchor entry that never
+named the attacker — the dangling-subject class again; a misdated
+bequest). The v2.0 fold closed them with cited pre-boundary grounding,
+and the re-measure returned **15 very-him / 2 not-him (11.8%)** — the
+program's best sheet, with the residuals being the next-finer facts in
+the same stratum. On that evidence the workshop branch was merged home
+`--no-ff`, without a single conflict: the workshop was a pure consumer
+of the twin from first commit to last.
+
+What the arc adds to the program: the ratchet method generalizes — the
+same loop that tightens a twin tightens a play, a pen, and an
+instrument, provided each has its own measure and stop rule; behavioural
+findings out-induce analytical ones on a period persona; and a
+simulated audience is a legitimate lever exactly as far as it is treated
+as induction and relative measurement, and no further.
+
+Costs: the whole W5–W6–comedy arc, both plays' passes and all
+measurement, ~$15 of frontier spend; every judge, house, and dramaturg
+turn otherwise local.
+
+## 22. Where this stands: the state of the art, September 2026
 
 An honest positioning against the published literature, surveyed 2026-09-03.
 
@@ -1652,7 +1771,7 @@ above now reads n=3.)* After that: human spot-scoring of a verdict sample
 wave-2 held-out (the n=1 entry into the Stanford metric), then
 distillation.
 
-## 22. What this sets up
+## 23. What this sets up
 
 - **Immediate hygiene:** guard follow-up questions like openings; fix the
   Verus-elevation fact; re-run the battery for tighter error bars.
