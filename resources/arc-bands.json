@@ -1,5 +1,5 @@
 {
-  "at": "2026-09-05T16:44:51.671Z",
+  "at": "2026-09-05T23:49:37.275Z",
   "late": {
     "THE TEMPEST": {
       "acts": 5,
@@ -11,6 +11,7 @@
         1,
         1
       ],
+      "totalLines": 2240,
       "medianSceneLines": 159,
       "proseShare": 0.1688,
       "actProseSpread": 0.1994,
@@ -37,6 +38,7 @@
         4,
         3
       ],
+      "totalLines": 3202,
       "medianSceneLines": 139,
       "proseShare": 0.2255,
       "actProseSpread": 0.3208,
@@ -63,6 +65,7 @@
         4,
         5
       ],
+      "totalLines": 3654,
       "medianSceneLines": 85,
       "proseShare": 0.1448,
       "actProseSpread": 0.1449,
@@ -89,6 +92,7 @@
         7,
         6
       ],
+      "totalLines": 3653,
       "medianSceneLines": 98,
       "proseShare": 0.1629,
       "actProseSpread": 0.2695,
@@ -117,6 +121,7 @@
         5,
         3
       ],
+      "totalLines": 3045,
       "medianSceneLines": 120,
       "proseShare": 0.0765,
       "actProseSpread": 0.1781,
@@ -143,6 +148,7 @@
         3,
         2
       ],
+      "totalLines": 2608,
       "medianSceneLines": 181,
       "proseShare": 0.2055,
       "actProseSpread": 0.3059,
