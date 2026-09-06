@@ -1445,7 +1445,124 @@ Costs: one evening; five batteries and two benchmarks on the frontier
 seats; the local model for the twin throughout; six public-domain
 donor editions fetched and sliced.
 
-## 20. Where this stands: the state of the art, September 2026
+## 20. Addendum XIII: the workshop — a new play to his direction, and what the counterfeit taught
+
+Colin asked whether the twin could write him a wholly new play. The honest
+answer was no — the twin's own rules forbid performing, and the one time a
+session forced lines out of the local model it produced a corrupted splice of
+two memorised soliloquies. The workshop is what was built instead
+(branch `10000-monkeys-with-typewriters`; spec and full status log in
+`docs/experiments/shakespeare-workshop-mode.md`): the twin as DRAMATURG,
+in character on the local model, vetting the pitch, laying out the scenario,
+briefing every scene, and giving notes on each draft; a separate SCRIVENER
+seat (a frontier model, never a persona, never shown the twin's spec)
+holding the pen; four mechanical gates between them — plagiarism (any
+8-gram shared with the canon fails), anachronism (a period lexicon from the
+canon, the donor texts, and the 1611 Bible), metre (scored against bands
+derived empirically from his four late plays), continuity. Nothing
+generated can enter the twin: output lives outside git, every file carries
+a machine-written provenance header, a guard script fails loudly on any
+leak, and the branch itself keeps the tooling apart until the evaluation is
+done.
+
+### The result
+
+**"The Glass"**: five acts, fifteen scenes, 1,321 lines, 51 drafts — and
+every scene ACCEPTED by the twin, most in two or three drafts. The pitch
+(a Murano glassmaker whose mirror shows men as their dealings have made
+them) passed his vetting as new; the same harness pointed at a disguised
+Hamlet pitch stops the run, because his v1.7 own-work-recognition rule is
+the front door. The longest run of words the finished play shares with the
+whole canon is SIX — courtesy formula ("I do beseech you let it"), not
+verse — across all 40 scenes generated in the arc. The twin himself is
+untouched: the post-play battery filed 16 very-him / 2 not-him (11%),
+matching the program's best sheet, and the guard found none of the play's
+44,679 8-grams anywhere in his package.
+
+### What the measured loop fixed, and what it could not
+
+Targeted feedback works on what it can name. The scrivener's run-on rate
+was 63% against a late band of 33–39% when the note was one blunt
+sentence; once the metre gate said the direction, the measured figure, the
+band, and the technique, it settled in band and stayed. But three failure
+modes resisted every prompt-level lever tried:
+
+- **Shared lines.** Late Shakespeare constantly has one speaker finish
+  another's verse line (19–26% of lines, measured); the scrivener gives
+  every speaker whole lines (0–8%) through an abstract instruction, a
+  numeric target, and a worked example alike. A hand-written subtext-rich
+  brief moved it to 14% — the lever is brief quality, not gate hardness.
+- **The gates can fight.** One scene oscillated to a dead stop: mending
+  the metre reintroduced flagged words, mending the words dropped the
+  metre. The fix was governance, not prompting — metre reverted to the
+  one-shot advisory its own spec always claimed, and the anachronism
+  allowlist learned that every word of the twin's own brief is period by
+  definition (it had been flagging "workshop").
+- **Empty replies bank silently unless something checks for presence.**
+  Three scenes of an early run banked as provenance headers over nothing:
+  every gate looks for something wrong IN the text, and all pass vacuously
+  on no text. `validateDraft` now runs before the gates; the causes
+  (thinking charged against a starved token budget; and, established
+  later, at least one API-level refusal) each got their own handling.
+
+One seat finding stands alone: **Claude Opus 5 refuses the scrivener task
+outright** — `stop_reason: "refusal"`, zero content, reproducible — while
+serving without complaint as the battery's judge. It was not probed or
+worked around; Sonnet 5 wrote every line of the play.
+
+### The evaluation: detection certain, and the tells are the yield
+
+Three blind pairs — a workshop scene against a genuine late-canon excerpt
+of the same mode, order randomised, judged by Opus (independent of the
+pen). Detection was 3/3, confidence "certain", counterfeit plausibility
+3–5/10. That was the expected result: the judge has the canon by heart,
+and one canon excerpt even carried Gutenberg apparatus into the passage (an
+instrument flaw, recorded). The yield is the tells, which read as a
+syllabus for W-next:
+
+- The counterfeit is **monogeneric**: no song, no bawdy, no low comedy
+  inside a serious scene, no classical allusion — where the genuine
+  article mixes registers in one scene.
+- **Stage directions are novelistic** ("wonder growing", "a long
+  searching moment") where the period's are functional; speech prefixes
+  are abstract types (MAESTRO, DAUGHTER) where 1613 gives names or
+  numbered lords.
+- Its wit is **epigrammatic in a modern way**; the period's prose wit is
+  periodic, self-accumulating, and lands on a pun.
+- The archaism is **a veneer**: hath and dost sprinkled over plain modern
+  syntax.
+
+The dramaturgy instrument judged the twin's own briefs against his
+attested register: **mixed — 6 very-him, 9 not-him**. The craft spine is
+his (prose set against verse scene by scene, length counted in lines, a
+part described by what the player must do, trade images doing the work:
+"to use verse here would be to dress a common laborer in a courtier's
+silk"). The delivery drifts modern: five-headed memoranda, souls and
+destiny, "a crime scene", rehearsal-room jargon — and part of that drift
+is HARNESS-INDUCED, because the brief-elicitation asks him for a
+structured answer a 1613 sharer would never give. The task itself applies
+anachronistic pressure; that goes in the threats column, not the twin's.
+
+### What the workshop arc establishes
+
+1. A fidelity-measured twin can DIRECT new work without writing a word of
+   it, to completion, with the measurement chain intact on both sides —
+   the play provably non-derivative, the twin provably unchanged.
+2. Gate-driven feedback moves what it can quantify and name; craft
+   techniques that live between speakers (the shared line) need better
+   direction, not harder gates.
+3. Machine pastiche of late Shakespeare fails, when it fails, on
+   register-mixing, functional stagecraft, and periodic wit — three
+   specific, teachable gaps, now documented by a judge with the canon by
+   heart.
+4. The refusal boundary between seats is real and asymmetric: the same
+   model that judges fidelity declines to manufacture the style.
+
+Costs for the whole arc: about a day; roughly 130 scrivener drafts across
+all runs; the local model for every twin turn; ~$20 of frontier spend
+against the spec's $25–60 estimate.
+
+## 21. Where this stands: the state of the art, September 2026
 
 An honest positioning against the published literature, surveyed 2026-09-03.
 
@@ -1535,7 +1652,7 @@ above now reads n=3.)* After that: human spot-scoring of a verdict sample
 wave-2 held-out (the n=1 entry into the Stanford metric), then
 distillation.
 
-## 21. What this sets up
+## 22. What this sets up
 
 - **Immediate hygiene:** guard follow-up questions like openings; fix the
   Verus-elevation fact; re-run the battery for tighter error bars.

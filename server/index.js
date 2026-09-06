@@ -61,6 +61,14 @@ import {
   handleUploadAudio,
 } from "./routes/twins.js";
 import {
+  handleAdvancePlay,
+  handleCreatePlay,
+  handleGetPlay,
+  handleGetScene,
+  handleListPlays,
+  handleResolveHold,
+} from "./routes/workshop.js";
+import {
   handleCommitDraft,
   handleDeleteDraft,
   handleGetDraft,
@@ -76,6 +84,7 @@ app.use("/api/characters/:id/sources", express.json({ limit: "40mb" }));
 app.use("/api/wizard", express.json({ limit: "40mb" }));
 app.use("/api/worlds", express.json({ limit: "40mb" }));
 app.use("/api/twins", express.json({ limit: "20mb" }));
+app.use("/api/workshop", express.json({ limit: "2mb" }));
 // Voice takes arrive as raw audio bodies (the JSON parser ignores them anyway).
 app.use("/api/twins/:id/audio", express.raw({ type: ["audio/*", "application/octet-stream"], limit: "80mb" }));
 app.use(express.json({ limit: "2mb" }));
@@ -120,6 +129,15 @@ app.get("/api/sessions", handleListSessions);
 app.get("/api/sessions/:id", handleGetSession);
 app.put("/api/sessions/:id", handleSaveSession);
 app.delete("/api/sessions/:id", handleDeleteSession);
+// Workshop mode (generation) — drives server/lib/workshop/run.js, the same
+// engine the CLI drives. Writes only under data/workshop/.
+app.get("/api/workshop/:id/plays", handleListPlays);
+app.post("/api/workshop/:id/plays", handleCreatePlay);
+app.get("/api/workshop/:id/plays/:playId", handleGetPlay);
+app.get("/api/workshop/:id/plays/:playId/scenes/:n", handleGetScene);
+app.post("/api/workshop/:id/plays/:playId/advance", handleAdvancePlay);
+app.post("/api/workshop/:id/plays/:playId/hold", handleResolveHold);
+
 app.get("/api/twins", handleListTwins);
 app.post("/api/twins", handleCreateTwin);
 app.get("/api/twins/lenses", handleListLenses);

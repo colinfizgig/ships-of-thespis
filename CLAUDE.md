@@ -105,12 +105,18 @@ log — **read the relevant one before resuming that work**).
 23. **Warm the local model** before a long run. Ollama evicts the 26B weights
     after idle and the reload outlives the first request (ECONNRESET). The
     battery and workshop do this; new drivers should too.
-24. **Server**: API on :3000. If down —
+24. **Two servers, and they differ.** Vite on **:5173** compiles from source
+    and hot-reloads — use it while building. Express on **:3000** serves the
+    *built* bundle from `dist/`, so a front-end change is invisible there until
+    `npm run build`. If a UI change "isn't showing", check which port the user
+    has open BEFORE debugging the code; a stale `dist/` looks exactly like a
+    bug that isn't there.
+25. **Server**: API on :3000. If down —
     `$env:PORT="3000"; Start-Process -WindowStyle Hidden node -ArgumentList "server/index.js"`.
     The "dev" launch config injects PORT=5173 and collides with Vite.
-25. **PowerShell 5.1**: no `&&`, no ternary. `Select-Object -First N` kills the
+26. **PowerShell 5.1**: no `&&`, no ternary. `Select-Object -First N` kills the
     upstream node process. Put regexes in script files, never inline in a
     shell command — `${}` gets mangled.
-26. **Slice source text with scripts, never paste it.** Coarse early-modern
+27. **Slice source text with scripts, never paste it.** Coarse early-modern
     passages tripped the harness safety classifier mid-turn; locate by phrase
     in a `.mjs` and let the file system carry the text.

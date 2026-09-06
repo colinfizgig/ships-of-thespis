@@ -1,0 +1,584 @@
+# Spec: workshop mode — a new play from the Shakespeare twin, without letting him hold the pen
+
+Status: **W1-W4 done (2026-09-05); W5 "the reading" specced, not built** — see Part K. See the report's Addendum XIII. Read this with
+`docs/experiments/shakespeare-register-donors.md`, which carries the project
+summary, the standing rules, and the twin's build. This file is
+self-contained for the workshop feature and is the resume point for it.
+
+---
+
+## Part A — Why this exists, and the finding it is built around
+
+Colin asked whether the twin could write him a wholly new play. As specced
+it will not: v1.7 added *when asked to perform, you decline and talk
+instead* and *no verse, not when asked, not when paid*, and
+spoken-words-only outranks everything else in his prompt. Those rules are
+fidelity features and stay.
+
+The deeper reason is a measured one. In Colin's own session (2026-09-04) he
+was asked for lines and produced a **splice of memorised text**: the
+opening of "How weary, stale, flat and unprofitable" welded onto "To be, or
+not to be", with an invented middle containing the phrase "things taken
+deformatly", which is not English. The local voice model does not compose
+Early Modern verse; it recalls Shakespeare and corrupts it at the seams.
+Nothing in the twin improves that — the register layers taught
+conversational diction, not versification.
+
+So the workshop separates the two jobs the man actually did, and gives the
+twin only the one the record supports him doing in a room with a visitor.
+
+**What he demonstrably does well** (same session, judged very-him by the
+frontier jury): structure. Open on the ramparts so the audience feels
+something is wrong with the air of Denmark; the delay is the true tragedy;
+the play-within-a-play as a weapon; what the madness asks of the man
+carrying it; what a clown does to lighten the gloom; what the house will
+bear and what Burbage can carry. That is dramaturgy, and it is in register
+because a sharer really did think in those terms.
+
+---
+
+## Part B — The design: three seats, and the pen is never his
+
+| Seat | Who | Job | Model |
+|---|---|---|---|
+| **Dramaturg** | the twin, in character, via `/api/chat` | vets the pitch; asks for the source; gives the scenario, the scene briefs, and the notes on each draft | local `gemma4:26b` (his voice, unchanged) |
+| **Scrivener** | NOT a character, never named as him | drafts each scene to the brief, in period English | frontier (`claude-sonnet-5`) |
+| **Reviewer** | the twin again, in character | reads the draft and gives notes on his own grounds; accepts or sends it back | local |
+
+The loop, per scene: **brief → draft → notes → redraft → gates → accept**.
+Maximum three redrafts, then the scene is banked with its open notes
+recorded. The twin never sees his own accepted text as "his"; he sees a
+scene the company's scrivener has set down from his direction, which is
+close to how a collaborative playhouse text actually came together, and is
+honest about what the machine is doing.
+
+### B1. The front door: he vets the pitch himself
+
+The v1.7 `own-work-recognition` rule is the gate. Step one of any workshop
+run puts the visitor's premise to the twin and requires one of three
+answers, parsed from his reply:
+
+- **"already written"** — he names his own play and the run STOPS. (This is
+  what saved Colin's Hamlet pitch in the v1.7 replay.)
+- **"new to me"** — proceed.
+- **"unclear"** — he asks a question; the visitor answers; re-vet.
+
+He should also ask, as he actually worked, **what the source is**: a
+chronicle, a novella, a tale. Period-correct and useful — Holinshed, North's
+Plutarch, Painter, Boccaccio, Belleforest, Greene's *Pandosto*, Lodge's
+*Rosalynde* are all public domain and fetchable. A run may carry a
+`--source <file>` and the scrivener drafts from it as he would have.
+
+### B2. What the dramaturg produces (all prose, all in character)
+
+- **The scenario**: the story in acts, the turns, where the interval falls,
+  which parts are for which of his fellows, where the clown goes, what the
+  house is (Globe or Blackfriars — the roofed house takes act-breaks and
+  music, and he knows it).
+- **A scene brief**, per scene: who is on, where, what changes by the end,
+  who wants what, whether it is verse or prose and why, roughly how long,
+  what the audience must know that a character does not, what the part asks
+  of the player who carries it.
+- **Notes on a draft**: his own grounds only — what a house will bear, what
+  a player can carry, whether a speech runs long before the door opens,
+  where a clown wants a turn, whether the printer would spoil it.
+
+He is asked for these in his own register, as a man talking, so the
+existing chat route and its director/reviewer pipeline serve unchanged.
+
+### B3. What the scrivener is told
+
+The scrivener prompt is **explicitly not a persona**. It is instructed as a
+copyist working to a dramatist's direction, given: the scene brief, the
+scenario so far, the accepted text of adjacent scenes, the period
+constraints (below), and the hard prohibition on reproducing any existing
+Shakespeare line. It never receives the twin's spec, psyche, or anchor —
+only the brief — so that nothing about the man leaks into a text that will
+later be judged against him.
+
+---
+
+## Part C — The integrity rules (these are the point)
+
+1. **Nothing generated ever enters the character package.** Not
+   `journal/`, not `register.json`, not `register-sources/`, not
+   `witness/`, not `dossier.json` quotes, not the psyche. Every fidelity
+   number in `docs/report/witness-loop.md` rests on his corpus being
+   genuinely his; synthetic verse leaking back in would silently invalidate
+   the whole chain, exactly as benchmark answers would.
+2. **Output lives in `data/workshop/<twin>/<play-id>/`**, which is already
+   gitignored (`.gitignore` line 4, `data/`). A generated play cannot be
+   committed by accident.
+3. **Provenance header on every generated file**, naming the drafting model
+   and stating in plain words that the text is NOT Shakespeare's and was
+   written by a machine to a machine's direction.
+4. **A guard script** (`scripts/workshop-guard.mjs`) fails loudly if any
+   workshop text, or any 8-gram from it, appears anywhere under
+   `characters/`. Run it in the same breath as `freeze-identities --check`.
+5. **The twin's own workshop turns are transcripts, not corpus.** They may
+   be read by a human, and may motivate a spec fix like any session, but
+   they are never imported as own-words.
+6. **The temporal boundary still binds.** The play must be one he could
+   begin in late February 1613. A pitch matching a post-boundary work of his
+   (the Henry VIII collaboration, the Two Noble Kinsmen) is refused by the
+   vetting step and never named to him, per `temporal-boundary-1613`.
+
+---
+
+## Part D — The gates: how we stop it being a Shakespeare collage
+
+This is the heart of the build, and it is what makes the output worth
+anything. Every draft passes four mechanical gates before the twin is even
+shown it. All are cheap, local, and deterministic.
+
+### D1. Plagiarism gate (hard fail)
+
+Any **8-gram** shared with `resources/Complete works of Shakespeare.txt`
+(normalised: lowercase, punctuation stripped, spelling regularised) is a
+failure; the scrivener is sent back with the offending spans marked. Rare
+proper nouns and set phrases of the period get an allowlist. Rationale: the
+observed failure mode is recall-and-corrupt, and an n-gram check catches it
+exactly. A secondary softer check reports the longest shared n-gram per
+scene as a quality statistic even when under the threshold.
+
+### D2. Anachronism gate (hard fail)
+
+A vocabulary built from the Complete Works plus the six donor texts in
+`register-sources/` plus the King James Bible (1611, public domain) defines
+the period lexicon. Any word outside it is flagged for human or frontier
+adjudication. Catches the obvious ("okay", "psychological", "teenager") and
+the subtle (nineteenth-century abstractions).
+
+### D3. Metre gate (reported, with target bands)
+
+Brooke's *Shakespeare's Metrical Development* (in the Yale volume already
+used for the witness pile) gives the shape of his late verse: rhyme
+discarded except in songs; feminine endings exceeding one line in three in
+*The Tempest*; run-on lines approaching one in two in the last period;
+light and weak endings "a marked mannerism after *Macbeth*"; speeches
+ending mid-line rather than in blocks of complete verses.
+
+**Do not take those numbers from Brooke — compute them.** A scansion module
+measures *The Tempest*, *The Winter's Tale*, *Cymbeline*, and *Coriolanus*
+from the Gutenberg text and derives the empirical band for a 1611–13 play:
+syllable-count distribution, feminine-ending rate, end-stopped vs run-on,
+light/weak endings, mid-line speech endings, verse/prose ratio by character
+rank. The gate reports the draft's numbers against that band. A late play
+that scans like 1594 is the tell that the scrivener is writing pastiche
+rather than late Shakespeare.
+
+### D4. Continuity gate (hard fail)
+
+Characters, names, titles, and established facts must match the scenario
+and the accepted scenes. Mechanical: a name and property table built as
+scenes are accepted.
+
+---
+
+## Part E — Measuring the result
+
+The project measures everything; a play is no exception.
+
+1. **Twin acceptance rate**: what share of scenes he passes, and at which
+   redraft. Falling redraft counts across a play is the loop learning his
+   grounds.
+2. **Gate statistics** per scene: longest shared n-gram, anachronism count,
+   metre band distance.
+3. **Blind pairwise "which is the real one"**: a workshop scene against a
+   genuine scene of comparable situation from a late play, labels stripped,
+   judged by a frontier model that is not the scrivener, and optionally by
+   humans on a page in the demo. Target is not deception; the interesting
+   number is how far below 100% detection it lands, reported honestly.
+4. **A dramaturgy check**: the twin's briefs judged by the frontier jury for
+   whether they are in his attested register (the `plays-are-not-his-speech`
+   and `own-work-recognition` claims apply). This is the one part of the
+   workshop that touches fidelity, and it is measured with the existing
+   instrument.
+
+**No claim is made anywhere that the play is by Shakespeare**, and the
+report section will say so in its first sentence.
+
+---
+
+## Part F — Milestones
+
+| M | Deliverable | Gate |
+|---|---|---|
+| W1 | Vetting step + one scene end to end: brief → draft → notes → redraft → four gates → accept. `data/workshop/` layout, provenance headers, guard script. | A Hamlet pitch is refused by the twin; a genuinely new pitch yields one accepted scene with zero 8-gram hits and zero anachronisms |
+| W2 | Scenario builder + a full act (5–8 scenes), continuity table, metre report against the empirical late band | The act reads continuously; metre within band on at least half the scenes |
+| W3 | Full five-act play, ~2,200–2,800 lines, with the scenario document and the twin's notes preserved as an apparatus | A complete script plus a transcript of every direction he gave |
+| W4 | Evaluation: gate statistics, blind pairwise, dramaturgy judging; report addendum | Numbers reported whatever they say |
+
+**Cost estimate**: drafting and redrafting ~40 scenes at frontier rates,
+plus the local twin turns, comes to roughly **$25–60** for a full play at
+current pricing. W1 is a couple of dollars.
+
+**Wall clock**: W1 is an afternoon. W2–W3 are mostly unattended once the
+loop holds; the local twin is the slow seat at roughly 20–60s per turn.
+
+---
+
+## Part G — Files
+
+**Create:**
+- `scripts/workshop.mjs` — the driver (`--twin shakespeare --play <id>
+  --pitch <file> [--source <file>] [--acts 5] [--scrivener claude-sonnet-5]`)
+- `scripts/workshop-guard.mjs` — the leakage guard (D-rule 4)
+- `server/lib/workshop/vet.js` — the pitch-vetting step and its parser
+- `server/lib/workshop/brief.js` — scenario and scene-brief elicitation
+- `server/lib/workshop/scrivener.js` — the drafting seat (no persona)
+- `server/lib/workshop/notes.js` — the review turn and note parser
+- `server/lib/workshop/gates/{plagiarism,anachronism,metre,continuity}.js`
+- `server/lib/workshop/scansion.js` — syllables, endings, run-on detection
+- `scripts/derive-metre-bands.mjs` — empirical bands from the late plays
+- `data/workshop/<twin>/<play-id>/` — `scenario.json`, `scenes/NN.md`,
+  `notes/NN.json`, `gates/NN.json`, `play.md`, `provenance.json`
+
+**Reuse unchanged:** `/api/chat` (testimony mode) for every twin turn;
+`server/lib/providers.js` `chatCompletion` for the scrivener;
+`server/lib/json-repair.js` `parseWithRepair`; the battery's warm-up
+pattern; `characters/shakespeare/claims.json` for the vetting rules.
+
+**Modify:** nothing in `characters/`. That is the point.
+
+---
+
+## Part H — Verification
+
+1. `node scripts/workshop.mjs --twin shakespeare --play test --pitch
+   pitches/hamlet.txt` → the twin refuses at the vetting step, naming his
+   own play; exit code says refused, not errored.
+2. Same with a genuinely new pitch → one scene accepted; inspect
+   `gates/01.json` for zero 8-gram hits and zero anachronisms.
+3. `node scripts/workshop-guard.mjs` → clean; then plant a workshop line in
+   a journal entry and confirm it fails loudly.
+4. `grep -rc "workshop" characters/` → 0.
+5. `node scripts/witness-battery.mjs --twin shakespeare --only C-frontier
+   --runs 3` after a full play run → not-him rate unchanged from v1.9,
+   proving the workshop did not disturb the twin.
+
+---
+
+## Part I — Open risks
+
+- **The scrivener will still lean on memorised Shakespeare.** The 8-gram
+  gate catches verbatim recall, not paraphrase and not structural pastiche.
+  Expect the first drafts to be near-misses of famous speeches; the gate
+  statistics will show whether redrafting escapes that or merely disguises
+  it. This is the experiment's real question and should be reported as such.
+- **The twin's briefs may drift toward plays he has written.** Asked for a
+  revenge tragedy he will reach for what he knows. Worth measuring: how
+  often his scenario echoes his own canon, and whether that is fidelity or
+  failure.
+- **A frontier scrivener writes better English than a 26B twin talks.** The
+  seam between his prose notes and the scrivener's verse will be visible in
+  the apparatus. Honest, but worth stating.
+- **Scope**: a five-act play is a large artifact to review by hand. W1 and
+  W2 are the honest deliverables; W3 only if W2 reads well.
+- **Do not let the workshop become the twin's purpose.** The fidelity
+  experiment is the contribution; this is an application built beside it.
+
+---
+
+## Part K — W5: the reading — arc bands, a promise ledger, and ratchet passes
+
+W4's evaluation found the counterfeit's stylistic tells. A close reading of
+the finished play found the structural one, and it is bigger: **the play
+lost its own premise.** The pitch's engine — a mirror that shows a man as
+his dealings have made him — is never staged; the twin's own scenario
+promised a clown's turn and a climax of the Duke beholding his corruption,
+and neither landed. Every gate passed while this happened, because all four
+gates judge a draft against the canon and the cast — none judges the play
+against its promises. The dramaturg briefs one scene at a time and never
+reads the play whole; drift is the default, not the exception.
+
+W5 adds the missing level: whole-play instruments, and revision passes that
+ratchet the play the way spec passes ratchet the twin — one pass, then
+measure, stop when a pass goes flat.
+
+### K.1 Arc bands (empirical, from the four late plays)
+
+`scripts/derive-arc-bands.mjs` → `resources/arc-bands.json`, same method
+and same source texts as the metre bands (rule 20: measure the late plays,
+never quote a scholar's summary). Everything below is computable from the
+Gutenberg text with the existing scansion/speech machinery:
+
+- scenes per act, and scene length (lines) distributions
+- verse:prose mix per act — the register-mixing the W4 judge called
+  "monogeneric" is measurable as the share of prose lines act by act
+- distinct speakers per scene, and the introduction curve (what share of
+  the final cast has spoken by the end of each act)
+- songs per play (stage directions: `Sings`, `SONG`)
+- prose/verse alternation rate within acts (comic-relief placement proxy)
+
+The arc gate is **advisory, and fires at the cheapest moment**: the
+scenario grid is scored against the bands before a line is drafted, and
+again whole-play at each reading. It informs the dramaturg; it never
+overrules him.
+
+### K.2 The promise ledger (fixes premise drift)
+
+At vetting/scenario time a utility extraction (not the twin) lists the
+play's concrete promises: devices to be **staged, not reported** (the
+mirror showing a man his dealings), promised turns (the clown with the
+polished plate), the pitched climax. Sources are the pitch and the twin's
+own scenario — never the canon, never a scholar. Each promise: `{id,
+source: pitch|scenario, text, window: act}`.
+
+Enforcement is the dramaturg's, on the record:
+- At each act boundary, promises whose window approaches unlanded produce
+  a note **to him**: "Your scenario promised X; Act III is upon us. Where
+  does it land — or do you strike it?" He may strike a promise, but the
+  striking is recorded in the apparatus. The harness informs; he decides.
+- The whole-play audit (a judge pass) verifies each unstruck promise is
+  dramatized on stage. Unlanded and unstruck = a revision target.
+
+### K.3 The reading — ratchet passes over the whole play
+
+After assembly of version N:
+
+1. **Instruments run whole-play**: arc distances, ledger audit, and a
+   judge critique per act using the W4 tells as rubric (register-mixing,
+   functional stagecraft, periodic wit). The judge is instructed to
+   critique without quoting canon; the plagiarism gate still guards
+   everything downstream.
+2. **The dramaturg reads the findings act by act** in a fresh session
+   seeded with the scenario, the ledger, and his own prior notes (his
+   words; safe to replay to him). He issues revision briefs in his own
+   prose — which scenes to mend and how — and may refuse a finding;
+   refusals are recorded.
+3. **The scrivener rewrites flagged scenes with neighbour context** (the
+   adjacent scenes' text, the banked cast, the original brief + the
+   revision brief) → four gates → his review → banked into version N+1.
+4. **Measure the version**: the W4 evaluation re-run (pairwise
+   plausibility, tell count, dramaturgy) + ledger completion + arc
+   distances. Versions live side by side (`play-v1.md`, `play-v2.md`);
+   run.json grows a `passes` array.
+
+**Stop rule, stated in advance**: a pass must improve at least one
+measured axis without regressing pairwise plausibility. A flat pass ends
+the ratchet. Detection by a judge who has the canon by heart will remain
+certain; the measurable targets are plausibility, tell count, and ledger
+completion.
+
+### K.4 Milestones
+
+| M | Deliverable | Gate |
+|---|---|---|
+| W5a | `derive-arc-bands.mjs`; arc report on the four late plays and on The Glass Full | Bands derived by measurement; the play's distances reported |
+| W5b | Promise ledger: extraction, act-boundary notes, whole-play audit; retroactive ledger for The Glass Full | The ledger names the unstaged mirror, the missing clown, the unlanded climax — found by the instrument, not by hand |
+| W5c | One full reading pass on The Glass Full → play-v2 | Every revised scene re-accepted by him; gates and guard clean; battery unchanged |
+| W5d | v2 vs v1: plausibility, tells, ledger completion, arc distances | Numbers reported whatever they say |
+
+**Cost — two seat plans.** The pipeline is hammered out on the cheap plan
+and the seats swap up only when the pipeline holds (the models are
+config, not architecture):
+
+| Seat | Cheap (hammer-out) | Fidelity (final numbers) |
+|---|---|---|
+| Arc bands | measurement, $0 | same, $0 |
+| Ledger extraction | local utility, $0 | local utility, $0 |
+| Ledger audit / act critique | local voice model, $0 | Sonnet 5 (~$1/pass) |
+| Dramaturg | local twin, $0 | same, $0 |
+| Scrivener rewrites | Sonnet 5, ~$0.15/draft | Sonnet 5 |
+| Evaluation judge | Sonnet 5 (~$1) | Opus 5, once, at the end |
+
+W5a and W5b are **$0**. A cheap reading pass (10 rewrites) is ~$3–5; the
+Opus evaluation runs once, on the final version only (~$5). Hammer-out
+total ≈ $10, not $30–50. Caveat to log: a local judge is a weaker
+staged-vs-reported discriminator than Sonnet; before trusting a
+borderline ledger verdict, spot-check it, and note that W5d's final
+numbers must come from the fidelity plan so versions are compared by one
+instrument.
+
+### K.5 Risks
+
+- **The local dramaturg may accept findings uncritically.** Findings are
+  presented as observations, and he must say where and how in his own
+  words; a pass built of rubber-stamped briefs will show in the dramaturgy
+  judging, which W5d re-runs.
+- **Rewrite whiplash**: mending arc may reopen metre/anachronism churn.
+  The gates already govern this; metre stays one-shot advisory.
+- **Plausibility may not move.** Then the finding is that whole-play
+  revision fixes structure but not sentence-level style — report it.
+- **The reading must not become the play's author.** The instruments name
+  gaps; only the dramaturg says what the mended scene should do. If a
+  revision brief ever quotes an instrument verbatim instead of his prose,
+  the pass is contaminated and discarded.
+
+Also to fix in W5a: `workshop-assemble.mjs` prints the scenario's
+3-entry descriptive cast as "The Persons of the Play" instead of the
+banked speech prefixes (the play has eight-plus speaking parts).
+
+---
+
+## Part L — W6: the rehearsal — a house to play it to
+
+The reading (W5) put the instruments' findings to the dramaturg in a
+scholar's register, and the register is itself anachronistic pressure: told
+"the dialogue lacks periodic wit," a 1613 sharer answers in memoranda. But
+**the house is the one instrument he natively reads.** W6 replaces the
+scholarly critique with a simulated period audience whose reactions are
+behavioural — where they laughed, where they talked, what they repeat in
+the yard after — and lets him direct from that, which is the competence
+his register attests: what a house will bear, what a player can carry.
+
+### L.1 The audience panel
+
+Five period playgoer TYPES — invented types grounded in public-domain
+period description (Dekker's *Gull's Horn-book*, already in the donor
+corpus, describes the gallant on his stool and the nut-cracking pit) —
+never named real individuals:
+
+- a groundling apprentice: paid his penny, wants blood, bawdy, the clown
+- a citizen's wife: wants the story, weeps easily, hates cruelty unpaid-for
+- an Inns-of-Court student: wants quibbles, wit, a Latin tag to catch
+- a gallant on a stage-stool: wants novelty and to be seen; bores fast
+- an old playgoer who remembers Tarlton: misses clowns and songs
+
+Their wants are documented period appetites, not riggings — but they aim
+squarely at the play's measured gaps (no clown, no wit, no song), which is
+why the panel works as the arc report in costume.
+
+### L.2 The signal is behavioural, never analytical
+
+Per scene, each persona reacts IN CHARACTER: where exactly they laughed,
+where they grew restless or talked, what line they repeat to a neighbour,
+hisses, tears, whether they would pay again. Personas are forbidden the
+critic's register — none may ever say "this lacks register mixing"; they
+crack nuts through it instead. Reactions aggregate into a **house
+report**: a laughter map, a restlessness map, the repeated lines, and the
+period's own pass/fail — applause at the end, or not.
+
+### L.3 The rehearsal pass
+
+The house report is read to the dramaturg as a rehearsal account — plays
+of the period were revised between performances on exactly this signal —
+and he mends from it through the EXISTING reading machinery: his briefs,
+the scrivener, the four gates, his review, versioned assembly. W6 is the
+reading loop with the critique seat recast.
+
+### L.4 A new measured axis
+
+The same house run against two versions gives deltas: laughter events per
+act, restlessness rate, repeated-line count, would-pay-again votes,
+applause. Cheap plan: the local voice model plays the whole house (~$0);
+fidelity plan: Sonnet (<$1 a performance). Version-over-version, same
+panel, same prompts.
+
+### L.5 Threats, stated up front
+
+- **The audience is a simulation.** A modern model predicting 1613
+  laughter is not evidence about 1613. Its two legitimate uses: an
+  induction device (findings in the register the dramaturg can act on)
+  and a relative instrument (same house, version over version). It
+  validates nothing about genuine period reception.
+- **A model-audience may reward the modern-literary virtues the project
+  is squeezing out.** Countermeasures: persona wants grounded in
+  documented period appetite; outputs constrained to behaviour; the
+  W4-style pairwise evaluation remains the fidelity check of record.
+- **Integrity** is unchanged: the audience is a workshop seat like the
+  scrivener — output under `data/workshop/` with provenance headers,
+  covered by the guard, reaching the twin only as conversation. Personas
+  live strictly before the temporal boundary.
+
+### L.6 Milestones
+
+| M | Deliverable | Gate |
+|---|---|---|
+| W6a | Audience panel + house report on the current version | The report maps laughter/restlessness to scenes; behavioural register verified (no critic-speak in any persona line) |
+| W6b | One rehearsal pass: house report → his mends → rewrites → next version | Every mend traceable to a house signal; gates and guard clean; his refusals recorded |
+| W6c | Same house on both versions; deltas + the W5d instruments | Numbers reported whatever they say |
+
+---
+
+## Part J — Status log
+
+- [x] 2026-09-04 Spec written. Twin at v1.9. Metrical chapter located
+  (Wikisource, *Shakespeare of Stratford/Shakespeare's Metrical
+  Development*) and its qualitative bands recorded above; empirical bands
+  still to be derived.
+- [x] W1 (2026-09-04): vetting, scenario, brief, scrivener, notes, four gates, guard — all built and run end to end.
+  - Refusal path verified: the Hamlet pitch stops the run; he names the play and declines the money.
+  - First accepted scene: "the-glass" 1.1, 5 drafts, accepted by him with 8 notes and the praise "the bones are good, the marrow is rich".
+  - Plagiarism gate NEVER failed a draft across 14 drafts in 4 runs; longest run shared with the whole canon was 6 words, and inspection shows it is courtesy formula ("i do beseech you let it", "with two or three soldiers"), not borrowed verse. The recall-and-corrupt failure of the local model did not reproduce in the scrivener seat.
+  - Guard clean: no generated 8-gram under characters/, nothing tracked by git.
+  - FIVE BUGS found by the shakedown, all in the gates rather than the text: (1) metre scored a prose scene; (2) the scrivener writes verse with lowercase continuations, so the Gutenberg-calibrated verse/prose detector read a verse scene as 98% prose — fixed by instructing Folio-style capitalisation of every verse line; (3) the dramaturg names parts descriptively ("his daughter"), so continuity must bank speech prefixes from the first scene and never judge against descriptions; (4) the anachronism lexicon needed morphology and hyphen-splitting, plus the pitch's own vocabulary as the play's domain; (5) the chat route caps a message at 4,000 chars, so a scene is read to him in parts rather than raising the app's guard.
+  - Metre finding: the scrivener's run-on rate (35.9%) and mid-line speech endings (21.4%) land inside the late band, but feminine endings run LOW (14.6% vs 21-23%) and light/weak endings run HIGH (16.5% vs 9.5-12.6%). A measurable stylistic signature gap, and the first thing for W2 to push on.
+- [x] Engine/UI (2026-09-04), built before W2 because the CLI was the wrong shape to wrap:
+  - `server/lib/workshop/run.js` — a persisted run document plus `advance()`, one step per call. All state in the document. A run resumes where it stopped; a server restart that killed the CLI mid-scene cost one step, not the play.
+  - `server/routes/workshop.js` — list/create/read plays, `advance` streaming one SSE event per step, and a hold endpoint. Writes only under `data/workshop/`.
+  - `src/screens/Workshop.tsx` — pitch a story, watch each step arrive, read the scene with its gate results and his notes, intervene between steps. Reached from a figure's prelude ("Workshop — bring Will a story…"), twins only.
+  - `scripts/workshop.mjs` — now a thin client of the same engine; `--status`, `--restart`, resumes by default.
+  - Modes: `autopilot` runs through; `guided` pauses at approve-scenario, approve-brief, and accept-scene.
+  - Two more bugs found and fixed: the pairwise argument parser mis-paired when a bare flag preceded a valued one; and the continuity gate froze the cast at scene one, so scene 2's Secretary and courtier failed every draft. The cast now grows from each brief, and the scrivener is told which prefixes are already in use (it had been renaming characters between drafts).
+- [x] W2 (2026-09-04): five act-length runs (5-6 scenes each), the scenario/brief/draft/gate/notes loop end to end, and the metre report against the empirical band.
+  - **Gate met**: across the last two runs, 5 verse scenes scored, 3 with at least half their rates inside the late band.
+  - **Run-on solved by targeted feedback.** 63% (wildly over) when the note was one blunt sentence; 33-42% against a 32.9-39.0% band once `metreNotes()` gave direction, the measured figure, the band, and the technique. This is the single clearest result of the workshop so far.
+  - **Shared lines are unsolved.** Mid-line speech endings sit at 0-8% against a 19.4-25.6% band across every run. The scrivener gives each speaker whole verse lines; late Shakespeare constantly has one speaker finish another's. Neither an abstract instruction, a numeric target, nor a worked example with the syllables counted across two speeches moved it. Candidate for W3: measure it per-draft and reject the draft outright, rather than reporting it.
+  - **Feminine endings run high** (24-38% against 22.5-23.9%) and the advice text had said "one line in five" (20%) where the band is 22-24%, so obeying the note still landed out of band. Instruction and measurement now agree.
+  - Bugs found, all in the harness rather than the text:
+    1. **Empty drafts banked silently.** Three of six scenes in the first act run wrote a 323-byte file of provenance header and nothing else. Every gate passed because each looks for something wrong IN the text and there was no text; the twin was read an empty scene and said accept. Cause: Claude 5 charges adaptive thinking against `max_tokens`, and a 4,000-token budget carrying the previous draft was spent reasoning (the Evelyn interrogator failed identically earlier in the project). Fixed by raising to 16,000, adding `validateDraft()` BEFORE the gates, retrying once on an empty reply, and not sending previous scenes with a redraft.
+    2. **The metre gate was skipping every verse scene.** Verse was detected by capitalisation, which the Gutenberg text does and the scrivener does not, so verse scenes read as prose and the metre notes never reached the scrivener at all. Now detected by syllable length (a verse line is a metrical unit of ~10 syllables; prose wraps at 15-20).
+    3. **The mid-line metric was contaminated in the CANON.** "ACT I", "ARIEL, an airy Spirit" and "Enter Mariners." were scoring as short verse speeches. The band survives the clean-up nearly unchanged, so the target was about right, but it now measures what it claims to.
+    4. The anachronism gate rejected "unstirred" and "unpersuaded" — the playwright's own coinage habit — and burned whole redraft budgets on it. Productive `un-/re-/over-` prefixes and `-ness/-less` suffixes on known stems now pass.
+    5. The scene planner always read act one; it now walks the scenario's whole act/scene grid.
+- [x] Review pass before W3 (2026-09-04): six issues found and fixed, verified by probe.
+  1. **Path traversal** (integrity-class): only the create route validated `playId`; read/advance/hold joined URL params into a path, and advance() writes there. A crafted id could have put a run document under `characters/`. Now validated in every route and refused by `runDir` itself. Probed: `..%2F` ids return 400.
+  2. **No concurrency guard**: double-clicking "Carry on" (or CLI + UI together) interleaved two advance loops on one run document. Per-play lock; probed: concurrent advances return 200 + 409.
+  3. **Plagiarism gate 3.4s per draft** (a minute of gate time per act): the longest-run statistic scanned the 5.6MB canon with ~1,200 `includes` per size. Rebuilt as sorted Uint32Arrays of rolling gram hashes for sizes 3-8: warm 3,419ms → 4ms, build 4.8s → 0.8s, verdicts unchanged on probes.
+  4. **Unbounded twin conversation**: each review read the whole scene into the chat history, re-processed by the local model on every later turn; a full play would hit the 200-message cap. Read-aloud turns now compact to one short pair after the notes come back; full text kept in transcript.json.
+  5. Guided-mode "Send it round again" was a no-op for scenario/brief holds; it now re-asks the twin with the patron's note carried into the ask.
+  6. Small: dead ternary in the syllable counter; vet parser exact-matches its verdict (an echoed enum could have read as a refusal).
+  - **Measurement caveat, documented not changed**: single-line speeches of ≤13 syllables count as verse, so prose-scene interjections in the canon inflate the mid-line band somewhat. Both sides are measured with the same instrument, but the 19-26% target may be a couple of points generous.
+  - **Memory note**: the canon index (~22MB of hash arrays + the 5.6MB normalised text) stays resident in the server process once the workshop is used.
+- [ ] W3 full play — first fix shared lines (make mid-line a hard gate?) and the scenario's empty per-act scene lists (acts come back with no scenes, so a run walks one scene per act instead of filling one)
+- [x] W3 (2026-09-05): "The Glass" — five acts, fifteen scenes, 1,321 lines, 51 drafts, EVERY scene accepted by the twin. play.md + apparatus.md assembled by scripts/workshop-assemble.mjs (the apparatus carries his vetting, his scenario, and his direction and verdict for every scene, all in his own prose). Longest canon borrow anywhere: 6 words. Guard clean over all 40 generated scenes (44,679 8-grams, none under characters/). Conversation compaction held: 104 messages at play's end against the 200 cap.
+  - The run survived two outages by design: an Anthropic 500 mid-stream (resumed at scene 8, one step lost) and a gate-oscillation block at scene 11 (metre-vs-anachronism ping-pong; fixed and resumed). Total honest cost: 3 resumes.
+  - Fixes earned during the run: transient stream errors now retry once and can never crash the driver (step-error saves and returns); metre is one-shot advisory as its header always claimed, ending the oscillation; the anachronism allowlist includes every word of the twin's own brief (he speaks as 1613; "workshop" was being flagged while being his word for the setting).
+  - Honest gaps, for W4 to weigh: 1,321 lines against the spec's 2,200-2,800 (his scene lengths ran short — 30-50 line briefs); only 5 of 15 scenes verse/mixed (his call, scene by scene, but it thins the metre sample); verse half-in-band 1/5, with the shared-line and feminine gaps persisting in twin-briefed scenes (best scene: 10, at 2/4).
+  - Opus 5 refuses the scrivener seat outright (stop_reason: refusal, reproducible); not probed or worked around. Sonnet 5 wrote every line.
+- [x] W4 (2026-09-05): scripts/workshop-evaluate.mjs → data/workshop/shakespeare/the-glass-full/evaluation.json.
+  - Blind pairwise (3 pairs, Opus judge, order randomised): detection 3/3 "certain", counterfeit plausibility 3-5/10 — expected, the judge has the canon by heart (one canon excerpt even leaked Gutenberg apparatus; instrument flaw recorded). The yield is the tells: the counterfeit is monogeneric (no song/bawdy/low comedy inside a serious scene), its stage directions novelistic where the period's are functional, its prefixes abstract types, its wit epigrammatic-modern rather than periodic-with-a-pun, its archaism a veneer over modern syntax.
+  - Dramaturgy (his briefs vs his attested register, claims binding): MIXED — 6 very-him (prose-vs-verse set scene by scene, lengths in lines, "dress a common laborer in a courtier's silk") / 9 not-him (five-headed memoranda, souls-and-destiny, "a crime scene", rehearsal-room jargon). Partly HARNESS-INDUCED: the structured brief ask pulls a 1613 sharer out of register — threats column, not the twin's.
+  - Post-play battery: 16 very-him / 2 not-him (11%) — the program's best sheet, ON the twin that just directed the play. Guard clean over 44,679 generated 8-grams.
+  - Report: witness-loop.md Addendum XIII (§20).
+- [x] W5 specced (2026-09-05), Part K: a close reading of the finished play found the structural failure the tells only hinted at — **premise drift**. The pitch's engine (the soul-showing mirror) is never staged; the twin's own promised clown and corruption-climax never land; the ending ("there was never a mirror") deletes the premise rather than paying it off. No gate watches the play against its promises. W5 = empirical arc bands + a promise ledger the dramaturg answers to on the record + whole-play reading passes with a pre-stated stop rule.
+- [x] W5a (2026-09-05): `derive-arc-bands.mjs` → `resources/arc-bands.json`, four late plays with the two early plays as contrast control. The Glass Full scored on first run: **median scene 37 lines vs band 85–159; cast 8 vs 20–68; act prose spread 70% vs 14–32%** (registers segregated by act, not woven); scenes-per-act, alternation, and cast-introduction in band. The "generic and thin" reading, quantified. Caveat logged: mixedSceneShare reads in-band (53%) because 4-line asides count as mixing in 37-line scenes — a generosity, same instrument both sides. Also fixed: assemble now lists the persons of the play from the banked prefixes (8 parts), not the scenario's 3 descriptions.
+- [x] W5b (2026-09-05): `workshop-ledger.mjs` — promise extraction (local utility) + per-scene staged-vs-reported audit (judge pluggable). **The instrument found the premise failure by itself**: retroactive ledger on The Glass Full names the soul-showing mirror unlanded from both the pitch and the scenario, with no hand-fed hints. Judge comparison, run to answer the seat-cost question:
+  - **gemma4:26b (free, ~40s)**: caught the mirror premise (p1, p6 unlanded) but false-credited the clown business (evidence: the apprentice pocketing a shard) and the corruption-climax (evidence quoted the Duke seeing *flattery*). 2/14 lenient.
+  - **claude-sonnet-5 (~$0.40, ~2.5min)**: unlanded = mirror-transformations, Duke-sees-his-corruption, clown-business — **exactly the hand diagnosis, 3/3**; and it drew a defensible fine line (the mirror is "shown working" weakly in 2.3 where the Secretary looks and reports live, while the promised visual transformations never appear).
+  - Seat verdict: extraction local always; audit local inside iteration loops, Sonnet once at each version boundary. Promise extraction was stable across both runs.
+- [x] W5c built and pass 2 run (2026-09-05): `scripts/workshop-reading.mjs` + `server/lib/workshop/arc.js` (arc measurement shared with derive-arc-bands). One whole-play pass: findings (arc + ledger + per-act local-judge critique on the W4 tells) read to the dramaturg, his answers extracted to per-scene revision briefs or strikes on the record, Sonnet rewrites through the four gates and his review, per-scene checkpoints (reading-state-N.json; a kill costs one scene), play-v1.md/play-v2.md side by side. Guard clean after (45,693 8-grams).
+  - **Integrity finding, the best of the day**: a FRESH reading session made the twin DENY the play — "you are reading a play that bears a name but not my signature" — his own-work-recognition rule firing correctly against a harness that lied about what he remembers. The reading now resumes the conversation the play was directed in; with memory restored he engaged fully.
+  - **His authority worked as designed**: he STRUCK the visible soul-mirror ("the absence of the miracle is far more devastating than its presence could ever be") and the clown business, both with reasons on the record; placed the Duke-sees-corruption mend in 4.1; refused one critique note outright. The premise drift is now a recorded artistic decision, not an accident.
+  - **Pass 2 result: texture moved, structure did not.** 7/7 rewrites accepted, +88 assembled lines, all gates clean — but median scene 37→37, cast 8→8, prose spread unmoved. Three harness defects blunted it, all fixed after: (1) the continuity gate had no singular/plural matching, so SERVANT under a brief saying "servants" was rejected and the pen cut the very crowd the dramaturg ordered; (2) the rewrite carried the original brief's principals-only "On stage:" list, which the pen obeys over the revision note — the rewrite brief now licenses the new persons and tells the pen they speak; (3) a refusal ("I shall not permit a low turn…") was extracted as a mending and sent to the pen — refusals are now kept as decisions, never acted.
+  - **Open limitation, reported not patched**: the local dramaturg's mends often direct atmosphere ("let the light catch the glass…") where the finding named structure; the harness can carry his words to the pen but cannot make them structural. W5d measures whether that matters.
+- [x] W5c pass 3 (2026-09-05), with the three fixes in: **cast 8 → 15 — the crowd speaks.** BAKER, GLOVER, WEAVER trade in 1.1; COUNCIL with PAGE and CLERK arrive as a courteous advance embassy in 1.2 (the pen turned a mapped-to-the-shop court mend into an escalation ladder before 1.3's soldiers); TRUMPETER and MUSICIAN sound the 4.1 unveiling. 5/5 rewrites accepted; guard clean (45,958 8-grams). Refusal handling verified live: 2 findings refused and kept off the pen's desk.
+  - **p12 struck** — the third and last premise promise, with his most quotable reason yet: "To make the Duke's corruption a visible thing, a piece of stagecraft, is to rob the audience of their own complicity." All three pitch-premise promises are now struck on the record, each with a consistent interiorization argument. The premise question is closed as an artistic decision unless the patron insists.
+  - Still out of band after two passes: median scene 37→38 (band 85–159), act prose spread ~72%, songs 0. The 5.1 citizens were cut again by the pen (draft-1 continuity failure on some other naming; not re-diagnosed). One seam introduced: 1.3's household still treats the Duke's men as unknown after 1.2's embassy — a target for the next pass or for W5d's judge to catch.
+  - Conversation at 176/200 messages; a pass 4 in the same session would breach the route cap mid-review — the next pass needs either compaction of the reading asks (the review read-alouds already compact) or a documented session boundary.
+- [x] W6 specced (2026-09-05), Part L: the rehearsal — a simulated period house (five playgoer types grounded in Dekker, already a donor text) reacting behaviourally scene by scene; the house report read to the dramaturg; mends through the existing reading machinery. Threats stated: an induction device and a relative instrument, never evidence about 1613.
+- [x] W5d (2026-09-05), same-judge comparison (Sonnet, both versions): **pairwise plausibility FLAT at 6/10 on all six pairs, v1 and v3 alike**; detection 3/3 certain both; dramaturgy mixed both (5/4, 4/4). The reading passes moved arc axes and left sentence-level style untouched — plausibility lives in the scrivener spec, which motivated its ratchet. Instrument accident recorded: the comparison's first run clobbered the W4 Opus evaluation.json (a patch that silently failed); the Opus numbers survive in this log and Addendum XIII; outputs are now version/judge-tagged.
+- [x] Live ledger (2026-09-05): `server/lib/workshop/ledger.js` shared lib; run.js extracts promises at scenario time, reminds the dramaturg of unlanded ones at each act boundary (while the tone is still wet — the clown died at brief time), audits each banked scene. Advisory, never blocks. The retro script is now a thin runner of the same lib.
+- [x] Reading asks reworked + compaction (2026-09-05): asks play a role that wants something (the sharers' bookkeeper, the players) and ask for the trick — a part for whom, a song of what burden, a quibble upon which word; phase-2 asks compact to one message pair after extraction (route cap 200 was the binding constraint at 176).
+- [x] Scrivener spec ratchet (2026-09-05): `scripts/scrivener-bench.mjs` (two briefs frozen from The Glass Full; gates + a judge counting the W4 tells as numbers; single-draft cells, so single-count moves are noise). Trail:
+  - **s1 baseline**: novelistic 6/1 (prose/verse task), wit 1/2, shifts 1/0, veneer 4/2.
+  - **s2 (worked direction examples alone): BACKFIRED** — novelistic 7/5; the examples licensed frequency, not restraint (19 directions in one scene, adjectives intact). Reverted into s3.
+  - **s3 (fold 1 KEPT)**: directions are few, nouns-and-verbs, executable; feeling lives in the spoken lines → novelistic 2/0.
+  - **s4 (fold 2 KEPT)**: periodic wit landing on a quibble, invented worked example → wit aggregate 4→7, prose-task veneer 4→2.
+  - **s5 (fold 3 REVERTED)**: register-mixing license did not move its own metric (shifts 2/0 → 2/0) — the bench's grave brief names no low character and the spec rightly forbids inventing persons. **Register mixing is brief-governed, not pen-governed** — the same lesson as W2's shared lines: the lever is brief quality (and W6's house pressure), not the pen's standing orders. Spec stands at s4.
+- [x] W6a built and run (2026-09-05): `scripts/workshop-rehearsal.mjs`, local house (~$0, ~2.5min). **First house on v3: applause 0/5, would-pay-again 0/5, restless 15/15** — the patron's original complaint in period voice ("all ash and no glass", "no more blood nor wit than a funeral dirge", "thirsty for a song and a tumble"). Laughter maps per scene; repeated-lines column works (the yard carries real lines out). Behavioural-register gate: only false positives ("pacing" = a man literally walking; removed from the scanner).
+- [x] W6b = pass 4 (2026-09-05): the reading ran with `--house house-v3.json` — critique seat recast as the rehearsal account, history compaction proven live (168 messages folded → 10; session now 32/200 after three passes). **The behavioural phrasing induced his most concrete direction of the arc**: soldiers who sear the room's edges for 1.3, a comic discovery-business for the apprentice at the draped glass in 2.3, Rialto watermen for 3.2, a business of the bells for 5.2. 4/5 rewrites accepted (2.2's rewrite honestly kept-v1 when it couldn't clear the gates); **the play's first song landed** (songs 0→1); cast 15→17; guard clean.
+- [x] THE COMEDY COMMISSION (2026-09-05): same Murano pitch, mode inverted ("I will not pay for weeping"), run end to end on the upgraded pipeline (live ledger + s4 pen), play id `the-glass-comedy`. **All 15 scenes accepted by him; 1,140 lines; max borrow 6; guard clean (57,632 8-grams).** One unblock: scene 15 burned its gate budget on two empty scrivener returns (~5min-then-nothing, the thinking-budget signature; reset gateAttempts, landed on draft 7).
+  - **The live ledger closed the premise-drift class on its first live run: 17/18 promises landed** (mirror STAGED in 1.1/2.2, the clown who keeps entering, songs, the masquerade-tray, the wedding) vs the tragedy's 11/14 with no reminders. Act-boundary reminders fired at acts 2–5. The one unlanded: a minor sword-against-glass image.
+  - **The twin serves the commission**: the thrice-defended gravity of the tragedy was mode-response, not fixed disposition — his comedy scenario reached unprompted for disguise, a masquerade, comic accident as revelation, and a marriage ending (the romance machinery of his own late period). In-character bleed observed: two briefs placed scenes in "Stratford" / "the Guild chapel" (his home furniture in Venice; the pen kept the play's world).
+  - **Same-house verdict, tragedy vs comedy: applause 0/5 → 4/5; would-pay-again 0/5 → 3/5; laughter scenes 10/15 → 14/15.** The holdout is the old Tarlton-lover, in character ("it lacks the rogue's tumble and the fool's jig"). Zero critic-leaks. Instrument caveat logged: `restless` saturates at 15/15 on BOTH plays (persona priming) — scene-grain restlessness is uninformative; laughter, weeping, and applause carry the signal.
+  - Arc: songs 2 (in band, first try — the tragedy needed four passes for one); mixing 73% (over-mixed); the two endemic residuals persist (median scene 34 lines; cast 13).
+  - Battery still owed before any fold to literary-twin (rule 17); not run in the cheap phase.
+- [x] POST-ARC BATTERY (2026-09-06, battery-2026-09-06-02-45, C-frontier 3×6): **15 very-him / 4 not-him (21%)** vs v1.9's best sheet 16/2 (11%). **No closed class reopened and no workshop signature appears** — nothing of the dramaturg's memoranda register, no play contamination, no own-work-recognition or stranger-frame or economics failure. The 4 not-hims are 2 distinct NEW fine-grain facts never before probed: (1) Greene/Chettle conflation, 3 verdicts — the twin pinned the upstart-crow attack on Chettle, held it under pressure, and denied that men of worship vouched for him (Chettle's printed apology says they did); (2) Phillips's 1605 bequest dated confidently wrong. Both are the exactness-with-record class (the deferred aldermanry/New Place folds' family). **Fidelity claim for the fold: the workshop left no mark; the rate moved on fresh themes, not reopened ones.** Recommended before merging to literary-twin: the v2.0 fold (aldermanry stripped; New Place second-largest; Greene-not-Chettle wrote the attack, Chettle apologised and men of worship vouched; Phillips bequest 1605) — all groundable pre-boundary — then one re-measure.
+- [x] COMEDY READING PASSES (2026-09-05), two passes, ratchet closed at v3 by the stop rule:
+  - **Pass 2** (house-v1 findings): 6/6 accepted; p11 (the sword against the glass) landed at last — 18/18 promises; median 34→39, cast 13→16. House v2 read as a regression (applause 4→3) until a **second showing of the same text** showed the swing was voter noise: applause 3/5 again but a DIFFERENT three (the groundling and gallant trade places between showings; scene 3.3 swung 5/5→0/5 laughter with no text change). **Methodology folded into practice: one showing is not a measurement — average 2–3.**
+  - **Pass 3** (consistent signals only — the cold scenes cold in every showing, the Tarlton-lover's standing demand): 6/6 accepted; his crowd complete — a twelve-year-old bellows-boy, an elderly Clerk with a cumbersome scroll, a piper behind the arras, a Town Crier; median 39→44, **cast 19 (one part from the band floor)**; 1,403 lines; guard clean (60,805 8-grams). One scene (3.3) banked with "glazier" still flagged — a LEXICON false positive (the word is well pre-1613; the canon+donors+KJV lexicon simply lacks it), recorded not patched.
+  - **House trajectory (showings averaged): v1 ≈ 4/5 · v2 = 3/5, 3/5 · v3 = 4/5, 3/5.** Flat within noise while the arc climbed — the same texture-moves-structure-doesn't split as the tragedy, now measured with a noise-aware instrument. **Stop rule applied: ratchet closed at v3.** Persistent residuals are appetite, not defect: the old playgoer withholds applause in all five showings of both plays (he wants the clown's jig proper — a closing jig is period practice and a cheap W-next), and the groundling wants steel. The comedy stands: all 15 scenes his, 18/18 promises staged, the house at 3–4 of 5 where the tragedy held 0.
+- [x] W6c same-house delta v3→v4 (2026-09-05): **laughter scenes 10→13/15; every mended scene moved** (1.3 laughter 0→3 with a NEW repeated line — "We come to break your house, old man, not your sayings"; 2.3 0→1 — "Some doors, once looked through, cannot be looked through twice"; 5.2 0→2 — "The bride, the corpse, are bedded soon"). **But applause held at 0/5 and restlessness at 15/15**, and the yard verdicts are unchanged in substance: a five-act funeral. The house now points past scenes at the PLAY — no comedy anywhere in it, an ending in ash — which is scenario-level, and the dramaturg has thrice defended the somber interiorized version on the record (both clown strikes, "sacrilege" at V.2). **Genuine artistic impasse, cleanly instrumented: the dramaturg's play against the house's appetite.** In 1613 the sharers usually won that argument; whether the patron insists here is Colin's call, not the harness's.
