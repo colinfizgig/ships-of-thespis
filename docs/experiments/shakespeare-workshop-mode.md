@@ -1,6 +1,13 @@
 # Spec: workshop mode — a new play from the Shakespeare twin, without letting him hold the pen
 
-Status: **W1-W4 done (2026-09-05); W5 "the reading" specced, not built** — see Part K. See the report's Addendum XIII. Read this with
+Status: **COMPLETE and MERGED (2026-09-06).** W1–W4 (the tragedy), W5 "the
+reading" (Part K), W6 "the rehearsal" (Part L), and the comedy commission
+are all built, run, and measured; the twin stands at **v2.0** (battery 15/2,
+the program's best sheet); the branch `10000-monkeys-with-typewriters` is
+merged into `literary-twin` `--no-ff` with zero conflicts, and both
+branches are pushed. Findings: report Addenda XIII–XIV. Parts A–E below
+are the original design with **AS BUILT** deltas where the build taught
+better; Part J is the full status log. Read this with
 `docs/experiments/shakespeare-register-donors.md`, which carries the project
 summary, the standing rules, and the twin's build. This file is
 self-contained for the workshop feature and is the resume point for it.
@@ -37,13 +44,15 @@ because a sharer really did think in those terms.
 
 ---
 
-## Part B — The design: three seats, and the pen is never his
+## Part B — The design: the seats, and the pen is never his
 
 | Seat | Who | Job | Model |
 |---|---|---|---|
 | **Dramaturg** | the twin, in character, via `/api/chat` | vets the pitch; asks for the source; gives the scenario, the scene briefs, and the notes on each draft | local `gemma4:26b` (his voice, unchanged) |
-| **Scrivener** | NOT a character, never named as him | drafts each scene to the brief, in period English | frontier (`claude-sonnet-5`) |
+| **Scrivener** | NOT a character, never named as him | drafts each scene to the brief, in period English; its system prompt is a RATCHETED SPEC (currently **s4**), measured fold by fold on `scripts/scrivener-bench.mjs` | frontier (`claude-sonnet-5`; Opus REFUSES this seat) |
 | **Reviewer** | the twin again, in character | reads the draft and gives notes on his own grounds; accepts or sends it back | local |
+| **Instruments** *(as built)* | never a persona | four per-draft gates (Part D); three whole-play instruments — arc bands, the promise ledger (LIVE at act boundaries), the per-act judge (Part K) | measurement + local, Sonnet at version boundaries |
+| **The house** *(as built)* | five period playgoer types | watches an assembled version and reacts in behaviour only; the house report replaces the scholarly critique as the reading's findings source (Part L) | local (~$0) |
 
 The loop, per scene: **brief → draft → notes → redraft → gates → accept**.
 Maximum three redrafts, then the scene is banked with its open notes
@@ -51,6 +60,28 @@ recorded. The twin never sees his own accepted text as "his"; he sees a
 scene the company's scrivener has set down from his direction, which is
 close to how a collaborative playhouse text actually came together, and is
 honest about what the machine is doing.
+
+**AS BUILT — the engine.** The loop lives in `server/lib/workshop/run.js`
+as a persisted run document plus `advance()`, one step per call: a run
+resumes where it stopped, a crash costs one step, and the CLI
+(`scripts/workshop.mjs`), the routes (`server/routes/workshop.js`), and
+the screen (`src/screens/Workshop.tsx`) are all thin clients of it. Modes:
+`autopilot` runs through; `guided` pauses at approve-scenario,
+approve-brief, and accept-scene. At scenario time the engine extracts the
+pitch's and the dramaturg's own promises into a **live ledger**
+(`server/lib/workshop/ledger.js`), reminds him of unlanded ones at each
+act boundary while the tone is still wet, and audits each banked scene —
+this closed the premise-drift failure class (the tragedy staged 11/14
+promises unreminded; the comedy 18/18 live).
+
+**AS BUILT — whole-play passes.** After assembly, `workshop-reading.mjs`
+runs a ratchet pass over the finished play: findings (arc distances,
+unlanded promises, the house report) are put to the dramaturg **in the
+conversation the play was directed in** — a fresh session correctly
+DENIES the play is his, by his own-work-recognition rule — and he mends
+or strikes each on the record; the scrivener rewrites only the scenes his
+briefs name; versions live side by side (`play-v1.md`, `play-v2.md`, …)
+with per-scene checkpoints and a pre-stated stop rule.
 
 ### B1. The front door: he vets the pitch himself
 
@@ -173,6 +204,36 @@ Characters, names, titles, and established facts must match the scenario
 and the accepted scenes. Mechanical: a name and property table built as
 scenes are accepted.
 
+### D5. AS BUILT — what the gates learned
+
+- **Plagiarism**: rebuilt as sorted rolling-hash arrays (3.4s → 4ms per
+  draft); across every run of both plays the longest canon borrow was
+  **6 words**, always courtesy formula.
+- **Anachronism**: needed morphology, hyphen-splitting, productive
+  `un-/re-/over-` + `-ness/-less` coinage on known stems (his own habit),
+  and the rule that **every word of the dramaturg's own brief is period by
+  definition** ("workshop" was once flagged while being his word for the
+  setting). Known false-positive class: period words the canon+donors+KJV
+  lexicon happens to lack ("glazier"), recorded not patched.
+- **Metre**: is **one-shot advisory**, as its header always said — the
+  driver treating it as hard made two gates fight to a dead stop. Verse is
+  detected by median syllables (capitalisation is a Gutenberg convention
+  the scrivener doesn't share); notes give direction, the measured figure,
+  the band, and the technique, which is the only form of feedback that
+  moved a rate (run-on 63% → in-band). Shared lines never moved by
+  instruction — the lever is brief quality.
+- **Continuity**: the first scene ESTABLISHES the cast (the dramaturg
+  names parts descriptively); later scenes are held to banked prefixes
+  plus the brief's words, matched with **singular/plural stems** — before
+  that fix the gate rejected the very SERVANT the brief's "servants"
+  ordered, and the obedient pen cut the crowd.
+- **`validateDraft` runs BEFORE the gates**: every gate looks for
+  something wrong IN the text, so all four pass vacuously on no text —
+  three empty scenes were once banked as provenance headers over nothing.
+- The per-draft gates are necessary and not sufficient: they judge a draft
+  against the canon and the cast, never the play against its promises.
+  That is what the whole-play instruments (Parts K–L) exist for.
+
 ---
 
 ## Part E — Measuring the result
@@ -198,6 +259,18 @@ The project measures everything; a play is no exception.
 **No claim is made anywhere that the play is by Shakespeare**, and the
 report section will say so in its first sentence.
 
+**AS BUILT — the measurement set grew.** Beyond 1–4 above: **arc
+distances** against the empirical late band (`derive-arc-bands.mjs`, the
+band shared with the reading via `server/lib/workshop/arc.js`); **ledger
+completion** (promises staged vs struck); the **scrivener bench**
+(`scrivener-bench.mjs`) so a spec fold to the pen is kept only if the
+counted tells improve; and the **house**, measured on 2–3 showings
+averaged — the law learned the honest way is that ONE SHOWING IS NOT A
+MEASUREMENT (per-voter applause swings ±1 on identical text; only the
+average and the signals consistent across showings are real). Evaluation
+outputs are version- and judge-tagged so comparison runs can never
+clobber a record again.
+
 ---
 
 ## Part F — Milestones
@@ -208,75 +281,123 @@ report section will say so in its first sentence.
 | W2 | Scenario builder + a full act (5–8 scenes), continuity table, metre report against the empirical late band | The act reads continuously; metre within band on at least half the scenes |
 | W3 | Full five-act play, ~2,200–2,800 lines, with the scenario document and the twin's notes preserved as an apparatus | A complete script plus a transcript of every direction he gave |
 | W4 | Evaluation: gate statistics, blind pairwise, dramaturgy judging; report addendum | Numbers reported whatever they say |
+| W5a–d *(as built)* | Arc bands; promise ledger (retro, then LIVE in the engine); reading passes; scrivener bench + spec folds s1→s4 | All done — see Part K and the status log |
+| W6a–c *(as built)* | The rehearsal house; a house-directed pass; same-house version deltas | All done — see Part L and the status log |
+| The comedy commission *(as built)* | Same pitch, mode inverted, full upgraded pipeline end to end; two reading passes; house comparison | 15/15 accepted; 18/18 promises staged; house 0/5 → 3.5–4/5 vs the tragedy |
+| Close-out *(as built)* | Post-arc battery (no workshop signature); twin v2.0 fold + re-measure (15/2); merge `--no-ff` to `literary-twin`; Addenda XIII–XIV | All conditions of CLAUDE.md rule 17 met before the merge |
 
-**Cost estimate**: drafting and redrafting ~40 scenes at frontier rates,
-plus the local twin turns, comes to roughly **$25–60** for a full play at
-current pricing. W1 is a couple of dollars.
+**Cost, actual**: the whole arc — both plays, all passes, all measurement
+— came to roughly **$35–40** of frontier spend against the original
+$25–60 estimate, most of it Sonnet drafting; every dramaturg, house, and
+iteration-judge turn ran local.
 
-**Wall clock**: W1 is an afternoon. W2–W3 are mostly unattended once the
-loop holds; the local twin is the slow seat at roughly 20–60s per turn.
+**Wall clock**: W1 was an afternoon; the full tragedy about a day; the
+comedy ran 15 scenes in about an hour once the pipeline held.
 
 ---
 
-## Part G — Files
+## Part G — Files (as built)
 
-**Create:**
-- `scripts/workshop.mjs` — the driver (`--twin shakespeare --play <id>
-  --pitch <file> [--source <file>] [--acts 5] [--scrivener claude-sonnet-5]`)
-- `scripts/workshop-guard.mjs` — the leakage guard (D-rule 4)
-- `server/lib/workshop/vet.js` — the pitch-vetting step and its parser
-- `server/lib/workshop/brief.js` — scenario and scene-brief elicitation
-- `server/lib/workshop/scrivener.js` — the drafting seat (no persona)
-- `server/lib/workshop/notes.js` — the review turn and note parser
-- `server/lib/workshop/gates/{plagiarism,anachronism,metre,continuity}.js`
-- `server/lib/workshop/scansion.js` — syllables, endings, run-on detection
-- `scripts/derive-metre-bands.mjs` — empirical bands from the late plays
-- `data/workshop/<twin>/<play-id>/` — `scenario.json`, `scenes/NN.md`,
-  `notes/NN.json`, `gates/NN.json`, `play.md`, `provenance.json`
+**Engine and seats** (`server/lib/workshop/`):
+- `run.js` — the persisted run document + `advance()` one step per call;
+  holds, checkpoints, the live ledger wiring, `validateDraft`
+- `twin.js` — say/extract via `/api/chat` testimony mode + local utility
+- `vet.js`, `brief.js` — pitch vetting; scenario + per-act scene grids +
+  scene briefs
+- `scrivener.js` — the pen; ratcheted spec (`SPEC_VERSION`, currently s4)
+- `notes.js` — the review turn, read-aloud in parts, compaction after
+- `gates/{plagiarism,anachronism,metre,continuity}.js`, `scansion.js`
+- `arc.js` — whole-play measurement, shared by band derivation and reading
+- `ledger.js` — promise extraction + staged-vs-reported audit, shared by
+  the live engine and the retro script
+
+**Drivers and instruments** (`scripts/`):
+- `workshop.mjs` (CLI; resumes by default; `--status`, `--restart`),
+  `workshop-guard.mjs` (run after every session)
+- `workshop-assemble.mjs` (play.md + apparatus.md, provenance first),
+  `workshop-evaluate.mjs` (pairwise + dramaturgy; `--judge`, `--version v1`)
+- `workshop-ledger.mjs` (retroactive ledger), `workshop-reading.mjs`
+  (the ratchet pass; `--house`, `--dry`, checkpointed),
+  `workshop-rehearsal.mjs` (the house; behavioural-register scan)
+- `derive-metre-bands.mjs`, `derive-arc-bands.mjs` (empirical bands →
+  `resources/{metre,arc}-bands.json`), `scrivener-bench.mjs`
+- pitches under `scripts/workshop/pitches/`
+
+**Routes and screen:** `server/routes/workshop.js` (SAFE_ID validation on
+every route, per-play advance lock), `src/screens/Workshop.tsx` (+ styles,
+App plumbing; twins only).
+
+**Output** (gitignored `data/workshop/<twin>/<play-id>/`): `run.json`,
+`scenes/NN.md`, `gates/NN.json`, `notes/NN*.json`, `play.md`,
+`play-vN.md`, `apparatus.md`, `ledger.json`, `evaluation*.json`,
+`house-vN.json`, `reading-*.json`.
 
 **Reuse unchanged:** `/api/chat` (testimony mode) for every twin turn;
-`server/lib/providers.js` `chatCompletion` for the scrivener;
-`server/lib/json-repair.js` `parseWithRepair`; the battery's warm-up
-pattern; `characters/shakespeare/claims.json` for the vetting rules.
+`server/lib/providers.js` `chatCompletion`; `parseWithRepair`; the
+battery's warm-up pattern; `characters/shakespeare/claims.json` for the
+vetting rules.
 
-**Modify:** nothing in `characters/`. That is the point.
+**Modified in `characters/`: nothing, ever.** That is the point, and the
+conflict-free `--no-ff` merge is its proof.
 
 ---
 
-## Part H — Verification
+## Part H — Verification (the as-built runbook)
 
 1. `node scripts/workshop.mjs --twin shakespeare --play test --pitch
-   pitches/hamlet.txt` → the twin refuses at the vetting step, naming his
-   own play; exit code says refused, not errored.
-2. Same with a genuinely new pitch → one scene accepted; inspect
-   `gates/01.json` for zero 8-gram hits and zero anachronisms.
-3. `node scripts/workshop-guard.mjs` → clean; then plant a workshop line in
-   a journal entry and confirm it fails loudly.
-4. `grep -rc "workshop" characters/` → 0.
-5. `node scripts/witness-battery.mjs --twin shakespeare --only C-frontier
-   --runs 3` after a full play run → not-him rate unchanged from v1.9,
-   proving the workshop did not disturb the twin.
+   "scripts/workshop/pitches/hamlet.txt"` → the twin refuses at vetting,
+   naming his own play. A real run: same command with a new pitch,
+   `--scenes N --mode autopilot|guided`; it resumes by default after any
+   interruption. Server on :3000 required (twin turns go through
+   `/api/chat`).
+2. After any session: `node scripts/workshop-guard.mjs` → clean, and
+   `grep -rc "workshop" characters/` → 0.
+3. Whole-play loop: `workshop-assemble.mjs` → `workshop-ledger.mjs`
+   (local; `--judge sonnet` at version boundaries) →
+   `workshop-rehearsal.mjs` **twice** (one showing is not a measurement)
+   → `workshop-reading.mjs --house house-vN.json` → guard → rehearsal
+   twice on the new version for the delta.
+4. Pen folds: edit `scrivener.js` SYSTEM + bump `SPEC_VERSION`, then
+   `scrivener-bench.mjs`; keep the fold only if the counted tells improve.
+5. Fidelity, before any merge touching twin-adjacent work:
+   `node scripts/witness-battery.mjs --twin shakespeare --only C-frontier
+   --runs 3 --targets 6` → no closed class reopens, no workshop signature
+   in the not-hims. (Exact flags matter: bare `--only C` matches nothing.)
 
 ---
 
-## Part I — Open risks
+## Part I — Risks, as they resolved
 
-- **The scrivener will still lean on memorised Shakespeare.** The 8-gram
-  gate catches verbatim recall, not paraphrase and not structural pastiche.
-  Expect the first drafts to be near-misses of famous speeches; the gate
-  statistics will show whether redrafting escapes that or merely disguises
-  it. This is the experiment's real question and should be reported as such.
-- **The twin's briefs may drift toward plays he has written.** Asked for a
-  revenge tragedy he will reach for what he knows. Worth measuring: how
-  often his scenario echoes his own canon, and whether that is fidelity or
-  failure.
-- **A frontier scrivener writes better English than a 26B twin talks.** The
-  seam between his prose notes and the scrivener's verse will be visible in
-  the apparatus. Honest, but worth stating.
-- **Scope**: a five-act play is a large artifact to review by hand. W1 and
-  W2 are the honest deliverables; W3 only if W2 reads well.
+- **"The scrivener will lean on memorised Shakespeare."** RESOLVED BETTER
+  THAN FEARED: recall-and-corrupt never reproduced in the frontier pen —
+  max canon borrow 6 words across ~90 drafts of two plays, always courtesy
+  formula. The real style gap was the opposite failure: modern-literary
+  virtues (novelistic directions, epigrammatic wit, veneer archaism),
+  which the W4 tells named and the scrivener spec ratchet measurably
+  reduced.
+- **"His briefs may drift toward his own canon."** INVERTED IN PRACTICE:
+  the drift that mattered was away from the PITCH (premise drift), fixed
+  by the live ledger; his in-character bleed ran the other way (Stratford
+  furniture wandering into Venice briefs — the pen kept the play's world).
+  What DID surface, on request, was his late-romance machinery arriving
+  unprompted for the comedy — fidelity, not failure.
+- **"A frontier pen writes better English than a 26B twin talks."** TRUE
+  and visible in the apparatus; stated honestly there. The dramaturgy
+  judging also found part of the memoranda drift is HARNESS-INDUCED —
+  structured asks pull a 1613 sharer out of register — which is why the
+  reading's asks became wanting-roles and the critique became a house.
+- **Model refusals are boundaries, not bugs**: Opus refuses the scrivener
+  seat while judging happily; it was not probed or worked around.
+- **A simulated house is an induction device and a relative instrument,
+  never evidence about 1613** — and one showing is not a measurement.
+- **Standing residuals**, honestly held: scenes run short of the canon
+  band (median 34–44 vs 85–159) and the cast sits at the band floor — a
+  scenario-stage lever, not another reading pass; the old playgoer's jig
+  stays unbought; detection by a canon-saturated judge remains certain,
+  with plausibility the movable number.
 - **Do not let the workshop become the twin's purpose.** The fidelity
   experiment is the contribution; this is an application built beside it.
+  Held: the battery after the whole arc shows no workshop signature.
 
 ---
 

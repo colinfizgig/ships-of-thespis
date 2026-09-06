@@ -73,50 +73,63 @@ log — **read the relevant one before resuming that work**).
 
 ## 4. Branches
 
-15. `literary-twin` — the twin and fidelity work. `10000-monkeys-with-typewriters`
-    — workshop mode (generation). `main` is upstream-ish; don't commit there.
-16. **Drift flows one way until the end**: merge `literary-twin` **into** the
-    workshop branch to keep it current with the twin's spec, not the reverse.
-    The workshop's pitch-vetting depends on the twin's `own-work-recognition`
-    rule being current.
-17. **Fold the workshop back only when its evaluation is done.** Before
-    merging: run the battery and show the twin's rate is unchanged, run
-    `workshop-guard.mjs`, and merge `--no-ff`.
-18. **The workshop must stay a pure consumer of the twin** through the public
-    chat route. It currently adds files and modifies nothing shared, which is
-    why the merge is trivial and the fidelity claim is easy to defend. If it
-    ever needs to modify `compile.js` or `characters.js`, stop and reconsider.
+15. `literary-twin` carries everything: the twins, the fidelity work, and
+    (since the 2026-09-06 `--no-ff` merge) the workshop. `main` is
+    upstream-ish; don't commit there. `10000-monkeys-with-typewriters` is
+    merged history — browse it, don't build on it.
+16. **If generation work ever gets its own branch again**, repeat the
+    discipline that made the last merge trivial: drift flows one way
+    (twin branch merged *into* the generation branch) until the
+    evaluation is done; fold back only with the battery showing no closed
+    class reopened, `workshop-guard.mjs` clean, and a `--no-ff` merge.
+17. **The workshop must stay a pure consumer of the twin** through the
+    public chat route. It adds files and modifies nothing shared — the
+    conflict-free merge is the proof, and the fidelity claim depends on
+    it. If it ever needs to modify `compile.js` or `characters.js`, stop
+    and reconsider.
 
 ## 5. Generated text (workshop mode)
 
-19. Output goes to `data/workshop/` (gitignored) with a provenance header on
+18. Output goes to `data/workshop/` (gitignored) with a provenance header on
     every file stating a machine wrote it. **Never describe it as his words.**
-20. Four gates run before the twin sees a draft: plagiarism (any 8-gram shared
-    with the canon is a hard fail), anachronism, metre, continuity. Gate
-    thresholds and bands are derived empirically — measure the late plays,
-    don't quote a scholar's summary.
-21. Run `scripts/workshop-guard.mjs` after any workshop session.
+19. Four per-draft gates run before the twin sees a draft: plagiarism (any
+    8-gram shared with the canon is a hard fail), anachronism, continuity,
+    and metre — which is **one-shot advisory**, never hard (hard metre made
+    two gates fight to a dead stop). Gate thresholds and bands are derived
+    empirically — measure the late plays, don't quote a scholar's summary.
+    `validateDraft` runs before all of them: every gate passes vacuously on
+    empty text.
+20. Whole-play instruments guard what the gates cannot: the **promise
+    ledger** runs LIVE (extracted at scenario time, act-boundary reminders,
+    per-scene audit — premise drift is silent without it), and the
+    **house** is measured on 2–3 showings averaged — one showing is not a
+    measurement.
+21. **A reading or revision pass must resume the run's own conversation.**
+    A fresh session correctly denies the play is his (own-work-recognition
+    guards the workshop too); putting findings to a twin who doesn't
+    remember directing the play is a harness lie he will catch.
+22. Run `scripts/workshop-guard.mjs` after any workshop session.
 
 ## 6. Operational
 
-22. **API key**: `ANTHROPIC_API_KEY` lives in the Windows *User* environment
+23. **API key**: `ANTHROPIC_API_KEY` lives in the Windows *User* environment
     and is not inherited by tool shells. In Git Bash:
     `export ANTHROPIC_API_KEY="$(powershell -NoProfile -Command "[Environment]::GetEnvironmentVariable('ANTHROPIC_API_KEY','User')" | tr -d '\r\n')"`
-23. **Warm the local model** before a long run. Ollama evicts the 26B weights
+24. **Warm the local model** before a long run. Ollama evicts the 26B weights
     after idle and the reload outlives the first request (ECONNRESET). The
     battery and workshop do this; new drivers should too.
-24. **Two servers, and they differ.** Vite on **:5173** compiles from source
+25. **Two servers, and they differ.** Vite on **:5173** compiles from source
     and hot-reloads — use it while building. Express on **:3000** serves the
     *built* bundle from `dist/`, so a front-end change is invisible there until
     `npm run build`. If a UI change "isn't showing", check which port the user
     has open BEFORE debugging the code; a stale `dist/` looks exactly like a
     bug that isn't there.
-25. **Server**: API on :3000. If down —
+26. **Server**: API on :3000. If down —
     `$env:PORT="3000"; Start-Process -WindowStyle Hidden node -ArgumentList "server/index.js"`.
     The "dev" launch config injects PORT=5173 and collides with Vite.
-26. **PowerShell 5.1**: no `&&`, no ternary. `Select-Object -First N` kills the
+27. **PowerShell 5.1**: no `&&`, no ternary. `Select-Object -First N` kills the
     upstream node process. Put regexes in script files, never inline in a
     shell command — `${}` gets mangled.
-27. **Slice source text with scripts, never paste it.** Coarse early-modern
+28. **Slice source text with scripts, never paste it.** Coarse early-modern
     passages tripped the harness safety classifier mid-turn; locate by phrase
     in a `.mjs` and let the file system carry the text.
