@@ -124,9 +124,10 @@ const again = verdicts.filter((v) => v.wouldPayAgain).length;
 
 // Behavioural-register gate: a persona that talks like a critic is a broken
 // instrument, not a finding.
-// "pacing" is excluded: every flag it ever raised was a character literally
-// walking his chamber — behaviour, not critic-speak.
-const CRITIC_WORDS = /\b(register|dramaturg\w*|structur\w*|characteri[sz]ation|thematic\w*|verisimilitude|monogeneric)\b/i;
+// "pacing" and "register" are excluded: every flag either ever raised was a
+// thing ON STAGE — a character walking his chamber, a captain's record book
+// — behaviour and props, not critic-speak.
+const CRITIC_WORDS = /\b(dramaturg\w*|structur\w*|characteri[sz]ation|thematic\w*|verisimilitude|monogeneric)\b/i;
 const criticLeaks = [];
 for (const [id, rec] of Object.entries(personaRecords)) {
   for (const text of JSON.stringify(rec).match(/"[^"]{10,}"/g) || []) {

@@ -1681,7 +1681,78 @@ Costs: the whole W5–W6–comedy arc, both plays' passes and all
 measurement, ~$15 of frontier spend; every judge, house, and dramaturg
 turn otherwise local.
 
-## 22. Where this stands: the state of the art, September 2026
+## 22. Addendum XV: the improvement arc — three grains of ratchet, and what each can reach
+
+After the two-plays experiment, Colin asked whether the workshop could be
+made better, and proposed three mechanisms himself: a patron loop, a
+complete rewrite charged by the twin's own judgment of his work, and
+injection from his past. All were built, alongside a method question
+settled by measurement first and a seventh instrument at the end. (Spec
+status log carries every number; costs for the whole arc ~$20.)
+
+**The method question — compose in his tongue, or translate?** Colin
+asked whether the play should be drafted in modern English (where the
+models are strongest) and then rendered into the period manner. The
+drafting A/B answered decisively for direct composition: the two-stage
+arm was worse on every counted tell — novelistic directions nearly
+quadrupled (the renderer faithfully carries the modern draft's bloat),
+the archaism veneer worsened (re-composition retains the modern syntax
+skeleton), plausibility fell, and the promised wit gain never appeared,
+because **wit does not survive translation any more than verse does: a
+pun re-composes or dies.** The negative result is kept in the repo
+(`two-stage.js`) so it is never re-litigated by taste.
+
+**The builds.** A per-twin workshop profile (author constants — canon,
+bands, ask idioms — as config; a second subject's workshop is now a JSON
+file). Band injection at brief time: told, in his own idiom, what a scene
+of his house runs, his briefs jumped from asking ~40 lines to ~140.
+Source-fed drafting: a written tale beside the run, a proportional window
+per scene to the pen as matter-never-words — the first source-fed scene
+ran 169 lines, and the gates had to be taught not to fight the tale's own
+proper names. The device ask: his tricks, named at scenario time with no
+examples offered, enter the ledger as promises that must land. The patron
+seat: the patron's notes verbatim, and an **insistence lever** — a struck
+promise put back once with the purse standing. And the repertory test:
+the sharer's question (would the King's Men BUY this play?) asked in the
+play's own conversation, whose verdict and shortfalls charge a **second
+draft** — a new run inheriting his conversation, so the man re-laying the
+scenario is the man who just judged the first setting.
+
+**What the second draft proved.** One scenario-grain re-lay of the comedy
+put the median scene at 93 lines — **in the canon band (85–159) for the
+first time in the program** — at 2,546 lines, double either prior play,
+after four scene-level reading passes had not moved the number at all. A
+house-directed brightness pass then returned the songs (0→3) and put the
+**total cast in band (25)** — the program's other stubborn residual —
+with his mends arriving as pure stage business: a court dance, a Town
+Crier, a page with sweetmeats. And the insistence lever, tested dry and
+then run in earnest on the tragedy, reopened all three struck premise
+promises: he staged the patron's mirror by shadow-and-lantern, played the
+revelation as its effect upon the man who looks, and used the pass to
+strike his own weak spots unbidden — while refusing, both times, the
+patron's *unspecific* complaint. He yields to the contract and resists
+the vague; the 1613 economics, instrumented.
+
+**The finding that frames the arc: there are three grains of ratchet,
+and each reaches only its own.** Scene-texture passes move laughter maps
+and cast-at-the-margins; scenario-structure re-lays move scene weight and
+cast wholesale; but beneath both sits the **conception's tone**, set in
+the moment the shape is first laid, which neither reaches: the
+structurally-perfect second draft played cold ("a frozen pond… but it
+stays with you"), and the house held flat through every improvement the
+instruments could verify. The arc bands measure structure; the house
+measures tone; the commission's content and the audience's appetite are
+different axes — the mirror is in the tragedy at last, and its house
+applause moved only from 0/5 to the citizens' wife, clapping alone at
+the sorrow. A ratchet, this arc says, must know which grain it is
+turning, and the instruments now exist to tell.
+
+One operational rule earned its place in the working rules along the way:
+Claude 5 seats think by default, billed against max_tokens — four
+incidents across four different seats, one cause, one budgeting rule
+(CLAUDE.md rule 29).
+
+## 23. Where this stands: the state of the art, September 2026
 
 An honest positioning against the published literature, surveyed 2026-09-03.
 
@@ -1771,7 +1842,7 @@ above now reads n=3.)* After that: human spot-scoring of a verdict sample
 wave-2 held-out (the n=1 entry into the Stanford metric), then
 distillation.
 
-## 23. What this sets up
+## 24. What this sets up
 
 - **Immediate hygiene:** guard follow-up questions like openings; fix the
   Verus-elevation fact; re-run the battery for tighter error bars.
