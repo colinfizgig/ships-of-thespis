@@ -46,10 +46,10 @@ export async function getActScenes(state, { act, summary }, deps) {
   return { scenes: Array.isArray(parsed.scenes) ? parsed.scenes.filter(Boolean) : [], prose };
 }
 
-export async function getScenario(state, pitch, deps) {
+export async function getScenario(state, pitch, deps, guidance = null) {
   const prose = await say(
     state,
-    "Good. Then set me out the whole shape of it before we write a line: the story in acts, where the turns come, which of your fellows carries which part, whether this is for the Globe or the roofed house, and where the clown has his business. Talk me through it as you would to Master Heminges.",
+    `Good. Then set me out the whole shape of it before we write a line: the story in acts, where the turns come, which of your fellows carries which part, whether this is for the Globe or the roofed house, and where the clown has his business. Talk me through it as you would to Master Heminges.${guidance ? ` ${guidance}` : ""}`,
   );
   const parsed = (await extract({
     prose,

@@ -332,12 +332,8 @@ if (saved) {
 
 // ---------- phase 3: rewrites ----------
 log(`phase 3: rewrites (scrivener: ${run.scrivener}, cap ${maxRewrites})`);
-const gateOpts = {
-  canonPath: path.join(ROOT, "resources", "Complete works of Shakespeare.txt"),
-  donorDir: path.join(ROOT, "characters", twinId, "register-sources"),
-  kjvPath: path.join(ROOT, "resources", "kjv.txt"),
-  bandsPath: path.join(ROOT, "resources", "metre-bands.json"),
-};
+const { loadProfile, gateOptsFrom } = await import(new URL("../server/lib/workshop/profile.js", import.meta.url));
+const gateOpts = gateOptsFrom(await loadProfile(ROOT, twinId));
 const pitchVocabulary = [...new Set(run.pitch.toLowerCase().match(/[a-z']{3,}/g) || [])];
 
 // Snapshot v1 before the first mutation ever.

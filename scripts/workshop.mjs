@@ -18,7 +18,8 @@ const providers = await import(new URL("../server/lib/providers.js", import.meta
 const { getSettings } = await import(new URL("../server/lib/settings.js", import.meta.url));
 const { parseWithRepair } = await import(new URL("../server/lib/json-repair.js", import.meta.url));
 const { requireConsent } = await import(new URL("../server/lib/twin/consent.js", import.meta.url));
-const { createRun, loadRun, saveRun, advanceUntilPaused, isWaiting } = await import(new URL("../server/lib/workshop/run.js", import.meta.url));
+const { createRun, loadRun, saveRun, advanceUntilPaused, isWaiting, runDir } = await import(new URL("../server/lib/workshop/run.js", import.meta.url));
+const { loadProfile, gateOptsFrom } = await import(new URL("../server/lib/workshop/profile.js", import.meta.url));
 
 // Boolean flags may appear anywhere, so a value is consumed only when the next
 // token is not itself a flag. (The naive pairwise parser used elsewhere in
@@ -61,6 +62,18 @@ if (!run) {
     scenes: Number(args.scenes) || 1,
   });
   await saveRun(ROOT, run);
+  // --source <file>: the tale the play is drawn from (public domain, or the
+  // patron's own prose). Copied beside the run document; the scrivener draws
+  // a proportional window of it per scene; the dramaturg is told a written
+  // copy exists but is never read the source (his asks stay conversational).
+  if (args.source) {
+    const { copyFile } = await import("node:fs/promises");
+    const sourceText = await readFile(path.resolve(ROOT, args.source), "utf8");
+    await copyFile(path.resolve(ROOT, args.source), path.join(runDir(ROOT, twinId, playId), "source.txt"));
+    run.source = { file: "source.txt", chars: sourceText.length, from: args.source };
+    await saveRun(ROOT, run);
+    log(`source: ${args.source} (${Math.round(sourceText.length / 1000)}k chars) → source.txt`);
+  }
   log(`new run: ${playId} (${run.limits.scenes} scene(s), ${run.mode})`);
 } else {
   log(`resuming ${playId} at step "${run.cursor.step}", scene ${run.cursor.scene}, status ${run.status}`);
@@ -69,17 +82,14 @@ if (!run) {
 // The visitor's own words establish the play's domain vocabulary.
 const pitchVocabulary = [...new Set(run.pitch.toLowerCase().match(/[a-z']{3,}/g) || [])];
 
+const profile = await loadProfile(ROOT, twinId);
 const deps = {
   root: ROOT,
   providers, settings, parseWithRepair,
   pitchVocabulary,
+  profile,
   scrivenerProvider: { kind: "anthropic", model: run.scrivener, apiKey: process.env.ANTHROPIC_API_KEY || null, contextTokens: 200000, supportsJsonMode: false },
-  gateOpts: {
-    canonPath: path.join(ROOT, "resources", "Complete works of Shakespeare.txt"),
-    donorDir: path.join(ROOT, "characters", twinId, "register-sources"),
-    kjvPath: path.join(ROOT, "resources", "kjv.txt"),
-    bandsPath: path.join(ROOT, "resources", "metre-bands.json"),
-  },
+  gateOpts: gateOptsFrom(profile),
 };
 
 // Warm the local voice model: Ollama evicts the weights after idle and the

@@ -16,6 +16,7 @@ import { getSettings } from "../lib/settings.js";
 import { parseWithRepair } from "../lib/json-repair.js";
 import { requireConsent } from "../lib/twin/consent.js";
 import { advance, createRun, isWaiting, loadRun, resolveHold, runDir, saveRun } from "../lib/workshop/run.js";
+import { loadProfile, gateOptsFrom } from "../lib/workshop/profile.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -47,12 +48,14 @@ function sendEvent(res, payload) {
 
 async function depsFor(run) {
   const settings = await getSettings();
+  const profile = await loadProfile(ROOT, run.twinId);
   return {
     root: ROOT,
     providers,
     settings,
     parseWithRepair,
     pitchVocabulary: [...new Set(String(run.pitch || "").toLowerCase().match(/[a-z']{3,}/g) || [])],
+    profile,
     scrivenerProvider: {
       kind: "anthropic",
       model: run.scrivener,
@@ -60,12 +63,7 @@ async function depsFor(run) {
       contextTokens: 200000,
       supportsJsonMode: false,
     },
-    gateOpts: {
-      canonPath: path.join(ROOT, "resources", "Complete works of Shakespeare.txt"),
-      donorDir: path.join(ROOT, "characters", run.twinId, "register-sources"),
-      kjvPath: path.join(ROOT, "resources", "kjv.txt"),
-      bandsPath: path.join(ROOT, "resources", "metre-bands.json"),
-    },
+    gateOpts: gateOptsFrom(profile),
   };
 }
 

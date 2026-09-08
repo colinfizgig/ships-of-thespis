@@ -1,0 +1,12 @@
+{
+  "note": "Hand-authored workshop configuration for this twin — author constants extracted from the workshop machinery as changes touch them. Never generated text.",
+  "canonPath": "resources/Complete works of Shakespeare.txt",
+  "kjvPath": "resources/kjv.txt",
+  "metreBandsPath": "resources/metre-bands.json",
+  "arcBandsPath": "resources/arc-bands.json",
+  "idiom": {
+    "sceneLengthNote": "and mark, a scene of this house commonly runs {min} to {max} lines in the playing — let each scene carry its full weight of matter and people, not a sketch of it",
+    "castNote": "And remember the house is used to a full stage across an afternoon — a score of speaking parts and more, small people about the great ones: servants, officers, neighbours, musicians.",
+    "sourceOffer": "Your patron leaves the tale itself with the company in a written copy, for the scrivener to draw the matter from."
+  }
+}

@@ -23,6 +23,31 @@ import { checkAnachronism } from "./gates/anachronism.js";
 import { checkMetre, metreNotes } from "./gates/metre.js";
 import { checkContinuity } from "./gates/continuity.js";
 import { extractPromises, auditScene, actBoundaryNote, unlandedOf } from "./ledger.js";
+import { sceneLengthNote } from "./profile.js";
+
+// A run drawn from a written source keeps the tale beside the run document
+// (data/workshop/<twin>/<play>/source.txt, written by the driver at create).
+// The scrivener gets a window of it per scene, positioned proportionally —
+// tales are roughly linear — sized so a scene's matter is dense without
+// drowning the direction. The dramaturg never hears the source read (his
+// asks stay conversational); the pitch tells him a written copy exists.
+const sourceCache = new Map();
+async function loadSource(root, run) {
+  if (!run.source?.file) return null;
+  const key = `${run.twinId}/${run.playId}`;
+  if (sourceCache.has(key)) return sourceCache.get(key);
+  try {
+    const text = await readFile(path.join(runDir(root, run.twinId, run.playId), run.source.file), "utf8");
+    sourceCache.set(key, text);
+    return text;
+  } catch { return null; }
+}
+export function sourceWindow(text, n, total, windowChars = 6000) {
+  if (!text) return null;
+  if (text.length <= windowChars) return text;
+  const start = Math.floor(((n - 1) / Math.max(total, 1)) * (text.length - windowChars));
+  return text.slice(start, start + windowChars);
+}
 
 export const STEPS = ["vet", "scenario", "brief", "draft", "review", "bank", "done"];
 
@@ -194,7 +219,11 @@ export async function advance(run, deps) {
     case "scenario": {
       const guidance = run.pendingNote ? `Your patron adds: "${run.pendingNote}". ` : "";
       run.pendingNote = null;
-      run.scenario = await getScenario(run.conversation, guidance + run.pitch, twinDeps);
+      // The author's own numbers, in his own idiom, at the moment the shape
+      // is set: the cast note (thin casts were the arc's most stubborn
+      // out-of-band residual, and cast size is decided HERE, not at drafts).
+      const shapeGuidance = [deps.profile?.idiom?.castNote, run.source ? deps.profile?.idiom?.sourceOffer : null].filter(Boolean).join(" ") || null;
+      run.scenario = await getScenario(run.conversation, guidance + run.pitch, twinDeps, shapeGuidance);
       // Break every act into scenes with one small ask per act. The
       // whole-scenario extraction reliably returns one vague scene (or none)
       // per act; the per-act answer is richer every time, so it replaces the
@@ -212,6 +241,16 @@ export async function advance(run, deps) {
       if (gridTotal > 0 && run.limits.scenes > gridTotal) {
         note(run, "scenes-clamped", { requested: run.limits.scenes, grid: gridTotal });
         run.limits.scenes = gridTotal;
+      }
+      // Arc advisory on the grid, at the cheapest possible moment (spec
+      // Part K.1): score what is knowable before a line is drafted.
+      const arcBand = deps.profile?.arc;
+      if (arcBand && gridTotal > 0) {
+        const perAct = (run.scenario?.acts || []).map((a) => (a.scenes || []).length);
+        const flags = [];
+        if (gridTotal < arcBand.scenes?.min || gridTotal > arcBand.scenes?.max) flags.push(`scenes ${gridTotal} vs band ${arcBand.scenes.min}–${arcBand.scenes.max}`);
+        if (Math.max(...perAct) > arcBand.scenesPerAct?.max || Math.min(...perAct) < arcBand.scenesPerAct?.min) flags.push(`scenes-per-act ${Math.min(...perAct)}–${Math.max(...perAct)} vs band ${arcBand.scenesPerAct.min}–${arcBand.scenesPerAct.max}`);
+        if (flags.length) note(run, "arc-advisory", { flags });
       }
       // The promise ledger, LIVE: extracted here so the act-boundary reminders
       // can fire while the tone is still wet. The Glass Full's clown died at
@@ -247,7 +286,12 @@ export async function advance(run, deps) {
       const newAct = n === 1 || (previousScene && planned.act !== previousScene.act);
       const ledgerNote = newAct && planned.act > 1 ? actBoundaryNote(run.ledger, planned.act) : null;
       if (ledgerNote) note(run, "ledger-reminder", { act: planned.act, unlanded: unlandedOf(run.ledger).map((p) => p.id) });
-      const scenarioNote = [run.pendingNote ? `your patron asks: ${run.pendingNote}` : null, ledgerNote, planned.change].filter(Boolean).join(" — ") || null;
+      // The scene-length band, in his idiom, once per act (per-scene would be
+      // fifteen repetitions in one conversation): scene THINNESS is set at
+      // brief time — the tragedy and comedy both sat at a third of canon
+      // length, untouched by any number of reading passes.
+      const bandNote = newAct && deps.profile ? sceneLengthNote(deps.profile) : null;
+      const scenarioNote = [run.pendingNote ? `your patron asks: ${run.pendingNote}` : null, ledgerNote, bandNote, planned.change].filter(Boolean).join(" — ") || null;
       run.pendingNote = null;
       const brief = await getSceneBrief(run.conversation, { act: planned.act, scene: planned.scene, scenarioNote }, twinDeps);
       let scene = currentScene(run);
@@ -268,6 +312,7 @@ export async function advance(run, deps) {
       const lastDraft = scene.drafts[scene.drafts.length - 1] || null;
       const notesForScrivener = [scene.gateNotes, scene.humanNote, scene.review && scene.review.verdict === "mend" ? (scene.review.notes || []).join("\n") : null]
         .filter(Boolean).join("\n") || null;
+      const sourceText = await loadSource(root, run);
       const ask = () => draftScene({
         brief: scene.brief,
         scenario: run.scenario || {},
@@ -275,6 +320,7 @@ export async function advance(run, deps) {
         notes: notesForScrivener,
         previousDraft: lastDraft?.text || null,
         establishedCast: run.establishedCast,
+        sourceExcerpt: sourceWindow(sourceText, scene.n, run.limits.scenes),
         providers,
         provider: scrivenerProvider,
       });
@@ -316,12 +362,20 @@ export async function advance(run, deps) {
       // the twin's own word for the setting).
       const briefWords = [scene.brief.prose, scene.brief.where, scene.brief.change, scene.brief.partAsks, scene.brief.audienceKnows]
         .flatMap((t) => String(t || "").toLowerCase().match(/[a-z']{3,}/g) || []);
-      const properNouns = [...cast, ...(scene.brief.onStage || []), ...((run.scenario?.cast || []).map((c) => c.part || "")), ...pitchVocabulary, ...briefWords];
+      // The tale's PROPER NAMES are the play's domain too: the first
+      // source-fed shakedown had the anachronism gate flagging Serafino and
+      // Lucia and the continuity gate rejecting source-named speakers five
+      // drafts running — the pen obediently renaming people to appease the
+      // gates. Names only (capitalised tokens), never the source's common
+      // vocabulary — a source may be modern prose, and whole-vocabulary
+      // allowlisting would swallow real anachronisms.
+      const sourceNames = sourceText ? [...new Set(sourceText.match(/\b[A-Z][a-z]{2,}\b/g) || [])] : [];
+      const properNouns = [...cast, ...(scene.brief.onStage || []), ...((run.scenario?.cast || []).map((c) => c.part || "")), ...pitchVocabulary, ...briefWords, ...sourceNames];
       const gates = {
         plagiarism: await checkPlagiarism(text, gateOpts),
         anachronism: await checkAnachronism(text, { ...gateOpts, properNouns }),
         metre: await checkMetre(text, { ...gateOpts, verseOrProse: scene.brief.verseOrProse }),
-        continuity: checkContinuity(text, { cast: run.establishedCast, onStage: scene.brief.onStage || [] }),
+        continuity: checkContinuity(text, { cast: run.establishedCast, onStage: [...(scene.brief.onStage || []), ...sourceNames] }),
       };
       scene.drafts.push({ at: new Date().toISOString(), model: run.scrivener, text, gates });
       if (gates.continuity.pass || gates.continuity.establishing) {

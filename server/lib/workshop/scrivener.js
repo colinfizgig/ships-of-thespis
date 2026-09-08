@@ -66,7 +66,7 @@ ABSOLUTE RULES
 // so a redraft carrying the previous 6,000-character draft spent the whole
 // budget reasoning and returned an EMPTY string. (The Evelyn interrogator
 // failed this way earlier in the project and was fixed the same way.)
-export async function draftScene({ brief, scenario, previousScenes = [], notes = null, previousDraft = null, establishedCast = [], providers, provider, maxTokens = 16000 }) {
+export async function draftScene({ brief, scenario, previousScenes = [], notes = null, previousDraft = null, establishedCast = [], sourceExcerpt = null, providers, provider, maxTokens = 16000 }) {
   const cast = (scenario.cast || []).map((c) => `${c.name}: ${c.part}`).join("\n");
   // Only a FIRST draft carries the earlier scenes for continuity; a redraft
   // carries the draft it must mend instead. Sending both put ~25,000 characters
@@ -95,7 +95,12 @@ Roughly how long: ${brief.lengthLines || 80} lines
 What the audience must know that the people on stage do not: ${brief.audienceKnows || "(nothing particular)"}
 What the part asks of the player: ${brief.partAsks || "(as fits)"}
 
-In his own words: ${brief.prose || ""}${context}${revision}`;
+In his own words: ${brief.prose || ""}${sourceExcerpt ? `
+
+=== THE TALE THE PLAY IS DRAWN FROM (the part that bears on this scene) ===
+This is MATTER, not words: dramatise its events, persons, and particulars as the direction asks — the tale's density of incident and detail is what the scene should carry. Names and things may be taken; its sentences may not (a play is not a transcription, and your text is checked).
+
+${sourceExcerpt}` : ""}${context}${revision}`;
 
   return providers.chatCompletion({
     provider,
