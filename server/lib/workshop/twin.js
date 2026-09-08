@@ -33,7 +33,12 @@ export async function say(state, text) {
       if (event.type === "inner" && event.states) state.inner = event.states;
     } catch { /* partial frame */ }
   }
-  state.messages.push({ role: "assistant", text: reply, speaker: state.twinId });
+  // The chat route caps any single history message at 4,000 chars, and a
+  // long-winded answer of HIS OWN would otherwise poison every later call
+  // (a 4,044-char brief reply blocked a run at scene 4). History gets a
+  // clamped copy; the full reply lives in turns and is what callers parse.
+  const kept = reply.length > 3900 ? reply.slice(0, 3900) : reply;
+  state.messages.push({ role: "assistant", text: kept, speaker: state.twinId });
   state.turns.push({ visitor: text, reply });
   return reply;
 }
