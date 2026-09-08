@@ -1747,6 +1747,30 @@ applause moved only from 0/5 to the citizens' wife, clapping alone at
 the sorrow. A ratchet, this arc says, must know which grain it is
 turning, and the instruments now exist to tell.
 
+**Correction, same day — the house instrument audited and rebuilt.** Colin
+asked why the house held flat through measured improvements, and the audit
+found the instrument could not see them: every scene was truncated at
+3,800 characters (the house watched only 38% of the second draft, against
+~70% of the thin plays), and each act was watched without memory of the
+acts before it, so "whole play" verdicts were act-five verdicts.
+Instrument v2 — full scenes, carried between-act words, verdicts over the
+persona's own trail — gives the corrected table (final versions, showings
+averaged): **comedy first setting 2.5/5 · comedy second draft 1/5 ·
+tragedy 0/5**, a clean and stable ordering with sensibly differentiated
+clappers. The revision this forces is reported as found: the flat
+readings were masking a real decline — the structurally-perfect second
+draft plays WORSE to a house that can see all of it. The three-grains
+finding sharpens rather than falls: the re-lay traded tone down while
+every structural number went green, and structure and tone are now
+measured pulling in opposite directions on the same play. The genre
+contrast (tragedy 0/5 vs comedy ~4/5, both plays equally visible to the
+old instrument) survives. The best play by the house remains the comedy's
+first setting; the best by structure is the second draft; the W-next
+hypothesis is a repertory charge that carries the house's verdicts beside
+his shortfalls, so a re-lay is constrained to keep the tone it mends the
+structure of.
+
+
 One operational rule earned its place in the working rules along the way:
 Claude 5 seats think by default, billed against max_tokens — four
 incidents across four different seats, one cause, one budgeting rule
