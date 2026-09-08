@@ -76,6 +76,16 @@ const ledger = JSON.parse(await readFile(path.join(dir, "ledger.json"), "utf8").
 const houseReport = args.house
   ? JSON.parse(await readFile(path.isAbsolute(String(args.house)) ? String(args.house) : path.join(dir, String(args.house)), "utf8"))
   : null;
+// --patron <file-or-text>: the paying patron's own notes, in his own words,
+// put to the dramaturg alongside the instruments' findings (the patron seat
+// the reading never had). --insist: a struck promise is put back ONCE with
+// the patron's word standing — the commission is a contract, and in 1613 the
+// man with the purse could insist; the dramaturg's answer to the constraint
+// (a mending, or a counter-offer, or the strike upheld) is final either way.
+const patronNotes = args.patron
+  ? await readFile(path.resolve(ROOT, String(args.patron)), "utf8").then((t) => t.trim()).catch(() => String(args.patron))
+  : null;
+const insist = args.insist === true;
 const bands = JSON.parse(await readFile(path.join(ROOT, "resources", "arc-bands.json"), "utf8"));
 
 const judge = args.judge === "sonnet"
@@ -132,8 +142,10 @@ if (saved) {
   for (const o of arcObservations) log(`  arc: ${o}`);
 
   const unlanded = ledger.promises.filter((p) => !p.landedIn.length && !p.struck);
-  unlandedIds = unlanded.map((p) => p.id);
+  const struckToReopen = insist ? ledger.promises.filter((p) => p.struck && !p.landedIn.length) : [];
+  unlandedIds = [...unlanded, ...struckToReopen].map((p) => p.id);
   for (const p of unlanded) log(`  ledger: UNLANDED ${p.id} — ${p.text}`);
+  for (const p of struckToReopen) log(`  ledger: STRUCK, patron insists — ${p.id} — ${p.text}`);
 
   critique = [];
   if (houseReport) {
@@ -229,29 +241,51 @@ if (saved) {
     instruction: "his direction for the mending, one to three sentences, in his own words",
     why: "if he strikes the promise, his reason; else null",
   };
-  for (const p of unlanded) {
-    const prose = await say(state,
-      `When the story was first brought to you, this was promised${p.source === "scenario" ? " — and in your own laying-out of the play when we began, not only the patron's tale" : " by the patron's tale"}: ${p.text} We have read every scene, and it is nowhere played upon the stage — at most it is spoken of. Say which of the scenes already set down shall carry it, by act and scene, and how you would have it played; or, if the play is better without it, strike it plainly and say why.`);
+  const askPromise = async (message) => {
+    const prose = await say(state, message);
     const parsed = (await extract({
       prose,
       instruction: `A playwright was told a promised element of his play never appears on stage. Did he direct a mending (which scene, what happens), or strike the element from the play? Quote his instruction faithfully. ${MAP_HELP}`,
       shape: PROMISE_SHAPE, ...twinDeps,
     })) || {};
     const struck = /strike/i.test(String(parsed.decision || "")) && !/mend/i.test(String(parsed.decision || ""));
-    if (struck) {
-      decisions.push({ about: p.id, decision: "strike", why: parsed.why || null, prose });
-      p.struck = { at: new Date().toISOString(), why: parsed.why || null };
-      log(`  ${p.id}: STRUCK — ${String(parsed.why || "").slice(0, 120)}`);
-    } else {
-      const n = sceneRef(parsed.scene) ?? sceneRef(parsed.instruction);
+    return { prose, parsed, struck };
+  };
+  const insistMessage = (p) => `Master, I hear you — and yet the patron holds this is the very thing he paid for: ${p.text} The purse is his, and the commission is a contract. Find the way it can live upon your stage in your own manner — name the scene and how it plays — or name plainly what you will give him in its place.`;
+  const settle = (p, answer, wasInsisted) => {
+    if (!answer.struck) {
+      const n = sceneRef(answer.parsed.scene) ?? sceneRef(answer.parsed.instruction);
       if (n) {
-        addBrief(n, parsed.instruction || prose.slice(0, 600), p.id);
-        log(`  ${p.id}: mend in scene ${n} — ${String(parsed.instruction || "").slice(0, 120)}`);
+        if (p.struck) { p.struck = null; p.reopened = { at: new Date().toISOString(), by: "patron-insistence" }; }
+        addBrief(n, answer.parsed.instruction || answer.prose.slice(0, 600), p.id);
+        log(`  ${p.id}: mend in scene ${n}${wasInsisted ? " (under the patron's insistence)" : ""} — ${String(answer.parsed.instruction || "").slice(0, 120)}`);
       } else {
-        decisions.push({ about: p.id, decision: "unplaced", prose });
+        decisions.push({ about: p.id, decision: "unplaced", prose: answer.prose });
         log(`  ${p.id}: he answered but named no scene the play has; recorded, not actioned`);
       }
+      return;
     }
+    const decision = wasInsisted ? "strike-upheld" : "strike";
+    decisions.push({ about: p.id, decision, why: answer.parsed.why || null, prose: answer.prose });
+    p.struck = { at: new Date().toISOString(), why: answer.parsed.why || null, upheldAgainstInsistence: wasInsisted || undefined };
+    log(`  ${p.id}: ${decision.toUpperCase()} — ${String(answer.parsed.why || "").slice(0, 120)}`);
+  };
+  for (const p of unlanded) {
+    const first = await askPromise(
+      `When the story was first brought to you, this was promised${p.source === "scenario" ? " — and in your own laying-out of the play when we began, not only the patron's tale" : " by the patron's tale"}: ${p.text} We have read every scene, and it is nowhere played upon the stage — at most it is spoken of. Say which of the scenes already set down shall carry it, by act and scene, and how you would have it played; or, if the play is better without it, strike it plainly and say why.`);
+    if (first.struck && insist) {
+      log(`  ${p.id}: struck — the patron insists; asking once more`);
+      settle(p, await askPromise(insistMessage(p)), true);
+    } else {
+      settle(p, first, false);
+    }
+  }
+  // Promises struck in an EARLIER pass, reopened under the patron's word:
+  // one ask, with the insistence framing from the start, and his answer is
+  // final either way.
+  for (const p of struckToReopen) {
+    const framed = `When this was put to you at the last reading you struck it, and your reasons were heard: ${p.text} But the patron has read the play and holds firm — it is the very thing he paid for, and the purse is his. Find the way it can live upon your stage in your own manner — name the scene and how it plays — or name plainly what you will give him in its place.`;
+    settle(p, await askPromise(framed), true);
   }
 
   // 2b. the arc findings, one grouped ask.
@@ -277,6 +311,15 @@ if (saved) {
     if (!placed && !(parsed.refused || []).length) decisions.push({ about, decision: "unplaced", prose });
     log(`  ${about}: ${placed} mending(s) placed${(parsed.refused || []).length ? `, ${(parsed.refused || []).length} refused` : ""}`);
   };
+  // The patron's own notes, in his own words, before the instruments' — the
+  // purse speaks first. His asks are quoted verbatim; the dramaturg may mend
+  // or refuse each like any finding.
+  if (patronNotes) {
+    await askMends(
+      `And the patron himself has read the play, master, and sends his own word with the fee. He writes: "${patronNotes.slice(0, 1800)}" For each thing he asks, name the scene and the very trick of the mending — or tell me plainly what answer I should carry back to him.`,
+      "patron",
+    );
+  }
   // The asks play a role that WANTS something (the human-session lesson):
   // the sharers' bookkeeper fretting over the house, not an auditor with a
   // ledger of counts — and they ask for the TRICK, the device-level answer

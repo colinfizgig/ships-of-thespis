@@ -252,13 +252,30 @@ export async function advance(run, deps) {
         if (Math.max(...perAct) > arcBand.scenesPerAct?.max || Math.min(...perAct) < arcBand.scenesPerAct?.min) flags.push(`scenes-per-act ${Math.min(...perAct)}–${Math.max(...perAct)} vs band ${arcBand.scenesPerAct.min}–${arcBand.scenesPerAct.max}`);
         if (flags.length) note(run, "arc-advisory", { flags });
       }
+      // The device ask: the historical man's self-borrowing was at the level
+      // of DEVICES — the disguise, the play-within, the statue — never lines
+      // (the plagiarism gate keeps that second half true of the workshop
+      // too). Asked deliberately, his named tricks become ledger promises
+      // below, so they must land on a stage. No example devices are offered
+      // in the ask: the comedy run proved he reaches for his own unprompted,
+      // and examples would only bias which.
+      let deviceProse = "";
+      try {
+        deviceProse = await say(run.conversation, deps.profile?.idiom?.deviceAsk ||
+          "One thing more before we break the acts. Out of your own store — the devices you have proved upon a house and know will work — which will serve this tale? Name each trick plainly, and the act where it earns its place.");
+        run.scenario.devicesProse = deviceProse;
+        note(run, "devices", { chars: deviceProse.length });
+      } catch (error) {
+        note(run, "devices-error", { message: String(error?.message || error).slice(0, 200) });
+      }
       // The promise ledger, LIVE: extracted here so the act-boundary reminders
       // can fire while the tone is still wet. The Glass Full's clown died at
       // brief time — promised in the scenario, attached to no scene, never in
       // any brief — and by the retroactive reading the dramaturg (coherently)
-      // struck it. A ledger failure must never block a run.
+      // struck it. His devices ride into the extraction as scenario promises.
+      // A ledger failure must never block a run.
       try {
-        run.ledger = { promises: await extractPromises({ pitch: run.pitch, vetProse: run.vet?.prose, scenarioProse: run.scenario?.prose, deps: twinDeps }) };
+        run.ledger = { promises: await extractPromises({ pitch: run.pitch, vetProse: run.vet?.prose, scenarioProse: `${run.scenario?.prose || ""}\n\n${deviceProse}`, deps: twinDeps }) };
         note(run, "ledger", { promises: run.ledger.promises.length });
       } catch (error) {
         note(run, "ledger-error", { message: String(error?.message || error).slice(0, 200) });
