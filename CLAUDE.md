@@ -133,3 +133,17 @@ log — **read the relevant one before resuming that work**).
 28. **Slice source text with scripts, never paste it.** Coarse early-modern
     passages tripped the harness safety classifier mid-turn; locate by phrase
     in a `.mjs` and let the file system carry the text.
+29. **Claude 5 seats THINK by default, and thinking is billed against
+    `max_tokens`.** `providers.js` sends no `thinking` config, so Sonnet 5 /
+    Opus 5 run adaptive thinking on every call — we keep it (the judges'
+    citation-weighing and the scrivener's verse-under-constraints are what
+    it buys) and account for it instead: size `max_tokens` as thinking
+    headroom PLUS output, never output alone. Floors that four incidents
+    taught (Evelyn interrogator 3200→12000, scrivener 4000→16000, comedy
+    scene 15, bench judge 2000→6000): **≥6000 for a small-JSON judge call,
+    ≥12000–16000 for a drafting seat.** An empty reply is budget starvation
+    until proven otherwise — retry once, then raise the budget; check
+    `stop_reason` before ever calling it a refusal. To trim cost on an
+    iteration seat, lower `output_config.effort` — never disable thinking
+    (documented failure modes on Opus 5). Local models are the mirror
+    image: providers.js sends `reasoning_effort: "none"` deliberately.
