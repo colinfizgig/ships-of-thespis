@@ -41,6 +41,14 @@ const twinId = args.twin || "shakespeare";
 const playId = args.play;
 if (!playId) throw new Error("--play <id> is required");
 const secondId = args["second-draft"] ? String(args["second-draft"]) : null;
+// --house <files> / --house-prior <files>: instrument-v2 rehearsal reports
+// (comma-separated, relative to the play's dir) whose verdicts ride into the
+// second-draft codicil BESIDE his shortfalls — the W-next hypothesis: a
+// re-lay keeps the tone it mends the structure of only if the charge carries
+// what the house clapped for at the warm setting and what it said of the
+// cold one. --house = the play being judged; --house-prior = the earlier,
+// warmer setting.
+const parseFiles = (v) => (v ? String(v).split(",").map((s) => s.trim()).filter(Boolean) : []);
 
 const t0 = Date.now();
 const log = (...a) => console.log(`[${Math.round((Date.now() - t0) / 1000)}s]`, ...a);
@@ -101,7 +109,46 @@ await saveRun(ROOT, run); // the conversation now holds the repertory session
 
 // ---------- charge the second draft ----------
 if (secondId) {
-  const codicil = `\n\nBut mark, sir: this is the SECOND SETTING of a play you have already carried through once with the company. At the sharers' table you judged the first setting "${verdict}", and named these shortfalls in your own voice: ${shortfalls.map((s) => s.what).join(" Also: ").slice(0, 1200)} Lay the whole shape anew with those in hand — change what you would change: acts, scenes, parts, the house, all of it. The first setting is the quarry; the second is the play.`;
+  // The house paragraph: behavioural, quoted, and pointed at the LAYING —
+  // what the yard clapped for must live in the bones of the shape, not be
+  // hung upon it after (the mending-pass test measured exactly that
+  // failure: texture added after conception could not move tone).
+  let houseCodicil = "";
+  const houseFiles = parseFiles(args.house);
+  const priorFiles = parseFiles(args["house-prior"]);
+  if (houseFiles.length) {
+    const loadReport = async (f) => JSON.parse(await readFile(path.isAbsolute(f) ? f : path.join(dir, f), "utf8"));
+    const mergeV2 = (reports) => {
+      const personas = reports[0].panel;
+      const verdicts = personas.map((p) => {
+        const vs = reports.map((r) => (r.verdicts || []).find((v) => v.persona === p)).filter(Boolean);
+        return { persona: p, claps: vs.filter((v) => v.applause).length, of: vs.length, quotes: vs.map((v) => String(v.yardVerdict || "")).filter(Boolean) };
+      });
+      const counts = new Map();
+      for (const r of reports) for (const s of r.scenes || []) for (const q of s.repeats || []) {
+        const k = String(q).slice(0, 90);
+        counts.set(k, (counts.get(k) || 0) + 1);
+      }
+      const repeats = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([line]) => line);
+      return { verdicts, repeats };
+    };
+    const cur = mergeV2(await Promise.all(houseFiles.map(loadReport)));
+    const name = (p) => `the ${p.replace(/-/g, " ")}`;
+    const coldOnes = cur.verdicts.filter((v) => !v.claps);
+    const parts = [];
+    if (priorFiles.length) {
+      const prior = mergeV2(await Promise.all(priorFiles.map(loadReport)));
+      const lost = prior.verdicts.filter((pv) => pv.claps && coldOnes.some((cv) => cv.persona === pv.persona));
+      parts.push(`And the sharers weigh one thing above the rest: the play has been shown to the same small house in each setting.`);
+      if (lost.length) parts.push(`At the warmer setting, ${lost.map((v) => `${name(v.persona)} clapped${v.quotes[0] ? ` and said: "${v.quotes[0].slice(0, 120)}"` : ""}`).join("; ")}${prior.repeats.length ? `, and the yard carried lines out of the house: "${prior.repeats[0]}"${prior.repeats[1] ? `; "${prior.repeats[1]}"` : ""}` : ""}.`);
+      parts.push(`Of the later setting — greater in its build — ${coldOnes.slice(0, 3).map((v) => `${name(v.persona)} ${v.persona === "citizens-wife" ? "sat on her hands" : "sat on his hands"}${v.quotes[0] ? `: "${v.quotes[0].slice(0, 120)}"` : ""}`).join("; ")}.`);
+      parts.push(`The lesson stands proven at the door: what the yard claps for must live in the BONES of the laying — the mirth in the shape of the acts themselves — for we have tried hanging songs and business upon a grave frame after, and the house was not fooled. Lay the shape so it keeps the build the later setting won AND the warmth the yard clapped at the first.`);
+    } else {
+      parts.push(`And the sharers weigh the house's word: ${cur.verdicts.map((v) => `${name(v.persona)} ${v.claps ? "clapped" : "sat cold"}`).join("; ")}.`);
+    }
+    houseCodicil = " " + parts.join(" ");
+  }
+  const codicil = `\n\nBut mark, sir: this is a NEW SETTING of a play you have already carried through with the company. At the sharers' table you judged the last setting "${verdict}", and named these shortfalls in your own voice: ${shortfalls.map((s) => s.what).join(" Also: ").slice(0, 1200)}${houseCodicil} Lay the whole shape anew with all of this in hand — change what you would change: acts, scenes, parts, the house, all of it. The former settings are the quarry; this one is the play.`;
   const second = createRun({
     twinId, playId: secondId,
     pitch: run.pitch + codicil,

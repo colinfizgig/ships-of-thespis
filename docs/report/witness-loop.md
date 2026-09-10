@@ -1798,6 +1798,40 @@ do not recover tone; the untested half — house verdicts in the *re-lay*
 charge itself, so the shape keeps its tone while the structure is
 mended — is where recovery must live if it lives anywhere.
 
+**The third setting (September 10): the hypothesis fully tested, and
+rejected — and what the rejection taught.** The re-lay ran with
+everything the hypothesis asked for: the repertory codicil carried the
+yard's own words on both settings and the proven lesson that mirth must
+live in the bones of the laying. The charge *reached conception on
+paper* — the brightest scenario of the arc, the Clown moved up to act
+two, the Blackfriars chosen unprompted, act five conceived explicitly as
+"the jig... the vibrant, ringing life of the city." And then a new grain
+of drift appeared, measured live by the ledger: **between his scenario
+and his own scene briefs, the brightness decayed** — the conceived
+jig-finale became, at brief time, a void with a Wanderer, a Shadow, and
+a Voice, and seven promises including the jig itself went unstaged. As
+re-laid the house froze entirely: **0/5, 0/5** — below the uncharged
+re-lay's 1.0 — "a graveyard of a play, all gloom and no glee." A
+completion pass landed every unstaged promise (wedding, jig, and revel
+at V.1, all accepted) and the house barely moved: 0/5, 1/5 → 0.5,
+because the reading lands promises into scenes and never asks *what
+plays last* — the void still stood final, and even the jig scene's own
+rewrite closes on an empty garden. Three findings, in order of depth:
+the **re-lay tax** — both re-lays, charged and uncharged, traded tone
+down, because the commission lays bright and the reviser lays grave (a
+re-lay charge is a list of problems, and a problem-frame begets
+gravity); **self-drift** — the dramaturg drifts from his own conception
+between scenario and brief, a grain no instrument previously watched;
+and **the dying fall** — his endings turn dark at every scale, the play,
+the act, the single scene, and the trail-based house prices what plays
+last, exactly as a 1613 house would. The arc's standing table: first
+setting 2.5 · second draft as-laid 1.0, mended 1.33 · third setting
+as-laid 0.0, completed 0.5. **The first setting is the play.** Structure
+must be grown on it scene by scene — the passes that held its tone —
+never bought with a re-laying; and any future re-lay needs an
+ending-guard: the conception's final beat enforced at brief time, and a
+reading that asks what stands last.
+
 
 One operational rule earned its place in the working rules along the way:
 Claude 5 seats think by default, billed against max_tokens — four
