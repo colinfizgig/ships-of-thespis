@@ -409,6 +409,21 @@ if (saved) {
     }
   }
 
+  // 2c2. the ending ask (the dying-fall finding): the house prices what
+  // plays last, and three settings measured his final beat going dark
+  // against his own conception. The last page is read back to him, on the
+  // record — he says it stands, or directs the mending of the final scene.
+  {
+    const lastScene = run.scenes.filter((s) => s.text && !s.jig).sort((a, b) => a.n - b.n).pop();
+    if (lastScene) {
+      const tail = lastScene.text.trim().slice(-420).replace(/\s+/g, " ");
+      await askMends(
+        `And one thing above all, master — the very last of the play, for what plays last is what the house carries home. As the book stands, the play ends thus: "…${tail}" Is that the send-off you would give it${run.scenario?.finalBeat ? ` — for when you first laid the play out, you ended it so: ${String(run.scenario.finalBeat).slice(0, 300)}` : ""}? If it stands as you would have it, say so plainly; if not, direct the mending of the final scene (${lastScene.act}.${lastScene.scene}): how the last business shall play, and on what note the house goes out.`,
+        "ending",
+      );
+    }
+  }
+
   // 2d. the jig (--jig): not a mending of any scene but an afterpiece the
   // play has never had. The old playgoer has withheld his applause at every
   // showing of every play, and named this lack every time.

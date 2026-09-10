@@ -13,7 +13,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { newState, say } from "./twin.js";
+import { newState, say, extract } from "./twin.js";
 import { vetPitch } from "./vet.js";
 import { getActScenes, getScenario, getSceneBrief } from "./brief.js";
 import { draftScene } from "./scrivener.js";
@@ -268,6 +268,25 @@ export async function advance(run, deps) {
       } catch (error) {
         note(run, "devices-error", { message: String(error?.message || error).slice(0, 200) });
       }
+      // The ending-guard (the dying-fall finding, 2026-09-10): three settings
+      // measured his hand turning the final beat dark at every grain — even
+      // against his own conception — and the trail-based house prices what
+      // plays last. The conception's FINAL BEAT is recorded now and re-stated
+      // when the last scene is briefed. Advisory, never blocking.
+      try {
+        const fb = await extract({
+          prose: run.scenario?.prose || "",
+          instruction: "A playwright has laid out the whole shape of a play. Record how the play ENDS as he conceives it — the final scene's business, image, or state upon the stage at the very last moment. Quote him faithfully.",
+          shape: { finalBeat: "how the play ends, one to three sentences, in his own words" },
+          ...twinDeps,
+        });
+        if (fb?.finalBeat) {
+          run.scenario.finalBeat = String(fb.finalBeat).slice(0, 600);
+          note(run, "final-beat", { finalBeat: run.scenario.finalBeat.slice(0, 200) });
+        }
+      } catch (error) {
+        note(run, "final-beat-error", { message: String(error?.message || error).slice(0, 200) });
+      }
       // The promise ledger, LIVE: extracted here so the act-boundary reminders
       // can fire while the tone is still wet. The Glass Full's clown died at
       // brief time — promised in the scenario, attached to no scene, never in
@@ -308,7 +327,13 @@ export async function advance(run, deps) {
       // brief time — the tragedy and comedy both sat at a third of canon
       // length, untouched by any number of reading passes.
       const bandNote = newAct && deps.profile ? sceneLengthNote(deps.profile) : null;
-      const scenarioNote = [run.pendingNote ? `your patron asks: ${run.pendingNote}` : null, ledgerNote, bandNote, planned.change].filter(Boolean).join(" — ") || null;
+      // The ending-guard's second half: at the LAST scene's brief, his own
+      // conceived ending is put back in his hand — what plays last is what
+      // the house carries home.
+      const endingNote = n === run.limits.scenes && run.scenario?.finalBeat
+        ? `and mark: this is the LAST scene of the play, and what plays last is what the house carries home. When you laid the play out you ended it thus: ${run.scenario.finalBeat} Let this scene's final business be that very ending`
+        : null;
+      const scenarioNote = [run.pendingNote ? `your patron asks: ${run.pendingNote}` : null, ledgerNote, bandNote, endingNote, planned.change].filter(Boolean).join(" — ") || null;
       run.pendingNote = null;
       const brief = await getSceneBrief(run.conversation, { act: planned.act, scene: planned.scene, scenarioNote }, twinDeps);
       let scene = currentScene(run);

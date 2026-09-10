@@ -1832,6 +1832,38 @@ never bought with a re-laying; and any future re-lay needs an
 ending-guard: the conception's final beat enforced at brief time, and a
 reading that asks what stands last.
 
+**The control the arc never had: the ending-guard, and the fresh
+commission.** The guard was built (the conception's final beat recorded
+at scenario time, re-stated in the last scene's brief, and a standing
+"what plays last?" ask in the reading), and then the original pitch was
+run again from nothing — a fresh conversation, no memory of any
+setting, the full machinery of the week. The result validates the
+machinery at both grains and settles the growth question. **Median
+scene 96 in band at first laying — a program first** — rising to 109
+with cast 24 after one reading pass; and no dying fall: the staged
+ending is the conceived ending ("the furnace glows low and steady"),
+the house's trails receive it as sent ("a quiet peace in the end...
+hope for all our broken houses yet"), and one clap arrived crediting
+"the dawn at the end" in so many words. Asked what plays last, the
+dramaturg mended the ending's *temper* — "a profound, earned
+solemnity," the commissioned double wedding staged "not as a joyous,
+courtly pageant — for that would be a lie" — and refused further change
+plainly. The dying fall thus resolves from defect into position: given
+the guard, he does not drift dark; he chooses earned solemnity and
+defends it, which reads as fidelity to 1613. The final table, champion
+re-measured to three showings for fairness: **first setting 2.33 (thin,
+out of band) · fresh commission 1.67 completed, 1.5 as-laid (median
+109, cast 24, in band) · second draft 1.0/1.33 · third setting
+0.0/0.5.** The tone gap between champion and fresh is within one voter
+swing but directionally stable: for this pitch, the full-weight build
+carries gravity in proportion to its development — the first setting's
+lightness was partly its thinness. And the twin does not grow, by
+design and now by measurement: the machinery learns (bands, ledger,
+house, guard — each a measured fold); his only memory is the run
+conversation, and the third setting showed that memory under a
+problem-frame lowers tone. The fresh twin on better machinery beat the
+remembering twin on old frames.
+
 
 One operational rule earned its place in the working rules along the way:
 Claude 5 seats think by default, billed against max_tokens — four
