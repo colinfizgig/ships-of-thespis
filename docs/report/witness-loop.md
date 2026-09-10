@@ -1770,6 +1770,34 @@ hypothesis is a repertory charge that carries the house's verdicts beside
 his shortfalls, so a re-lay is constrained to keep the tone it mends the
 structure of.
 
+**The mending-pass test (2026-09-10), and the strong form of the law.**
+The hypothesis got its first test: a reading pass on the second draft
+whose charge carried the corrected v2 verdicts — who clapped at the first
+setting and sat cold now, in their own words — beside the instruments'
+findings, plus the jig the old playgoer had demanded through five
+showings of two plays. The dramaturg answered everything: the three
+unlanded promises (which turned out to be exactly the lost brightness —
+the pageant of trays, the masque, the no-deaths ending) staged at last,
+six further mendings, six songs where there were three, and a jig
+directed at the first asking — clown and page with a fiddler, "shatter,
+shatter, all in mirth / what breaks in pieces mends its worth." Arc
+stayed green (median 105, in band). Three showings averaged: **3/5 · 0/5
+· 1/5 → 1.33** against the un-mended draft's stable 1.0 and the first
+setting's 2.5. The mean barely moved; the variance exploded — four of
+five personas clapped at least once across the three showings (the
+gallant for the first time in the program), where the un-mended texts
+were stable. And the two clean signals point the same way: every
+persona's act-five word carries the jig — the old playgoer praises it in
+every showing ("at last, a bit of a jig") while still withholding
+applause from the play, distinguishing the play from its afterpiece
+without being taught to — and the house keeps calling the mended comedy
+"this tragedy." Texture mending raised the play's ceiling, not its
+floor: tone is priced at conception, and a mending pass cannot reach it.
+The hypothesis is now half-tested. House verdicts in a *mending* charge
+do not recover tone; the untested half — house verdicts in the *re-lay*
+charge itself, so the shape keeps its tone while the structure is
+mended — is where recovery must live if it lives anywhere.
+
 
 One operational rule earned its place in the working rules along the way:
 Claude 5 seats think by default, billed against max_tokens — four

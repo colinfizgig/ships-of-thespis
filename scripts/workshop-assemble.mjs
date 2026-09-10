@@ -55,12 +55,17 @@ let apparatus = `${provenance}\n\n# ${title} — the apparatus\n\nEvery piece of
 
 let currentAct = null;
 for (const scene of banked) {
-  if (scene.act !== currentAct) {
-    currentAct = scene.act;
-    play += `\n\n---\n\n# ACT ${ROMAN[currentAct] || currentAct}\n`;
+  if (scene.jig) {
+    // The jig follows the play; it is no scene of any act.
+    play += `\n\n---\n\n# THE JIG\n\n${scene.text}\n`;
+  } else {
+    if (scene.act !== currentAct) {
+      currentAct = scene.act;
+      play += `\n\n---\n\n# ACT ${ROMAN[currentAct] || currentAct}\n`;
+    }
+    play += `\n\n## Scene ${scene.scene}\n\n${scene.text}\n`;
   }
-  play += `\n\n## Scene ${scene.scene}\n\n${scene.text}\n`;
-  apparatus += `\n\n---\n\n## Act ${ROMAN[scene.act] || scene.act}, scene ${scene.scene} (${scene.attempts} draft${scene.attempts === 1 ? "" : "s"})\n\n### His direction\n\n${scene.brief?.prose || "(not recorded)"}\n\n### His verdict on the fair copy\n\n${scene.review?.prose || scene.review?.verdict || "(not recorded)"}${scene.review?.notes?.length ? `\n\nNotes:\n${scene.review.notes.map((n) => `- ${n}`).join("\n")}` : ""}`;
+  apparatus += `\n\n---\n\n## ${scene.jig ? "The jig" : `Act ${ROMAN[scene.act] || scene.act}, scene ${scene.scene}`} (${scene.attempts} draft${scene.attempts === 1 ? "" : "s"})\n\n### His direction\n\n${scene.brief?.prose || "(not recorded)"}\n\n### His verdict on the fair copy\n\n${scene.review?.prose || scene.review?.verdict || "(not recorded)"}${scene.review?.notes?.length ? `\n\nNotes:\n${scene.review.notes.map((n) => `- ${n}`).join("\n")}` : ""}`;
 }
 
 await writeFile(path.join(dir, "play.md"), play + "\n", "utf8");

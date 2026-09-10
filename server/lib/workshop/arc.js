@@ -96,7 +96,9 @@ export function measurePlay(actsOfSceneTexts) {
 /** Measure a workshop run document's banked scenes as a play. */
 export function measureRun(run) {
   const byAct = new Map();
-  for (const s of run.scenes.filter((x) => x.text)) {
+  // A jig is an afterpiece, not a scene of the play: the bands were derived
+  // from printed plays, and no printed play carries its jig.
+  for (const s of run.scenes.filter((x) => x.text && !x.jig)) {
     if (!byAct.has(s.act)) byAct.set(s.act, []);
     byAct.get(s.act).push(s.text);
   }
