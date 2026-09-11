@@ -60,11 +60,16 @@ try {
 
 // The panel. Wants are documented period appetites; every persona is BOUND
 // to behaviour — what they did and felt in the house, in their own voice.
-const COMMON = `You are watching a new play at the Blackfriars playhouse in the year 1613, one scene at a time as it is played. You know nothing after 1613. React ONLY as a playgoer: what made you laugh (and at what moment exactly), where you grew restless or fell to talking with your neighbour, what made you weep or hold your breath, what line you will repeat in the yard after, what you hissed at. You are NOT a scholar: you never speak of structure, pacing, registers, themes, or craft — you speak of what you did and felt in your seat. Return JSON only, exactly this shape:
-{ "laughed": ["the exact moment, in your words"], "restless": ["where your mind wandered or you fell to talking"], "wept": ["what caught your breast"], "repeats": "the one line you will say again in the yard, or null", "hissed": ["what you cried against"], "actWord": null }
-When told the scene ENDS AN ACT, set actWord to one sentence you say to your neighbour as the act ends, in your own voice.`;
+const COMMON = `You are watching a new play at the Blackfriars playhouse in the year 1613, one scene at a time as it is played. You know nothing after 1613. React ONLY as a playgoer: what made you laugh (and at what moment exactly), where you grew restless or fell to talking with your neighbour, what made you weep or hold your breath, what line you will repeat in the yard after, what you hissed at. You are NOT a scholar: you never speak of structure, pacing, registers, themes, or craft — you speak of what you did and felt in your seat. A scene that stirred nothing in a column gets an EMPTY list: an empty list is a true answer, most scenes will leave most lists empty, and only what truly moved you belongs in one. Return JSON only, exactly this shape:
+{ "laughed": ["the exact moment, in your words"], "restless": ["where your mind wandered or you fell to talking"], "wept": ["what caught your breast"], "repeats": "the one line you will say again in the yard, or null", "hissed": ["what you cried against"] }`;
 
-const VERDICT_ASK = `The play is done and you are out in the yard. Below are the things you yourself said to your neighbour between the acts. From them, and from the whole afternoon in your seat, give your verdict. Return JSON only: { "applause": true|false, "wouldPayAgain": true|false, "yardVerdict": "one sentence on the whole play, in your own voice" }`;
+// v3: the between-acts word is asked in its OWN call over the persona's own
+// diary of the WHOLE act (under v2 it was asked inside the act's last scene
+// call, so every "act word" was really a last-scene word — and the verdict,
+// fed only those words, priced five scenes out of sixteen).
+const ACT_WORD_ASK = `The act has just ended and the music plays between the acts. Below is your own diary of this act, scene by scene — what you yourself laughed at, wept at, grew restless in, hissed at, and would repeat. From the WHOLE act, not only its last scene, say the one sentence you turn and say to your neighbour as the act ends, in your own voice. Return JSON only: { "actWord": "one sentence" }`;
+
+const VERDICT_ASK = `The play is done and you are out in the yard. Below are the things you yourself said to your neighbour between the acts, and your own diary of the whole afternoon — what you laughed at, wept at, hissed at, and will repeat in the yard. From ALL of it, give your verdict. Return JSON only: { "applause": true|false, "wouldPayAgain": true|false, "yardVerdict": "one sentence on the whole play, in your own voice" }`;
 
 const PANEL = [
   { id: "groundling", system: `You are a leatherworker's apprentice who paid your penny and stands in the pit, cracking nuts. You want blood, bawdry, a clown's business, a song to catch, and great men brought low. Long grave speeches make you talk to your neighbour about the bear-baiting. ${COMMON}` },
@@ -89,20 +94,44 @@ const lastSceneOfAct = new Map();
 for (const s of orderedScenes) lastSceneOfAct.set(s.act, s.n);
 const personaRecords = Object.fromEntries(PANEL.map((p) => [p.id, { reactions: [], actWords: [], playVerdict: null }]));
 
+// One compact line of a persona's own diary for one scene — their words,
+// clipped, or the honest "nothing moved you".
+const clip = (s, n = 80) => String(s).replace(/\s+/g, " ").slice(0, n);
+const diaryLine = (r) => {
+  const bits = [
+    r.laughed[0] ? `laughed — ${clip(r.laughed[0])}` : null,
+    r.wept[0] ? `wept — ${clip(r.wept[0])}` : null,
+    r.restless[0] ? `restless — ${clip(r.restless[0])}` : null,
+    r.hissed[0] ? `hissed — ${clip(r.hissed[0])}` : null,
+    r.repeats ? `will repeat: "${clip(r.repeats)}"` : null,
+  ].filter(Boolean);
+  return `${r.scene}: ${bits.join("; ") || "nothing moved you"}`;
+};
+
 for (const scene of orderedScenes) {
   const endsAct = lastSceneOfAct.get(scene.act) === scene.n;
   for (const persona of PANEL) {
     const rec = personaRecords[persona.id];
-    const soFar = rec.actWords.length
+    const trail = rec.actWords.length
       ? `
 
 What you have said to your neighbour between the acts so far:
 ${rec.actWords.map((w) => `after act ${w.act}: "${w.word}"`).join("\n")}`
       : "";
+    // v3: within-act memory — their own diary of THIS act's earlier scenes
+    // rides into the call, so a scene is watched as part of an act, not in
+    // isolation (under v2 a persona watching 2.2 had no memory of 2.1).
+    const thisAct = rec.reactions.filter((r) => r.act === scene.act);
+    const actSoFar = thisAct.length
+      ? `
+
+Your own diary of this act so far:
+${thisAct.map(diaryLine).join("\n")}`
+      : "";
     const raw = await providers.chatCompletion({
       provider: house,
       system: persona.system,
-      messages: [{ role: "user", content: `ACT ${scene.act}, SCENE ${scene.scene}${endsAct ? " (this scene ENDS AN ACT)" : ""}.${soFar}
+      messages: [{ role: "user", content: `ACT ${scene.act}, SCENE ${scene.scene}.${trail}${actSoFar}
 
 The scene as played:
 
@@ -113,21 +142,46 @@ ${scene.text}` }],
     });
     const { parsed } = await parseWithRepair({ raw, provider: house });
     const r = parsed || {};
-    rec.reactions.push({ scene: `${scene.act}.${scene.scene}`, laughed: r.laughed || [], restless: r.restless || [], wept: r.wept || [], repeats: r.repeats || null, hissed: r.hissed || [] });
-    if (endsAct && r.actWord) rec.actWords.push({ act: scene.act, word: String(r.actWord) });
+    rec.reactions.push({ scene: `${scene.act}.${scene.scene}`, act: scene.act, laughed: r.laughed || [], restless: r.restless || [], wept: r.wept || [], repeats: r.repeats || null, hissed: r.hissed || [] });
   }
   log(`${scene.act}.${scene.scene} played to the house${endsAct ? " (act ends)" : ""}`);
+  // v3: the between-acts word, in its own call, over the whole act's diary.
+  if (endsAct) {
+    for (const persona of PANEL) {
+      const rec = personaRecords[persona.id];
+      const actDiary = rec.reactions.filter((r) => r.act === scene.act).map(diaryLine).join("\n");
+      const raw = await providers.chatCompletion({
+        provider: house,
+        system: persona.system,
+        messages: [{ role: "user", content: `${ACT_WORD_ASK}
+
+Your diary of act ${scene.act}:
+${actDiary || "(nothing set down)"}` }],
+        maxTokens: 1500,
+        stream: true,
+        onDelta: () => {},
+      });
+      const { parsed } = await parseWithRepair({ raw, provider: house });
+      if (parsed?.actWord) rec.actWords.push({ act: scene.act, word: String(parsed.actWord) });
+    }
+    log(`  act ${scene.act} ends — the panel speaks between the acts`);
+  }
 }
-// The verdict, in the yard, over their own trail of act-words.
+// The verdict, in the yard, over their own trail AND their own diary of the
+// whole afternoon (v2 fed the trail alone — five sentences deciding the play).
 for (const persona of PANEL) {
   const rec = personaRecords[persona.id];
+  const afternoon = rec.reactions.map(diaryLine).join("\n");
   const raw = await providers.chatCompletion({
     provider: house,
     system: persona.system,
     messages: [{ role: "user", content: `${VERDICT_ASK}
 
 Your words between the acts:
-${rec.actWords.map((w) => `after act ${w.act}: "${w.word}"`).join("\n") || "(you said little)"}` }],
+${rec.actWords.map((w) => `after act ${w.act}: "${w.word}"`).join("\n") || "(you said little)"}
+
+Your diary of the afternoon:
+${afternoon || "(nothing set down)"}` }],
     maxTokens: 2000,
     stream: true,
     onDelta: () => {},
@@ -174,7 +228,7 @@ const report = {
   at: new Date().toISOString(),
   play: playId,
   version: `v${versionN}`,
-  instrument: "house-v2",
+  instrument: "house-v3",
   house: house.model || house.kind,
   panel: PANEL.map((p) => p.id),
   totals: {
@@ -187,6 +241,10 @@ const report = {
   scenes,
   verdicts,
   actWords: Object.fromEntries(Object.entries(personaRecords).map(([id, r]) => [id, r.actWords])),
+  // v3: the full per-persona diary, attributed — so an audit of verdicts
+  // against scene responses never again has to reverse-engineer attribution
+  // from aggregate columns.
+  diary: Object.fromEntries(Object.entries(personaRecords).map(([id, r]) => [id, r.reactions])),
   criticLeaks,
 };
 const outFile = path.join(dir, `house-v${versionN}.json`);

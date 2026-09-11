@@ -1876,6 +1876,36 @@ it lacks the true thump of a Tarlton." A structurally unclappable
 voter: the applause scale runs effectively out of four, with one seat
 held by nostalgia itself.
 
+**Second correction, same discipline — the house audited again, and
+rebuilt again (instrument v3).** Asked whether the verdicts match the
+scene-by-scene responses, the audit found they mechanically could not:
+under v2 the per-scene reactions never reached the verdict at all (the
+verdict call fed each persona only their five between-acts words — "the
+whole afternoon in your seat" was fiction), each between-acts word was
+generated inside the act's *last* scene call, so five scenes decided
+every play, and the columns were demand-inflated (restless 98–100%
+saturated everywhere). A persona could laugh in fourteen of fifteen
+scenes and then report a play without a single jest — and did.
+Instrument v3 gives scene calls within-act memory, asks the
+between-acts word in its own call over the whole act's diary, delivers
+the verdict over the trail plus the complete attributed diary, and
+invites empty columns as true answers. Re-measured, the ordering
+survives with the channels finally agreeing — **first setting 3.0 ·
+fresh 2.0 · tragedy 0.5**, clappers laughing in 81% of their scenes
+against 60% for the cold — and the variance collapses: v2 swung ±3 on
+one text; v3 repeated the comedies exactly. Two findings are corrected
+in place: "the ending is the price" was substantially a v2 artifact
+(the verdict channel structurally over-weighted act-enders; the
+ending-guard remains a good build, but the claim is scoped to the old
+instrument), and "the jig is verdict-invisible" is likewise scoped to
+v2. The old playgoer's floor survives and sharpens: under v3 his own
+diary shows him laughing in most comedy scenes — and he still claps for
+nothing. Appetite, measured, that laughter does not move. The
+instrument's lesson, twice now: the subject's own question — "does this
+number mean what it claims?" — is the cheapest experiment in the
+program, and both times it bought a better instrument and honester
+findings.
+
 
 One operational rule earned its place in the working rules along the way:
 Claude 5 seats think by default, billed against max_tokens — four
