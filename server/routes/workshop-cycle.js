@@ -57,21 +57,25 @@ async function listHouseFiles(dir) {
   return names;
 }
 
-/** The kept showings of the LATEST version under the CURRENT instrument —
- * what a reading should carry as its house findings. */
+/** The kept showings of the LATEST version under the NEWEST instrument
+ * present — what a reading should carry as its house findings. Numbers from
+ * different instruments are never mixed. */
 async function latestShowings(dir) {
   const names = (await listHouseFiles(dir)).filter((n) => SHOWING.test(n));
   const rows = names.map((n) => {
     const m = n.match(SHOWING);
     return { file: n, version: Number(m[1]), instrument: Number(m[2]), show: Number(m[3]) };
-  }).filter((r) => r.instrument >= 3);
+  }).filter((r) => r.instrument >= 2);
   if (!rows.length) return [];
-  const topVersion = Math.max(...rows.map((r) => r.version));
-  return rows.filter((r) => r.version === topVersion).sort((a, b) => a.show - b.show).map((r) => r.file);
+  const topInstrument = Math.max(...rows.map((r) => r.instrument));
+  const atInstrument = rows.filter((r) => r.instrument === topInstrument);
+  const topVersion = Math.max(...atInstrument.map((r) => r.version));
+  return atInstrument.filter((r) => r.version === topVersion).sort((a, b) => a.show - b.show).map((r) => r.file);
 }
 
 /** After a rehearsal exits, the fresh house-v<N>.json is renamed to the next
- * kept showing slot (…i3-show<S>.json), exactly as the CLI runs were kept. */
+ * kept showing slot under its OWN instrument stamp (…i<I>-show<S>.json),
+ * exactly as the CLI runs were kept. */
 async function keepFreshReport(dir) {
   const names = await listHouseFiles(dir);
   const fresh = names.filter((n) => FRESH_REPORT.test(n));
@@ -80,10 +84,16 @@ async function keepFreshReport(dir) {
   // linger (early runs), take the newest by version number.
   const file = fresh.sort((a, b) => Number(b.match(FRESH_REPORT)[1]) - Number(a.match(FRESH_REPORT)[1]))[0];
   const version = Number(file.match(FRESH_REPORT)[1]);
+  let instrument = 3;
+  try {
+    const report = JSON.parse(await readFile(path.join(dir, file), "utf8"));
+    const m = String(report.instrument || "").match(/^house-v(\d+)$/);
+    if (m) instrument = Number(m[1]);
+  } catch { /* keep the default */ }
   const taken = names.map((n) => n.match(SHOWING)).filter(Boolean)
-    .filter((m) => Number(m[1]) === version && Number(m[2]) === 3).map((m) => Number(m[3]));
+    .filter((m) => Number(m[1]) === version && Number(m[2]) === instrument).map((m) => Number(m[3]));
   const show = (taken.length ? Math.max(...taken) : 0) + 1;
-  const kept = `house-v${version}i3-show${show}.json`;
+  const kept = `house-v${version}i${instrument}-show${show}.json`;
   await rename(path.join(dir, file), path.join(dir, kept));
   return kept;
 }

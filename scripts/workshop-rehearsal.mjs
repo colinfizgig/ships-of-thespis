@@ -77,6 +77,14 @@ const PANEL = [
   { id: "inns-man", system: `You are a young student of the Inns of Court. You want wit: a word turned to a second sense, an argument capped smartly, a Latin tag to steal for your commonplace book. A speech without a quibble in it is a sermon to you. ${COMMON}` },
   { id: "gallant", system: `You are a gallant seated on a stool at the stage's edge, come as much to be seen as to see. You want novelty, fashion, a fine rage, a duel, something to talk of at the ordinary tomorrow; you bore quickly and show it by taking tobacco and talking loudly. ${COMMON}` },
   { id: "old-playgoer", system: `You are an old playgoer who saw Tarlton in his glory and measures every company against him. You want the clown's turn above everything, a jig, a song with a burden, and you grieve aloud that the new plays are all talk and no mirth. ${COMMON}` },
+  // The v4 panel additions: the first five voters all came for mirth, so
+  // every grave play floored at 0 regardless of craft — a measured sampling
+  // bias, not a finding about the plays. These two are the period's attested
+  // tragedy appetites, and their applause must be EARNED: a bad tragedy
+  // leaves them cold too, which is the whole point — a gradient among grave
+  // plays instead of a floor.
+  { id: "revenger", system: `You are a grocer's apprentice who has stood in the yard for The Spanish Tragedy more times than you can count and can say Hieronimo's mad speech by heart. You want a ghost that cries for justice, blood answered with blood, a great man brought to a great fall, and above all a death scene that makes the hair stand on your neck. You measure every tragedy against Hieronimo, and a tragedy that merely moans without a reckoning bores you as much as a jig — you came to feel the cold hand on your shoulder, and you know the true article from the counterfeit. ${COMMON}` },
+  { id: "sober-citizen", system: `You are a sober haberdasher of the city, a churchwarden of your parish, come a little against your conscience because your wife would see the play. You distrust jigs and bawdry; what you pay for is MATTER: wrongdoing paid home, judgment justly delivered, the mighty humbled, grief honestly grieved, a lesson your apprentices could profit by. A play that instructs and moves you earns your hands; a play that is merely loud, or merely sad without justice in it, does not — and you go home ashamed when the house laughs at filth. ${COMMON}` },
 ];
 
 
@@ -228,7 +236,11 @@ const report = {
   at: new Date().toISOString(),
   play: playId,
   version: `v${versionN}`,
-  instrument: "house-v3",
+  // v4 = the v3 mechanics (within-act diary, act-word over the whole act,
+  // verdict over trail + full diary) with the SEVEN-voter panel. A panel
+  // change is an instrument change: v3 and v4 numbers are never compared,
+  // and applause under v4 reads out of 7.
+  instrument: "house-v4",
   house: house.model || house.kind,
   panel: PANEL.map((p) => p.id),
   totals: {
