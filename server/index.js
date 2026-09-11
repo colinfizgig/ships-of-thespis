@@ -68,6 +68,7 @@ import {
   handleListPlays,
   handleResolveHold,
 } from "./routes/workshop.js";
+import { handleListHouse, handleRunStage } from "./routes/workshop-cycle.js";
 import {
   handleCommitDraft,
   handleDeleteDraft,
@@ -137,6 +138,8 @@ app.get("/api/workshop/:id/plays/:playId", handleGetPlay);
 app.get("/api/workshop/:id/plays/:playId/scenes/:n", handleGetScene);
 app.post("/api/workshop/:id/plays/:playId/advance", handleAdvancePlay);
 app.post("/api/workshop/:id/plays/:playId/hold", handleResolveHold);
+app.get("/api/workshop/:id/plays/:playId/house", handleListHouse);
+app.post("/api/workshop/:id/plays/:playId/stage", handleRunStage);
 
 app.get("/api/twins", handleListTwins);
 app.post("/api/twins", handleCreateTwin);

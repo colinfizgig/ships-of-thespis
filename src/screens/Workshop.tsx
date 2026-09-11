@@ -56,6 +56,33 @@ interface PlaySummary {
   updatedAt: string;
 }
 
+interface HouseReport {
+  file: string;
+  version: number;
+  instrument: string;
+  show: number;
+  at: string | null;
+  applause: string | null;
+  wouldPayAgain: string | null;
+  verdicts: { persona: string; applause: boolean; yardVerdict: string }[];
+}
+
+interface HouseState {
+  reports: HouseReport[];
+  versions: string[];
+  hasLedger: boolean;
+}
+
+type Stage = "assemble" | "ledger" | "rehearsal" | "reading" | "guard";
+
+const STAGE_LABEL: Record<Stage, string> = {
+  assemble: "assembling the book",
+  ledger: "auditing the promises",
+  rehearsal: "playing it to the house",
+  reading: "the reading — his mendings",
+  guard: "running the guard",
+};
+
 const STEP_LABEL: Record<string, string> = {
   vet: "putting the pitch to him",
   scenario: "asking for the shape of it",
@@ -124,7 +151,14 @@ export function Workshop({ figure, onClose }: { figure: FigureManifest; onClose:
   const [mode, setMode] = useState<"autopilot" | "guided">("guided");
   const [openScene, setOpenScene] = useState<number | null>(null);
   const [holdNote, setHoldNote] = useState("");
+  const [house, setHouse] = useState<HouseState | null>(null);
+  const [stageBusy, setStageBusy] = useState<string | null>(null);
+  const [stageLog, setStageLog] = useState<string[]>([]);
+  const [jig, setJig] = useState(false);
+  const [insist, setInsist] = useState(false);
+  const [patron, setPatron] = useState("");
   const abort = useRef<AbortController | null>(null);
+  const stageAbort = useRef<AbortController | null>(null);
 
   const base = `/api/workshop/${figure.id}/plays`;
 
@@ -135,7 +169,13 @@ export function Workshop({ figure, onClose }: { figure: FigureManifest; onClose:
   }, [base]);
 
   useEffect(() => { void loadPlays(); }, [loadPlays]);
-  useEffect(() => () => abort.current?.abort(), []);
+  useEffect(() => () => { abort.current?.abort(); stageAbort.current?.abort(); }, []);
+
+  const loadHouse = useCallback(async (id: string) => {
+    const response = await fetch(`${base}/${id}/house`);
+    const data = await response.json().catch(() => null);
+    if (response.ok && data) setHouse(data);
+  }, [base]);
 
   const openPlay = useCallback(async (id: string) => {
     setError(null);
@@ -144,8 +184,11 @@ export function Workshop({ figure, onClose }: { figure: FigureManifest; onClose:
     if (!response.ok) { setError(data?.error || "Could not open that play"); return; }
     setRun(data.run);
     setLive([]);
+    setStageLog([]);
+    setHouse(null);
     setOpenScene(data.run.scenes.length ? data.run.scenes[data.run.scenes.length - 1].n : null);
-  }, [base]);
+    void loadHouse(id);
+  }, [base, loadHouse]);
 
   const createPlay = useCallback(async () => {
     setError(null);
@@ -233,8 +276,90 @@ export function Workshop({ figure, onClose }: { figure: FigureManifest; onClose:
     }
   }, [base, run, holdNote]);
 
+  /** Run one cycle stage (a script on the server), streaming its lines.
+   * Resolves true if the stage exited clean, so a chain can stop on failure. */
+  const runStage = useCallback(async (stage: Stage): Promise<boolean> => {
+    if (!run) return false;
+    setError(null);
+    setStageBusy(stage);
+    setStageLog((l) => [...l, `— ${STAGE_LABEL[stage]} —`]);
+    const controller = new AbortController();
+    stageAbort.current = controller;
+    let ok = false;
+    try {
+      const response = await fetch(`${base}/${run.playId}/stage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ stage, options: stage === "reading" ? { jig, insist, patron: patron.trim() || null } : {} }),
+        signal: controller.signal,
+      });
+      if (!response.ok || !response.body) {
+        const data = await response.json().catch(() => null);
+        throw new Error(data?.error || "Could not run that stage");
+      }
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() || "";
+        for (const line of lines) {
+          if (!line.startsWith("data:")) continue;
+          const payload = JSON.parse(line.slice(5));
+          if (payload.type === "line") setStageLog((l) => [...l.slice(-200), payload.text]);
+          if (payload.type === "done") ok = payload.code === 0;
+          if (payload.type === "error") setError(payload.message);
+        }
+      }
+      await loadHouse(run.playId);
+      if (stage === "reading") await openPlay(run.playId);
+    } catch (e) {
+      if ((e as Error).name !== "AbortError") setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setStageBusy(null);
+      stageAbort.current = null;
+    }
+    return ok;
+  }, [base, run, jig, insist, patron, loadHouse, openPlay]);
+
+  /** The whole cycle: book + ledger, two showings, the reading over those
+   * showings, the guard, then two showings of the mended version. */
+  const runCycle = useCallback(async () => {
+    const stages: Stage[] = ["assemble", "ledger", "rehearsal", "rehearsal", "reading", "guard", "rehearsal", "rehearsal"];
+    for (const stage of stages) {
+      const ok = await runStage(stage);
+      if (!ok) { setStageLog((l) => [...l, `cycle stopped at ${stage}`]); return; }
+    }
+    setStageLog((l) => [...l, "— the cycle is complete —"]);
+  }, [runStage]);
+
+  /** Showings grouped by version AND instrument for the applause table —
+   * numbers from different instruments are never averaged together. */
+  const houseTable = useMemo(() => {
+    if (!house) return [];
+    const groups = new Map<string, HouseReport[]>();
+    for (const r of house.reports) {
+      const key = `${r.version}|${r.instrument}`;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key)!.push(r);
+    }
+    return [...groups.entries()]
+      .map(([key, reports]) => ({
+        key,
+        version: reports[0].version,
+        instrument: reports[0].instrument,
+        reports: reports.sort((a, b) => a.show - b.show),
+        mean: reports.reduce((n, r) => n + r.verdicts.filter((v) => v.applause).length, 0) / (reports.length || 1),
+      }))
+      .sort((a, b) => a.version - b.version || a.instrument.localeCompare(b.instrument));
+  }, [house]);
+
   const scene = useMemo(() => run?.scenes.find((s) => s.n === openScene) || null, [run, openScene]);
   const canAdvance = run && run.status === "open" && !run.waitingFor && run.cursor.step !== "done";
+  const cycleReady = run && run.cursor.step === "done" && run.status === "done";
 
   return (
     <main className="wizard-shell workshop-shell">
@@ -376,6 +501,72 @@ export function Workshop({ figure, onClose }: { figure: FigureManifest; onClose:
                     </div>
                   )}
                 </article>
+              )}
+            </div>
+          )}
+
+          {(cycleReady || (house && house.reports.length > 0)) && (
+            <div className="workshop-cycle">
+              <h2>The house &amp; the reading</h2>
+              <p className="workshop-hint">
+                Play the finished take to a small house of 1613 playgoers, then put the findings to {figure.shortName} in his own
+                conversation — he directs the mendings, the scrivener carries them through the gates, and the house watches again.
+              </p>
+
+              <div className="workshop-controls">
+                <button className="primary" disabled={!!stageBusy || !cycleReady} onClick={() => void runCycle()}>
+                  Run the full cycle
+                </button>
+                <button disabled={!!stageBusy || !cycleReady} onClick={() => void runStage("rehearsal")}>Play it to the house</button>
+                <button disabled={!!stageBusy || !cycleReady || !house?.hasLedger} onClick={() => void runStage("reading")}>The reading</button>
+                <button disabled={!!stageBusy || !cycleReady} onClick={() => void runStage("assemble")}>Assemble</button>
+                <button disabled={!!stageBusy || !cycleReady} onClick={() => void runStage("ledger")}>Audit the ledger</button>
+                <button disabled={!!stageBusy} onClick={() => void runStage("guard")}>Guard</button>
+                {stageBusy && <button className="ghost" onClick={() => stageAbort.current?.abort()}>stop</button>}
+                {stageBusy && <span className="workshop-pill open">{STAGE_LABEL[stageBusy as Stage] || stageBusy}…</span>}
+              </div>
+
+              <div className="workshop-controls workshop-reading-options">
+                <label><input type="checkbox" checked={jig} onChange={(e) => setJig(e.target.checked)} /> ask him for a jig</label>
+                <label><input type="checkbox" checked={insist} onChange={(e) => setInsist(e.target.checked)} /> the patron insists on struck promises</label>
+                <input
+                  className="workshop-patron"
+                  value={patron}
+                  onChange={(e) => setPatron(e.target.value)}
+                  placeholder="Your own note to him, as the patron (optional — rides into the reading)"
+                />
+              </div>
+
+              {stageLog.length > 0 && (
+                <ol className="workshop-live workshop-stage-log">
+                  {stageLog.slice(-30).map((line, i) => <li key={i}>{line}</li>)}
+                </ol>
+              )}
+
+              {houseTable.length > 0 && (
+                <div className="workshop-house">
+                  <h3>The house's record</h3>
+                  {houseTable.map((row) => (
+                    <details key={row.key} open={row.key === houseTable[houseTable.length - 1].key}>
+                      <summary>
+                        version {row.version} · {row.instrument} — {row.reports.map((r) => r.applause || "?").join(" · ")} across {row.reports.length} showing{row.reports.length === 1 ? "" : "s"} (mean {row.mean.toFixed(1)})
+                      </summary>
+                      {row.reports.map((r) => (
+                        <ul key={r.file} className="workshop-verdicts">
+                          {r.verdicts.map((v) => (
+                            <li key={v.persona} className={v.applause ? "gate-ok" : "gate-fail"}>
+                              <b>{v.persona.replace(/-/g, " ")}</b> {v.applause ? "claps" : "sits on their hands"}
+                              <span> — {v.yardVerdict}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ))}
+                    </details>
+                  ))}
+                  {house && house.versions.length > 1 && (
+                    <p className="workshop-hint">Versions side by side in the play's folder: {house.versions.join(", ")}</p>
+                  )}
+                </div>
               )}
             </div>
           )}
