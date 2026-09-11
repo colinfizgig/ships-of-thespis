@@ -1864,6 +1864,18 @@ conversation, and the third setting showed that memory under a
 problem-frame lowers tone. The fresh twin on better machinery beat the
 remembering twin on old frames.
 
+One last single-variable test closed the arc: a jig freshly directed
+for the fresh play and appended as the afterpiece, the text otherwise
+byte-identical, moved the score not at all (1.0 across three showings
+against 1.67 without it; all six showings pooled, 1.33 either way) —
+replicating, on a second play, that the jig is trail-visible and
+verdict-invisible: the house praises it between the acts and judges the
+play without it. And across some twenty showings of four plays, the old
+playgoer has clapped for nothing — even his jig-praise carries "though
+it lacks the true thump of a Tarlton." A structurally unclappable
+voter: the applause scale runs effectively out of four, with one seat
+held by nostalgia itself.
+
 
 One operational rule earned its place in the working rules along the way:
 Claude 5 seats think by default, billed against max_tokens — four
