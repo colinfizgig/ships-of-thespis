@@ -81,7 +81,10 @@ const parseFiles = (v) => (v ? String(v).split(",").map((s) => s.trim()).filter(
 const houseReports = [];
 for (const f of parseFiles(args.house)) houseReports.push(await loadReport(f));
 const houseReport = houseReports[0] || null;
-const houseV2 = houseReports.length > 0 && houseReports.every((r) => r.instrument === "house-v2");
+// The trail-based charge reads any memory-bearing instrument (v2 onward —
+// they share the verdict/actWords/repeats fields); only true v1 reports
+// fall back to the per-scene-columns charge.
+const houseV2 = houseReports.length > 0 && houseReports.every((r) => /^house-v[2-9]\d*$/.test(String(r.instrument || "")));
 const priorReports = [];
 for (const f of parseFiles(args["house-prior"])) priorReports.push(await loadReport(f));
 // --patron <file-or-text>: the paying patron's own notes, in his own words,
