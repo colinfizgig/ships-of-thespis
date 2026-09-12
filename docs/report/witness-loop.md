@@ -1906,6 +1906,28 @@ number mean what it claims?" — is the cheapest experiment in the
 program, and both times it bought a better instrument and honester
 findings.
 
+**The panel, extended, and the tragedy ceiling broken.** The five
+playgoers were all mirth-seekers by construction, so every grave play
+floored at zero regardless of craft — a sampling bias, not a finding.
+Two period-attested tragedy appetites joined (a Spanish-Tragedy
+apprentice who knows the true reckoning from the counterfeit; a
+churchwarden who pays for justice delivered), earnable and not
+automatic — and the tragedies separated for the first time. Then the
+premise that had floored the instrument, a modern salesman's death, was
+re-conceived to answer the new voters in their own terms: a personified
+Death lodges in the house as a courteous guest and keeps the book of
+every lie, the merchant selling his way out to the one customer who
+sees all. The two tragedy voters clapped — the reckoning-hungry one
+while noting there was no blood, won instead by the audit itself — the
+first grave play in the program to earn them, and by a wide margin its
+highest house. The reckoning the instrument had named as missing was
+supplied at conception, in the merchant's own metaphor: a ledger that
+cannot be balanced, a book that closes on everyone. One methodological
+note kept with the result: an early read called the following revision
+a regression from two showings, and two more showings reversed it —
+one showing is not a measurement, and neither are two, a law the
+analyst broke and the data corrected.
+
 
 One operational rule earned its place in the working rules along the way:
 Claude 5 seats think by default, billed against max_tokens — four
