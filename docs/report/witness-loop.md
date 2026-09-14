@@ -1929,6 +1929,44 @@ one showing is not a measurement, and neither are two, a law the
 analyst broke and the data corrected.
 
 
+**The designed revision, and the fork the panel priced.** The merchant
+play was then re-laid to a map the patron and the dramaturg had settled
+in three consultations held in the run's own conversation — a market
+death the house sees before the guest knocks, a wronged mistress staged
+rather than whispered, and a feast where a poisoned cup wanders the
+table like a cheat's shell game, every deflection caused by one of the
+merchant's own deceits, the personified guest drinking freely of it and
+praising the vintage, until the one soul the merchant never lied to
+drinks last. A new pass ran the map through the engine itself — fifteen
+scenes re-briefed, re-drafted under the gates, reviewed, and banked;
+every promise in the ledger staged for the first time; the ending-guard
+holding the conceived close to the letter (the merchant chokes on the
+word "fair"). The house's answer was structured, not simple: the mean
+fell while the variance collapsed to the steadiest tragedy measurement
+the program has taken, and the voters traded places — the
+justice-paid voter now claps almost every showing, while the
+reckoning-hungry one withdrew and said why twice: the revision had
+traded a fratricide for a debtor's gaol, and he wants blood on the
+boards. The design question the patron had left open — swords or ruin —
+came back from the instrument as a price list. That is what a measured
+house is for.
+
+**The pen test.** The architecture question — why should the author
+direct a hired pen instead of writing? — was answered with one scene.
+The twin, asked to set down himself the very feast he had choreographed,
+in the same conversation, produced a third of the length, an unlicensed
+speech prefix, appraising stage directions in the modern manner — and,
+within nine hundred characters, the merchant handing the cup to the boy:
+the single move the twin's own choreography exists to forbid, a law he
+had authored days before and defended in review. No canon line leaked
+(the plagiarism gate passed him — the local model in persona does not
+quote its subject). Direction and execution are separable capabilities:
+his judgment lives in the brief and the review chair and dissolves at
+the pen, where the highest-probability gesture wins. The
+director/scrivener split is not ceremony; it is the floor under the
+play's structural discipline, and any future model trained to hold the
+pen now has its bar stated in one word — not verse, discipline.
+
 One operational rule earned its place in the working rules along the way:
 Claude 5 seats think by default, billed against max_tokens — four
 incidents across four different seats, one cause, one budgeting rule
