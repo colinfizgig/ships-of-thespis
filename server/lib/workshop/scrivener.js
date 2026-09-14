@@ -62,11 +62,14 @@ ABSOLUTE RULES
 - Only the characters the direction names.
 - Emit ONLY the scene text. No preamble, no commentary, no title.`;
 
-// 16000, not 4000: Claude 5's adaptive thinking is charged against max_tokens,
+// 24000, not 4000: Claude 5's adaptive thinking is charged against max_tokens,
 // so a redraft carrying the previous 6,000-character draft spent the whole
-// budget reasoning and returned an EMPTY string. (The Evelyn interrogator
-// failed this way earlier in the project and was fixed the same way.)
-export async function draftScene({ brief, scenario, previousScenes = [], notes = null, previousDraft = null, establishedCast = [], sourceExcerpt = null, providers, provider, maxTokens = 16000 }) {
+// budget reasoning and returned an EMPTY string (the Evelyn failure, fixed the
+// same way at 16000). At 16000 the failure returned in a subtler dress: a
+// redraft carrying a 12,000-character draft plus review notes thought most of
+// the budget away and returned a scene TRUNCATED mid-word — which the length
+// floor alone could not catch (see validateDraft's mid-word guard).
+export async function draftScene({ brief, scenario, previousScenes = [], notes = null, previousDraft = null, establishedCast = [], sourceExcerpt = null, providers, provider, maxTokens = 24000 }) {
   const cast = (scenario.cast || []).map((c) => `${c.name}: ${c.part}`).join("\n");
   // Only a FIRST draft carries the earlier scenes for continuity; a redraft
   // carries the draft it must mend instead. Sending both put ~25,000 characters

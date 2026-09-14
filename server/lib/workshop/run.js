@@ -123,6 +123,11 @@ export function validateDraft(text) {
   if (body.length < 400) return { ok: false, why: `the scrivener returned ${body.length} characters — no scene at all` };
   const prefixes = (body.match(/(?:^|\n)[A-Z][A-Z .'\u2019]+\.(?:\s|$)/g) || []).length;
   if (prefixes < 2) return { ok: false, why: `only ${prefixes} speech prefix(es) — not a playable scene` };
+  // A scene ends on a stop, a dash, a quote, or a stage direction — never on
+  // a bare letter or a comma. A budget-starved reply once returned 767
+  // characters cut mid-word; it had two prefixes and 400+ characters, passed
+  // every gate vacuously, was read to the twin, accepted, and banked.
+  if (/[A-Za-z,;:]$/.test(body)) return { ok: false, why: "the text ends mid-sentence — a truncated reply, not a scene" };
   return { ok: true };
 }
 

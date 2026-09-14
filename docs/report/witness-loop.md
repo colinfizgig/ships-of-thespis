@@ -1967,6 +1967,34 @@ director/scrivener split is not ceremony; it is the floor under the
 play's structural discipline, and any future model trained to hold the
 pen now has its bar stated in one word — not verse, discipline.
 
+**The patron's notes, and what a deep design pass can and cannot buy.**
+The patron read the revised play whole and sent five notes — a fractured
+character made whole, Death shown openly at his office in the first
+scene so the merchant's hospitality becomes conscious bribery, an
+open negotiation scene where the merchant tries to buy his life with
+the tools of his trade, the poisoner's hand made unmistakable on her
+vessel, and joiner's trims — and the dramaturg accepted and sharpened
+all five in consultation before the pass ran. Twelve scenes went back
+through the engine and all twelve were accepted. The house's mean did
+not move at all — and the composition of the applause changed
+completely: voters who had never clapped for the play (the weeper, the
+fashion-conscious gallant) began to, the justice voter held, and the
+blood voter refused a fourth time in the same words. The law the arc
+keeps re-proving sharpened by one clause: texture passes move laughter,
+structure passes move arcs, design passes move WHO claps — and none of
+them move how many. What moves the count is what the panel's appetites
+price, and the one vote still uncollected here is priced in staged
+blood the patron has so far declined to spill.
+
+Beside it, a fifth budget incident joined the thinking-tax file, in its
+subtlest dress yet: a redraft carrying a long previous draft thought
+most of its output budget away and returned a scene truncated mid-word
+— long enough to pass the length floor, shaped enough to pass every
+gate vacuously, and the reviewing dramaturg, read a fragment, accepted
+it. The engine now refuses any draft that ends on a bare letter, and
+the incident stands as the cleanest demonstration yet that a validation
+gate is only as good as the failure it has already seen.
+
 One operational rule earned its place in the working rules along the way:
 Claude 5 seats think by default, billed against max_tokens — four
 incidents across four different seats, one cause, one budgeting rule

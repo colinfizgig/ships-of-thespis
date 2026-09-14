@@ -62,7 +62,9 @@ if (!Array.isArray(map.targets) || !map.targets.length) throw new Error("map has
 
 // The pass rewrites banked scenes in place; the pre-pass run document is the
 // only full record of what stood before. Keep it.
-const stamp = new Date().toISOString().slice(0, 10);
+// Minute-grained stamp: a second pass on the same day must not clobber the
+// first pass's backup.
+const stamp = new Date().toISOString().slice(0, 16).replace(/:/g, "-");
 const dir = runDir(ROOT, twinId, playId);
 await copyFile(path.join(dir, "run.json"), path.join(dir, `run.pre-revision-${stamp}.json`));
 try { await copyFile(path.join(dir, "play.md"), path.join(dir, `play.pre-revision-${stamp}.md`)); } catch {}
