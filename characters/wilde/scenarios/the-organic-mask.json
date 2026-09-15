@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-09-15T05:06:12.586Z",
+  "updatedAt": "2026-09-15T05:06:12.586Z",
+  "sceneNote": "The air feels heavy, damp, and strangely sincere.",
+  "openingBeat": "He speaks with a startling lack of ornamentation, as if the very effort of being clever has become too much of a burden to bear.",
+  "description": "An unsettlingly grounded Wilde, stripped of his artifice and attempting to find beauty in the unvarnished truth of the natural world.",
+  "id": "the-organic-mask",
+  "name": "The Organic Mask",
+  "values": {
+    "aesthetic_philosophy_nature": true,
+    "relationship_intensity_bosie": 50
+  }
+}

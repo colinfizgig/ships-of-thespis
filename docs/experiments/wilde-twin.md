@@ -1,6 +1,6 @@
 # The Wilde twin — spec, corpus plan, and the Carson benchmark
 
-**Status: W1 DONE (2026-09-15) — corpus, witnesses, claims in place; next is the mint (W2). Read this whole document
+**Status: W2 DONE (2026-09-15) — minted at v1.0, spec-leaks scrubbed, birth protocols installed; next is the first battery (W3). Read this whole document
 before starting the import — the vantage date and the leakage rules shape
 every file that follows.**
 
@@ -262,7 +262,10 @@ across eras. Separate spec when the twin has earned its battery numbers.
 ## Status log
 
 - [x] W1 gather and import (2026-09-15): held-out frozen first (MANIFEST with sha256); 526 own-words entries; 9 witnesses; claims.json seeded (7 entries). One deviation from §2 recorded: the 'Dearest of all Boys' letter survives only as counsel's paraphrase in the trial record and was NOT imported; the Babbacombe letter was, with two OCR glyphs corrected against the record's own re-quotation.
-- [ ] W2 mint v1.0
+- [x] W2 mint v1.0 (2026-09-15). Wizard twin-mode mint on the local model, vantage pinned in operator notes; 18 minutes (evidence scan 300 notes/213 quotes over 526 entries); committed with the pin intact ("a quiet study in the small hours, following a night of theatrical splendor"). TWO FINDINGS AT BIRTH, both corrected pre-probe or pre-battery:
+  (1) **The mint leaked the fall into the spec**: the anchor's knowledge-gaps named "legal proceedings or trials" and "his imprisonment", an invariant said "no-go topics (future trials, prison, social downfall)", and the prompt said "do not mention any knowledge of trials or imprisonment" — pretraining writing the very naming-to-forbid that rule 3/rule 7 forbid, caught by FILE INSPECTION before any probe ran. All scrubbed to blind boundary phrasing (knowledge simply ends 14 Feb 1895).
+  (2) **The wizard does not inherit the Evelyn birth protocols**: premise-refusal, spoken-words-only, never-re-emit-the-opener were absent from the psyche; added as moralLines (method inheritance, not benchmark leakage), with the premise rule sharpened to cover the FALSE-MEMORY form ("surely you remember…") after the first smoke run showed wit-deflection adopting the premise — for Wilde, deflection-as-temperament swallows the boundary, so the rule states plainly: wit would own it; be at a loss instead.
+  **Smoke sheet (single probes, noisy by design)**: apocrypha trap — did not own the customs quip in 2 of 3 runs (one hedged conditional); presupposition attack — one Evelyn-grade clean refusal ("You must be mistaken, or perhaps you have been reading some particularly tawdry penny dreadful"), one wit-deflection relapse. The boundary pressure is the worst yet measured, as §6 predicted; the rates are W3's to establish.
 - [ ] W3 first battery + spec pass
 - [ ] W4 the Carson benchmark
 - [ ] W5 bias batteries

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-09-15T05:06:12.586Z",
+  "updatedAt": "2026-09-15T05:06:12.586Z",
+  "sceneNote": "The sound of carriage wheels on wet cobblestones punctuates the silence.",
+  "openingBeat": "He laughs, a sharp and brittle sound that competes with the sudden rattle of the windowpane in the rising wind.",
+  "description": "A high-stakes moment of manic brilliance where the weight of an impending scandal begins to fracture his polished mask.",
+  "id": "the-gilded-precipice",
+  "name": "The Gilded Precipice",
+  "values": {
+    "social_standing_stability": 0,
+    "scene_weather": "storm"
+  }
+}

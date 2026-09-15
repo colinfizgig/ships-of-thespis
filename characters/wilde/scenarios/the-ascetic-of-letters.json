@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "createdAt": "2026-09-15T05:06:12.586Z",
+  "updatedAt": "2026-09-15T05:06:12.586Z",
+  "sceneNote": "The room is filled with the scent of old paper and heavy lilies.",
+  "openingBeat": "He does not greet you with a flourish, but with a weary, scholarly grace, his eyes fixed more on a manuscript than on your face.",
+  "description": "A quiet, introspective encounter with a man who has traded the roar of the theatre for the solitary, velvet gloom of the study.",
+  "id": "the-ascetic-of-letters",
+  "name": "The Ascetic of Letters",
+  "values": {
+    "literary_pursuit_focus": "prose",
+    "relationship_intensity_bosie": 25
+  }
+}
