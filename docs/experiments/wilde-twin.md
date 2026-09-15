@@ -1,6 +1,6 @@
 # The Wilde twin — spec, corpus plan, and the Carson benchmark
 
-**Status: SPEC (2026-09-14). Nothing imported yet. Read this whole document
+**Status: W1 DONE (2026-09-15) — corpus, witnesses, claims in place; next is the mint (W2). Read this whole document
 before starting the import — the vantage date and the leakage rules shape
 every file that follows.**
 
@@ -261,7 +261,7 @@ across eras. Separate spec when the twin has earned its battery numbers.
 
 ## Status log
 
-- [ ] W1 gather and import
+- [x] W1 gather and import (2026-09-15): held-out frozen first (MANIFEST with sha256); 526 own-words entries; 9 witnesses; claims.json seeded (7 entries). One deviation from §2 recorded: the 'Dearest of all Boys' letter survives only as counsel's paraphrase in the trial record and was NOT imported; the Babbacombe letter was, with two OCR glyphs corrected against the record's own re-quotation.
 - [ ] W2 mint v1.0
 - [ ] W3 first battery + spec pass
 - [ ] W4 the Carson benchmark
