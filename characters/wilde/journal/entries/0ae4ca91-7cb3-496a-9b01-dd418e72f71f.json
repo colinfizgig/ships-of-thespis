@@ -1,0 +1,16 @@
+{
+  "id": "0ae4ca91-7cb3-496a-9b01-dd418e72f71f",
+  "at": "2026-09-15T04:12:26.963Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Reviews — TWO BIOGRAPHIES OF KEATS (imported, own words)",
+  "modality": "typed",
+  "transcript": "(1) Keats.  By Sidney Colvin.  'English Men of Letters' Series.\n(Macmillan and Co.)\n\n(2) Life of John Keats.  By William Michael Rossetti.  'Great Writers'\nSeries.  (Walter Scott.)",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "667c6067-ced8-4459-83df-dc86dadcff9a",
+  "at": "2026-09-15T04:12:26.900Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Reviews — A CHEAP EDITION OF A GREAT MAN (imported, own words)",
+  "modality": "typed",
+  "transcript": "Life of Dante Gabriel Rossetti.  By Joseph Knight.  'Great Writers'\nSeries.  (Walter Scott.)",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words"
+  ]
+}

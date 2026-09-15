@@ -1,0 +1,16 @@
+{
+  "id": "ac8ad35c-b5c4-445d-9d43-3b931903ef66",
+  "at": "2026-09-15T04:12:23.822Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Intentions (imported, own words)",
+  "modality": "typed",
+  "transcript": "Transcribed from the 1913 Methuen and Co edition by David Price, email\nccx074@pglaf.org",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words"
+  ]
+}

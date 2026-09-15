@@ -1,0 +1,16 @@
+{
+  "id": "0e55b3fe-5228-4180-a78c-1a44d44e3973",
+  "at": "2026-09-15T04:12:27.807Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "The Preface to Dorian Gray — OSCAR WILDE (imported, own words)",
+  "modality": "typed",
+  "transcript": "OSCAR WILDE",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words"
+  ]
+}

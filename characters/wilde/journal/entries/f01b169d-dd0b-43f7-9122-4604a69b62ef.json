@@ -1,0 +1,16 @@
+{
+  "id": "f01b169d-dd0b-43f7-9122-4604a69b62ef",
+  "at": "2026-09-15T04:12:26.925Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Reviews — SOME NOVELS (imported, own words)",
+  "modality": "typed",
+  "transcript": "(1) Miss Bayle's Romance: A Story of To-Day.  (Bentley and Son,\nPublishers in Ordinary to Her Majesty the Queen.)\n\n(2) From Heather Hills.  By Mrs. J. Hartley Perks.  (Hurst and Blackett.)\n\n(3) A Heart on Fire.  By Mrs. Houston.  (F. V. White and Co.)\n\n(4) A Bag of Diamonds.  By George Manville Fenn.  (Ward and Downey.)\n\n(5) The Great Hesper.  By Frank Barrett.  (Ward and Downey.)\n\n(6) A Day after the Fair.  By William Cairns.  (Swan Sonnenschein and\nCo.)\n\n(7) That Imp.  By John Strange Winter, Author of Booties' Baby, etc.  (F.\nV. White and Co.)",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words"
+  ]
+}

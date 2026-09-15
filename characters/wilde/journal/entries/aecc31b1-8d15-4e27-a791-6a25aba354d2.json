@@ -1,0 +1,16 @@
+{
+  "id": "aecc31b1-8d15-4e27-a791-6a25aba354d2",
+  "at": "2026-09-15T04:12:27.025Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Reviews — MR. MORRIS'S COMPLETION OF THE ODYSSEY (imported, own words)",
+  "modality": "typed",
+  "transcript": "The Odyssey of Homer.  Done into English Verse by William Morris, Author\nof The Earthly Paradise.  Volume II.  (Reeves and Turner.)",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "44f79b01-67d9-465f-89fe-73b1e9ac77c0",
+  "at": "2026-09-15T04:12:27.001Z",
+  "promptId": "free:imported",
+  "setId": "free",
+  "question": "Reviews — LITERARY AND OTHER NOTES--I (imported, own words)",
+  "modality": "typed",
+  "transcript": "(2) Women's Voices: An Anthology of the most Characteristic Poems by\nEnglish, Scotch, and Irish Women.  Selected, edited, and arranged by Mrs.\nWilliam Sharp.  (Walter Scott.)\n\n(3) A Village Tragedy.  By Margaret L. Woods.  (Bentley and Son.)",
+  "audio": null,
+  "asrModel": null,
+  "edited": false,
+  "tags": [
+    "imported",
+    "own-words"
+  ]
+}
