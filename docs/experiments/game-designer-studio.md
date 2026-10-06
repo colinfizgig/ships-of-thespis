@@ -745,3 +745,22 @@ invention, outside the panel and outside every claim.
     "situations" per game), which makes them incomparable between games. The
     next refinement is to score each **authored** choice (knot + options):
     does it ever matter? This needs a re-walk only, at $0.
+- 2026-10-06 — **G1: local d0 arms** (`gemma4:26b` Q4_K_M on Ollama, RTX 4090,
+  about 139 tok/s, $0; same `d0.1` prompt, same instruments; 3 pitches × 3
+  samples per arm).
+
+  | Arm | Compiles | Gate pass | Median output tokens | Median size |
+  |---|---|---|---|---|
+  | `d0` Sonnet 5.5, effort high | 8/9 | 6/9 | 48,102 | 9,569 words, 37 knots |
+  | `d0g-off` Gemma, think off | **0/9** | 0/9 | 1,451 | (none compiled) |
+  | `d0g-on` Gemma, think on | **0/9** | 0/9 | 3,356 (incl. thinking) | (none compiled) |
+
+  Gemma's failures are ink syntax, and they are varied rather than one habit:
+  multi-branch conditionals written as `{ cond: … | … }`, tags after a divert,
+  `->->` with no tunnel, VAR without a value, function-call syntax on divert
+  targets, a choice condition wrapped round the label. Thinking roughly
+  doubles the output but fixes none of it. Gemma also writes about 1/30 of
+  Sonnet's volume from the same prompt: a sketch rather than a game. As a
+  bare-prompt author of ink, the local model does not work at all. Whether it
+  works **inside** a loop with a compile gate (or behind a structured
+  representation that code renders to ink) is the open question for G2.
