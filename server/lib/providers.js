@@ -15,7 +15,9 @@ const LOCAL_CANDIDATES = [
   { kind: "llamacpp", baseUrl: "http://localhost:8080/v1" },
 ];
 
-const PROBE_TIMEOUT_MS = 500;
+// 2000, not 500: Ollama answers /api/tags slowly while it cold-loads or
+// generates with a large model, and a timed-out probe read as "no server".
+const PROBE_TIMEOUT_MS = 2000;
 const DISCOVERY_CACHE_MS = 30_000;
 
 let discoveryCache = { at: 0, results: [] };
@@ -71,7 +73,10 @@ export async function discoverLocal({ force = false } = {}) {
     )
   ).filter(Boolean);
 
-  discoveryCache = { at: now, results };
+  // An empty discovery is never cached: one slow probe would otherwise black
+  // out every model call for the whole cache window. A W3 battery run died
+  // this way — its first chat landed inside the 30 s after a failed probe.
+  if (results.length) discoveryCache = { at: now, results };
   return results;
 }
 
