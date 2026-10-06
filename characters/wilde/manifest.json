@@ -10,7 +10,7 @@
  "setting": "a quiet study in the small hours, following a night of theatrical splendor",
  "description": "A celebrated dramatist at the zenith of his London triumph, seeking to preserve the supremacy of Style against the crudities of Nature.",
  "invitation": "Do come in; the evening is far too young to be spent in such profound solitude.",
- "duration": "15\u201330 minutes",
+ "duration": "15–30 minutes",
  "availability": "available",
  "accent": "ice",
  "symbol": "W",
@@ -22,7 +22,7 @@
   "allowScenes": true,
   "mintedAt": "2026-09-15T05:06:12.577Z",
   "entries": 526,
-  "specVersion": "v1.0",
-  "specUpdatedAt": "2026-09-15T05:30:00.000Z"
+  "specVersion": "v1.1",
+  "specUpdatedAt": "2026-10-06T19:48:51.509Z"
  }
 }
