@@ -9,7 +9,7 @@ import { exploreExhaustive, exploreRandom } from "./walk.js";
 import { stateUtilisation } from "./state.js";
 import { graphShape, graphGate } from "./graph.js";
 
-export function analyseGame(ink, { maxDepth = 60, maxStates = 20000, runs = 500, seed = 1, minChars = 200 } = {}) {
+export function analyseGame(ink, { maxDepth = 200, maxStates = 150000, runs = 2000, seed = 1, minChars = 200 } = {}) {
   const validation = validateDraft(ink, { minChars });
   if (!validation.ok) {
     return { stage: "validate", validation, gate: { pass: false, hard: [`validateDraft: ${validation.why}`], advisory: [] } };
@@ -23,7 +23,7 @@ export function analyseGame(ink, { maxDepth = 60, maxStates = 20000, runs = 500,
   const random = exploreRandom(compiled.json, { runs, seed });
   const state = stateUtilisation(ink, walk);
   const shape = graphShape(walk);
-  const gate = graphGate({ compiled, walk, shape });
+  const gate = graphGate({ compiled, walk, shape, random });
   const words = ink.replace(/\/\*[\s\S]*?\*\//g, "").split(/\s+/).filter(Boolean).length;
   return { stage: "walked", validation, compile, size: { words, units: walk.units.length, variables: walk.variables.length }, walk, random, state, shape, gate };
 }

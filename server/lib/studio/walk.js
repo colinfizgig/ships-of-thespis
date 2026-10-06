@@ -94,7 +94,7 @@ const squash = (t) => String(t || "").replace(/\s+/g, " ").trim();
  *   source: the ink text, used to tell which knots the game actually reads
  *   as visit counts (for the false-choice detector).
  */
-export function exploreExhaustive(compiledJson, { maxDepth = 60, maxStates = 20000, source = null } = {}) {
+export function exploreExhaustive(compiledJson, { maxDepth = 200, maxStates = 150000, source = null } = {}) {
   const { story, runtime } = storyFromJson(compiledJson);
   const units = namedUnits(story);
   const variables = globalVariables(story);
@@ -112,12 +112,17 @@ export function exploreExhaustive(compiledJson, { maxDepth = 60, maxStates = 200
   const deadEnds = [];
   const runtimeErrors = [];
   const choicePoints = { total: 0, withOneOption: 0, optionsSum: 0 };
-  const quality = { points: 0, false: 0, flavour: 0, consequential: 0, falseExamples: [], flavourExamples: [] };
-  const qualitySeen = new Set(); // situations already judged (see below)
   const transitions = new Map(); // "a→b" -> count
   const varValues = new Map(variables.map((v) => [v, new Set()]));
+  // The explored state graph, for ending reachability: key -> { children,
+  // ending (id | "(dead end)" | null), expanded }. A node left unexpanded by
+  // the bounds is UNKNOWN, and so is anything that can only reach it.
+  const nodes = new Map();
+  const pending = []; // choice points to classify once reachability is known
+  const judged = new Set(); // situations already queued (see below)
   let states = 0;
   let truncated = 0;
+  let stoppedAtStateBound = false;
 
   const visitsOf = () => JSON.parse(story.state.ToJson()).visitCounts || {};
   const valueOf = (v) => {
@@ -132,6 +137,10 @@ export function exploreExhaustive(compiledJson, { maxDepth = 60, maxStates = 200
       transitions.set(k, (transitions.get(k) || 0) + 1);
       prev = u;
     }
+  };
+  const node = (key) => {
+    if (!nodes.has(key)) nodes.set(key, { children: [], ending: null, expanded: false });
+    return nodes.get(key);
   };
 
   // Run the flow forward from the current state; return the step record.
@@ -163,19 +172,22 @@ export function exploreExhaustive(compiledJson, { maxDepth = 60, maxStates = 200
     return { text, tags, errors, entered, sequence };
   };
 
-  // What a choice changed that the game can act on later: variables, the
-  // knots it reads as visit counts, and where the player now stands (the
-  // choices on offer, or the end). Choice containers' own visit counts are
-  // ink bookkeeping and are left out.
-  const consequenceKey = () => {
+  // MEMORY: what the game can act on later — variables, and the knots the
+  // source reads as visit counts. POSITION: the choices now on offer.
+  // Choice containers' own visit counts are ink bookkeeping and are left out
+  // of both.
+  const memoryKey = () => {
     const visits = visitsOf();
     return JSON.stringify({
       vars: variables.map((v) => valueOf(v)),
       seen: [...readUnits].filter((u) => (visits[u] || 0) > 0).sort(),
+    });
+  };
+  const positionKey = () =>
+    JSON.stringify({
       at: story.currentChoices.map((c) => `${c.targetPath?.toString()}|${c.text}`),
       ended: !story.canContinue && story.currentChoices.length === 0,
     });
-  };
 
   // Depth-first; each frame is a saved state awaiting its next step.
   const root = step();
@@ -187,20 +199,24 @@ export function exploreExhaustive(compiledJson, { maxDepth = 60, maxStates = 200
     story.state.LoadJson(frame.state);
     const key = stateKey(frame.state);
     if (seen.has(key)) continue;
+    if (states >= maxStates) { stoppedAtStateBound = true; truncated += 1 + stack.length; break; }
     seen.add(key);
     states += 1;
-    if (states > maxStates) { truncated += 1; break; }
+    const here = node(key);
     for (const v of variables) varValues.get(v).add(valueOf(v));
 
     const choices = story.currentChoices;
     if (choices.length === 0) {
       const { arrived } = frame;
+      here.expanded = true;
       if (arrived.errors.length) {
+        here.ending = "(dead end)";
         deadEnds.push({ at: frame.lastUnit, depth: frame.depth, error: arrived.errors[0].message, text: arrived.text.trim().slice(-160) });
         runtimeErrors.push(...arrived.errors);
       } else {
         const tagged = arrived.tags.map((t) => String(t).match(ENDING_TAG)).find(Boolean);
         const id = tagged ? tagged[1].trim() : frame.lastUnit || "(start)";
+        here.ending = id;
         const e = endings.get(id) || { id, endStates: 0, minDepth: Infinity, maxDepth: 0, tagged: Boolean(tagged), units: new Set() };
         e.endStates += 1;
         e.minDepth = Math.min(e.minDepth, frame.depth);
@@ -217,6 +233,15 @@ export function exploreExhaustive(compiledJson, { maxDepth = 60, maxStates = 200
     const labels = choices.map((c) => c.text);
 
     if (frame.depth >= maxDepth) { truncated += 1; continue; }
+    here.expanded = true;
+
+    // Judged once per SITUATION the game can tell apart (what it remembers +
+    // where the player stands), not once per history: the same hall reached
+    // through either of two doors is one choice point, even though ink's own
+    // choice bookkeeping makes the two states differ.
+    const situation = memoryKey() + positionKey();
+    const judge = choices.length >= 2 && !judged.has(situation);
+    if (judge) judged.add(situation);
 
     const outcomes = [];
     for (let i = choices.length - 1; i >= 0; i--) {
@@ -224,32 +249,53 @@ export function exploreExhaustive(compiledJson, { maxDepth = 60, maxStates = 200
       story.ChooseChoiceIndex(i);
       const arrived = step();
       noteEdges(frame.lastUnit || "(start)", arrived.sequence);
-      outcomes.push({ ck: consequenceKey(), text: squash(arrived.text) });
-      stack.push({ state: story.state.ToJson(), depth: frame.depth + 1, arrived, lastUnit: arrived.sequence.at(-1) || frame.lastUnit });
+      const childState = story.state.ToJson();
+      const childKey = stateKey(childState);
+      here.children.push(childKey);
+      if (judge) outcomes.push({ childKey, memory: memoryKey(), position: positionKey(), text: squash(arrived.text) });
+      stack.push({ state: childState, depth: frame.depth + 1, arrived, lastUnit: arrived.sequence.at(-1) || frame.lastUnit });
     }
+    if (judge) pending.push({ at: frame.lastUnit, options: labels, outcomes });
+  }
 
-    // Meaningful-choice check (spec E1), one step deep: a FALSE choice
-    // changes nothing and says nothing different; a FLAVOUR choice says
-    // something different and changes nothing the game can act on.
-    // Judged once per SITUATION the game can tell apart (what it remembers +
-    // where the player stands), not once per history: the same hall reached
-    // through either of two doors is one choice point, even though ink's own
-    // choice bookkeeping makes the two states differ.
-    story.state.LoadJson(frame.state);
-    const situation = consequenceKey();
-    if (choices.length >= 2 && !qualitySeen.has(situation)) {
-      qualitySeen.add(situation);
-      quality.points += 1;
-      const sameState = outcomes.every((o) => o.ck === outcomes[0].ck);
-      const sameText = outcomes.every((o) => o.text === outcomes[0].text);
-      if (sameState && sameText) {
-        quality.false += 1;
-        if (quality.falseExamples.length < 6) quality.falseExamples.push({ at: frame.lastUnit, options: labels });
-      } else if (sameState) {
+  // Ending reachability by fixpoint over the explored graph (cycles allowed).
+  const reach = new Map(); // key -> { endings: Set, unknown: bool }
+  for (const [key, n] of nodes) reach.set(key, { endings: new Set(n.ending ? [n.ending] : []), unknown: !n.expanded });
+  for (let changed = true; changed; ) {
+    changed = false;
+    for (const [key, n] of nodes) {
+      const r = reach.get(key);
+      for (const c of n.children) {
+        const rc = reach.get(c) || { endings: new Set(), unknown: true };
+        for (const e of rc.endings) if (!r.endings.has(e)) { r.endings.add(e); changed = true; }
+        if (rc.unknown && !r.unknown) { r.unknown = true; changed = true; }
+      }
+    }
+  }
+
+  // Meaningful-choice check (spec E1). FALSE: every option leaves the game
+  // remembering the same, standing in the same place, having said the same.
+  // CONSEQUENTIAL: the game remembers differently, or the options lead toward
+  // different sets of endings. FLAVOUR: neither — the options differ only in
+  // what is said or in a detour that rejoins. UNDETERMINED: the routes differ
+  // and the bounded walk could not see where they all lead.
+  const quality = { points: pending.length, false: 0, flavour: 0, consequential: 0, undetermined: 0, falseExamples: [], flavourExamples: [] };
+  for (const p of pending) {
+    const o = p.outcomes;
+    const same = (f) => o.every((x) => x[f] === o[0][f]);
+    if (same("memory") && same("position") && same("text")) {
+      quality.false += 1;
+      if (quality.falseExamples.length < 6) quality.falseExamples.push({ at: p.at, options: p.options });
+    } else if (!same("memory")) {
+      quality.consequential += 1;
+    } else {
+      const rs = o.map((x) => reach.get(x.childKey) || { endings: new Set(), unknown: true });
+      const sets = rs.map((r) => [...r.endings].sort().join("|"));
+      if (sets.some((s) => s !== sets[0])) quality.consequential += 1;
+      else if (rs.some((r) => r.unknown)) quality.undetermined += 1;
+      else {
         quality.flavour += 1;
-        if (quality.flavourExamples.length < 6) quality.flavourExamples.push({ at: frame.lastUnit, options: labels });
-      } else {
-        quality.consequential += 1;
+        if (quality.flavourExamples.length < 6) quality.flavourExamples.push({ at: p.at, options: p.options });
       }
     }
   }
@@ -276,6 +322,7 @@ export function exploreExhaustive(compiledJson, { maxDepth = 60, maxStates = 200
       falseRate: rate(quality.false),
       flavourRate: rate(quality.flavour),
       consequentialRate: rate(quality.consequential),
+      undeterminedRate: rate(quality.undetermined),
       falseExamples: quality.falseExamples,
       flavourExamples: quality.flavourExamples,
     },
@@ -285,6 +332,7 @@ export function exploreExhaustive(compiledJson, { maxDepth = 60, maxStates = 200
     }),
     varValues: Object.fromEntries([...varValues].map(([v, s]) => [v, [...s]])),
     readUnits: [...readUnits],
+    bounds: { maxDepth, maxStates, stoppedAtStateBound },
     truncated,
     complete: truncated === 0,
   };
@@ -305,8 +353,10 @@ function mulberry32(seed) {
  * options on offer, seeded so a replay is identical. Reports what a player
  * who does not think meets: playthrough length, the ending distribution,
  * and how often naive play strands them or never ends. */
-export function exploreRandom(compiledJson, { runs = 500, maxChoices = 200, seed = 1 } = {}) {
+export function exploreRandom(compiledJson, { runs = 2000, maxChoices = 400, seed = 1 } = {}) {
   const { story, runtime } = storyFromJson(compiledJson);
+  const units = namedUnits(story);
+  const reached = new Set();
   const rand = mulberry32(seed);
   const endings = {};
   let deadEnds = 0;
@@ -335,6 +385,8 @@ export function exploreRandom(compiledJson, { runs = 500, maxChoices = 200, seed
       made += 1;
       tags = [];
     }
+    const visits = JSON.parse(story.state.ToJson()).visitCounts || {};
+    for (const u of units) if ((visits[u] || 0) > 0) reached.add(u);
     if (failed) deadEnds += 1;
     else if (story.currentChoices.length > 0) unfinished += 1;
     else {
@@ -354,6 +406,7 @@ export function exploreRandom(compiledJson, { runs = 500, maxChoices = 200, seed
     unfinishedRate: +(unfinished / runs).toFixed(3),
     meanChoicesToEnd: mean,
     medianChoicesToEnd: lengths.length ? lengths[Math.floor(lengths.length / 2)] : 0,
+    reachedUnits: [...reached],
     endingShare: Object.fromEntries(
       Object.entries(endings)
         .sort((a, b) => b[1] - a[1])

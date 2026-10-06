@@ -98,17 +98,29 @@ export function graphShape(walk) {
   };
 }
 
-/** The gate verdict for one game. Hard failures block; advisories inform. */
-export function graphGate({ compiled, walk, shape }) {
+/** The gate verdict for one game. Hard failures block; advisories inform.
+ * A dead end the walker FOUND is real whatever the bounds. Unreachability is
+ * only provable by a complete walk: when the exhaustive walk is bounded, a
+ * unit counts as missing only if neither it nor the random walker reached
+ * it, and that is reported as advisory, never hard. */
+export function graphGate({ compiled, walk, shape, random = null }) {
   const hard = [];
   const advisory = [];
   if (!compiled.ok) hard.push(`does not compile: ${compiled.errors[0]?.message || "unknown error"}`);
   if (walk) {
     for (const d of walk.deadEnds.slice(0, 5)) hard.push(`dead end at ${d.at || "?"} (depth ${d.depth}): ${d.error}`);
     if (walk.deadEnds.length > 5) hard.push(`… and ${walk.deadEnds.length - 5} more dead-end states`);
-    if (walk.unreachable.length) hard.push(`unreachable: ${walk.unreachable.join(", ")}`);
-    if (!walk.complete) advisory.push(`walk truncated by its bounds (${walk.states} states) — counts are lower bounds`);
-    if (!walk.endings.length) hard.push("no reachable ending");
+    const randomReached = new Set(random?.reachedUnits || []);
+    const missing = walk.unreachable.filter((u) => !randomReached.has(u));
+    if (walk.complete) {
+      if (walk.unreachable.length) hard.push(`unreachable: ${walk.unreachable.join(", ")}`);
+      if (!walk.endings.length) hard.push("no reachable ending");
+    } else {
+      advisory.push(`walk bounded (${walk.states} states; depth ${walk.bounds.maxDepth}, states ${walk.bounds.maxStates}) — reach and choice counts are lower bounds`);
+      if (missing.length) advisory.push(`not reached by the bounded walk or ${random?.runs ?? 0} random runs: ${missing.join(", ")}`);
+      if (!walk.endings.length && !(random?.finished > 0)) hard.push("no ending reached by any walker");
+    }
+    if (random && random.deadEndRate > 0 && !walk.deadEnds.length) hard.push(`random play strands ${(random.deadEndRate * 100).toFixed(1)}% of runs (dead end beyond the bounded walk)`);
     if (walk.endings.some((e) => !e.tagged)) advisory.push("some endings are untagged (identified by their last unit)");
   }
   if (compiled.warnings.length) advisory.push(`${compiled.warnings.length} compiler warning(s): ${compiled.warnings[0].message}`);

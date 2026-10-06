@@ -43,16 +43,32 @@ for (const file of generated) {
   const words = normalise(stripInkComments(await readFile(file, "utf8"))).split(" ").filter(Boolean);
   for (let i = 0; i + N <= words.length; i++) grams.add(words.slice(i, i + N).join(" "));
 }
-console.log(`studio: ${generated.length} generated ink files, ${grams.size} ${N}-grams`);
+// A game echoing its own pitch is expected, and the text flowed INTO the
+// game, not out of it. Grams that already occur in the studio's inputs (the
+// pitches) are not generated text, so they are removed before the scan.
+const INPUTS = [path.join("scripts", "studio", "pitches")];
+let inputGrams = 0;
+for (const dir of INPUTS) {
+  for (const file of await walk(path.resolve(ROOT, dir))) {
+    if (!/.(txt|md)$/.test(file)) continue;
+    const words = normalise(await readFile(file, "utf8")).split(" ").filter(Boolean);
+    for (let i = 0; i + N <= words.length; i++) if (grams.delete(words.slice(i, i + N).join(" "))) inputGrams += 1;
+  }
+}
+console.log(`studio: ${generated.length} generated ink files, ${grams.size} ${N}-grams (${inputGrams} echoed from the pitches, excluded)`);
 
+// One pass per protected file: slide an N-word window and look each window
+// up in the set. (A substring search per gram per file was quadratic: nine
+// games' 56,000 grams against characters/ ran for minutes.)
 const violations = [];
 if (grams.size) {
   for (const dir of PROTECTED) {
     for (const file of await walk(path.resolve(ROOT, dir))) {
-      if (!/\.(md|json|txt|ink|js|mjs)$/.test(file)) continue;
-      const text = normalise(await readFile(file, "utf8"));
-      for (const gram of grams) {
-        if (text.includes(gram)) { violations.push({ file: path.relative(ROOT, file), gram }); break; }
+      if (!/.(md|json|txt|ink|js|mjs)$/.test(file)) continue;
+      const words = normalise(await readFile(file, "utf8")).split(" ").filter(Boolean);
+      for (let i = 0; i + N <= words.length; i++) {
+        const gram = words.slice(i, i + N).join(" ");
+        if (grams.has(gram)) { violations.push({ file: path.relative(ROOT, file), gram }); break; }
       }
     }
   }

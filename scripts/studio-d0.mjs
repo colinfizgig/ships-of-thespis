@@ -6,6 +6,8 @@
 //
 //   node scripts/studio-d0.mjs [--samples 3] [--model claude-sonnet-5-5]
 //       [--effort high] [--only lost-links] [--concurrency 3] [--redo]
+//       [--reanalyse]   re-score the banked games with the current
+//                       instruments; no API calls, the games unchanged
 //
 // Needs ANTHROPIC_API_KEY (CLAUDE.md rule 23). Run scripts/studio-guard.mjs
 // after.
@@ -41,6 +43,19 @@ async function exists(file) {
 async function runJob({ pitch, sample, gameId }) {
   const dir = gameDir(ROOT, gameId);
   const reportFile = path.join(dir, "report.json");
+  if (args.reanalyse) {
+    if (!(await exists(reportFile))) return { gameId, pitch, sample, outcome: "missing" };
+    const old = JSON.parse(await readFile(reportFile, "utf8"));
+    if (!old.analysis) return old;
+    // The banked game.ink, exactly as extracted at generation time (its
+    // provenance header is an ink comment, invisible to every instrument).
+    const ink = await readFile(path.join(dir, "game.ink"), "utf8");
+    const analysis = analyseGame(ink);
+    const report = { ...old, outcome: old.outcome === "refusal" ? "refusal" : analysis.stage, analysis, reanalysedAt: new Date().toISOString() };
+    await writeFile(reportFile, JSON.stringify(report, null, 2) + "\n", "utf8");
+    console.log(`reanalysed ${gameId}: ${report.outcome}${analysis.gate ? (analysis.gate.pass ? " — gate PASS" : ` — gate FAIL: ${analysis.gate.hard[0]}`) : ""}`);
+    return report;
+  }
   if (!args.redo && (await exists(reportFile))) {
     console.log(`skip ${gameId} (report exists)`);
     return JSON.parse(await readFile(reportFile, "utf8"));
@@ -57,7 +72,9 @@ async function runJob({ pitch, sample, gameId }) {
     try {
       reply = await frontierCall({ model: args.model, messages: d0Messages(pitchText), maxTokens, effort: args.effort });
       attempts.push({ attempt, maxTokens, stopReason: reply.stopReason, outputTokens: reply.usage?.output_tokens, cost: reply.cost, ms: reply.ms });
-      if (reply.text || reply.stopReason !== "max_tokens") break;
+      // A truncated reply is starvation too, not only an empty one: the first
+      // run lost two whole games to a 64000 ceiling mid-file.
+      if (reply.stopReason !== "max_tokens" || maxTokens >= 128000) break;
       maxTokens = Math.min(maxTokens * 2, 128000);
     } catch (error) {
       attempts.push({ attempt, maxTokens, error: `${error.name || "Error"}: ${error.message}`, status: error.status || null });
@@ -110,11 +127,14 @@ const row = (r) => {
     falseRate: w.choiceQuality?.falseRate ?? null,
     flavourRate: w.choiceQuality?.flavourRate ?? null,
     consequential: w.choiceQuality?.consequentialRate ?? null,
+    undetermined: w.choiceQuality?.undeterminedRate ?? null,
+    choicePts: w.choiceQuality?.points ?? null,
     stateUse: a.state?.utilisation ?? null,
     randomDeadEnd: a.random?.deadEndRate ?? null,
     meanChoices: a.random?.meanChoicesToEnd ?? null,
     shape: a.shape?.reading?.split(" (")[0] ?? null,
     complete: w.complete ?? null,
+    states: w.states ?? null,
     cost: r.cost ?? null,
   };
 };
