@@ -9,8 +9,8 @@ import { exploreExhaustive, exploreRandom } from "./walk.js";
 import { stateUtilisation } from "./state.js";
 import { graphShape, graphGate } from "./graph.js";
 
-export function analyseGame(ink, { maxDepth = 200, maxStates = 150000, runs = 2000, seed = 1, minChars = 200 } = {}) {
-  const validation = validateDraft(ink, { minChars });
+export function analyseGame(ink, { maxDepth = 200, maxStates = 150000, runs = 2000, seed = 1, minChars = 200, knownComplete = false } = {}) {
+  const validation = validateDraft(ink, { minChars, knownComplete });
   if (!validation.ok) {
     return { stage: "validate", validation, gate: { pass: false, hard: [`validateDraft: ${validation.why}`], advisory: [] } };
   }

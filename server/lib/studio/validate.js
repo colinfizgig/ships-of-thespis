@@ -13,10 +13,15 @@ const stripComments = (text) =>
 
 /**
  * @param {string} ink   the extracted ink (see extractInk)
- * @param {{ minChars?: number }} [opts]
+ * @param {{ minChars?: number, knownComplete?: boolean }} [opts]
+ *   knownComplete: the seat reported a natural stop (end_turn / done_reason
+ *   "stop"). The truncation checks below exist because a cut-off reply looks
+ *   like ink that merely goes nowhere; when the seat says it finished, a
+ *   last line that goes nowhere is a LOOSE END, and the walker reports it
+ *   more informatively than this check can.
  * @returns {{ ok: true } | { ok: false, why: string }}
  */
-export function validateDraft(ink, { minChars = 200 } = {}) {
+export function validateDraft(ink, { minChars = 200, knownComplete = false } = {}) {
   const body = stripComments(ink).trim();
   if (body.length < minChars) {
     return { ok: false, why: `the pen returned ${body.length} characters of ink — no playable unit at all` };
@@ -29,6 +34,8 @@ export function validateDraft(ink, { minChars = 200 } = {}) {
   if (choices === 0 && diverts === 0) {
     return { ok: false, why: "no choice and no divert — prose, not an interactive unit" };
   }
+
+  if (knownComplete) return { ok: true };
 
   // A budget-starved reply is cut off mid-flow. In ink that shows as an
   // unclosed conditional or option bracket, or a last line that goes nowhere.
