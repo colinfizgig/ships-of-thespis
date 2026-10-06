@@ -711,3 +711,37 @@ invention, outside the panel and outside every claim.
   - **Truncation in ink** shows as unbalanced `{}` or `[]` or a last line that
     neither diverts nor offers a choice. A cut inside a choice's brackets
     still starts with `*`, so the bracket count is the check that catches it.
+- 2026-10-06 — **G1: d0 baseline, first numbers** (3 dev pitches × 3
+  samples, `claude-sonnet-5-5`, effort high, prompt `d0.1`; actual spend
+  about $7.40 including two truncated first attempts). Every game was
+  walked by code ($0).
+  - **Compiles: 8/9.** One mirror-halls game fails on a conditional-choice
+    syntax error.
+  - **Gate pass: 6/9.** Two games hard-fail on dead ends. One lost-links game
+    is broken outright: a dead end six choices in strands 95% of random
+    playthroughs, and only 11 of 36 knots are reachable even though all 18
+    holes are written. One dead-letter game strands 11% of random runs deep
+    in a hub loop.
+  - **Budget:** the dead-letter pitch pushed two of three replies past 64K
+    output tokens (thinking plus a roughly 10K-word game); 128K was needed.
+    The other pitches finished in 36–53K.
+  - **Size:** 5.3–11.6K words, 28–45 knots, 5–9 tagged endings (bar the
+    broken game). Every lost-links game honours the 18-hole promise in its
+    knot names.
+  - **Shape:** all eight walkable games read as hub / Open Map, whatever the
+    pitch, including the 18-hole pitch, whose natural shape is a string of
+    pearls. A house style independent of the pitch is the first structural
+    finding about d0.
+  - **Random play:** the pitch's promised goal (getting home) is usually a
+    rare ending under naive play (2–9%), and a "lost" or "left behind"
+    ending dominates. This is a property to watch, not a verdict: an earned
+    ending should be rarer than a careless one.
+  - **Walk bounds:** 7 of 8 exhaustive walks hit the 150,000-state bound
+    (about 2 minutes each), so reach and choice counts are lower bounds. One
+    knot (an ending) was reached neither by the bounded walk nor by 2,000
+    random runs.
+  - **Choice quality is NOT reported yet.** The situational rates are weighted
+    by however many memory states a game happens to have (16 to 19,000
+    "situations" per game), which makes them incomparable between games. The
+    next refinement is to score each **authored** choice (knot + options):
+    does it ever matter? This needs a re-walk only, at $0.
