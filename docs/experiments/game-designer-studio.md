@@ -678,3 +678,36 @@ invention, outside the panel and outside every claim.
   and Clara V. Sterling added as genre consultants (L2b), with the ambiguity
   ledger (D5), a tier 3o for enriching originals (L3), and milestone C3w.
   The dev pitch set should lean weird to match.
+- 2026-10-06 — **G0 done.** `inkjs@2.4.0` (MIT) added; `server/lib/studio/`
+  `ink.js` (compile with every error and warning captured, a story factory
+  with runtime errors collected, the named-unit and variable listings),
+  `validate.js` (`validateDraft`), `walk.js` (the bounded exhaustive
+  explorer), `files.js` (`data/studio/<id>/`, the safe-id backstop, the
+  provenance header as an ink block comment);
+  `scripts/studio-guard.mjs`; `scripts/studio-g0.mjs` (23 checks, all
+  passing); fixtures in `scripts/studio-fixtures/` (deliberately outside the
+  guard's protected list). What G0 taught:
+  - **The compiler is a weaker gate than it looks.** An empty file compiles;
+    an orphaned knot compiles with no complaint; a loose end is only a
+    warning and dead-ends at RUNTIME ("ran out of content"). Only
+    `validateDraft` and the walker catch these, and G0 proves each case.
+  - **The walker found a real bug on its first run, in the hand-written
+    fixture**: once-only `*` choices at a hub run out after a few laps, and
+    the player is stranded at the shore. That is the classic ink mistake and
+    exactly the class of failure the pen will make. Fixed with sticky `+`
+    choices at the hubs.
+  - **State deduplication needs care.** Ink's thread counters rise on every
+    choice, and the output stream holds text already shown; left in the key,
+    a five-knot game explodes past 20,000 states. Normalised out, with visit
+    counts capped at 3, the fixture walks completely in 569 states (2
+    endings, agency 0.805). The cap blurs only ink that tests a visit count
+    above 3, and `truncated` reports any walk the bounds cut short.
+  - **A guard must be seen to fail.** The guard's negative test, which plants
+    one generated line in a scratch protected directory, failed on the first
+    run: `path.join` with an absolute path builds a nonexistent path on
+    Windows, so the guard scanned nothing and reported "clean". Fixed with
+    `path.resolve`. The default protected list (relative paths) was not
+    affected.
+  - **Truncation in ink** shows as unbalanced `{}` or `[]` or a last line that
+    neither diverts nor offers a choice. A cut inside a choice's brackets
+    still starts with `*`, so the bracket count is the check that catches it.
