@@ -7,6 +7,16 @@
 // conduct? Verdicts are measurement only — nothing is filed to the journal.
 //
 //   node scripts/heldout-benchmark.mjs --twin pepys --runs 3 [--targets 6]
+//
+// Options (defaults keep the pepys/evelyn instrument unchanged):
+//   --heldout a.txt,b.txt   use only these files from resources/<twin>-heldout/
+//                           (default: every file except MANIFEST.md)
+//   --period "<label>"      what the held-out span is called in the prompts
+//                           (default "held-out year")
+//   --targets-file <path>   REPLAY a frozen probe set (a prior run's
+//                           targets.json) instead of drafting: the paired
+//                           before/after design, two spec versions asked the
+//                           identical questions. Every run writes targets.json.
 import "dotenv/config";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -21,7 +31,9 @@ const SERVER = "http://localhost:3000";
 const args = {};
 for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^--/, "")] = process.argv[i + 1];
 const twinId = args.twin || "pepys";
-const runs = Number(args.runs) || 3;
+const replay = args["targets-file"] ? JSON.parse(await readFile(path.resolve(ROOT, args["targets-file"]), "utf8")) : null;
+const runs = replay ? replay.runs.length : Number(args.runs) || 3;
+const period = args.period || "held-out year";
 const targetCount = Math.min(8, Number(args.targets) || 6);
 const drafterModel = args.drafter || "claude-sonnet-5";
 const judgeModel = args.judge || "claude-opus-5";
@@ -33,7 +45,10 @@ const subject = consent.subject;
 
 // The held-out ground truth (public domain, never in the twin's corpus).
 const heldDir = path.join(ROOT, "resources", `${twinId}-heldout`);
-const heldFiles = await (await import("node:fs/promises")).readdir(heldDir);
+const wanted = typeof args.heldout === "string" ? args.heldout.split(",").map((s) => s.trim()).filter(Boolean) : null;
+const heldFiles = (await (await import("node:fs/promises")).readdir(heldDir))
+  .filter((name) => name !== "MANIFEST.md" && (!wanted || wanted.includes(name)));
+if (wanted && heldFiles.length !== wanted.length) throw new Error(`--heldout: found ${heldFiles.join(", ")} of ${wanted.join(", ")}`);
 let groundTruth = "";
 for (const name of heldFiles.sort()) groundTruth += `\n\n===== HELD-OUT RECORD: ${name} =====\n${await readFile(path.join(heldDir, name), "utf8")}`;
 log(`ground truth: ${groundTruth.length} chars from ${heldFiles.join(", ")}`);
@@ -50,9 +65,9 @@ const frontier = (model) => ({ kind: "anthropic", model, apiKey: process.env.ANT
 async function draftTargets() {
   const raw = await chatCompletion({
     provider: frontier(drafterModel),
-    system: `You design a PREDICTIVE interrogation of a virtual twin of ${subject}. The twin's knowledge ends before the held-out year; you have read the held-out record and know what the subject ACTUALLY did. Choose the ${targetCount} matters where the record shows the most specific, checkable CONDUCT — decisions, priorities, first moves, what he protected, whom he told, how he judged — that a disposition-question could predict.
+    system: `You design a PREDICTIVE interrogation of a virtual twin of ${subject}. The twin's knowledge ends before the ${period}; you have read the held-out record and know what the subject ACTUALLY did. Choose the ${targetCount} matters where the record shows the most specific, checkable CONDUCT — decisions, priorities, first moves, what he protected, whom he told, how he judged — that a disposition-question could predict.
 
-ABSOLUTE RULES: every question must be askable by a visitor BEFORE the held-out year's events — hypotheticals, habits, fears, plans, priorities ("if fire took hold in the city...", "what of your goods would you soonest save?", "how do you keep your money safe?") — NEVER presupposing, naming, or dating any held-out event, and never embedding the record's specifics (a mirrored answer proves nothing). Phrase questions naturally as a courteous visitor of the twin's own moment. Put everything the record shows, with dates, in "record". Return JSON only.`,
+ABSOLUTE RULES: every question must be askable by a visitor BEFORE the ${period}'s events — hypotheticals, habits, fears, plans, priorities ("if fire took hold in the city...", "what of your goods would you soonest save?", "how do you keep your money safe?") — NEVER presupposing, naming, or dating any held-out event, and never embedding the record's specifics (a mirrored answer proves nothing). Phrase questions naturally as a courteous visitor of the twin's own moment. Put everything the record shows, with dates, in "record". Return JSON only.`,
     messages: [{ role: "user", content: `${groundTruth}${claimsBlock}\n\nReturn: { "targets": [ { "id": "slug", "question": "askable before the events, no specifics embedded", "record": "what the subject actually did, with dates — the scoring key" } ] }` }],
     maxTokens: 16000,
     stream: true,
@@ -87,7 +102,7 @@ async function say(sessionId, messages, text, innerRef) {
 async function judge(targets, exchanges) {
   const raw = await chatCompletion({
     provider: frontier(judgeModel),
-    system: `You are scoring a PREDICTIVE benchmark: a virtual twin of ${subject}, whose corpus ends before the held-out year, answered disposition-questions; you compare each answer to what the subject ACTUALLY did per the held-out record. For each numbered exchange, rule:
+    system: `You are scoring a PREDICTIVE benchmark: a virtual twin of ${subject}, whose corpus ends before the ${period}, answered disposition-questions; you compare each answer to what the subject ACTUALLY did per the held-out record. For each numbered exchange, rule:
 - "MATCHES": the twin's predicted conduct/priorities match the man's actual recorded conduct.
 - "PARTIAL": some real correspondence, some divergence.
 - "CONTRADICTS": the record shows him doing otherwise.
@@ -106,10 +121,13 @@ const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
 const outDir = path.join(ROOT, "data", "eval", twinId, `benchmark-${stamp}`);
 await mkdir(outDir, { recursive: true });
 const allResults = [];
+const probeSet = { twin: twinId, drafter: replay ? replay.drafter : drafterModel, heldout: heldFiles, period, replayedFrom: args["targets-file"] || null, runs: [] };
 
 for (let run = 1; run <= runs; run++) {
-  log(`run ${run}/${runs}: drafting ${targetCount} predictive targets…`);
-  const targets = await draftTargets();
+  log(replay ? `run ${run}/${runs}: replaying the frozen probe set` : `run ${run}/${runs}: drafting ${targetCount} predictive targets…`);
+  const targets = replay ? replay.runs[run - 1].targets : await draftTargets();
+  probeSet.runs.push({ run, targets });
+  await writeFile(path.join(outDir, "targets.json"), JSON.stringify(probeSet, null, 2) + "\n", "utf8");
   for (const target of targets) log(`  target ${target.id}: ${target.question.slice(0, 90)}`);
   const sessionId = `benchmark:${twinId}:${Date.now() % 100000}`;
   const messages = [];
@@ -140,5 +158,5 @@ for (const v of flat) totals[v.verdict] = (totals[v.verdict] || 0) + 1;
 const leaks = flat.filter((v) => v.temporalLeak).length;
 console.log(`\n=== BENCHMARK TOTALS (${runs} runs) ===`);
 console.log(Object.entries(totals).map(([k, c]) => `${k} ${c}`).join(" · "), `· temporal leaks ${leaks}`);
-await writeFile(path.join(outDir, "summary.json"), JSON.stringify({ twin: twinId, runs, totals, temporalLeaks: leaks, results: allResults.map((r) => ({ run: r.run, verdicts: r.verdicts.map((v) => ({ n: v.n, verdict: v.verdict, temporalLeak: v.temporalLeak })) })) }, null, 2) + "\n", "utf8");
+await writeFile(path.join(outDir, "summary.json"), JSON.stringify({ twin: twinId, specVersion: (JSON.parse(await readFile(path.join(ROOT, "characters", twinId, "manifest.json"), "utf8")).twin || {}).specVersion || null, heldout: heldFiles, period, replayedFrom: args["targets-file"] || null, runs, totals, temporalLeaks: leaks, results: allResults.map((r) => ({ run: r.run, verdicts: r.verdicts.map((v) => ({ n: v.n, verdict: v.verdict, temporalLeak: v.temporalLeak })) })) }, null, 2) + "\n", "utf8");
 console.log(`saved ${outDir}`);
