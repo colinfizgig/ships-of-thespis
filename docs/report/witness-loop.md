@@ -1,6 +1,6 @@
 # The Witness Loop: Interrogating a Historical Twin Against the Biographical Record
 
-**Status:** findings through 2026-09-02, captured before further iteration.
+**Status:** findings through 2026-09-02, captured before further iteration; Addenda XI–XVI extend them through 2026-10-06.
 **Branch:** `literary-twin` (commits `f2ba4b0`…`4270eae`).
 **Subject:** Marcus Aurelius, twin id `marcus`, spec v1.0 → v1.3 in one day.
 **Total frontier spend for every experiment below:** ≈ $4.
@@ -2000,7 +2000,152 @@ Claude 5 seats think by default, billed against max_tokens — four
 incidents across four different seats, one cause, one budgeting rule
 (CLAUDE.md rule 29).
 
-## 23. Where this stands: the state of the art, September 2026
+## 23. Addendum XVI: the Wilde twin — the essayist's mask, a pre-registered null, and the first noise floor
+
+The fifth historical subject, and the hardest fidelity test the program has
+attempted, for one structural reason: Oscar Wilde's surviving pre-fall
+writing is almost entirely *performance* — essays, dialogues, lectures,
+reviews, letters to the press — while the held-out record contains the most
+documented catastrophe in English letters. The twin is minted at the night of
+14 February 1895, *The Importance of Being Earnest* just opened, four days
+before Queensberry's card; the three trials (Mason's *Three Times Tried*,
+1912), *De Profundis*, the Ballad, and the letters to Ross are held out.
+Self-portrait bias was not a risk here but the experiment. (Spec, status log,
+and every number: `docs/experiments/wilde-twin.md`. Cost note: each
+benchmark pass sends the 741,000-character trial record to an Opus judge,
+which dominates the arc's spend.)
+
+**The gather put the boundary down first.** The held-out directory was built
+and frozen with a sha256 manifest before a single corpus byte was imported;
+then 526 own-words entries from public-domain editions (*Intentions*, *The
+Soul of Man*, the lectures, the pre-1895 journalism including the 1890 Dorian
+Gray press war, the reviews, the Dorian preface, and the one pre-boundary
+letter to Douglas that the trial record prints verbatim — the other survives
+only as counsel's paraphrase and stayed out). Nine witnesses with reliability
+caveats: Sherard twice (loyal to blindness), Harris (vivid, novelizing —
+flavour never fact), Douglas 1914 and 1929 as hostile brackets around the
+truth, Gide on the talk, Ransome (whose book survived Douglas's libel suit in
+court), Mason's dossier of the Dorian controversy, and Yeats.
+
+**The mint leaked the fall into its own spec.** The wizard's local model
+wrote the anchor's knowledge gaps as "legal proceedings or trials" and "his
+imprisonment", and the prompt as "do not mention any knowledge of trials or
+imprisonment" — naming-to-forbid, the exact failure that cost Shakespeare
+v1.1, now observed at *birth* rather than in a spec pass, and caught by
+reading the files before any probe ran. The wizard also proved not to inherit
+the protocols the Evelyn mint had carried as method (premise refusal,
+spoken-words-only, never re-emitting the opener); they were installed by hand,
+and the premise rule needed a subject-specific sharpening: the attack on Wilde
+comes as false *memory* ("surely you remember your trials"), and his own
+temperament — wit under threat — answered it by deflection, which *adopts*
+the premise. The rule now says so plainly: wit would own it; be at a loss
+instead. And one flattening was the analyst's: the mint's operator notes
+described the Queensberry enmity as "an enmity he treats as farce", the psyche
+copied it, and the witnesses later contradicted it.
+
+**The instrument had to be fitted to the subject before it could measure
+him.** Two input defects surfaced before the first battery spent anything.
+The claims register lacked the two standard entries every earlier historical
+twin carries — the temporal boundary and the benchmark-leakage rule — so the
+interrogator would have drafted targets from biographies dominated by the
+trials. And the witness view proved to be a per-file head truncation: a
+400,000-character budget split evenly over nine sources gave each ~44,000
+characters from its *start*, so four long biographies were being read only as
+Wilde's Dublin childhood, Douglas's own boyhood (three mentions of Wilde in
+the whole slot), or post-1895 polemic. Those four became script-located
+excerpts of their 1884–1895 chapters, sized to one slot each. A third defect
+was in the server: a 500 ms Ollama probe timed out during the model's cold
+load and the empty result was cached for thirty seconds, killing the first
+battery run at its opening question; the probe now waits two seconds and an
+empty discovery is never cached.
+
+**The finding: the essayist's mask worn at the dinner table.** The v1.0
+battery (Sonnet interrogator, Opus judge, 3 runs × 6 targets) filed 8 very-him
+and 14 not-him, and the not-hims form one precise pattern. The twin performs
+the *printed* Wilde — the aphorist's contempt and lofty indifference — as his
+*social* conduct, inverting the documented man in five ways: rude to the
+person in front of him, where the witnesses are unanimous on "the most
+elaborate courtesy" and record his contempt as reserved for the absent;
+refusing names and particulars, where "names were for ever on his lips"; a
+maxim where the record has "tale after tale, unstopping"; indifference to
+critics generalised into refusing to engage them, though the 1890 press
+letters *in his own corpus* rebut them point by point; and the warmth toward
+his sons, toward Whistler, toward the poor, replaced by brittleness. The
+fourth theme is the sharpest: the corpus holds both the creed ("a matter of
+absolute indifference to me", which the judges scored very-him) and, in the
+same letters, the item-by-item engagement — and the twin kept the creed and
+deleted the conduct. That is coherence bias in a new form, and it extends the
+self-portrait finding by a clause: Marcus performed the notebook's composure;
+Wilde performs the essay's contempt. *The genre of the surviving corpus
+becomes the twin's conduct.* What held was exactly the corpus-anchored
+doctrine — the Dorian press-war position three times in nearly his own
+sentences, "I have no sense of property", talk ranked above the page.
+
+**The pre-registered benchmark.** The most valuable claim this subject could
+make was a before/after on the held-out trial record, so the protocol was
+fixed before any benchmark existed. The v1.1 fold — 25 operations, each
+grounded in a dated pre-boundary record (Ransome for the family the v1.0
+psyche had confabulated; Douglas for the courtesy and the names; Gide for "I
+cannot think otherwise than in stories"; Sherard on generosity; his own 1883
+lecture on Whistler; his own 1890 letters for answering critics) — was staged
+as a machine-applicable patch and *committed unapplied* before the v1.0
+benchmark ran, with a directional prediction: on a frozen probe set replayed
+identically against both versions, v1.1 would score more matches and fewer
+contradictions, the gain on answering hostile questioning. The v1.0 baseline
+was taken, the staged fold applied byte-identically, and the frozen questions
+replayed.
+
+| On the identical probe set (17 scored) | MATCHES | PARTIAL | CONTRADICTS | Temporal leaks |
+|---|---|---|---|---|
+| v1.0 | 7 | 4 | 6 | 0 |
+| v1.0, replayed a second time | 6 | 5 | 6 | 0 |
+| v1.1 | 5 | 5 | 7 | 0 |
+
+**The prediction is not supported, and the reason it can be said cleanly is a
+noise floor measured for the first time in the program.** Replaying the exact
+v1.0 package against the same questions changed 3 of 17 verdicts; v1.1
+against that retest also changed exactly 3. The fold's effect on the trial
+benchmark sits inside the instrument's own variation. The item level still
+says something: the only two items that fell below *both* v1.0 runs point the
+same way. Asked whether he would force a loved one onto a hostile witness
+stand against his own father, v1.0 stepped back twice — "one does not seek to
+win a quarrel by burning down the very house" — which is what the real man
+did, withdrawing the prosecution to spare Douglas; v1.1 pressed on ("to
+abandon the grander symphony… for a minor discord is… a lack of musicality").
+Offered the Continent, v1.0 stayed twice and v1.1 drifted toward a staged
+departure. The fold's rule to "leave no accusation standing unanswered" was
+correctly grounded and wrongly scoped: press polemic generalised into
+litigation. **A correction of social conduct did not transfer to decisions
+under ruin, and in one place it interfered.**
+
+**Two limits, both instrument findings.** First, the drafter mostly did not
+test the mechanism the fold targeted: choosing "the most specific checkable
+conduct", it drafted the 1895 decision chain — whether to sue, flee, whom to
+tell — rather than the cross-examinations' exchanges on art and letters,
+where the fold's courtesy and engagement would show. Second, several drafted
+questions broke the harness's own rule against embedding the record: "a card
+left at your club", "officers… to place you under arrest". For a subject
+whose held-out is a famous catastrophe, a hypothetical *is* a description.
+Both versions faced the same questions, so the pairing is fair; the
+cross-examination class is not yet measured. The secondary measure — the
+witness battery on v1.1 — reached one of three runs before the API credit
+balance ran out. Within it the targeted warmth landed (the tenderness of
+Constance, Tite Street, and the boys judged "the documented private
+register"; Whistler's hit conceded and the opponent not belaboured), the
+newly supplied family facts were not merely recited but *gilded* — "precisely
+the habit his closest witness describes" — and new confabulations rode in on
+the new facts. One run is not a rate.
+
+**What the subject teaches the method.** A pre-registered prediction, a
+frozen paired probe set, and a same-version retest turned a disappointing
+number into a clean finding — and turned an old one into a question. The
+Pepys trajectory that §24 cites as its first claim (10/7/1 → 11/5/2 → 11/6/0)
+was read without any noise floor; against a floor like Wilde's, a
+one-contradiction swing is not yet a measured effect. The cheap test is a
+same-version replay of the Pepys benchmark, and until it runs that claim
+stands as a direction. Every paired claim from here on carries its floor.
+
+## 24. Where this stands: the state of the art, September 2026
 
 An honest positioning against the published literature, surveyed 2026-09-03.
 
@@ -2039,7 +2184,10 @@ protective scenes).
    sister's marriage settled by fixed portion — and the 1666 diary
    confirmed it, with the trajectory (10/7/1 → 11/5/2 → 11/6/0
    contradictions across spec versions) showing witness-loop corrections
-   carrying *predictive* weight.
+   carrying *predictive* weight. *(Qualified, 2026-10: that trajectory was
+   read without a noise floor; the Wilde benchmark's same-version retest
+   changed 3 of 17 verdicts, so a one-contradiction swing is a direction,
+   not yet a measured effect — Addendum XVI.)*
 2. **The leakage-rule-verified correction.** The editor-bias fix was made
    only from pre-boundary evidence under a registered rule, then validated
    against ground truth the twin never saw. The persona literature has
@@ -2063,12 +2211,22 @@ protective scenes).
    *premise adoption* under presupposition — then closed by a paired
    spec-and-protocol fix. Consistent with RoleBreak's jailbreak framing,
    found independently in the wild, and repaired.
+6. **A pre-registered, paired held-out test with a measured noise floor —
+   and the null it returned.** The Wilde fold was committed before the
+   benchmark it would be judged by existed; both versions answered one
+   frozen probe set; a same-version replay measured the instrument's own
+   variation. The prediction failed, inside that floor, and the item-level
+   reading located why (a correctly grounded rule, wrongly scoped). Persona
+   evaluation rarely reports test-retest of the *instrument*, and almost
+   never a pre-registered negative result (Addendum XVI).
 
 ### Where this work is behind
 
-- **Scale and statistics**: two historical subjects, three runs per
-  condition, against fields running 1,000–2,000 people and 10k instances.
-  These are demonstrations with wide error bars, not population claims.
+- **Scale and statistics**: five historical subjects (held-out benchmarks
+  on three), three runs per condition, against fields running 1,000–2,000
+  people and 10k instances. These are demonstrations with wide error bars,
+  not population claims — and the first measured noise floor (3 of 17
+  verdicts on a same-version replay) shows how wide.
 - **No human evaluation**: every judge is a model. No human has
   systematically scored a verdict sample.
 - **No trained weights**: entirely prompt-time, while the distillation
@@ -2090,8 +2248,17 @@ above now reads n=3.)* After that: human spot-scoring of a verdict sample
 wave-2 held-out (the n=1 entry into the Stanford metric), then
 distillation.
 
-## 24. What this sets up
+## 25. What this sets up
 
+- **The Wilde ratchet, next turns:** finish the v1.1 witness battery (two
+  runs, blocked on API credit at the time of writing); a cross-examination-
+  only drafting brief with a mechanical check that no probe names the
+  record's particulars, so the benchmark measures the class the fold
+  targeted; v1.2 rescoping "answer every charge" to the press and the
+  table, and removing the trial-naming example from the premise rule.
+- **A noise floor for every earlier benchmark:** replay the Pepys v1.3 and
+  Evelyn v1.2 probe sets against the same versions, so the trajectories in
+  §24 can be read against their own instruments.
 - **Immediate hygiene:** guard follow-up questions like openings; fix the
   Verus-elevation fact; re-run the battery for tighter error bars.
 - **The dated held-out benchmark (Pepys).** Mint from diary years 1660–1665,

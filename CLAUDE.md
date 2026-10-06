@@ -71,6 +71,26 @@ log — **read the relevant one before resuming that work**).
 14. **Report what the run says**, including regressions and failed runs. A
     battery run that dies is a finding; keep its stderr (the battery does now).
 
+Added after the Wilde benchmark (numbered after the rest so existing
+references hold):
+
+30. **Before a new subject's first battery, look at what the seats actually
+    read.** The interrogator and the judge both read `characters/<id>/witness/`
+    under one 400,000-character budget, split evenly across files and cut from
+    each file's *head*. Wilde's four long biographies reached the seats as his
+    childhood, Douglas's own boyhood (three mentions of Wilde in the slot), and
+    post-1895 polemic until they were excerpted to the vantage years, one slot
+    each. Check the register in the same pass: every historical twin needs its
+    temporal-boundary and benchmark-leakage claims before anything is asked.
+31. **A before/after claim needs a fold fixed in advance and a noise floor.**
+    Commit the fold as a staged patch (`scripts/apply-spec-fold.mjs`) before
+    the benchmark that will judge it runs; freeze the probe set and replay it
+    identically (`heldout-benchmark.mjs --targets-file`); and replay the
+    *unchanged* version once more for the instrument's test-retest. Wilde's
+    same-version replay changed 3 of 17 verdicts; the fold's effect was inside
+    that, and the prediction failed cleanly. A delta smaller than the floor is
+    a direction, not a finding.
+
 ## 4. Branches
 
 15. `literary-twin` carries everything: the twins, the fidelity work, and
