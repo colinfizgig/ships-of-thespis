@@ -795,3 +795,40 @@ invention, outside the panel and outside every claim.
     `literary-twin`. `--full` lists unchanged-file matches as pre-existing,
     never as failures, and the planted-text self-test still scans in full and
     still fails as it must.
+- 2026-10-06 — **Qwen 3.5 27B arms** (`qwen3.5:27b-creative`: dense 26.9B Q4_K_M,
+  the owner's Modelfile with num_ctx 12288, temperature 0.95, top_p 0.92, plus
+  Qwen's default presence_penalty 1.5; about 38 tok/s on the 4090, against
+  Gemma's 139; $0). Same `d0.1` prompt, instruments and repair note; window
+  fixed at 12,288 and never widened.
+
+  | Arm | Bare compiles | Rescued by repair (corrected) | Gate pass | Repair stopped by window |
+  |---|---|---|---|---|
+  | `d0g-off` Gemma | 0/9 | 9/9 | 1/9 | 0 (49K window) |
+  | `d0g-on` Gemma | 0/9 | 9/9 | 1/9 | 0 (49K window) |
+  | `d0q-off` Qwen | 0/9 | **2/9** | 0 | **7/9** |
+  | `d0q-on` Qwen | 1/9* | **3/8** | 0 | 2 (and 5 empty or truncated replies) |
+
+  *The one Qwen game that compiled bare never starts: no top-level divert, so
+  every knot is unreachable.
+
+  - **Bare, Qwen is no better at ink than Gemma**: the same error classes (`~`
+    used for non-assignments, empty diverts, tags after a divert, knot headers
+    carrying titles, duplicate VARs). It writes larger games (up to 7K tokens
+    without thinking), at a quarter of Gemma's speed.
+  - **The 12K window, not the model, decides the repair result.** Prompt +
+    original game + errors + corrected game overflows 12,288 by round 2–3
+    for Qwen's larger games (7 of 9 with thinking off stopped there). With
+    thinking on, thinking spends the window: five repair replies came back
+    empty or cut off.
+  - **Instrument fault found and fixed:** the repair loop counted a round as
+    rescued when it compiled, and an empty reply compiles. Five Qwen rounds
+    "rescued" that way (empty, or truncated by the window) were reported as
+    successes until `validateDraft` was made to run first, the rule-19 trap
+    again, in a new script. `studio-repair-rescore.mjs` re-scored every
+    banked round. Gemma's results are unchanged (all its rescues were real);
+    Qwen's fell from 8 to 5. The repair size counter also missed `==` knot
+    headers, which are valid ink; fixed.
+  - **Shell lesson (rule 27):** backslashes in shell heredocs were being
+    stripped, which corrupted three generated patches this session (literal
+    newlines, regexes losing `\s`). Code with escapes goes through the editor
+    or a script file only.

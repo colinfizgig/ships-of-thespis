@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { localCall, warmLocal } from "../server/lib/studio/local.js";
 import { d0Messages } from "../server/lib/studio/d0.js";
 import { compileInk, extractInk } from "../server/lib/studio/ink.js";
+import { validateDraft } from "../server/lib/studio/validate.js";
 import { analyseGame } from "../server/lib/studio/analyse.js";
 import { gameDir, writeGeneratedInk } from "../server/lib/studio/files.js";
 
@@ -37,7 +38,7 @@ const size = (ink) => {
   const c = compileInk(ink);
   return {
     chars: ink.length,
-    knots: (ink.match(/^\s*===\s*\w/gm) || []).length,
+    knots: (ink.match(/^\s*={2,}\s*\w/gm) || []).length, // "==" and "===" both declare a knot
     choices: (ink.match(/^\s*[*+]/gm) || []).length,
     compiles: c.ok,
     errors: c.errors.map((e) => e.message),
@@ -106,9 +107,16 @@ for (const gameId of dirs) {
     ink = extractInk(r.text);
     await writeGeneratedInk(ROOT, gameId, path.join("repair", `round-${round}.ink`), ink, { seats: { designer: `${args.model} (bare prompt)`, repair: `${args.model} (compile errors only)` }, specVersions: { designer: "d0.1", repair: REPAIR_SPEC_VERSION } });
     const s = size(ink);
-    trajectory.push({ round, ...s, doneReason: r.doneReason, outputTokens: r.evalCount, ms: r.ms });
-    console.log(`${gameId} round ${round}: ${s.compiles ? "COMPILES" : `still failing (${s.errors[0]?.slice(0, 90)})`} — ${s.knots} knots, ${s.chars} chars`);
-    if (s.compiles) { rescued = true; break; }
+    // A round counts only if validateDraft passes FIRST: an empty reply (the
+    // window spent on thinking) compiles vacuously, and a reply cut off by
+    // the window can compile by accident. The first Qwen run counted both.
+    const v = validateDraft(ink, { knownComplete: r.doneReason === "stop" });
+    s.valid = v.ok;
+    if (!v.ok) s.invalid = v.why;
+    trajectory.push({ round, ...s, doneReason: r.doneReason, outputTokens: r.evalCount, thinkingChars: r.thinkingChars, ms: r.ms });
+    const verdict = !s.valid ? `INVALID (${s.invalid.slice(0, 90)}; done ${r.doneReason})` : s.compiles ? "COMPILES" : `still failing (${s.errors[0]?.slice(0, 90)})`;
+    console.log(`${gameId} round ${round}: ${verdict} — ${s.knots} knots, ${s.chars} chars`);
+    if (s.valid && s.compiles) { rescued = true; break; }
   }
   const analysis = rescued ? analyseGame(ink, { knownComplete: lastDone === "stop" }) : null;
   const result = {
