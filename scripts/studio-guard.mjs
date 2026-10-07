@@ -57,22 +57,54 @@ for (const dir of INPUTS) {
 }
 console.log(`studio: ${generated.length} generated ink files, ${grams.size} ${N}-grams (${inputGrams} echoed from the pitches, excluded)`);
 
-// One pass per protected file: slide an N-word window and look each window
-// up in the set. (A substring search per gram per file was quadratic: nine
-// games' 56,000 grams against characters/ ran for minutes.)
+// SCOPE: studio text can only reach a protected file by CHANGING it, so
+// the scan covers protected files that differ from the branch point (the
+// merge-base with literary-twin) or are untracked. A full scan of unchanged
+// files cannot tell a leak from a stock phrase the file always had: the
+// first local run "found" "the air is thick with the scent of" in 16
+// character scenario files untouched since the branch was cut. --full scans
+// everything and reports such matches as pre-existing, never as failures.
+// The self-test override (STUDIO_GUARD_PROTECTED) always scans in full.
+const FULL = process.argv.includes("--full");
+let changed = null; // null = scan everything
+if (!process.env.STUDIO_GUARD_PROTECTED) {
+  try {
+    const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" });
+    const base = git("merge-base", "HEAD", "literary-twin").trim();
+    const dirs = PROTECTED.map((d) => d.split(path.sep).join("/"));
+    const list = [
+      ...git("diff", "--name-only", base, "--", ...dirs).split(/\r?\n/),
+      ...git("ls-files", "--others", "--exclude-standard", "--", ...dirs).split(/\r?\n/),
+    ].filter(Boolean);
+    changed = new Set(list.map((f) => path.resolve(ROOT, f)));
+  } catch {
+    changed = null; // no git or no base: fall back to a full scan
+  }
+}
+
+// One pass per file: slide an N-word window and look each window up in the
+// set. (A substring search per gram per file was quadratic: nine games'
+// 56,000 grams against characters/ ran for minutes.)
 const violations = [];
+const preexisting = [];
+let scanned = 0;
 if (grams.size) {
   for (const dir of PROTECTED) {
     for (const file of await walk(path.resolve(ROOT, dir))) {
-      if (!/.(md|json|txt|ink|js|mjs)$/.test(file)) continue;
+      if (!/\.(md|json|txt|ink|js|mjs)$/.test(file)) continue;
+      const inScope = changed === null || changed.has(file);
+      if (!inScope && !FULL) continue;
+      scanned += 1;
       const words = normalise(await readFile(file, "utf8")).split(" ").filter(Boolean);
       for (let i = 0; i + N <= words.length; i++) {
         const gram = words.slice(i, i + N).join(" ");
-        if (grams.has(gram)) { violations.push({ file: path.relative(ROOT, file), gram }); break; }
+        if (grams.has(gram)) { (inScope ? violations : preexisting).push({ file: path.relative(ROOT, file), gram }); break; }
       }
     }
   }
 }
+console.log(`scanned ${scanned} protected file(s) ${changed === null ? "(full scan)" : FULL ? "(full scan; unchanged files reported, not failed)" : `changed since the branch point (${changed.size} changed or new)`}`);
+for (const p of preexisting) console.log(`  pre-existing shared phrase (file unchanged since the branch point, not a leak): ${p.file}: "${p.gram}"`);
 
 let tracked = [];
 try {

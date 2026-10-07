@@ -764,3 +764,34 @@ invention, outside the panel and outside every claim.
   bare-prompt author of ink, the local model does not work at all. Whether it
   works **inside** a loop with a compile gate (or behind a structured
   representation that code renders to ink) is the open question for G2.
+- 2026-10-06 — **Compile-repair experiment** (`studio-repair.mjs`, repair note
+  `r0.1`: compiler errors only, offending lines quoted, nothing about design;
+  same model, same conversation; at most 5 rounds; $0, 15 minutes for 18
+  games).
+
+  | Arm | Compiling after round 1 / 2 / 3 / 4 / 5 | Gate pass after rescue | Size kept |
+  |---|---|---|---|
+  | `d0g-off` | 3 / 6 / 8 / 8 / **9 of 9** | 1/9 | median 1.00 |
+  | `d0g-on` | 4 / 8 / **9** / 9 / 9 of 9 | 1/9 | median 1.00 |
+
+  - **The compile gate alone rescues every local game, honestly.** All 18
+    compile within five rounds (thinking on converges faster), and no repair
+    bought compilation by deleting content: size is kept at about 100%.
+  - **Compiling is not playable.** 16 of 18 rescued games still fail the
+    graph gate, nearly all on dead ends: knots that end without a divert. The
+    compiler reports those only as WARNINGS, which the `r0.1` note did not
+    pass on. One game diverts to a misnamed start knot and strands 11 knots.
+    This is the next layer of the same loop: hand the model the warnings and
+    the walker's hard failures ("dead end at X", "unreachable Y").
+  - The rescued local games are still about 1/7 of Sonnet's size (9–23
+    knots, 5–9K characters). Design comparison waits for gate-passing games
+    and the per-authored-choice score.
+  - **Guard, rescoped.** On this run the full-scan guard "failed" on the stock
+    phrase "the air is thick with the scent of", which Gemma shares with 16
+    character scenario files untouched since the branch was cut. A full scan
+    cannot tell a leak from a cliché both sides always had. Studio text can
+    reach a protected file only by changing it, so the guard now scans
+    protected files changed or added since the merge-base with
+    `literary-twin`. `--full` lists unchanged-file matches as pre-existing,
+    never as failures, and the planted-text self-test still scans in full and
+    still fails as it must.
