@@ -78,13 +78,19 @@ async function runJob({ pitch, sample, gameId }) {
   // anything else.
   // Local seat: done_reason "length" is the mirror of max_tokens, and gets
   // the same single retry with more room.
-  let numPredict = 30000;
+  // --ctx N fixes the context window (the model's own Modelfile setting):
+  // the output budget is sized to fit inside it, and a length stop is
+  // RECORDED, never retried with a larger window — the window is part of
+  // the arm being measured.
+  const FIXED_CTX = args.ctx ? Number(args.ctx) : null;
+  const promptTokens = Math.ceil(JSON.stringify(d0Messages(pitchText)).length / 3) + 64;
+  let numPredict = FIXED_CTX ? Math.max(1024, FIXED_CTX - promptTokens - 256) : 30000;
   for (let attempt = 1; LOCAL && attempt <= 2; attempt++) {
     try {
-      const r = await localCall({ model: args.model, messages: d0Messages(pitchText), numPredict, numCtx: numPredict + 4096, think: args.think === "on" });
+      const r = await localCall({ model: args.model, messages: d0Messages(pitchText), numPredict, numCtx: FIXED_CTX || numPredict + 4096, think: args.think === "on" });
       reply = { text: r.text, stopReason: r.doneReason === "length" ? "max_tokens" : r.doneReason, stopDetails: null, usage: { output_tokens: r.evalCount, input_tokens: r.promptEvalCount }, cost: 0, ms: r.ms };
-      attempts.push({ attempt, numPredict, doneReason: r.doneReason, outputTokens: r.evalCount, thinkingChars: r.thinkingChars, tokensPerSecond: r.tokensPerSecond, ms: r.ms, cost: 0 });
-      if (r.doneReason !== "length" || numPredict >= 60000) break;
+      attempts.push({ attempt, numPredict, numCtx: FIXED_CTX || numPredict + 4096, doneReason: r.doneReason, outputTokens: r.evalCount, thinkingChars: r.thinkingChars, tokensPerSecond: r.tokensPerSecond, ms: r.ms, cost: 0 });
+      if (r.doneReason !== "length" || numPredict >= 60000 || FIXED_CTX) break;
       numPredict = 60000;
     } catch (error) {
       attempts.push({ attempt, numPredict, error: String(error.message) });
@@ -106,7 +112,7 @@ async function runJob({ pitch, sample, gameId }) {
       break;
     }
   }
-  const meta = { gameId, pitch, sample, designer: D0_SPEC_VERSION, provider: args.provider, model: args.model, effort: LOCAL ? null : args.effort, think: LOCAL ? args.think : "adaptive", at: new Date().toISOString(), attempts };
+  const meta = { gameId, pitch, sample, designer: D0_SPEC_VERSION, provider: args.provider, model: args.model, effort: LOCAL ? null : args.effort, think: LOCAL ? args.think : "adaptive", ctx: FIXED_CTX, at: new Date().toISOString(), attempts };
   let report;
   if (!reply) {
     report = { ...meta, outcome: "api-error" };

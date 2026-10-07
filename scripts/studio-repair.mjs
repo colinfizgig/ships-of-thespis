@@ -84,10 +84,23 @@ for (const gameId of dirs) {
   const messages = [...d0Messages(pitchText), { role: "assistant", content: original }];
   let rescued = false;
   let lastDone = "stop";
+  let exhausted = false;
+  // --ctx N: the arm's fixed window. The conversation grows every round, so
+  // the output budget shrinks with it; when too little room is left for a
+  // whole game, the repair stops and says so ("context exhausted") rather
+  // than quietly widening the window being measured.
+  const FIXED_CTX = args.ctx ? Number(args.ctx) : null;
   for (let round = 1; round <= ROUNDS; round++) {
     const errors = compileInk(ink).errors;
     messages.push({ role: "user", content: repairNote(ink, errors) });
-    const r = await localCall({ model: args.model, messages, numPredict: 30000, numCtx: 49152, think: args.think === "on" });
+    const promptTokens = Math.ceil(JSON.stringify(messages).length / 3) + 64;
+    const numPredict = FIXED_CTX ? FIXED_CTX - promptTokens - 256 : 30000;
+    if (FIXED_CTX && numPredict < Math.ceil(ink.length / 3) + 512) {
+      exhausted = true;
+      console.log(`${gameId} round ${round}: context exhausted (${promptTokens} prompt tokens in a ${FIXED_CTX} window; no room for a whole game)`);
+      break;
+    }
+    const r = await localCall({ model: args.model, messages, numPredict, numCtx: FIXED_CTX || 49152, think: args.think === "on" });
     lastDone = r.doneReason;
     messages.push({ role: "assistant", content: r.text });
     ink = extractInk(r.text);
@@ -105,6 +118,8 @@ for (const gameId of dirs) {
     think: args.think,
     repair: REPAIR_SPEC_VERSION,
     rescued,
+    contextExhausted: exhausted,
+    ctx: FIXED_CTX,
     rounds: trajectory.length - 1,
     sizeRetained: +(trajectory.at(-1).chars / trajectory[0].chars).toFixed(2),
     knotsRetained: trajectory[0].knots ? +(trajectory.at(-1).knots / trajectory[0].knots).toFixed(2) : null,
@@ -131,7 +146,8 @@ const summary = {
   cumulativeRescuedByRound: byRound,
   gatePassAfterRescue: rescued.filter((r) => r.analysis?.gate?.pass).length,
   medianSizeRetained: rescued.length ? rescued.map((r) => r.sizeRetained).sort((a, b) => a - b)[Math.floor(rescued.length / 2)] : null,
-  rows: results.map((r) => ({ gameId: r.gameId, rescued: r.rescued, rounds: r.rounds, sizeRetained: r.sizeRetained, knotsRetained: r.knotsRetained, gate: r.analysis ? (r.analysis.gate.pass ? "PASS" : r.analysis.gate.hard[0]) : null })),
+  contextExhausted: repaired.filter((r) => r.contextExhausted).length,
+  rows: results.map((r) => ({ gameId: r.gameId, rescued: r.rescued, contextExhausted: r.contextExhausted, rounds: r.rounds, sizeRetained: r.sizeRetained, knotsRetained: r.knotsRetained, gate: r.analysis ? (r.analysis.gate.pass ? "PASS" : r.analysis.gate.hard[0]) : null })),
 };
 await writeFile(path.join(ROOT, "data", "studio", `${args.arm}-repair-summary.json`), JSON.stringify(summary, null, 2) + "\n", "utf8");
 console.log(JSON.stringify({ games: summary.games, rescued: summary.rescued, cumulativeRescuedByRound: byRound, gatePassAfterRescue: summary.gatePassAfterRescue, medianSizeRetained: summary.medianSizeRetained }));

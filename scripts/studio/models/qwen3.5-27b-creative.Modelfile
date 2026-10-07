@@ -1,0 +1,12 @@
+# Studio local seat: Qwen 3.5 27B with the project owner's creative-writing
+# settings (2026-10-06). Build with:
+#   ollama create qwen3.5:27b-creative -f scripts/studio/models/qwen3.5-27b-creative.Modelfile
+# The runners pass --ctx 12288 so their output budgets fit this window and a
+# length stop is recorded, never retried with a larger window.
+FROM qwen3.5:27b
+
+PARAMETER num_ctx 12288
+
+# Tailors creative writing parameters
+PARAMETER temperature 0.95
+PARAMETER top_p 0.92
