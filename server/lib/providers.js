@@ -176,6 +176,28 @@ export async function loadedModels() {
 async function resolveForSettings(settings) {
   const wanted = settings.provider || "auto";
 
+  // Frontier VOICE — experiment arms only (docs/experiments/voice-ceiling.md).
+  // Selected by settings.provider === "anthropic", which no UI offers; the
+  // voice-ceiling driver sets it for a run and restores the settings after.
+  // The non-loopback baseUrl keeps isLocalProvider() false, so every privacy
+  // gate and the teacher-contamination guard treat these lines as non-local.
+  // contextTokens mirrors the local voice so the compiled prompt is the same
+  // prompt; thinkingHeadroom is added to max_tokens in chatCompletion (rule 29).
+  if (wanted === "anthropic") {
+    const frontier = settings.anthropic || {};
+    if (!frontier.model) throw Object.assign(apiError("Frontier voice has no model chosen (settings.anthropic.model).", 503), { reason: "no-model" });
+    if (!process.env.ANTHROPIC_API_KEY) throw Object.assign(apiError("ANTHROPIC_API_KEY is not set in the server's environment.", 503), { reason: "no-provider" });
+    return {
+      kind: "anthropic",
+      baseUrl: "https://api.anthropic.com",
+      apiKey: process.env.ANTHROPIC_API_KEY,
+      model: frontier.model,
+      contextTokens: frontier.contextTokens || settings.local?.contextTokens || 8192,
+      supportsJsonMode: false,
+      thinkingHeadroom: Number.isFinite(frontier.thinkingHeadroom) ? frontier.thinkingHeadroom : 8000,
+    };
+  }
+
   if (wanted === "openai" || (wanted === "auto" && !(await discoverLocal()).length)) {
     if (!cloudAvailable()) {
       throw Object.assign(
@@ -329,7 +351,7 @@ async function chatCompletionInner({
     const client = new Anthropic({ apiKey: provider.apiKey || process.env.ANTHROPIC_API_KEY });
     const request = {
       model: provider.model,
-      max_tokens: Math.min(Math.max(maxTokens || 4096, 256), 32000),
+      max_tokens: Math.min(Math.max(maxTokens || 4096, 256) + (provider.thinkingHeadroom || 0), 32000),
       system,
       messages: messages.map((m) => ({ role: m.role, content: m.content })),
     };

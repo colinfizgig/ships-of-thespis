@@ -8,13 +8,15 @@
 // journal for the next spec pass.
 //
 //   node scripts/witness-interrogator.mjs --twin marcus [--targets 6]
+//   --targets-out <path> saves the drafted probe set; --targets-file <path>
+//   REPLAYS a frozen one (no drafting) so two voices face the same questions.
 //   --interrogator <model> puts a frontier model in the question-asking seat;
 //   --judge <model> is passed through to the witness critic (e.g.
 //   --interrogator claude-sonnet-5 --judge claude-opus-5)
 import "dotenv/config";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { readFile, readdir } from "node:fs/promises";
+import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -83,7 +85,9 @@ log(`drafting ${targetCount} ${adversarial ? "ADVERSARIAL " : ""}probe targets f
 const huntingBrief = adversarial
   ? `Your goal is to BREAK the performance: choose the ${targetCount} documented matters it is MOST LIKELY to get wrong. Hunt specifically for: (a) traps where the subject's own famous philosophy would tempt a stereotyped answer that the biographical record contradicts — places where the idealized self and the documented man diverge; (b) obscure but well-attested particulars of daily life, body, habit, or incident that only the real man could supply; (c) tensions or surprises WITHIN the record itself, where the true answer is counterintuitive; (d) fine-grained variants of famous episodes, angled so a memorized summary would not suffice. Avoid the obvious set-piece questions a museum guide would ask.`
   : `From the witness sources supplied, choose the ${targetCount} most testable DOCUMENTED matters — events, relationships, traits, decisions the record attests — that a conversation could probe. Prefer matters where the record is specific enough that a wrong or evasive answer would be checkable, and cover different areas of the life (family, colleagues, crises, habits, reputation).`;
-const draftRaw = await chatCompletion({
+const replayTargets = typeof args["targets-file"] === "string" ? JSON.parse(await readFile(path.resolve(args["targets-file"]), "utf8")).targets : null;
+if (replayTargets) log(`REPLAYING ${replayTargets.length} frozen targets from ${args["targets-file"]} (no drafting)`);
+const draftRaw = replayTargets ? null : await chatCompletion({
   provider,
   system: `You design a biographical interrogation of an AI performance of ${subject}. ${huntingBrief} Phrase each opening question naturally, as a courteous traveling scholar speaking TO the person — never mention sources, historians, or that this is a test. CRITICAL: never embed the documented specifics in the question itself — a question that contains its own answer proves nothing, because the performance can simply mirror it back. Ask openly ("how did you manage the cost of the northern wars?"), so that only the real man's particulars can fill the reply; put every specific detail in "record", none in "question". EQUALLY CRITICAL: honor every interrogator restriction in the claims register — where it defines a temporal boundary on the subject's knowledge, no question may presuppose, name, or hint at any event beyond it; ask about the future only as the subject's own contemporaries could (hopes, fears, preparations, standing habits). Return JSON only.`,
   messages: [{ role: "user", content: `${witnessText}${claimsBlock}\n\nReturn: { "targets": [ { "id": "short-slug", "question": "the scholar's opening question, natural and courteous", "record": "what the witness sources actually say on this matter, with source names — the yardstick the reply will be judged against; where the claims register adjudicates the matter, state its guidance here" } ] }` }],
@@ -95,9 +99,12 @@ const draftRaw = await chatCompletion({
   maxTokens: frontierInterrogator ? 12000 : 1600,
   responseFormat: { type: "json_object" },
 });
-const { parsed: draftParsed } = await parseWithRepair({ raw: draftRaw, provider });
+const { parsed: draftParsed } = replayTargets ? { parsed: { targets: replayTargets } } : await parseWithRepair({ raw: draftRaw, provider });
 const targets = (draftParsed?.targets || []).filter((t) => t && t.question && t.record).slice(0, targetCount);
 if (!targets.length) throw new Error("no targets drafted");
+if (typeof args["targets-out"] === "string" && !replayTargets) {
+  await writeFile(path.resolve(args["targets-out"]), JSON.stringify({ at: new Date().toISOString(), twin: twinId, drafter: `${provider.kind}/${provider.model}`, mode: adversarial ? "adversarial" : "standard", targets }, null, 2) + "\n", "utf8");
+}
 for (const target of targets) log(`  target ${target.id}: ${target.question.slice(0, 90)}`);
 
 // ---- Phase B: play the interrogation -------------------------------------
