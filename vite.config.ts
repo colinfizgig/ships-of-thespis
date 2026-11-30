@@ -1,6 +1,36 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+
+// The public demo must never carry a living twin (CLAUDE.md rule 5). Any
+// character package whose consent.json is not relation "historical" is living;
+// if a single one of its files reaches the module graph, the build fails.
+// The living twin's files are gitignored but present on the subject's own
+// machine, so a local `npm run build:demo` is exactly where this bites.
+function livingTwinGuard(): Plugin {
+  const root = path.resolve(__dirname, "characters");
+  const living = readdirSync(root, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && existsSync(path.join(root, d.name, "consent.json")))
+    .filter((d) => {
+      try {
+        return JSON.parse(readFileSync(path.join(root, d.name, "consent.json"), "utf8")).relation !== "historical";
+      } catch {
+        return true; // unreadable consent: treat as living
+      }
+    })
+    .map((d) => d.name);
+  return {
+    name: "living-twin-guard",
+    apply: "build",
+    generateBundle() {
+      const leaked = [...this.getModuleIds()].filter((id) =>
+        living.some((name) => id.replace(/\\/g, "/").includes(`/characters/${name}/`)),
+      );
+      if (leaked.length) this.error(`living twin files would ship in the public demo: ${leaked.length} module(s), e.g. ${path.basename(leaked[0])}`);
+    },
+  };
+}
 
 // `vite build --mode demo` produces the static GitHub Pages demo: the server
 // libs are bundled into the browser, node built-ins are aliased to stubs, and
@@ -9,7 +39,7 @@ export default defineConfig(({ mode }) => {
   const demo = mode === "demo";
   const stub = (name: string) => path.resolve(__dirname, `src/demo/${name}`);
   return {
-    plugins: [react()],
+    plugins: demo ? [react(), livingTwinGuard()] : [react()],
     base: demo ? "./" : "/",
     define: demo
       ? {

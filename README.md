@@ -24,7 +24,7 @@ The current prototype includes four encounters: Victor Frankenstein, the Creatur
 
 ## The browser demo
 
-A static demo runs on GitHub Pages — no install, no server: the library, testimony and living scenes, the director (notes, shapes, review-and-retake), inner life with patience, the stage narrator, scenarios, and reality variables for three of the company (Victor, Elias Thorne, Prince Hamlet). Everything runs in the visitor's browser; nothing they write leaves their machine. Three engines, chosen on the landing page:
+A static demo runs on GitHub Pages — no install, no server: the library, testimony and living scenes, the director (notes, shapes, review-and-retake), inner life with patience, the stage narrator, scenarios, and reality variables for the whole committed company: every literary character and original, plus the historical twins (Marcus, Pepys, Evelyn, Shakespeare, Wilde) at their current spec versions. The demo is voiced by the engine the visitor picks, not the local model the twins were measured on. The largest packages (Shakespeare, Cass) need Ollama or an own key; the in-browser window is too small for them. Living twins never ship: the build fails if one reaches the bundle. Everything runs in the visitor's browser; nothing they write leaves their machine. Three engines, chosen on the landing page:
 
 - **In this page (WebLLM)** — Llama 3.1 8B quantized over WebGPU (~4.6 GB, downloaded once and cached; needs desktop Chrome/Edge and a real GPU), or Llama 3.2 3B for lighter machines.
 - **Ollama on your machine** — the demo talks straight to `localhost:11434`, so any installed model plays. Start Ollama with `OLLAMA_ORIGINS` set to the demo's origin (or `*`) so it accepts the page.

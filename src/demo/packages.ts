@@ -1,16 +1,38 @@
 // The demo's company, bundled at build time. Mirrors server/lib/characters.js
 // getFigure(): manifest + prompt + anchor + world (shared world merged in) +
-// variables + psyche + engine + dossier-derived voice samples.
+// variables + psyche + engine + register + dossier-derived voice samples.
+//
+// Every committed character package ships EXCEPT the exclusions below, and
+// only the files the runtime reads: journals, witness piles, claims registers,
+// and spec backups never enter the bundle. Living twins never ship — the
+// negative patterns name the known one, and vite.config.ts fails the build if
+// any package whose consent is not "historical" reaches the bundle anyway.
+// marcus-v2 is left out so the library shows one Marcus twin, not two.
+// (import.meta.glob needs its patterns as literals, so the exclusions are
+// repeated in each glob rather than shared.)
 import { worldEntriesFor } from "../../server/lib/worlds.js";
 
 const rawFiles = {
-  ...import.meta.glob("../../characters/victor/**/*.{json,md}", { query: "?raw", import: "default", eager: true }),
-  ...import.meta.glob("../../characters/elias-thorne/**/*.{json,md}", { query: "?raw", import: "default", eager: true }),
-  ...import.meta.glob("../../characters/prince-hamlet/**/*.{json,md}", { query: "?raw", import: "default", eager: true }),
-  ...import.meta.glob("../../worlds/the-world-of-weird-tales/world.json", { query: "?raw", import: "default", eager: true }),
+  ...import.meta.glob(
+    [
+      "../../characters/*/{manifest,anchor,psyche,world,variables,engine,register}.json",
+      "../../characters/*/{prompt,story}.md",
+      "../../characters/*/scenarios/*.json",
+      "!../../characters/colin/**",
+      "!../../characters/colin-gemma/**",
+      "!../../characters/marcus-v2/**",
+    ],
+    { query: "?raw", import: "default", eager: true },
+  ),
+  ...import.meta.glob("../../worlds/{the-world-of-weird-tales,dublin-ireland-1904}/world.json", { query: "?raw", import: "default", eager: true }),
 } as Record<string, string>;
 
-export const DEMO_CHARACTER_IDS = ["victor", "elias-thorne", "prince-hamlet"];
+// Dossiers are large (the evidence notes); the demo only compiles the quotes,
+// so import that one key and let the rest stay out of the bundle.
+const dossierQuotes = import.meta.glob(
+  ["../../characters/*/dossier.json", "!../../characters/colin/**", "!../../characters/colin-gemma/**", "!../../characters/marcus-v2/**"],
+  { import: "quotes", eager: true },
+) as Record<string, unknown>;
 
 function file(pathEnd: string): string | null {
   const key = Object.keys(rawFiles).find((k) => k.endsWith(pathEnd));
@@ -29,7 +51,18 @@ function json(pathEnd: string): any | null {
 
 const worlds: Record<string, any> = {
   "the-world-of-weird-tales": json("worlds/the-world-of-weird-tales/world.json"),
+  "dublin-ireland-1904": json("worlds/dublin-ireland-1904/world.json"),
 };
+
+// The company is whatever packages carry a readable manifest.
+export const DEMO_CHARACTER_IDS = Object.keys(rawFiles)
+  .map((k) => k.match(/characters\/([a-z0-9-]+)\/manifest\.json$/)?.[1])
+  .filter((id): id is string => Boolean(id) && Boolean(json(`characters/${id}/manifest.json`)))
+  .sort();
+
+// A twin here is voiced by whatever model the visitor picks in the demo bar,
+// not the local model its fidelity was measured on; the card says so.
+const TWIN_DEMO_NOTE = "In this demo the twin is voiced by whichever model you pick in the demo bar, not the local model his fidelity was measured on.";
 
 export function loadFigure(id: string) {
   if (!DEMO_CHARACTER_IDS.includes(id)) throw Object.assign(new Error("Unknown figure"), { statusCode: 404 });
@@ -40,8 +73,10 @@ export function loadFigure(id: string) {
   const ownWorld = json(`characters/${id}/world.json`);
   const variables = json(`characters/${id}/variables.json`);
   const psyche = json(`characters/${id}/psyche.json`);
-  const dossier = json(`characters/${id}/dossier.json`);
   const engine = json(`characters/${id}/engine.json`);
+  const register = json(`characters/${id}/register.json`);
+  const quotesKey = Object.keys(dossierQuotes).find((k) => k.endsWith(`characters/${id}/dossier.json`));
+  const quotes = quotesKey ? dossierQuotes[quotesKey] : null;
 
   let world = ownWorld;
   let sharedWorld = null;
@@ -66,7 +101,8 @@ export function loadFigure(id: string) {
     variables,
     psyche,
     engine,
-    voiceSamples: Array.isArray(dossier?.quotes) ? dossier.quotes : [],
+    voiceSamples: Array.isArray(quotes) ? quotes : [],
+    register: register && Array.isArray(register.sections) ? register : null,
     evidence: [],
   };
 }
@@ -75,7 +111,8 @@ export function listFigures() {
   return DEMO_CHARACTER_IDS.map((id) => {
     const manifest = json(`characters/${id}/manifest.json`) || {};
     const { prompt: _p, anchor: _a, evaluation: _e, ...publicManifest } = manifest;
-    return { ...publicManifest, id };
+    const description = manifest.kind === "twin" ? `${manifest.description || ""} ${TWIN_DEMO_NOTE}`.trim() : manifest.description;
+    return { ...publicManifest, description, id };
   });
 }
 

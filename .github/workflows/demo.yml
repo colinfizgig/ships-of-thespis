@@ -1,8 +1,10 @@
 name: Deploy demo to GitHub Pages
 
+# The demo deploys from literary-twin, the default branch that carries the
+# twins and the whole company; main stays upstream-ish (CLAUDE.md rule 15).
 on:
   push:
-    branches: [main]
+    branches: [literary-twin]
   workflow_dispatch:
 
 permissions:

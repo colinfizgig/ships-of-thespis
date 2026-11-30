@@ -254,7 +254,9 @@ export async function runDemoRound(body: any, emit: (payload: any) => void, sign
         briefText: briefLayer,
       });
       if (meta.tokens + maxTokens + SAFETY_MARGIN_TOKENS > compileBudget) {
-        emit({ type: "error", speaker: figure.id, error: `${displayName(figure)} needs a larger context window than the demo engine offers.` });
+        emit({ type: "error", speaker: figure.id, error: webllm
+          ? `${displayName(figure)} needs a larger context window than the in-browser model offers. Choose "Ollama on your machine" or "Your own key" in the demo bar to speak with this character.`
+          : `${displayName(figure)} needs a larger context window than this engine is set to. Raise its context size in the demo bar.` });
         return null;
       }
       const view = roundMessages.length
