@@ -65,7 +65,19 @@ export const PSYCHE_SCHEMA = `{
 "traits" are the character's USUAL pitch on each dial at the moment of the encounter, 0-100 (50 = an ordinary person of their world). Ground them in the evidence and outline.`;
 
 // Compact digest of a source-text dossier for prompts that should be grounded in it.
-export function evidenceDigest(dossier, maxChars = 9000) {
+// `full` (opt-in; the cloud mint): every note of every type and every quote,
+// grouped by type as always, each note prefixed with its source tag when the
+// scan recorded one; the character cap is FULL_DIGEST_CHARS. Without it the
+// output is exactly as it has always been (14 notes a type, 20 quotes).
+export const FULL_DIGEST_CHARS = 600000;
+
+function sourceTagOf(from) {
+  if (!from || typeof from !== "object") return "";
+  const bits = [from.date, from.register, from.sourceId].filter((v) => v !== undefined && v !== null && v !== "");
+  return bits.length ? `[${bits.join(" · ")}] ` : "";
+}
+
+export function evidenceDigest(dossier, maxChars = 9000, { full = false } = {}) {
   if (!dossier || !Array.isArray(dossier.evidence) || !dossier.evidence.length) return "";
   const byType = {};
   for (const note of dossier.evidence) {
@@ -73,14 +85,27 @@ export function evidenceDigest(dossier, maxChars = 9000) {
   }
   const parts = [];
   for (const [type, notes] of Object.entries(byType)) {
+    if (full) {
+      parts.push(`## ${type} (${notes.length})\n${notes.map((n) => `- ${sourceTagOf(n.from)}${n.note}${n.quote ? ` — "${n.quote}"` : ""}`).join("\n")}`);
+      continue;
+    }
     parts.push(`## ${type}\n${notes.slice(0, 14).map((n) => `- ${n.note}${n.quote ? ` — "${n.quote}"` : ""}`).join("\n")}`);
   }
   if (Array.isArray(dossier.quotes) && dossier.quotes.length) {
-    parts.push(`## the character's own words\n${dossier.quotes.slice(0, 20).map((q) => `- "${q}"`).join("\n")}`);
+    parts.push(`## the character's own words\n${(full ? dossier.quotes : dossier.quotes.slice(0, 20)).map((q) => `- "${q}"`).join("\n")}`);
   }
   let text = parts.join("\n\n");
   if (text.length > maxChars) text = text.slice(0, maxChars) + "\n…(evidence truncated)";
   return text;
+}
+
+// The digest a twin step sends: the full digest when the wizard marked the
+// draft for it (draft.fullEvidenceDigest — set only for a cloud mint), else
+// the capped digest at `maxChars`, unchanged.
+export function digestFor(draft, maxChars) {
+  return draft.fullEvidenceDigest
+    ? evidenceDigest(draft.artifacts.evidence, FULL_DIGEST_CHARS, { full: true })
+    : evidenceDigest(draft.artifacts.evidence, maxChars);
 }
 
 export const STEP_ORDER = ["evidence", "outline", "manifest", "persona", "psyche", "anchor", "world", "variables", "scenarios"];
@@ -191,7 +216,7 @@ function twinOutlinePrompt(draft) {
 ${draft.twin?.relation === "witness" ? "The journal was answered by someone who knows the subject (witness mode)." : draft.twin?.relation === "historical" ? "The corpus is the subject's own surviving writings, imported whole: first-person, addressed to themselves or to intimates, not to an interviewer." : "The journal was answered by the subject themselves, in the first person."}
 ${draft.notes ? `Operator notes: ${draft.notes}\n` : ""}${worldBlock(draft)}
 EVIDENCE FROM THE JOURNAL (authoritative — this is all you know about them):
-${evidenceDigest(draft.artifacts.evidence, 14000)}
+${digestFor(draft, 14000)}
 
 Produce a research outline for this person as JSON with exactly these keys:
 
@@ -290,7 +315,11 @@ Produce the public manifest as JSON with exactly these keys:
       system: systemFor(draft),
       user: `Using this outline of ${subject(draft)}:
 
-${outlineOf(draft)}
+${outlineOf(draft)}${draft.fullEvidenceDigest ? `
+
+THE EVIDENCE (notes on the subject's own words, with verbatim quotations; any phrasing you quote must come from here, never from memory):
+
+${digestFor(draft, 14000)}` : ""}
 ${worldBlock(draft)}
 
 Write the performance prompt (system prompt) for this character, in Markdown, following EXACTLY this section structure — it is the house style of the collection and every section matters:${draft.mode === "twin" ? `
@@ -337,7 +366,7 @@ ${outlineOf(draft)}
 ${worldBlock(draft)}
 ${draft.artifacts.evidence?.evidence?.length ? `
 EVIDENCE FROM ${draft.mode === "twin" ? "THE JOURNAL" : "THE SOURCE TEXT"} (authoritative — ground every field in it where it speaks; quote nothing longer than a phrase):
-${evidenceDigest(draft.artifacts.evidence, draft.mode === "twin" ? 14000 : 9000)}
+${digestFor(draft, draft.mode === "twin" ? 14000 : 9000)}
 ` : ""}
 Write the character's PSYCHE — a structured sheet of who they are as a person, so that they behave truthfully in situations ${draft.mode === "twin" ? "the journal never described" : "the book never showed"}: touched, threatened, shown something from outside their world, treated kindly by a stranger. ${draft.mode === "twin" ? "Everything must follow from what they said about themselves — especially the 'How you actually behave' answers, which map directly onto the temperament fields — and nothing may be invented; write UNSURE where they never said. Their 'eraManners' are the manners of their actual milieu today." : "Everything must follow from the novel and from the realities of their age, sex, class, culture, and era."} Write in second person ("you"), vivid and specific, no generic phrasing.${draft.mode === "twin" ? ` ${SPEC_LAW}` : ""} JSON with exactly these keys:
 

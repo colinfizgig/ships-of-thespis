@@ -1,5 +1,5 @@
 import { parseWithRepair } from "./json-repair.js";
-import { chatCompletion } from "./providers.js";
+import { modelCall } from "./mint-call.js";
 import { estimateTokens } from "./tokens.js";
 import { PSYCHE_SCHEMA } from "../wizard/steps.js";
 
@@ -55,6 +55,42 @@ export function segmentText(text) {
   return passages;
 }
 
+/** The provenance tag a dossier note carries: entry id plus the entry's sourceId/date/register when set. */
+export function provenanceTag(entry) {
+  const prov = entry?.provenance;
+  if (!prov || typeof prov !== "object") return null;
+  const from = { entryId: entry.id };
+  for (const key of ["sourceId", "date", "register"]) if (prov[key] !== undefined && prov[key] !== null && prov[key] !== "") from[key] = prov[key];
+  return from;
+}
+
+/**
+ * Passages for a journal source whose entries carry `provenance` (the
+ * importers' entries). Each such entry is split on its own and EVERY passage
+ * begins with the entry's header on its own line ("Q: <question>"), so each
+ * note can be tied to its register and source; the passage carries `from`
+ * (see provenanceTag). An entry without provenance in the same source is
+ * split as one block of its own ("Q: …" header then transcript), as
+ * journalAsSources writes it. Journals with no provenance-bearing entry never
+ * come here: their sources are segmented by segmentText exactly as before.
+ * Returns [{ text, from? }].
+ */
+export function entryPassages(entries) {
+  const out = [];
+  for (const entry of entries) {
+    const transcript = typeof entry?.transcript === "string" ? entry.transcript : "";
+    const question = typeof entry?.question === "string" ? entry.question : "";
+    const from = provenanceTag(entry);
+    if (!from) {
+      for (const text of segmentText(`${question ? `Q: ${question}\n` : ""}${transcript}`)) out.push({ text });
+      continue;
+    }
+    const header = question ? `Q: ${question.replace(/\s+/g, " ").trim()}` : "";
+    for (const passage of segmentText(transcript)) out.push({ text: header ? `${header}\n${passage}` : passage, from });
+  }
+  return out;
+}
+
 function escapeRegExp(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -108,7 +144,9 @@ const EXTRACT_SYSTEM = `You are a meticulous literary researcher. You read passa
 
 export async function extractEvidence({ provider, characterName, aliases, narrator, batch, batchIndex, batchCount, firstPerson = false }) {
   const passages = batch.map((hit, i) => `[Passage ${hit.index}]\n${hit.text}`).join("\n\n");
-  const raw = await chatCompletion({
+  // Cloud mint only: the label names the batch in the mint log and in errors.
+  const label = `scan batch ${batchIndex + 1}/${batchCount}`;
+  const raw = await modelCall({
     tag: "scan-extract",
     provider,
     system: EXTRACT_SYSTEM,
@@ -135,9 +173,9 @@ Rules: type meanings — appearance (body, face, dress, physical state), speech 
     temperature: 0.2,
     maxTokens: 2500,
     responseFormat: { type: "json_object" },
-  });
+  }, { floor: "scan", label });
 
-  const { parsed } = await parseWithRepair({ raw, provider });
+  const { parsed } = await parseWithRepair({ raw, provider, label: `${label} repair` });
   const notes = Array.isArray(parsed?.notes) ? parsed.notes : [];
   const quotes = Array.isArray(parsed?.quotes) ? parsed.quotes : [];
   return {
@@ -164,7 +202,7 @@ Rules: type meanings — appearance (body, face, dress, physical state), speech 
 //   3. attribution — the model judges the speaker from tight local context.
 // ---------------------------------------------------------------------------
 
-function normalizeForMatch(text) {
+export function normalizeForMatch(text) {
   return text
     .replace(/[‘’‚‛]/g, "'")
     .replace(/[“”„‟]/g, '"')
@@ -195,7 +233,7 @@ async function verifyQuoteAttribution({ provider, characterName, aliases, narrat
   const list = candidates
     .map((c, i) => `${i + 1}. LINE: "${c.quote}"\n   CONTEXT: …${c.context}…`)
     .join("\n\n");
-  const raw = await chatCompletion({
+  const raw = await modelCall({
     tag: "scan-batch",
     provider,
     system: ATTRIBUTION_SYSTEM,
@@ -214,8 +252,8 @@ Return: { "spokenBy": [numbers of the lines that ${characterName} speaks] }`,
     temperature: 0,
     maxTokens: 300,
     responseFormat: { type: "json_object" },
-  });
-  const { parsed } = await parseWithRepair({ raw, provider });
+  }, { floor: "scan", label: "scan attribution" });
+  const { parsed } = await parseWithRepair({ raw, provider, label: "scan attribution repair" });
   const keep = new Set(Array.isArray(parsed?.spokenBy) ? parsed.spokenBy.map(Number) : []);
   return candidates.filter((_, i) => keep.has(i + 1)).map((c) => c.quote);
 }
@@ -230,7 +268,7 @@ export async function synthesizePsyche({ provider, characterName, book, dossier,
     .join("\n\n");
   const quotesText = dossier.quotes.slice(0, 40).map((q) => `- "${q}"`).join("\n");
 
-  const raw = await chatCompletion({
+  const raw = await modelCall({
     tag: "scan-synth",
     provider,
     system: SYNTH_SYSTEM,
@@ -255,25 +293,29 @@ Every field must be grounded in the evidence above wherever it speaks. Where the
     temperature: 0.4,
     maxTokens: 4000,
     responseFormat: { type: "json_object" },
-  });
+  }, { floor: "step", label: "scan psyche synthesis" });
 
-  const { parsed } = await parseWithRepair({ raw, provider });
+  const { parsed } = await parseWithRepair({ raw, provider, label: "scan psyche synthesis repair" });
   return parsed && typeof parsed === "object" ? { formatVersion: 2, ...parsed } : null;
 }
 
 // Full pipeline with progress callbacks. Returns { dossier, psyche }.
 // mode: "rebuild" composes the psyche from evidence alone; "refine" starts from
 // the existing psyche and corrects/enriches it with the evidence.
-export async function scanSources({ provider, characterName, book, aliases, narrator = "", sources, existingPsyche, mode = "rebuild", onProgress, signal }) {
+// Passages → referencing hits → batches, with no model call. scanSources runs
+// exactly this; the mint CLI calls it to count the extract calls in advance.
+// A source may carry precomputed `passages` ([{ text, from? }], see
+// entryPassages); without them it is segmented by segmentText as always.
+export function planScan({ sources, aliases }) {
   const allHits = [];
   const counts = {};
   const perSource = [];
-  const normalizedFull = normalizeForMatch(sources.map((source) => source.text).join("\n\n"));
   // A source may carry its own aliases: then it describes a DIFFERENT person
   // (a pulp hero from another story, say) who is being blended into this one.
   const blended = sources.some((source) => Array.isArray(source.aliases) && source.aliases.length);
   for (const source of sources) {
-    const passages = segmentText(source.text);
+    const pre = Array.isArray(source.passages) ? source.passages : null;
+    const passages = pre ? pre.map((p) => p.text) : segmentText(source.text);
     const sourceAliases = Array.isArray(source.aliases) && source.aliases.length ? source.aliases : aliases;
     // "own-words": the whole text is the person's own account — every
     // passage is about them, so alias gating is the wrong filter.
@@ -281,16 +323,25 @@ export async function scanSources({ provider, characterName, book, aliases, narr
     const { hits, counts: c } = ownWords
       ? { hits: passages.map((text, index) => ({ index, text })), counts: {} }
       : findReferences(passages, sourceAliases);
+    if (pre) for (const hit of hits) if (pre[hit.index]?.from) hit.from = pre[hit.index].from;
     for (const [alias, n] of Object.entries(c)) counts[alias] = (counts[alias] || 0) + n;
     perSource.push({ name: source.name, kind: ownWords ? "own-words" : "text", passages: passages.length, referencing: hits.length, aliases: sourceAliases });
     for (const hit of hits) allHits.push({ ...hit, source: source.name, aliases: sourceAliases, person: sourceAliases[0], ownWords });
   }
-  onProgress?.({ stage: "scanned", perSource, counts, referencing: allHits.length });
-
   // Batches never mix sources when blending, so each batch is about one person.
   const batches = blended || allHits.some((hit) => hit.ownWords)
     ? sources.flatMap((source) => batchPassages(allHits.filter((hit) => hit.source === source.name)))
     : batchPassages(allHits);
+  return { allHits, counts, perSource, blended, batches };
+}
+
+// `synthesize: false` skips the closing psyche synthesis (the wizard never
+// uses that psyche; the cloud mint passes false so it is not a paid call).
+export async function scanSources({ provider, characterName, book, aliases, narrator = "", sources, existingPsyche, mode = "rebuild", onProgress, signal, synthesize = true, batchCache = null }) {
+  const normalizedFull = normalizeForMatch(sources.map((source) => source.text).join("\n\n"));
+  const { allHits, counts, perSource, blended, batches } = planScan({ sources, aliases });
+  onProgress?.({ stage: "scanned", perSource, counts, referencing: allHits.length });
+
   const evidence = [];
   const quotes = [];
   const rejected = { notVerbatim: 0, narration: 0, otherSpeaker: 0 };
@@ -301,11 +352,19 @@ export async function scanSources({ provider, characterName, book, aliases, narr
       const batchAliases = batches[i][0]?.aliases || aliases;
       const batchPerson = blended ? batches[i][0]?.person || characterName : characterName;
       const ownWords = Boolean(batches[i][0]?.ownWords);
-      const result = await extractEvidence({ provider, characterName: batchPerson, aliases: batchAliases, narrator, batch: batches[i], batchIndex: i, batchCount: batches.length, firstPerson: ownWords });
+      // Optional resume cache (cloud mint only; the caller supplies it): a
+      // batch already extracted in an interrupted run is not paid for twice.
+      const cached = batchCache ? await batchCache.get(i, batches[i]) : null;
+      const result = cached || await extractEvidence({ provider, characterName: batchPerson, aliases: batchAliases, narrator, batch: batches[i], batchIndex: i, batchCount: batches.length, firstPerson: ownWords });
+      if (!cached && batchCache) await batchCache.set(i, batches[i], result);
+      // Provenance-bearing passages only: which entry (and its source, date,
+      // register) the note's cited passage came from.
+      const fromByIndex = batches[i].some((hit) => hit.from) ? new Map(batches[i].map((hit) => [hit.index, hit.from])) : null;
       // Notes: keep the note, but drop a supporting quote that isn't verbatim.
       for (const note of result.notes) {
         if (note.quote && !locateQuote(note.quote, normalizedFull)) note.quote = "";
         if (blended) note.person = batchPerson;
+        if (fromByIndex?.get(note.passage)) note.from = { ...fromByIndex.get(note.passage) };
         evidence.push(note);
       }
       // Quotes: verbatim → inside dialogue → attributed by tight context.
@@ -335,11 +394,16 @@ export async function scanSources({ provider, characterName, book, aliases, narr
           rejected.otherSpeaker += slice.length - kept.length;
           quotes.push(...kept);
         } catch (verifyError) {
+          if (verifyError?.mintFatal) throw verifyError;
           console.error("Attribution check failed; dropping unverified quotes", verifyError);
         }
       }
       onProgress?.({ stage: "extracted", done: i + 1, total: batches.length, notes: evidence.length, quotes: quotes.length, rejected });
     } catch (error) {
+      // A cloud-mint failure stops the scan: a silently dropped batch would
+      // thin the dossier without a trace. Every other provider's batch
+      // failure is skipped as before.
+      if (error?.mintFatal) throw error;
       console.error(`Evidence batch ${i} failed`, error);
       onProgress?.({ stage: "batch-failed", done: i + 1, total: batches.length });
     }
@@ -372,11 +436,12 @@ export async function scanSources({ provider, characterName, book, aliases, narr
   };
 
   let psyche = null;
-  if (evidence.length) {
+  if (evidence.length && synthesize) {
     onProgress?.({ stage: "synthesizing" });
     try {
       psyche = await synthesizePsyche({ provider, characterName, book, dossier, existingPsyche: mode === "refine" ? existingPsyche : null });
     } catch (error) {
+      if (error?.mintFatal) throw error;
       console.error("Psyche synthesis failed", error);
     }
   }

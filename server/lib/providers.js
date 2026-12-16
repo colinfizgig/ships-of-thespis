@@ -249,6 +249,13 @@ async function resolveForSettings(settings) {
   };
 }
 
+// Tests only: a stand-in for the Anthropic SDK client (no network). The
+// server never sets it.
+let anthropicClientFactory = null;
+export function setAnthropicClientFactory(fn) {
+  anthropicClientFactory = fn;
+}
+
 // One chat-completions client for every backend, streaming or not.
 // The flywheel registers a tee here (server only); every call's inputs and
 // output are handed to it. The demo build never registers one.
@@ -307,6 +314,8 @@ async function chatCompletionInner({
   presencePenalty,
   frequencyPenalty,
   signal,
+  effort,
+  onResponse,
 }) {
   if (provider.kind === "ollama") {
     return ollamaChat({ provider, system, messages, temperature, maxTokens, stream, onDelta, responseFormat, presencePenalty, frequencyPenalty, signal });
@@ -324,22 +333,38 @@ async function chatCompletionInner({
   // models reject `temperature`, run adaptive thinking by default, and return
   // content as typed blocks; JSON needs ride on the prompt + parseWithRepair
   // (supportsJsonMode should be false on these providers).
+  //
+  // Two optional, opt-in fields (the cloud mint, server/lib/mint-call.js):
+  // `effort` sends output_config.effort; `onResponse` receives the reply's
+  // metadata (model, usage, stop_reason, stop_details, max_tokens sent),
+  // never its text. Absent, the request and the return value are as before.
   if (provider.kind === "anthropic") {
-    const { default: Anthropic } = await import("@anthropic-ai/sdk");
-    const client = new Anthropic({ apiKey: provider.apiKey || process.env.ANTHROPIC_API_KEY });
+    const client = anthropicClientFactory
+      ? anthropicClientFactory(provider)
+      : new (await import("@anthropic-ai/sdk")).default({ apiKey: provider.apiKey || process.env.ANTHROPIC_API_KEY });
     const request = {
       model: provider.model,
       max_tokens: Math.min(Math.max(maxTokens || 4096, 256), 32000),
       system,
       messages: messages.map((m) => ({ role: m.role, content: m.content })),
     };
+    if (effort) request.output_config = { effort };
+    const report = (message) => onResponse?.({
+      model: message?.model ?? null,
+      usage: message?.usage ?? null,
+      stop_reason: message?.stop_reason ?? null,
+      stop_details: message?.stop_details ?? null,
+      max_tokens: request.max_tokens,
+    });
     if (!stream) {
       const response = await client.messages.create(request, { signal });
+      report(response);
       return response.content.filter((b) => b.type === "text").map((b) => b.text).join("").trim();
     }
     const streaming = client.messages.stream(request, { signal });
     streaming.on("text", (delta) => onDelta?.(delta));
     const final = await streaming.finalMessage();
+    report(final);
     return final.content.filter((b) => b.type === "text").map((b) => b.text).join("").trim();
   }
 

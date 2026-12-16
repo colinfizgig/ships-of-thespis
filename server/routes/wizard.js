@@ -1,21 +1,43 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { listCharacterIds } from "../lib/characters.js";
 import { apiError, noStore, sendApiError } from "../lib/http.js";
 import { parseWithRepair } from "../lib/json-repair.js";
-import { chatCompletion, resolveActive } from "../lib/providers.js";
+import { resolveActive } from "../lib/providers.js";
 import { getSettings } from "../lib/settings.js";
-import { scanSources } from "../lib/textscan.js";
+import { entryPassages, scanSources } from "../lib/textscan.js";
+import { modelCall } from "../lib/mint-call.js";
 import { bibleText, getWorldOrNull } from "../lib/worlds.js";
 import { getEngineTemplate, listEngineTemplates } from "../lib/engines.js";
 import { STEP_ORDER, STEPS, standardVariables, stepsFor } from "../wizard/steps.js";
 import { validateAliases, validateSources } from "./sources.js";
-import { TWIN_ID_PATTERN, isLivingTwin, readConsent, twinRequiresLocal } from "../lib/twin/consent.js";
-import { journalAsSources, markScanned, readIndex } from "../lib/twin/journal.js";
+import { TWIN_ID_PATTERN, assertSeatAllowed, cloudMintProvider, isLivingTwin, readConsent, twinRequiresLocal } from "../lib/twin/consent.js";
+import { journalAsSources, listEntries, markScanned, readIndex } from "../lib/twin/journal.js";
 import { runWithTrace } from "../lib/flywheel.js";
 
 const DRAFTS_DIR = path.join(process.cwd(), "data", "drafts");
+
+// Cloud mint only: each extracted scan batch is kept under the git-ignored
+// data/eval/<twin>/mint-scan-cache/, keyed by model + subject + the batch's
+// exact passages, so an interrupted scan resumes without re-sending (and
+// re-paying for) the batches already done. A changed journal changes the keys.
+function scanBatchCache(twinId, model, character) {
+  const dir = path.join(process.cwd(), "data", "eval", twinId, "mint-scan-cache");
+  const keyOf = (batch) => createHash("sha256").update(JSON.stringify([model, character, batch.map((hit) => [hit.index, hit.text])])).digest("hex");
+  return {
+    async get(_i, batch) {
+      try {
+        const parsed = JSON.parse(await readFile(path.join(dir, `${keyOf(batch)}.json`), "utf8"));
+        return parsed && Array.isArray(parsed.notes) && Array.isArray(parsed.quotes) ? parsed : null;
+      } catch { return null; }
+    },
+    async set(_i, batch, result) {
+      await mkdir(dir, { recursive: true });
+      await writeFile(path.join(dir, `${keyOf(batch)}.json`), JSON.stringify(result), "utf8");
+    },
+  };
+}
 const DRAFT_ID_PATTERN = /^[a-f0-9-]{8,64}$/;
 const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 
@@ -45,6 +67,44 @@ async function enrichDraft(draft) {
   }
   if (draft.engineId) enriched.engineTemplate = await getEngineTemplate(draft.engineId);
   return enriched;
+}
+
+/**
+ * The journal as scan sources. A journal with no provenance-bearing entry
+ * (every twin minted before the importers) gets journalAsSources' sources
+ * exactly as they are. Otherwise each source also carries precomputed
+ * passages split per entry, every passage of a provenance-bearing entry
+ * headed by its question line (textscan entryPassages), so each dossier note
+ * can be tied to its entry, source, date and register.
+ */
+export async function journalScanSources(twinId) {
+  const { sources, entryIds } = await journalAsSources(twinId);
+  const entries = await listEntries(twinId);
+  if (!entries.some((entry) => entry && entry.provenance)) return { sources, entryIds };
+  const used = new Set(entryIds);
+  const bySource = new Map();
+  for (const entry of entries) {
+    if (!used.has(entry.id)) continue;
+    const name = `journal:${entry.setId || "free"}`;
+    bySource.set(name, [...(bySource.get(name) || []), entry]);
+  }
+  return {
+    sources: sources.map((source) => {
+      const list = bySource.get(source.name) || [];
+      return list.some((entry) => entry.provenance) ? { ...source, passages: entryPassages(list) } : source;
+    }),
+    entryIds,
+  };
+}
+
+/**
+ * A twin's cloud-mint provider for the scan or the wizard steps, or null (then
+ * the caller resolves the local provider exactly as before). Only a twin whose
+ * consent carries the owner's corpus.cloudMint flag ever gets one.
+ */
+function cloudMintFor(consent, twinId, role) {
+  if (!consent) return null;
+  return cloudMintProvider(consent, { twinId, role });
 }
 
 function validateAliasesLoose(value, character) {
@@ -295,10 +355,16 @@ export async function handleRunStep(req, res) {
       let artifact;
       if (draft.mode === "twin") {
         // The journal is the source: every entry is the subject's own words.
-        const { sources, entryIds } = await journalAsSources(draft.twin.id);
+        const { sources, entryIds } = await journalScanSources(draft.twin.id);
         if (!sources.length) throw apiError("The journal has no free-text answers to scan yet", 400);
-        const provider = await resolveActive(settings, "voice", { requireLocal: twinRequiresLocal(await readConsent(draft.twin.id)) });
+        const scanConsent = await readConsent(draft.twin.id);
+        // The evidence scan reads the journal: a scan seat, not the twin's voice.
+        // An owner-set cloudMint flag routes it to that one model; otherwise
+        // the local provider resolves exactly as before.
+        const cloud = cloudMintFor(scanConsent, draft.twin.id, "scan");
+        const provider = assertSeatAllowed(scanConsent, "scan", cloud || await resolveActive(settings, "voice", { requireLocal: twinRequiresLocal(scanConsent) }));
         const { dossier } = await runWithTrace({ private: true }, () => scanSources({
+          ...(cloud ? { synthesize: false, batchCache: scanBatchCache(draft.twin.id, cloud.model, draft.character) } : {}),
           provider,
           characterName: draft.character,
           book: draft.book,
@@ -346,10 +412,15 @@ export async function handleRunStep(req, res) {
     // A twin's data stays local unless its consent record opts in; and none
     // of its wizard calls are ever teed to the flywheel.
     const twinConsent = draft.mode === "twin" ? await readConsent(draft.twin.id) : null;
-    const provider = await resolveActive(settings, "voice", draft.mode === "twin" ? { requireLocal: twinRequiresLocal(twinConsent) } : undefined);
-    const { system, user } = definition.prompt(await enrichDraft(draft));
+    // An owner-set cloudMint flag routes the steps to that one model (and
+    // gives them the full evidence digest); otherwise nothing changes.
+    const cloud = draft.mode === "twin" ? cloudMintFor(twinConsent, draft.twin.id, "mint") : null;
+    const provider = assertSeatAllowed(twinConsent, "mint", cloud || await resolveActive(settings, "voice", draft.mode === "twin" ? { requireLocal: twinRequiresLocal(twinConsent) } : undefined));
+    const enriched = await enrichDraft(draft);
+    if (cloud) enriched.fullEvidenceDigest = true;
+    const { system, user } = definition.prompt(enriched);
 
-    const raw = await runWithTrace({ private: draft.mode === "twin" }, () => chatCompletion({
+    const raw = await runWithTrace({ private: draft.mode === "twin" }, () => modelCall({
       tag: "wizard-step",
       provider,
       system,
@@ -357,7 +428,7 @@ export async function handleRunStep(req, res) {
       temperature: 0.7,
       maxTokens: definition.maxTokens,
       responseFormat: definition.produces === "json" ? { type: "json_object" } : undefined,
-    }));
+    }, { floor: "step", label: `step ${step}` }));
 
     const dir = draftDir(draft.id);
     await writeFile(path.join(dir, `${step}.raw.txt`), raw, "utf8");
@@ -367,7 +438,7 @@ export async function handleRunStep(req, res) {
     let repaired = false;
 
     if (definition.produces === "json") {
-      const result = await parseWithRepair({ raw, provider });
+      const result = await parseWithRepair({ raw, provider, label: `step ${step} repair` });
       artifact = result.parsed;
       repaired = result.repaired;
       if (artifact === null) {
