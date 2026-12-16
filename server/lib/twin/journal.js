@@ -87,14 +87,50 @@ export async function listEntries(id) {
   return entries.sort((a, b) => String(a.at).localeCompare(String(b.at)));
 }
 
+// Provenance of an imported entry (where the words came from). String fields
+// are trimmed and capped; `from`/`to` (a span: seconds, line numbers, or a
+// timestamp string) and `page`/`transcriptVersion` may be numbers or strings.
+// Unknown keys and empty values are dropped. No date guard runs here: the
+// importers call scripts/lib/boundary-guard.mjs first, and
+// scripts/journal-audit.mjs catches anything that slipped.
+// The most characters one entry's transcript may hold. Raised from 20,000 on
+// 2026-12-15 so a whole selected unit of the McLuhan corpus plan fits (the
+// largest single unit in the staged sources is 66,089 characters). addEntry
+// and editEntry still cut at the cap without a warning; importers call
+// guardedEntry (scripts/lib/boundary-guard.mjs), which refuses instead.
+export const JOURNAL_TRANSCRIPT_CAP = 80000;
+
+const PROVENANCE_STRINGS = { sourceId: 64, date: 32, tier: 40, register: 40, file: 400, sha256: 128, confirmation: 300 };
+const PROVENANCE_NUM_OR_STRING = { transcriptVersion: 64, from: 40, to: 40, page: 40 };
+
+export function normalizeProvenance(raw) {
+  if (raw === undefined || raw === null) return null;
+  if (typeof raw !== "object" || Array.isArray(raw)) throw apiError("provenance must be an object", 400);
+  const out = {};
+  for (const [key, cap] of Object.entries(PROVENANCE_STRINGS)) {
+    const v = raw[key];
+    if (typeof v === "string" && v.trim()) out[key] = v.trim().slice(0, cap);
+  }
+  for (const [key, cap] of Object.entries(PROVENANCE_NUM_OR_STRING)) {
+    const v = raw[key];
+    if (typeof v === "number" && Number.isFinite(v)) out[key] = v;
+    else if (typeof v === "string" && v.trim()) out[key] = v.trim().slice(0, cap);
+  }
+  if (out.sha256) out.sha256 = out.sha256.toLowerCase();
+  return out;
+}
+
 /**
  * Append an entry. `heldOutIds` guards the journal against ever storing an
  * answer to a held-out item (those live under data/twins/<id>/items/).
+ * `provenance` is optional; absent, the entry and its index row are exactly
+ * as before (no new keys).
  */
-export async function addEntry(id, { promptId, question, transcript, modality = "typed", audio = null, asrModel = null, tags = [] }, heldOutIds) {
+export async function addEntry(id, { promptId, question, transcript, modality = "typed", audio = null, asrModel = null, tags = [], provenance = null }, heldOutIds) {
   const text = typeof transcript === "string" ? transcript.trim() : "";
   if (!text) throw apiError("The entry is empty", 400);
   if (heldOutIds?.includes(promptId)) throw apiError("That question is held out for the fidelity test and cannot be journaled", 400);
+  const prov = normalizeProvenance(provenance);
   const q = promptId ? (await allQuestions()).find((x) => x.id === promptId) : null;
   const entry = {
     id: randomUUID(),
@@ -103,17 +139,20 @@ export async function addEntry(id, { promptId, question, transcript, modality = 
     setId: q?.setId || (promptId?.startsWith("free:") ? "free" : "free"),
     question: typeof question === "string" && question.trim() ? question.trim().slice(0, 600) : q?.text || "",
     modality: ["typed", "voice", "interview"].includes(modality) ? modality : "typed",
-    transcript: text.slice(0, 20000),
+    transcript: text.slice(0, JOURNAL_TRANSCRIPT_CAP),
     audio: typeof audio === "string" ? audio : null,
     asrModel: typeof asrModel === "string" ? asrModel : null,
     edited: false,
     tags: Array.isArray(tags) ? tags.filter((t) => typeof t === "string").slice(0, 12) : [],
   };
+  if (prov) entry.provenance = prov;
   return withLock(id, async () => {
     await ensureJournal(id);
     await writeFile(path.join(journalDir(id), "entries", `${entry.id}.json`), JSON.stringify(entry, null, 2) + "\n", "utf8");
     const index = await readIndex(id);
-    index.entries.push({ id: entry.id, at: entry.at, promptId: entry.promptId, setId: entry.setId, modality: entry.modality, chars: entry.transcript.length, scanned: false });
+    const row = { id: entry.id, at: entry.at, promptId: entry.promptId, setId: entry.setId, modality: entry.modality, chars: entry.transcript.length, scanned: false };
+    if (prov) row.provenance = { sourceId: prov.sourceId ?? null, date: prov.date ?? null };
+    index.entries.push(row);
     index.coverage = await recomputeCoverage(index.entries, heldOutIds);
     index.updatedAt = entry.at;
     await writeIndex(id, index);
@@ -128,7 +167,7 @@ export async function editEntry(id, entryId, transcript) {
   return withLock(id, async () => {
     const entry = await readEntry(id, entryId);
     if (!entry.edited) entry.originalTranscript = entry.transcript;
-    entry.transcript = text.slice(0, 20000);
+    entry.transcript = text.slice(0, JOURNAL_TRANSCRIPT_CAP);
     entry.edited = true;
     entry.editedAt = new Date().toISOString();
     await writeFile(path.join(journalDir(id), "entries", `${entryId}.json`), JSON.stringify(entry, null, 2) + "\n", "utf8");
