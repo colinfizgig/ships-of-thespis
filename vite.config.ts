@@ -14,7 +14,12 @@ function livingTwinGuard(): Plugin {
     .filter((d) => d.isDirectory() && existsSync(path.join(root, d.name, "consent.json")))
     .filter((d) => {
       try {
-        return JSON.parse(readFileSync(path.join(root, d.name, "consent.json"), "utf8")).relation !== "historical";
+        const consent = JSON.parse(readFileSync(path.join(root, d.name, "consent.json"), "utf8"));
+        // Living, or a historical twin whose corpus is in copyright / local only
+        // (the McLuhan twins): neither may reach the public bundle.
+        const corpus = consent.corpus;
+        const localCorpus = Boolean(corpus && (corpus.localOnly === true || (corpus.license && corpus.license !== "public-domain")));
+        return consent.relation !== "historical" || localCorpus;
       } catch {
         return true; // unreadable consent: treat as living
       }
@@ -27,7 +32,7 @@ function livingTwinGuard(): Plugin {
       const leaked = [...this.getModuleIds()].filter((id) =>
         living.some((name) => id.replace(/\\/g, "/").includes(`/characters/${name}/`)),
       );
-      if (leaked.length) this.error(`living twin files would ship in the public demo: ${leaked.length} module(s), e.g. ${path.basename(leaked[0])}`);
+      if (leaked.length) this.error(`living or local-only twin files would ship in the public demo: ${leaked.length} module(s), e.g. ${path.basename(leaked[0])}`);
     },
   };
 }

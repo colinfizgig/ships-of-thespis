@@ -6,6 +6,7 @@
 // generation pipeline (plan Phase 2); records carry the metadata those need.
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { classifyTwins, dropInCopyright } from "./lib/flywheel-exclusions.mjs";
 
 const ROOT = process.cwd();
 const FLYWHEEL = path.join(ROOT, "data", "flywheel");
@@ -58,13 +59,14 @@ try {
 const includePrefreeze = process.env.FLYWHEEL_INCLUDE_PREFREEZE === "1";
 // LIVING twin ids: any characters/<id>/ with a consent record whose relation
 // is not "historical". Historical twins (dead subjects, public-domain
-// corpora) are ordinary trainable data and stay in.
-const twinIds = new Set();
+// corpora) are ordinary trainable data and stay in, EXCEPT an in-copyright
+// corpus (consent.corpus.license present and not "public-domain"), which is
+// excluded separately and reported by id (scripts/lib/flywheel-exclusions.mjs).
+const consents = [];
 try {
   for (const id of await readdir(path.join(ROOT, "characters"))) {
     try {
-      const consent = JSON.parse(await readFile(path.join(ROOT, "characters", id, "consent.json"), "utf8"));
-      if (consent.relation !== "historical") twinIds.add(id);
+      consents.push([id, JSON.parse(await readFile(path.join(ROOT, "characters", id, "consent.json"), "utf8"))]);
     } catch {
       // not a twin
     }
@@ -72,6 +74,10 @@ try {
 } catch {
   // no characters dir
 }
+const { living: twinIds, inCopyright } = classifyTwins(consents);
+const corpusCut = dropInCopyright(allRounds, allCalls, inCopyright);
+console.log(`in-copyright twins excluded: ${inCopyright.size ? [...inCopyright].sort().join(", ") : "none"} (${corpusCut.excludedRounds} rounds, ${corpusCut.excludedCalls} calls)`);
+console.log(`living twins excluded: ${twinIds.size}`);
 const LOCAL_KINDS = new Set(["ollama", "webllm", "lmstudio", "llamacpp"]);
 const trainable = (record) => {
   if (Array.isArray(record.speakers) && record.speakers.some((s) => twinIds.has(s.speaker))) return false;
@@ -85,10 +91,10 @@ const trainable = (record) => {
   if (kind && !LOCAL_KINDS.has(kind) && (Array.isArray(record.speakers) || record.role === "voice")) return false;
   return true;
 };
-const rounds = allRounds.filter(trainable);
-const calls = allCalls.filter(trainable);
-if (allRounds.length !== rounds.length || allCalls.length !== calls.length) {
-  console.log(`excluded ${allRounds.length - rounds.length} rounds and ${allCalls.length - calls.length} calls (eval sessions / pre-freeze pilot)`);
+const rounds = corpusCut.rounds.filter(trainable);
+const calls = corpusCut.calls.filter(trainable);
+if (corpusCut.rounds.length !== rounds.length || corpusCut.calls.length !== calls.length) {
+  console.log(`excluded ${corpusCut.rounds.length - rounds.length} rounds and ${corpusCut.calls.length - calls.length} calls (living twins / eval sessions / pre-freeze pilot / cloud voice)`);
 }
 // Scene-level judge mean per sessionId (per-line joins come with the
 // generation pipeline's tighter indexing).
@@ -173,6 +179,12 @@ await writeFile(
       characters: [...new Set(sft.map((r) => r.meta.character))].sort(),
       filters: MIN_SCORE !== null ? `scene judgeMean >= ${MIN_SCORE} (unscored kept)` : "raw (set FLYWHEEL_MIN_SCORE to filter; dedup applied downstream)",
       scoredSessions: judgeMean.size,
+      excludedTwins: {
+        inCopyright: [...inCopyright].sort(),
+        inCopyrightRounds: corpusCut.excludedRounds,
+        inCopyrightCalls: corpusCut.excludedCalls,
+        livingCount: twinIds.size,
+      },
     },
     null,
     2,

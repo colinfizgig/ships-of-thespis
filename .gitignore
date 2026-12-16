@@ -28,3 +28,13 @@ characters/colin/
 characters/colin-gemma/
 worlds/colin-life/
 resources/videoLinks.txt
+
+# McLuhan twins: in-copyright corpus, local only (owner 2026-12-15)
+characters/mcluhan-*/
+resources/mcluhan-*/
+characters/mcluhan-1969/
+characters/mcluhan-1979/
+resources/mcluhan-1969/
+resources/mcluhan-1969-heldout/
+resources/mcluhan-1979/
+resources/mcluhan-1979-heldout/

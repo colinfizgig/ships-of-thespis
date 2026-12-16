@@ -23,7 +23,7 @@ const { chatCompletion, resolveActive } = await import(new URL("../server/lib/pr
 const { getSettings } = await import(new URL("../server/lib/settings.js", import.meta.url));
 const { parseWithRepair } = await import(new URL("../server/lib/json-repair.js", import.meta.url));
 const { addEntry } = await import(new URL("../server/lib/twin/journal.js", import.meta.url));
-const { requireConsent } = await import(new URL("../server/lib/twin/consent.js", import.meta.url));
+const { requireConsent, corpusLocalOnly } = await import(new URL("../server/lib/twin/consent.js", import.meta.url));
 const { heldOutIds } = await import(new URL("../server/lib/twin/split.js", import.meta.url));
 
 const args = {};
@@ -39,9 +39,14 @@ const maxVerdicts = Number(args.max) || 6;
 // (battery runs measure; the spec pass reads the battery file instead).
 // --out <path>: also write the verdicts as JSON.
 const dryRun = "dry" in args || process.argv.includes("--dry");
+// A twin whose corpus is in copyright keeps a journal of genuine source text
+// only: a judge's verdict (model-written, citing the witness pile) is never
+// filed there, with or without --dry.
+let neverFile = false;
 const outPath = typeof args.out === "string" ? args.out : null;
 
 const consent = await requireConsent(twinId);
+neverFile = corpusLocalOnly(consent);
 if (consent.relation !== "historical") {
   console.error("The witness critic is for historical twins; a living subject files their own verdicts.");
   process.exit(2);
@@ -128,7 +133,7 @@ for (const verdict of verdicts.slice(0, maxVerdicts)) {
   const transcript = notHim
     ? `The twin said: "${String(verdict.quote).slice(0, 1200)}" — that's not him, per the biographical record. Why: ${verdict.why} Citation: ${verdict.citation}`
     : `The twin said: "${String(verdict.quote).slice(0, 1200)}" — that's very much him, per the biographical record: keep this behavior. Why: ${verdict.why}${verdict.citation ? ` Citation: ${verdict.citation}` : ""}`;
-  if (!dryRun) {
+  if (!dryRun && !neverFile) {
     await addEntry(
       twinId,
       {
@@ -146,4 +151,4 @@ for (const verdict of verdicts.slice(0, maxVerdicts)) {
   console.log(`  why: ${verdict.why}`);
   if (verdict.citation) console.log(`  cites: ${verdict.citation}`);
 }
-console.log(dryRun ? `\ndry run: ${verdicts.slice(0, maxVerdicts).length} verdicts reported, none filed` : `\nfiled ${filed} witness verdicts into characters/${twinId}/journal/ (corrections set)`);
+console.log(dryRun || neverFile ? `\ndry run: ${verdicts.slice(0, maxVerdicts).length} verdicts reported, none filed` : `\nfiled ${filed} witness verdicts into characters/${twinId}/journal/ (corrections set)`);

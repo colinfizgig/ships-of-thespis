@@ -5,7 +5,7 @@
 // untouched (they are the book's own words). Git is the backup.
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { visitorChat, parseLooseJson, VISITOR_MODEL } from "./lib/visitor.mjs";
+import { visitorChat, parseLooseJson, VISITOR_KIND, VISITOR_MODEL } from "./lib/visitor.mjs";
 
 // Sonnet occasionally returns a thinking-only reply; one retry clears it.
 async function withRetry(fn) {
@@ -39,6 +39,21 @@ if (manifest.kind === "twin") {
   }
   if (!consent?.cloudOptIn) {
     console.error(`${characterId} is a virtual twin and has not opted in to cloud processing; the frontier spec pass is refused. Use the local wizard, or set cloudOptIn in its consent settings.`);
+    process.exit(2);
+  }
+}
+// An in-copyright corpus (consent.corpus.localOnly) never reaches a cloud
+// visitor model: the dossier evidence and quotes below are its text.
+{
+  let consent = null;
+  try {
+    consent = await readJson("consent.json");
+  } catch {
+    // no consent record
+  }
+  const { corpusSeatRequiresLocal } = await import(new URL("../server/lib/twin/consent.js", import.meta.url));
+  if (corpusSeatRequiresLocal(consent, "spec") && VISITOR_KIND !== "ollama") {
+    console.error(`${characterId}'s corpus is in copyright and stays on this machine; the spec pass needs GEN_VISITOR=ollama.`);
     process.exit(2);
   }
 }

@@ -5,6 +5,7 @@ import { apiError, noStore, sendApiError } from "../lib/http.js";
 import { resolveActive } from "../lib/providers.js";
 import { getSettings } from "../lib/settings.js";
 import { scanSources } from "../lib/textscan.js";
+import { assertSeatAllowed, readConsent } from "../lib/twin/consent.js";
 
 const MAX_TOTAL_CHARS = 6_000_000; // ~6 MB of text across files
 
@@ -43,7 +44,8 @@ export async function handleScanSources(req, res) {
     const sources = validateSources(body.sources);
     const aliases = validateAliases(body.aliases, [figure.manifest.displayName, figure.manifest.shortName]);
     const settings = await getSettings();
-    const provider = await resolveActive(settings);
+    // Scanning sources for an in-copyright twin is a corpus seat: local only.
+    const provider = assertSeatAllowed(await readConsent(req.params.id), "scan", await resolveActive(settings));
 
     res.status(200);
     res.setHeader("Content-Type", "text/event-stream");

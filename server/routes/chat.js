@@ -10,7 +10,7 @@ import { randomUUID } from "node:crypto";
 import { readMemoryFile, updateSceneLedger } from "../lib/memory.js";
 import { embedQuery, resolveEmbedder, retrieveForFigure } from "../lib/retrieval.js";
 import { chatCompletion, isLocalProvider, resolveProviders } from "../lib/providers.js";
-import { isLivingTwin, readConsent, twinRequiresLocal } from "../lib/twin/consent.js";
+import { assertSeatAllowed, corpusSeatRequiresLocal, readConsent, tracePrivate, twinRequiresLocal } from "../lib/twin/consent.js";
 import { getSettings } from "../lib/settings.js";
 import { estimateTokens } from "../lib/tokens.js";
 
@@ -87,8 +87,8 @@ export async function handleChat(req, res) {
   const ids = [req.body?.figureId, ...(Array.isArray(req.body?.scenario?.cast) ? req.body.scenario.cast : [])].filter((id) => typeof id === "string" && ID_PATTERN.test(id));
   const twinConsents = (await Promise.all(ids.map((id) => readConsent(id).catch(() => null)))).filter(Boolean);
   // Historical twins (dead subjects, public-domain corpora) are ordinary,
-  // trainable data; only living twins make the round private.
-  const isPrivate = twinConsents.some(isLivingTwin);
+  // trainable data; living twins and in-copyright corpora make the round private.
+  const isPrivate = twinConsents.some(tracePrivate);
   return runWithTrace({ sessionId, roundId, private: isPrivate }, () => handleChatImpl(req, res, { sessionId, roundId, twinConsents }));
 }
 
@@ -136,6 +136,14 @@ async function handleChatImpl(req, res, traceIds) {
     // Twin data stays local unless every twin present has opted in.
     if (traceIds.twinConsents?.length && traceIds.twinConsents.some(twinRequiresLocal) && (!isLocalProvider(provider) || !isLocalProvider(utility))) {
       throw Object.assign(apiError("Twin data stays local: switch to a local provider, or opt the twin in to cloud processing in its consent settings.", 403), { reason: "twin-local-only" });
+    }
+    // An in-copyright corpus (consent.corpus.localOnly) is role-aware: the
+    // speaking seat may go to the cloud only once the owner has cleared a
+    // cloud voice; the director/reviewer/ledger seat reads the compiled
+    // prompt (dossier quotes) and stays local, full stop.
+    if (traceIds.twinConsents?.length) {
+      assertSeatAllowed(traceIds.twinConsents, "voice", provider);
+      assertSeatAllowed(traceIds.twinConsents, "utility", utility);
     }
     const byId = new Map(cast.map((figure) => [figure.id, figure]));
     const nameOf = (id) => (byId.get(id) ? displayName(byId.get(id)) : id || "Someone");
@@ -312,6 +320,11 @@ async function handleChatImpl(req, res, traceIds) {
       try {
         embedder = await resolveEmbedder(settings);
       } catch {
+        embedder = null;
+      }
+      // Retrieval embeds dossier evidence (quotes): for an in-copyright corpus
+      // a cloud embedder is a cloud seat too, so drop to no retrieval instead.
+      if (embedder && !String(embedder.id || "").startsWith("ollama:") && (traceIds.twinConsents || []).some((c) => corpusSeatRequiresLocal(c, "embed"))) {
         embedder = null;
       }
     }

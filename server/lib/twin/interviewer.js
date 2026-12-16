@@ -15,7 +15,7 @@ import { runWithTrace } from "../flywheel.js";
 import { allQuestions } from "./bank.js";
 import { addEntry, journalDir, readIndex } from "./journal.js";
 import { heldOutIds } from "./split.js";
-import { requireConsent, twinRequiresLocal } from "./consent.js";
+import { assertSeatAllowed, requireConsent, twinRequiresLocal } from "./consent.js";
 
 export const LENSES = {
   biographer: {
@@ -61,7 +61,7 @@ async function interviewProvider(consent) {
   if (twinRequiresLocal(consent) && !isLocalProvider(utility)) {
     throw Object.assign(apiError("Twin data stays local: the interviewer needs a local model, or the twin's cloud opt-in.", 403), { reason: "twin-local-only" });
   }
-  return utility;
+  return assertSeatAllowed(consent, "interview", utility);
 }
 
 /** Candidate questions for this lens: unanswered core first, then unanswered, then least-answered. */

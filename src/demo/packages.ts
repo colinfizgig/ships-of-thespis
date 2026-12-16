@@ -7,6 +7,9 @@
 // and spec backups never enter the bundle. Living twins never ship — the
 // negative patterns name the known one, and vite.config.ts fails the build if
 // any package whose consent is not "historical" reaches the bundle anyway.
+// The McLuhan twins (in-copyright corpus, local only) never ship either: the
+// same guard fails the build on any package whose consent marks its corpus
+// in copyright or local-only.
 // marcus-v2 is left out so the library shows one Marcus twin, not two.
 // (import.meta.glob needs its patterns as literals, so the exclusions are
 // repeated in each glob rather than shared.)
@@ -21,6 +24,7 @@ const rawFiles = {
       "!../../characters/colin/**",
       "!../../characters/colin-gemma/**",
       "!../../characters/marcus-v2/**",
+      "!../../characters/mcluhan-*/**",
     ],
     { query: "?raw", import: "default", eager: true },
   ),
@@ -30,7 +34,7 @@ const rawFiles = {
 // Dossiers are large (the evidence notes); the demo only compiles the quotes,
 // so import that one key and let the rest stay out of the bundle.
 const dossierQuotes = import.meta.glob(
-  ["../../characters/*/dossier.json", "!../../characters/colin/**", "!../../characters/colin-gemma/**", "!../../characters/marcus-v2/**"],
+  ["../../characters/*/dossier.json", "!../../characters/colin/**", "!../../characters/colin-gemma/**", "!../../characters/marcus-v2/**", "!../../characters/mcluhan-*/**"],
   { import: "quotes", eager: true },
 ) as Record<string, unknown>;
 

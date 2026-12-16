@@ -1,7 +1,7 @@
 import { getFigure } from "../lib/characters.js";
 import { compileInstructions } from "../lib/compile.js";
 import { apiError, noStore, safetyIdentifier, sendApiError } from "../lib/http.js";
-import { readConsent, twinRequiresLocal } from "../lib/twin/consent.js";
+import { corpusSeatRequiresLocal, readConsent, twinRequiresLocal } from "../lib/twin/consent.js";
 
 export async function handleRealtimeToken(req, res) {
   noStore(res);
@@ -15,8 +15,14 @@ export async function handleRealtimeToken(req, res) {
     const figureId = typeof body.figureId === "string" ? body.figureId : "";
     const scenario = body.scenario && typeof body.scenario === "object" ? body.scenario : {};
     const figure = await getFigure(figureId);
-    if (figure.manifest?.kind === "twin" && twinRequiresLocal(await readConsent(figureId))) {
+    const consent = await readConsent(figureId);
+    if (figure.manifest?.kind === "twin" && twinRequiresLocal(consent)) {
       throw Object.assign(apiError("Voice mode runs in the cloud; this twin has not opted in to cloud processing.", 403), { reason: "twin-local-only" });
+    }
+    // Realtime voice sends the compiled prompt (dossier quotes) to OpenAI: an
+    // in-copyright corpus only after the owner has cleared a cloud voice.
+    if (corpusSeatRequiresLocal(consent, "voice")) {
+      throw Object.assign(apiError("Voice mode runs in the cloud; this twin's corpus is in copyright and its cloud voice has not been cleared.", 403), { reason: "corpus-local-only" });
     }
 
     const { system } = compileInstructions(figure, {

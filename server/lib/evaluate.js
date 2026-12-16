@@ -9,7 +9,7 @@ import { parseWithRepair } from "./json-repair.js";
 import { chatCompletion, resolveActive } from "./providers.js";
 import { getSettings } from "./settings.js";
 import { TRAIT_DEFS } from "./traits.js";
-import { isLivingTwin, readConsent, twinRequiresLocal } from "./twin/consent.js";
+import { assertSeatAllowed, readConsent, tracePrivate, twinRequiresLocal } from "./twin/consent.js";
 
 // ---------------------------------------------------------------------------
 // Evaluation harness.
@@ -293,15 +293,17 @@ export async function getRun(figureId, runId) {
 // providers are refused unless the twin's consent opts in.
 export async function runEvaluation(options) {
   const consent = await readConsent(options.figureId);
-  return runWithTrace({ private: isLivingTwin(consent) }, () => runEvaluationImpl(options, consent));
+  return runWithTrace({ private: tracePrivate(consent) }, () => runEvaluationImpl(options, consent));
 }
 
 async function runEvaluationImpl({ figureId, values = {}, probeIds = null, label = "", serverUrl = "http://localhost:3000", onEvent = () => {}, signal }, consent) {
   const figure = await getFigureLive(figureId);
   const settings = await getSettings();
   const requireLocal = twinRequiresLocal(consent);
-  const judge = await resolveActive(settings, "utility", { requireLocal });
-  const voice = await resolveActive(settings, "voice", { requireLocal });
+  // In-copyright corpus: the judge reads probes and answers against the
+  // figure's material and stays local; the voice follows cloudVoiceCleared.
+  const judge = assertSeatAllowed(consent, "evaluate", await resolveActive(settings, "utility", { requireLocal }));
+  const voice = assertSeatAllowed(consent, "voice", await resolveActive(settings, "voice", { requireLocal }));
   const all = await loadProbes(figureId);
   const probes = probeIds?.length ? all.filter((probe) => probeIds.includes(probe.id)) : all;
   if (!probes.length) throw new Error("No probes to run");
