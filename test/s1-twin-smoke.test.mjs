@@ -25,8 +25,8 @@ test("no recalled event means zero; another speaker's events are ignored; partia
   assert.deepEqual(parseChatStream(body, "twin-a"), { reply: "Hello.", recalled: 0 });
 });
 
-test("a stream with no reply records recalled as null", () => {
-  assert.deepEqual(parseChatStream(sse({ type: "error", error: "x" }), "twin-a"), { reply: "", recalled: null });
+test("a stream with no reply records recalled as null (an error event is the probe's error)", () => {
+  assert.deepEqual(parseChatStream(sse({ type: "error", error: "x" }), "twin-a"), { reply: "", recalled: null, error: "x" });
   assert.deepEqual(parseChatStream("", "twin-a"), { reply: "", recalled: null });
 });
 

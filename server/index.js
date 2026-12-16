@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import path from "node:path";
 import { existsSync } from "node:fs";
+import { handleAttribute, handleAttributionStatus, handleGetPassage } from "./routes/attribution.js";
 import { handleDeleteCharacter } from "./routes/characters.js";
 import { handleChat } from "./routes/chat.js";
 import { installCallTee, setFlywheelEnabled } from "./lib/flywheel.js";
@@ -102,6 +103,10 @@ app.get("/api/characters/:id/variables", handleGetVariables);
 app.get("/api/characters/:id/psyche", handleGetPsyche);
 app.put("/api/characters/:id/psyche", handleSavePsyche);
 app.get("/api/characters/:id/dossier", handleGetDossier);
+// Source attribution: no model call (n-gram + local embedder vectors).
+app.get("/api/characters/:id/attribution", handleAttributionStatus);
+app.post("/api/characters/:id/attribution", handleAttribute);
+app.get("/api/characters/:id/passage", handleGetPassage);
 app.post("/api/characters/:id/sources/scan", handleScanSources);
 app.post("/api/characters/:id/brief/draft", handleDraftBrief);
 app.get("/api/characters/:id/scenarios", handleListScenarios);

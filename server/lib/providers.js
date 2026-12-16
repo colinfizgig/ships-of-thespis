@@ -89,25 +89,126 @@ function pickModel(preferred, models) {
   return models[0] || "";
 }
 
+// ---- Anthropic (Claude) as a settings provider ------------------------------
+// settings.provider "anthropic" (or utility.provider "anthropic") resolves to
+// the first-class `anthropic` kind below, with a settings block
+//   anthropic: { model, contextTokens, maxTokens, effort }
+// The API key comes ONLY from the server's environment (ANTHROPIC_API_KEY);
+// it is never read from or written to settings. Claude 5-family models think
+// on every call and thinking is billed against max_tokens (CLAUDE.md rule 29),
+// so a settings seat carries its own request budget (`maxTokens`) instead of
+// generation.maxTokens, which keeps meaning the reply cap for local/OpenAI.
+export const ANTHROPIC_DEFAULTS = Object.freeze({ contextTokens: 200000, maxTokens: 12000, effort: "low" });
+export const ANTHROPIC_EFFORTS = Object.freeze(["low", "medium", "high", "xhigh", "max"]);
+/** Utility seats on Claude answer small JSON calls: rule 29's floor. */
+export const ANTHROPIC_UTILITY_FLOOR = 6000;
+/** Ceiling for a settings seat's budget (it always streams, so no SDK timeout limit applies). */
+export const ANTHROPIC_SETTINGS_CAP = 64000;
+
 // Settings view for a role: "voice" uses the top-level choice; "utility" uses
 // the utility block when enabled, else falls back to voice.
 export function settingsForRole(settings, role = "voice") {
   const u = settings.utility;
   if (role !== "utility" || !u?.enabled) return settings;
+  const a = settings.anthropic || {};
   return {
     ...settings,
     provider: u.provider || "auto",
     local: { ...(settings.local || {}), model: u.model || "", contextTokens: u.contextTokens || settings.local?.contextTokens || 8192 },
     openai: { ...(settings.openai || {}), model: u.model || settings.openai?.model || "" },
     custom: { baseUrl: u.baseUrl || "", apiKey: u.apiKey || "", model: u.model || "", contextTokens: u.contextTokens || 8192, jsonMode: u.jsonMode },
+    // A Claude utility seat: its own model, the utility budget (never below
+    // the small-JSON floor), the voice block's effort unless the utility sets one.
+    anthropic: {
+      model: u.model || a.model || "",
+      contextTokens: u.contextTokens || a.contextTokens || ANTHROPIC_DEFAULTS.contextTokens,
+      maxTokens: Math.max(Number(u.maxTokens) || 0, ANTHROPIC_UTILITY_FLOOR),
+      effort: u.effort !== undefined ? u.effort : a.effort,
+    },
+  };
+}
+
+/**
+ * The request budget for the speaking seat: a settings-resolved Claude
+ * provider's own max_tokens (thinking headroom + reply), else
+ * generation.maxTokens as before. The chat route sizes its context check and
+ * prompt window with this, so the check uses the budget actually sent.
+ */
+export function voiceMaxTokens(provider, settings) {
+  if (provider?.kind === "anthropic" && provider.settingsSeat && Number(provider.maxTokens) > 0) return provider.maxTokens;
+  return settings?.generation?.maxTokens || 900;
+}
+
+/**
+ * What a resolved provider is, for measurement records: kind and model, plus
+ * effort and max_tokens for a settings-resolved Claude seat. Never a key or a
+ * URL with credentials.
+ */
+export function describeProvider(provider) {
+  if (!provider) return null;
+  const out = { kind: provider.kind || null, model: provider.model || null, contextTokens: provider.contextTokens ?? null };
+  if (provider.kind === "anthropic") {
+    out.effort = provider.effort ?? null;
+    out.maxTokens = provider.maxTokens ?? null;
+  }
+  return out;
+}
+
+/**
+ * The voice and utility seats as the server resolves them for a chat round
+ * (resolveProviders), described for a measurement record. A script runs in
+ * its own process, which may lack the server's ANTHROPIC_API_KEY: a missing
+ * key does not stop the description (the server, not the script, makes the call).
+ * Returns { voice, utility, utilityFollowsVoice } or { error }.
+ */
+export async function describeSeats(settings) {
+  try {
+    const { voice, utility } = await resolveProviders(settings, { requireKey: false });
+    return { voice: describeProvider(voice), utility: describeProvider(utility), utilityFollowsVoice: utility === voice };
+  } catch (error) {
+    return { voice: null, utility: null, utilityFollowsVoice: null, error: String(error?.message || error).slice(0, 300) };
+  }
+}
+
+function resolveAnthropic(settings, { requireKey = true, env = process.env } = {}) {
+  const a = settings.anthropic || {};
+  const key = typeof env?.ANTHROPIC_API_KEY === "string" ? env.ANTHROPIC_API_KEY.trim() : "";
+  if (requireKey && !key) {
+    throw Object.assign(
+      apiError("The Anthropic provider needs ANTHROPIC_API_KEY in the server's environment (it is never stored in settings). Set it in the shell that starts the server and restart it; on this machine it lives in the Windows User environment (CLAUDE.md rule 23).", 503),
+      { reason: "no-key" },
+    );
+  }
+  const model = typeof a.model === "string" ? a.model.trim() : "";
+  if (!model) throw Object.assign(apiError("The Anthropic provider has no model chosen (settings anthropic.model, e.g. claude-sonnet-5-5).", 503), { reason: "no-model" });
+  const effort = a.effort === undefined ? ANTHROPIC_DEFAULTS.effort : a.effort || null;
+  if (effort !== null && !ANTHROPIC_EFFORTS.includes(effort)) {
+    throw Object.assign(apiError(`Anthropic effort "${effort}" is not one of ${ANTHROPIC_EFFORTS.join(", ")} (settings anthropic.effort).`, 503), { reason: "bad-effort" });
+  }
+  const maxTokens = Math.min(Math.max(Math.round(Number(a.maxTokens) || ANTHROPIC_DEFAULTS.maxTokens), 1024), ANTHROPIC_SETTINGS_CAP);
+  return {
+    kind: "anthropic",
+    baseUrl: "https://api.anthropic.com",
+    // Never carried on the provider object: the request reads the environment.
+    apiKey: null,
+    model,
+    contextTokens: Number(a.contextTokens) || ANTHROPIC_DEFAULTS.contextTokens,
+    maxTokens,
+    effort,
+    // JSON rides on the prompt + parseWithRepair (Claude 5 has no json_object mode).
+    supportsJsonMode: false,
+    // Marks a seat chosen in settings: its own budget and effort, stop-reason
+    // handling and always-streamed requests. Script-built anthropic providers
+    // (battery, mint, workshop) never carry it and keep their old request.
+    settingsSeat: true,
   };
 }
 
 // Resolves the provider the next request should use for a role.
 // Returns { kind, baseUrl, apiKey, model, contextTokens, supportsJsonMode, role }.
-export async function resolveActive(settingsIn, role = "voice", { requireLocal = false } = {}) {
+export async function resolveActive(settingsIn, role = "voice", { requireLocal = false, requireKey = true } = {}) {
   const settings = settingsForRole(settingsIn, role);
-  const resolved = await resolveForSettings(settings);
+  const resolved = await resolveForSettings(settings, { requireKey });
   if (requireLocal && !isLocalProvider(resolved)) {
     throw Object.assign(
       apiError("Twin data stays local: switch to a local provider (Ollama, LM Studio, llama.cpp on this machine), or opt this twin in to cloud processing in its consent settings.", 403),
@@ -124,11 +225,11 @@ export function isLocalProvider(provider) {
 }
 
 // Both providers for a round; utility falls back to voice if it can't resolve.
-export async function resolveProviders(settings) {
-  const voice = await resolveActive(settings, "voice");
+export async function resolveProviders(settings, { requireKey = true } = {}) {
+  const voice = await resolveActive(settings, "voice", { requireKey });
   if (!settings.utility?.enabled) return { voice, utility: voice };
   try {
-    return { voice, utility: await resolveActive(settings, "utility") };
+    return { voice, utility: await resolveActive(settings, "utility", { requireKey }) };
   } catch (error) {
     console.error(`Utility provider unavailable (${error.message}); using the voice model for everything.`);
     return { voice, utility: voice };
@@ -173,8 +274,12 @@ export async function loadedModels() {
   }
 }
 
-async function resolveForSettings(settings) {
+async function resolveForSettings(settings, { requireKey = true } = {}) {
   const wanted = settings.provider || "auto";
+
+  // Claude is chosen explicitly, never by "auto" (auto keeps meaning local
+  // first, then OpenAI).
+  if (wanted === "anthropic") return resolveAnthropic(settings, { requireKey });
 
   if (wanted === "openai" || (wanted === "auto" && !(await discoverLocal()).length)) {
     if (!cloudAvailable()) {
@@ -342,6 +447,9 @@ async function chatCompletionInner({
     const client = anthropicClientFactory
       ? anthropicClientFactory(provider)
       : new (await import("@anthropic-ai/sdk")).default({ apiKey: provider.apiKey || process.env.ANTHROPIC_API_KEY });
+    if (provider.settingsSeat) {
+      return anthropicSettingsSeat({ client, provider, system, messages, maxTokens, stream, onDelta, signal, effort, onResponse });
+    }
     const request = {
       model: provider.model,
       max_tokens: Math.min(Math.max(maxTokens || 4096, 256), 32000),
@@ -448,6 +556,76 @@ async function chatCompletionInner({
   }
 
   return full.trim();
+}
+
+function seatError(message, reason, extra = {}) {
+  // exposeMessage: the chat route passes these words to the stream's error
+  // event instead of its generic "could not answer" line.
+  return Object.assign(apiError(message, 502), { reason, exposeMessage: true, ...extra });
+}
+
+function textOf(message) {
+  return (Array.isArray(message?.content) ? message.content : []).filter((b) => b?.type === "text").map((b) => b.text).join("").trim();
+}
+
+/**
+ * One call on a Claude seat chosen in settings (provider.settingsSeat).
+ *   - max_tokens: the seat's budget (thinking headroom + reply), or the
+ *     caller's request when larger; capped at ANTHROPIC_SETTINGS_CAP;
+ *   - output_config.effort from the call or the seat; no sampling parameters
+ *     (temperature/top_p/penalties are never sent to Claude);
+ *   - always streamed (no SDK long-request limit); deltas forwarded only when
+ *     the caller asked to stream;
+ *   - stop_reason "refusal" → a refusal error at once (no fallback model: a
+ *     reply silently produced by another model would corrupt a measurement);
+ *     "max_tokens" with no text → a budget error naming the setting to raise;
+ *     an empty reply on a normal stop → one retry, then an error (rule 29).
+ */
+async function anthropicSettingsSeat({ client, provider, system, messages, maxTokens, stream, onDelta, signal, effort, onResponse }) {
+  const budget = Math.min(Math.max(Number(maxTokens) || 0, Number(provider.maxTokens) || ANTHROPIC_DEFAULTS.maxTokens), ANTHROPIC_SETTINGS_CAP);
+  const request = {
+    model: provider.model,
+    max_tokens: budget,
+    system,
+    messages: messages.map((m) => ({ role: m.role, content: m.content })),
+  };
+  const chosenEffort = effort || provider.effort || null;
+  if (chosenEffort) request.output_config = { effort: chosenEffort };
+  const setting = provider.role === "utility" ? "utility.maxTokens" : "anthropic.maxTokens";
+  for (let attempt = 0; ; attempt += 1) {
+    let final;
+    try {
+      const streaming = client.messages.stream(request, { signal });
+      if (stream) streaming.on("text", (delta) => onDelta?.(delta));
+      final = await streaming.finalMessage();
+    } catch (error) {
+      // The SDK's abort error is not named AbortError; the chat route keys its
+      // planned interruptions and client disconnects on that name.
+      if (signal?.aborted || error?.name === "AbortError") throw Object.assign(new Error("aborted"), { name: "AbortError", cause: error });
+      const status = error?.status ? ` ${error.status}` : "";
+      throw seatError(`Claude API error${status} on ${provider.model}: ${String(error?.message || error).slice(0, 300)}`, "anthropic-api-error", { cause: error });
+    }
+    onResponse?.({
+      model: final?.model ?? null,
+      usage: final?.usage ?? null,
+      stop_reason: final?.stop_reason ?? null,
+      stop_details: final?.stop_details ?? null,
+      max_tokens: budget,
+      attempt,
+    });
+    const stop = final?.stop_reason ?? null;
+    const text = textOf(final);
+    if (stop === "refusal") {
+      const category = final?.stop_details?.category || "unspecified";
+      throw seatError(`${provider.model} declined to answer (stop_reason "refusal", category "${category}"). No fallback model is tried; nothing from this reply is kept.`, "anthropic-refusal", { stopReason: "refusal", category });
+    }
+    if (text) return text;
+    if (stop === "max_tokens") {
+      throw seatError(`${provider.model} spent the whole max_tokens budget (${budget}) on thinking and returned no text. Raise ${setting} in data/settings.json (or lower the effort).`, "anthropic-budget", { stopReason: "max_tokens", budget });
+    }
+    if (attempt === 0) continue;
+    throw seatError(`${provider.model} returned an empty reply twice (stop_reason "${stop}"; max_tokens ${budget}). Nothing was kept.`, "anthropic-empty", { stopReason: stop, budget });
+  }
 }
 
 // Ollama's native chat API. Used instead of its OpenAI-compatible endpoint so

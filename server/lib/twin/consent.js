@@ -61,6 +61,25 @@ export function corpusLocalOnly(consent) {
 }
 
 /**
+ * A PROTECTED corpus: kept out of publication (flywheel traces, datasets, the
+ * public bundle) and closed to model-written additions (a judge's verdicts are
+ * never filed into its journal). True when corpus.localOnly is true OR the
+ * corpus names a license other than "public-domain" — the same notion as
+ * scripts/lib/flywheel-exclusions.mjs corpusExcluded and the vite.config.ts
+ * bundle guard. It is deliberately independent of which seats may go to the
+ * cloud: an owner may open cloud seats (localOnly false) for an in-copyright
+ * corpus without re-opening flywheel logging or journal filing. Do NOT use it
+ * for corpusSeatRequiresLocal.
+ */
+export function corpusProtected(consent) {
+  const corpus = consent && typeof consent === "object" ? consent.corpus : null;
+  if (!corpus || typeof corpus !== "object") return false;
+  if (corpus.localOnly === true) return true;
+  const license = typeof corpus.license === "string" ? corpus.license.trim() : "";
+  return Boolean(license && license !== "public-domain");
+}
+
+/**
  * The owner's cloud-mint decision for an in-copyright corpus:
  *   consent.corpus.cloudMint = { provider: "anthropic", model: "claude-…",
  *                                authorizedBy: "owner", decided: "YYYY-MM-DD" }
@@ -131,11 +150,12 @@ export function cloudMintProvider(consent, { twinId = null, role = "mint", env =
  * Whether a request on behalf of this twin runs as a private trace (nothing
  * teed to data/flywheel/). Living twins always; an in-copyright corpus too,
  * because its compiled prompt carries dossier quotes and its call records
- * would otherwise be written beside trainable data. Public-domain historical
- * twins stay ordinary, trainable data.
+ * would otherwise be written beside trainable data. Keyed on corpusProtected,
+ * not on localOnly, so opening cloud seats does not make its calls trainable.
+ * Public-domain historical twins stay ordinary, trainable data.
  */
 export function tracePrivate(consent) {
-  return isLivingTwin(consent) || corpusLocalOnly(consent);
+  return isLivingTwin(consent) || corpusProtected(consent);
 }
 
 /** Every local-only reason for a seat: the living-twin rule OR the corpus rule. */

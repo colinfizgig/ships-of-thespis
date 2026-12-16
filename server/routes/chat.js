@@ -1,3 +1,4 @@
+import { attributeRound } from "../lib/attribution.js";
 import { briefForAppraisal, briefSection, ledgerFromBrief, normalizeBrief } from "../lib/brief.js";
 import { CUT_SENTENCES, cutLine, directRound, displayName, finalCut, findCut, lastWords, messagesFor, othersSection, repetitionScore, reviewLine, shapeText, stripSelfLabel } from "../lib/cast.js";
 import { compileInstructions } from "../lib/compile.js";
@@ -9,7 +10,7 @@ import { logRound, runWithTrace } from "../lib/flywheel.js";
 import { randomUUID } from "node:crypto";
 import { readMemoryFile, updateSceneLedger } from "../lib/memory.js";
 import { embedQuery, resolveEmbedder, retrieveForFigure } from "../lib/retrieval.js";
-import { chatCompletion, isLocalProvider, resolveProviders } from "../lib/providers.js";
+import { chatCompletion, isLocalProvider, resolveProviders, voiceMaxTokens } from "../lib/providers.js";
 import { assertSeatAllowed, corpusSeatRequiresLocal, readConsent, tracePrivate, twinRequiresLocal } from "../lib/twin/consent.js";
 import { getSettings } from "../lib/settings.js";
 import { estimateTokens } from "../lib/tokens.js";
@@ -43,6 +44,11 @@ function validateMessages(value) {
       if (message?.kind === "stage") out.kind = "stage";
       return out;
     });
+}
+
+/** Whether a compiled prompt plus the request's output budget fits the window. */
+export function fitsContext(promptTokens, maxTokens, contextTokens) {
+  return promptTokens + maxTokens + SAFETY_MARGIN_TOKENS <= contextTokens;
 }
 
 // Drop oldest messages until the prompt fits the provider's context window,
@@ -108,7 +114,10 @@ async function handleChatImpl(req, res, traceIds) {
     const settings = await getSettings();
     // Voice model speaks; the utility model directs, appraises, reviews, and keeps the ledger.
     const { voice: provider, utility } = await resolveProviders(settings);
-    const maxTokens = settings.generation?.maxTokens || 900;
+    // The speaking seat's request budget: generation.maxTokens for a local or
+    // OpenAI voice; a Claude seat's own max_tokens (thinking + reply). The
+    // context check and the prompt window below use the budget actually sent.
+    const maxTokens = voiceMaxTokens(provider, settings);
 
     const encounterMode = scenario.encounterMode === "scene" ? "scene" : "testimony";
     const sceneLedger = scenario.sceneLedger && typeof scenario.sceneLedger === "object" ? scenario.sceneLedger : null;
@@ -424,7 +433,7 @@ async function handleChatImpl(req, res, traceIds) {
         }
         speakerLog.compiled = { tokens: meta.tokens, included: meta.included, dropped: meta.dropped };
         speakerLog.system = system;
-        if (meta.tokens + maxTokens + SAFETY_MARGIN_TOKENS > provider.contextTokens) {
+        if (!fitsContext(meta.tokens, maxTokens, provider.contextTokens)) {
           sendEvent(res, {
             type: "error",
             error: `${displayName(figure)} needs a larger context window than the current model offers. Raise the context window in the provider settings (top right) or switch providers.`,
@@ -482,7 +491,15 @@ async function handleChatImpl(req, res, traceIds) {
           }
           if (speakerError?.name === "AbortError") throw speakerError;
           console.error(speakerError);
-          sendEvent(res, { type: "error", speaker: figure.id, error: `${displayName(figure)} could not answer just now` });
+          // A provider error worded for the operator (a Claude refusal, a
+          // thinking-starved budget, an empty reply after a retry, an API
+          // error) is passed through; anything else keeps the generic line.
+          sendEvent(res, {
+            type: "error",
+            speaker: figure.id,
+            error: speakerError?.exposeMessage ? `${displayName(figure)}: ${speakerError.message}` : `${displayName(figure)} could not answer just now`,
+            ...(speakerError?.exposeMessage && speakerError.reason ? { reason: speakerError.reason } : {}),
+          });
           return null;
         }
         if (!out) {
@@ -584,9 +601,19 @@ async function handleChatImpl(req, res, traceIds) {
       }
     }
 
+    // Source attribution of each settled line: which parts trace to genuine
+    // source passages. No model call; capped in time; a failure here never
+    // fails the turn (attributeRound catches and logs once).
+    const attributed = produced.length && !abortController.signal.aborted ? await attributeRound(produced, { settings, capMs: 3000 }) : [];
+    const attributionAt = new Map();
+    for (const { index, speaker, attribution } of attributed) {
+      attributionAt.set(index, attribution);
+      sendEvent(res, { type: "attribution", speaker, textHash: attribution.textHash, attribution });
+    }
+
     sendEvent(res, {
       type: "done",
-      messages: produced.map((entry) => ({ role: entry.role || "assistant", kind: entry.kind, text: entry.text, speaker: entry.speaker, name: entry.speaker ? nameOf(entry.speaker) : undefined, interrupted: entry.interrupted, cutBy: entry.cutBy })),
+      messages: produced.map((entry, index) => ({ role: entry.role || "assistant", kind: entry.kind, text: entry.text, speaker: entry.speaker, name: entry.speaker ? nameOf(entry.speaker) : undefined, interrupted: entry.interrupted, cutBy: entry.cutBy, ...(attributionAt.has(index) ? { attribution: attributionAt.get(index) } : {}) })),
       // Back-compat single message field.
       message: produced.length ? { role: "assistant", text: [...produced].reverse().find((e) => e.role !== "system")?.text || "" } : null,
       provider: { kind: provider.kind, model: provider.model },
@@ -640,7 +667,7 @@ async function handleChatImpl(req, res, traceIds) {
       console.error(error);
       sendEvent(res, {
         type: "error",
-        error: Number.isInteger(error?.statusCode) && error.statusCode < 500
+        error: (Number.isInteger(error?.statusCode) && error.statusCode < 500) || error?.exposeMessage
           ? error.message
           : "The figure could not answer just now",
       });

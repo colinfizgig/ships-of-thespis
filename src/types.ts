@@ -9,6 +9,8 @@ export interface ProviderStatus {
     all?: { kind: string; baseUrl: string; models: string[] }[];
   };
   cloud: { available: boolean };
+  /** Whether the server's environment holds an Anthropic key (never the key itself). */
+  anthropic?: { available: boolean };
   provider: string;
   active: { kind: string; model: string; contextTokens: number; baseUrl?: string } | null;
   /** Model routing: where structural calls go (null = same as voice). */
@@ -38,6 +40,8 @@ export interface TranscriptMessage {
   interrupted?: boolean;
   /** Who cut it off — a character's name or the visitor's. */
   cutBy?: string;
+  /** Source marks for a twin's reply (server/lib/attribution.js); valid only for this exact text. */
+  attribution?: import("./lib/attribution").Attribution;
 }
 
 export interface FigureManifest {

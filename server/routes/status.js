@@ -51,6 +51,8 @@ export async function handleStatus(req, res) {
           }
         : { available: false, models: [] },
       cloud: { available: Boolean(process.env.OPENAI_API_KEY) },
+      // Whether the server's environment holds an Anthropic key (never the key).
+      anthropic: { available: Boolean(process.env.ANTHROPIC_API_KEY) },
       provider: settings.provider,
       active,
       // Model routing: what the utility calls go to (null = same as voice).

@@ -8,7 +8,21 @@ const PROVIDER_LABELS: Record<string, string> = {
   llamacpp: "llama.cpp",
   custom: "Remote",
   openai: "OpenAI",
+  anthropic: "Claude",
 };
+
+// Providers that are not a discovered local server (no local model list).
+const NOT_LOCAL = new Set(["auto", "openai", "custom", "anthropic"]);
+const EFFORTS = ["low", "medium", "high", "xhigh", "max"];
+
+interface AnthropicSettings {
+  model: string;
+  contextTokens: number;
+  maxTokens: number;
+  effort: string;
+}
+
+const DEFAULT_ANTHROPIC: AnthropicSettings = { model: "", contextTokens: 200000, maxTokens: 12000, effort: "low" };
 
 interface UtilitySettings {
   enabled: boolean;
@@ -40,6 +54,7 @@ export function StatusBadge({
   const [custom, setCustom] = useState({ baseUrl: "", apiKey: "", model: "", contextTokens: 8192 });
   const [customModels, setCustomModels] = useState<string[]>([]);
   const [customError, setCustomError] = useState<string | null>(null);
+  const [anthropic, setAnthropic] = useState<AnthropicSettings>(DEFAULT_ANTHROPIC);
   const [utility, setUtility] = useState<UtilitySettings>(DEFAULT_UTILITY);
   const [utilityRemoteModels, setUtilityRemoteModels] = useState<string[]>([]);
   const [utilityRemoteError, setUtilityRemoteError] = useState<string | null>(null);
@@ -57,6 +72,7 @@ export function StatusBadge({
         setContextTokens(data.settings.local?.contextTokens ?? 8192);
         setTemperature(data.settings.generation?.temperature ?? 0.8);
         setCustom({ baseUrl: "", apiKey: "", model: "", contextTokens: 8192, ...(data.settings.custom || {}) });
+        setAnthropic({ ...DEFAULT_ANTHROPIC, ...(data.settings.anthropic || {}) });
         setUtility({ ...DEFAULT_UTILITY, ...(data.settings.utility || {}) });
       })
       .catch(() => undefined);
@@ -111,18 +127,25 @@ export function StatusBadge({
   const label = active
     ? `${PROVIDER_LABELS[active.kind] || active.kind} · ${active.model}${status?.utility ? ` + ${status.utility.model}` : ""}`
     : "No AI provider";
-  const dotClass = active ? (active.kind === "openai" ? "cloud" : "local") : "offline";
+  const dotClass = active ? (active.kind === "openai" || active.kind === "anthropic" ? "cloud" : "local") : "offline";
 
   const discovered = status?.local?.all || [];
   // Model list follows the chosen server (or the auto-selected first one).
   const selectedLocal =
-    (provider !== "auto" && provider !== "openai" && provider !== "custom" ? discovered.find((entry) => entry.kind === provider) : null) ||
-    (provider === "custom" ? null : discovered[0]) ||
+    (!NOT_LOCAL.has(provider) ? discovered.find((entry) => entry.kind === provider) : null) ||
+    (provider === "custom" || provider === "anthropic" ? null : discovered[0]) ||
     null;
   const utilityLocal =
-    (utility.provider !== "auto" && utility.provider !== "openai" && utility.provider !== "custom" ? discovered.find((entry) => entry.kind === utility.provider) : null) ||
-    (utility.provider === "custom" || utility.provider === "openai" ? null : discovered[0]) ||
+    (!NOT_LOCAL.has(utility.provider) ? discovered.find((entry) => entry.kind === utility.provider) : null) ||
+    (utility.provider === "custom" || utility.provider === "openai" || utility.provider === "anthropic" ? null : discovered[0]) ||
     null;
+  const saveAnthropic = (patch: Partial<AnthropicSettings>) => {
+    setAnthropic({ ...anthropic, ...patch });
+    void save({ anthropic: patch });
+  };
+  const anthropicKeyNote = status?.anthropic?.available
+    ? "The key comes from the server's environment (ANTHROPIC_API_KEY) and is never stored in settings."
+    : "No ANTHROPIC_API_KEY in the server's environment: set it in the shell that starts the server, then restart it. It is never stored in settings.";
   const loaded = status?.loaded || [];
   const coResident =
     status?.utility && active && loaded.length
@@ -138,6 +161,7 @@ export function StatusBadge({
       <option value="koboldcpp">KoboldCpp</option>
       <option value="custom">Remote / custom URL</option>
       <option value="openai">OpenAI cloud</option>
+      <option value="anthropic">Anthropic Claude (cloud)</option>
     </>
   );
 
@@ -164,7 +188,9 @@ export function StatusBadge({
           </div>
           <div className="status-row">
             <span>Cloud</span>
-            <strong>{status?.cloud?.available ? "OpenAI key present ✓" : "No key"}</strong>
+            <strong>
+              {[status?.cloud?.available ? "OpenAI key present ✓" : "", status?.anthropic?.available ? "Anthropic key present ✓" : ""].filter(Boolean).join(" · ") || "No key"}
+            </strong>
           </div>
           {status?.retrieval && (
             <div className="status-row">
@@ -218,6 +244,41 @@ export function StatusBadge({
             </>
           )}
 
+          {provider === "anthropic" && (
+            <>
+              <label className="status-field">
+                <span>Claude model</span>
+                <input
+                  value={anthropic.model}
+                  placeholder="e.g. claude-sonnet-5-5"
+                  disabled={saving}
+                  onChange={(event) => setAnthropic({ ...anthropic, model: event.target.value })}
+                  onBlur={() => saveAnthropic({ model: anthropic.model.trim() })}
+                />
+              </label>
+              <label className="status-field">
+                <span>Effort</span>
+                <select value={anthropic.effort} disabled={saving} onChange={(event) => saveAnthropic({ effort: event.target.value })}>
+                  {EFFORTS.map((level) => <option key={level} value={level}>{level}</option>)}
+                </select>
+              </label>
+              <label className="status-field">
+                <span>max_tokens (thinking + reply)</span>
+                <input
+                  type="number"
+                  min={1024}
+                  max={64000}
+                  step={1000}
+                  value={anthropic.maxTokens}
+                  disabled={saving}
+                  onChange={(event) => setAnthropic({ ...anthropic, maxTokens: Number(event.target.value) })}
+                  onBlur={() => saveAnthropic({ maxTokens: anthropic.maxTokens })}
+                />
+              </label>
+              <p className="status-note">{anthropicKeyNote} Claude thinks on every call and the thinking counts against max_tokens; temperature is not sent.</p>
+            </>
+          )}
+
           {selectedLocal && (
             <label className="status-field">
               <span>Local model · {PROVIDER_LABELS[selectedLocal.kind] || selectedLocal.kind}</span>
@@ -237,7 +298,7 @@ export function StatusBadge({
             </label>
           )}
 
-          {(status?.local?.available || provider === "custom") && (
+          {(status?.local?.available || provider === "custom") && provider !== "anthropic" && (
             <label className="status-field">
               <span>Context window</span>
               <select
@@ -313,10 +374,10 @@ export function StatusBadge({
                   />
                 </label>
               )}
-              {utility.provider === "openai" ? (
+              {utility.provider === "openai" || utility.provider === "anthropic" ? (
                 <label className="status-field">
                   <span>Model</span>
-                  <input value={utility.model} placeholder="e.g. gpt-5.6-terra-mini" disabled={saving} onChange={(event) => setUtility({ ...utility, model: event.target.value })} onBlur={() => saveUtility({ model: utility.model.trim() })} />
+                  <input value={utility.model} placeholder={utility.provider === "anthropic" ? "e.g. claude-sonnet-5-5" : "e.g. gpt-5.6-terra-mini"} disabled={saving} onChange={(event) => setUtility({ ...utility, model: event.target.value })} onBlur={() => saveUtility({ model: utility.model.trim() })} />
                 </label>
               ) : utility.provider === "custom" ? (
                 <label className="status-field">
@@ -350,6 +411,7 @@ export function StatusBadge({
                   <option value={32768}>32K tokens</option>
                 </select>
               </label>
+              {utility.provider === "anthropic" && <p className="status-note">{anthropicKeyNote} A Claude utility seat gets at least 6,000 max_tokens per call.</p>}
               {status?.utilityError && <p className="status-note warn">Utility model unavailable — {status.utilityError}. The voice model is doing everything.</p>}
               {status?.utility && !status.utilityError && (
                 <p className="status-note">

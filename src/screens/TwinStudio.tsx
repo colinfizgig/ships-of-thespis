@@ -102,7 +102,7 @@ export function TwinStudio({ providerStatus, onClose, onMinted }: Props) {
   }, []);
   useEffect(() => { void reload(); }, [reload]);
 
-  const local = providerStatus?.active && providerStatus.active.kind !== "openai";
+  const local = providerStatus?.active && providerStatus.active.kind !== "openai" && providerStatus.active.kind !== "anthropic";
 
   return (
     <main className="wizard-shell twin-studio">

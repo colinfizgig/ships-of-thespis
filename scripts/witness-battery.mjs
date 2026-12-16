@@ -44,10 +44,13 @@ log(`battery: ${CONDITIONS.length} conditions × ${runsPer} runs × ${targets} t
 // evicts the 26B weights after five minutes, the reload outlives the server's
 // request, and the socket drops. A one-token generate with a long keep_alive
 // loads the weights and keeps them for the whole battery.
-// The summary records which local model voiced the twin and which spec
+// The summary records which model voiced the twin and which spec
 // version it measured. Two batteries on different voice models are different
 // instruments, and nothing else in the output says which one ran.
-let voiceModel = null;
+// The seats are resolved with the server's own rule (scripts/lib/run-seats.mjs):
+// provider kind and model for voice and utility, and effort / max_tokens for
+// a Claude voice — not settings.local.model, which is wrong for a cloud voice.
+let seats = { voiceModel: null, voice: null, utility: null, utilityFollowsVoice: null };
 let specVersion = null;
 // Evidence recall: the embedding model that ranks dossier notes into the
 // prompt at chat time, or "none". McLuhan's first two batteries ran with no
@@ -60,19 +63,14 @@ try {
 try {
   const { getSettings } = await import(new URL("../server/lib/settings.js", import.meta.url));
   const settings = await getSettings();
-  const model = settings?.local?.model;
-  voiceModel = model || null;
+  const { resolveRunSeats, describeSeatLine, warmSeats } = await import(new URL("./lib/run-seats.mjs", import.meta.url));
+  seats = await resolveRunSeats(settings);
+  log(describeSeatLine(seats));
   try {
     const { resolveEmbedder } = await import(new URL("../server/lib/retrieval.js", import.meta.url));
     embedder = settings?.retrieval?.enabled === false ? "off (settings)" : ((await resolveEmbedder(settings))?.id || "none");
   } catch { /* leave "unknown" */ }
-  const baseUrl = settings?.local?.baseUrl || "http://localhost:11434";
-  if (model) {
-    log(`warming ${model} …`);
-    const started = Date.now();
-    await fetch(`${baseUrl.replace(/\/$/, "")}/api/generate`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model, prompt: "warm", stream: false, keep_alive: "45m", options: { num_predict: 1 } }) });
-    log(`  warm in ${Math.round((Date.now() - started) / 1000)}s`);
-  }
+  await warmSeats(seats, settings, log);
 } catch (error) {
   log(`  warm-up skipped: ${String(error?.message || error).slice(0, 120)}`);
 }
@@ -106,7 +104,7 @@ for (const condition of CONDITIONS) {
   }
 }
 
-const summary = { at: new Date().toISOString(), twin: twinId, specVersion, voiceModel, embedder, runsPer, targets: Number(targets), conditions: CONDITIONS.map((c) => ({ id: c.id, label: c.label })), results };
+const summary = { at: new Date().toISOString(), twin: twinId, specVersion, ...seats, embedder, runsPer, targets: Number(targets), conditions: CONDITIONS.map((c) => ({ id: c.id, label: c.label })), results };
 await writeFile(path.join(outDir, "summary.json"), JSON.stringify(summary, null, 2) + "\n", "utf8");
 
 console.log("\n=== BATTERY SUMMARY ===");

@@ -5,6 +5,20 @@ import { apiError, noStore, sendApiError } from "../lib/http.js";
 const SESSIONS_DIR = path.join(process.cwd(), "data", "sessions");
 const SESSION_ID_PATTERN = /^[a-f0-9-]{8,64}$/;
 
+// A reply's source attribution (server/lib/attribution.js) is saved with it,
+// within a size guard; anything malformed or oversized is dropped, and the
+// client recomputes it lazily from the attribution route.
+export const MAX_ATTRIBUTION_CHARS = 64_000;
+export function keepAttribution(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  if (value.v !== 1 || typeof value.textHash !== "string" || !Array.isArray(value.spans)) return false;
+  try {
+    return JSON.stringify(value).length <= MAX_ATTRIBUTION_CHARS;
+  } catch {
+    return false;
+  }
+}
+
 function sessionPath(id) {
   if (!SESSION_ID_PATTERN.test(id || "")) throw apiError("Unknown session", 404);
   return path.join(SESSIONS_DIR, `${id}.json`);
@@ -89,7 +103,7 @@ export async function handleSaveSession(req, res) {
         : (firstUser?.text || "An encounter").slice(0, 64),
       provider: body.provider && typeof body.provider === "object" ? body.provider : null,
       scenarioSnapshot: body.scenarioSnapshot && typeof body.scenarioSnapshot === "object" ? body.scenarioSnapshot : { values: {} },
-      messages: messages.map(({ role, text, speaker, speakerName, kind, interrupted, cutBy }) => ({
+      messages: messages.map(({ role, text, speaker, speakerName, kind, interrupted, cutBy, attribution }) => ({
         role,
         text,
         ...(speaker ? { speaker } : {}),
@@ -97,6 +111,7 @@ export async function handleSaveSession(req, res) {
         ...(kind ? { kind } : {}),
         ...(interrupted === true ? { interrupted: true } : {}),
         ...(typeof cutBy === "string" && cutBy ? { cutBy } : {}),
+        ...(role === "assistant" && keepAttribution(attribution) ? { attribution } : {}),
       })),
       createdAt,
       updatedAt: new Date().toISOString(),

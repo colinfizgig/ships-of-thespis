@@ -1,0 +1,238 @@
+/* Source attribution marks, popover and evidence drawer.
+   Tiers differ by underline STYLE as well as colour (solid / dotted / dashed),
+   so they stay distinct without colour. The tints sit under the ink (the text
+   colour never changes), so contrast is the paper's in both themes. */
+
+:root {
+  --attr-own-bg: rgba(210, 162, 74, 0.3);
+  --attr-own-line: #8a5d14;
+  --attr-near-bg: rgba(210, 162, 74, 0.12);
+  --attr-near-line: #9a6c22;
+  --attr-profile-line: rgba(27, 20, 23, 0.5);
+}
+:root[data-theme="dark"] {
+  --attr-own-bg: rgba(240, 207, 122, 0.22);
+  --attr-own-line: #f0cf7a;
+  --attr-near-bg: rgba(240, 207, 122, 0.09);
+  --attr-near-line: #d9b468;
+  --attr-profile-line: rgba(236, 226, 211, 0.55);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --attr-own-bg: rgba(240, 207, 122, 0.22);
+    --attr-own-line: #f0cf7a;
+    --attr-near-bg: rgba(240, 207, 122, 0.09);
+    --attr-near-line: #d9b468;
+    --attr-profile-line: rgba(236, 226, 211, 0.55);
+  }
+}
+
+mark.attr {
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 2px;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+mark.attr:focus-visible {
+  outline: 2px solid var(--attr-own-line);
+  outline-offset: 2px;
+}
+.attr-own {
+  background: var(--attr-own-bg);
+  text-decoration: underline solid var(--attr-own-line);
+}
+.attr-near {
+  background: var(--attr-near-bg);
+  text-decoration: underline dotted var(--attr-near-line);
+}
+.attr-profile {
+  background: transparent;
+  text-decoration: underline dashed var(--attr-profile-line);
+  text-decoration-thickness: 1px;
+}
+mark.attr.attr-own { text-decoration-line: underline; text-decoration-style: solid; text-decoration-color: var(--attr-own-line); }
+mark.attr.attr-near { text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: var(--attr-near-line); }
+mark.attr.attr-profile { text-decoration-line: underline; text-decoration-style: dashed; text-decoration-color: var(--attr-profile-line); }
+
+/* The chip under a reply, and its legend */
+.attr-chip-row {
+  width: 100%;
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px 10px;
+}
+.attr-chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+.attr-chip:hover { color: var(--ink); border-color: var(--attr-own-line); }
+.attr-chip.off { text-decoration: line-through; opacity: 0.75; }
+.attr-legend-close {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 3px 4px;
+}
+.attr-legend {
+  flex-basis: 100%;
+  margin: 2px 0 0;
+  padding: 10px 12px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.attr-legend li + li { margin-top: 4px; }
+.attr-legend strong { color: var(--ink); font-weight: 600; }
+.attr-swatch {
+  display: inline-block;
+  min-width: 2.4em;
+  margin-right: 4px;
+  font-family: var(--serif);
+  color: var(--ink);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.attr-swatch.attr-own { text-decoration: underline solid var(--attr-own-line); }
+.attr-swatch.attr-near { text-decoration: underline dotted var(--attr-near-line); }
+.attr-swatch.attr-profile { text-decoration: underline dashed var(--attr-profile-line); }
+.attr-none-inline { color: var(--muted); }
+
+/* Popover: citation on hover or focus */
+.attr-popover {
+  position: fixed;
+  z-index: 80;
+  width: min(320px, calc(100vw - 16px));
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--attr-own-line);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  font-size: 12px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+.attr-popover-near { border-left-style: dotted; border-left-color: var(--attr-near-line); }
+.attr-popover-profile { border-left-style: dashed; border-left-color: var(--attr-profile-line); }
+.attr-pop-label { font-size: 13px; }
+.attr-pop-title, .attr-pop-meta, .attr-pop-note, .attr-pop-hint { color: var(--muted); }
+.attr-pop-tier { font-weight: 600; }
+.attr-pop-hint { font-size: 11px; font-style: italic; }
+
+/* The evidence drawer */
+.evidence-drawer {
+  position: fixed;
+  z-index: 75;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(460px, 100vw);
+  overflow-y: auto;
+  padding: 22px 24px 40px;
+  background: var(--paper);
+  color: var(--ink);
+  border-left: 1px solid var(--line);
+  box-shadow: -12px 0 32px rgba(0, 0, 0, 0.25);
+}
+.evidence-drawer:focus { outline: none; }
+.evidence-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.evidence-head h3 { margin: 6px 0 2px; font-family: var(--serif); font-size: 20px; }
+.evidence-sub { margin: 0; color: var(--muted); font-size: 13px; }
+.attr-tier-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.evidence-reply {
+  margin: 16px 0 6px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--line);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.evidence-reply mark.attr { cursor: default; }
+.evidence-tierline { margin: 0 0 14px; color: var(--muted); font-size: 12px; }
+.evidence-sources {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.evidence-sources button {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+}
+.evidence-sources button.active { border-color: var(--attr-own-line); background: var(--attr-near-bg); }
+.evidence-sources small { color: var(--muted); }
+.evidence-more { color: var(--muted); font-size: 12px; }
+.evidence-citation {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 12px;
+  margin: 0 0 12px;
+  font-size: 12px;
+}
+.evidence-citation dt { color: var(--muted); }
+.evidence-citation dd { margin: 0; }
+.evidence-locator { word-break: break-all; }
+.evidence-note { color: var(--muted); font-size: 12px; font-style: italic; }
+.evidence-text {
+  white-space: pre-wrap;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.evidence-text mark.attr-match { color: inherit; padding: 1px 0; }
+.evidence-text mark.attr-match.attr-own { background: var(--attr-own-bg); }
+.evidence-text mark.attr-match.attr-near { background: var(--attr-own-bg); text-decoration: underline dotted var(--attr-near-line); }
+
+.attr-legend-inline {
+  display: block;
+  margin-top: 8px;
+  text-align: left;
+}
+.attr-legend-inline > span { display: block; }
+.attr-legend-inline > span + span { margin-top: 4px; }

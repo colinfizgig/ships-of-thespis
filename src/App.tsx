@@ -1,5 +1,7 @@
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SandboxPanel } from "./components/SandboxPanel";
+import { AttributedReply, AttributionProvider, SourcesToggle } from "./components/Attribution";
+import { textHash, type Attribution } from "./lib/attribution";
 import { DemoBar } from "./components/DemoBar";
 import { StatusBadge } from "./components/StatusBadge";
 import { ThemeToggle } from "./components/ThemeToggle";
@@ -284,6 +286,16 @@ function App() {
           onLedger: (ledger) => sandbox.setSceneLedger(ledger),
           onInner: (states) => sandbox.setInner(states),
           onRecalled: sandbox.noteRecalled,
+          // Source marks for a settled line: attach to the entry whose text it was computed on.
+          onAttribution: (speaker, hash, attribution) => {
+            setMessages((current) => {
+              const at = current.findIndex((message) => message.role === "assistant" && (message.speaker || selectedFigure.id) === speaker && textHash(message.text) === hash);
+              if (at < 0) return current;
+              const next = [...current];
+              next[at] = { ...next[at], attribution };
+              return next;
+            });
+          },
           onSpeakerStart: (speaker, name, turn) => {
             const id = idFor(speaker, turn);
             setLoading(false);
@@ -386,6 +398,14 @@ function App() {
     [selectedFigure, figures, sandbox.scenario, sandbox.playAs, sandbox.visitor, sandbox.setSceneLedger, sandbox.setInner, sandbox.noteRecalled],
   );
 
+  // Source marks fetched later (old sessions, voice replies): stored on the
+  // message so the autosave keeps them, only if the text is unchanged.
+  const attachAttribution = useCallback((messageId: string, attribution: Attribution) => {
+    setMessages((current) =>
+      current.map((message) => (message.id === messageId && textHash(message.text) === attribution.textHash ? { ...message, attribution } : message)),
+    );
+  }, []);
+
   // Track the in-flight round so a cut-in can wait for its partial history.
   const runRound = useCallback(
     (history: TranscriptMessage[], options: { beat?: boolean } = {}) => {
@@ -457,6 +477,7 @@ function App() {
     selectedFigure?.minContextTokens &&
     providerStatus?.active &&
     providerStatus.active.kind !== "openai" &&
+    providerStatus.active.kind !== "anthropic" &&
     providerStatus.active.contextTokens < selectedFigure.minContextTokens
       ? `${selectedFigure.shortName} performs best with a context window of at least ${selectedFigure.minContextTokens.toLocaleString()} tokens; the current model is set to ${providerStatus.active.contextTokens.toLocaleString()}. Parts of the character's memory may be omitted.`
       : null;
@@ -490,7 +511,7 @@ function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           characterId: selectedFigure.id,
-          messages: finalMessages.map(({ role, text, speaker, speakerName, kind, interrupted, cutBy }) => ({ role, text, speaker, speakerName, kind, interrupted, cutBy })),
+          messages: finalMessages.map(({ role, text, speaker, speakerName, kind, interrupted, cutBy, attribution }) => ({ role, text, speaker, speakerName, kind, interrupted, cutBy, ...(role === "assistant" && attribution ? { attribution } : {}) })),
           scenarioSnapshot: sandbox.scenario,
           provider: providerStatus?.active || null,
         }),
@@ -510,7 +531,7 @@ function App() {
       setSessionStarted(true);
       setMode("text");
       setMessages(
-        (session.messages || []).map((message: { role: TranscriptMessage["role"]; text: string; speaker?: string; speakerName?: string; kind?: "director" }) => ({
+        (session.messages || []).map((message: { role: TranscriptMessage["role"]; text: string; speaker?: string; speakerName?: string; kind?: "director"; attribution?: Attribution }) => ({
           id: crypto.randomUUID(),
           role: message.role,
           text: message.text,
@@ -518,6 +539,7 @@ function App() {
           speaker: message.speaker,
           speakerName: message.speakerName,
           kind: message.kind,
+          ...(message.role === "assistant" && message.attribution ? { attribution: message.attribution } : {}),
         })),
       );
       setSessionId(session.id);
@@ -773,7 +795,7 @@ The character's folder is moved to data/trash (not erased), so it can be restore
 
     const shell = selectedFigure.experienceType === "narrative"
       ? <CassExperience {...encounterProps} />
-      : <Encounter {...encounterProps} />;
+      : <AttributionProvider><Encounter {...encounterProps} onAttribution={attachAttribution} /></AttributionProvider>;
 
     return (
       <>
@@ -1195,6 +1217,8 @@ interface EncounterProps {
   demoMode?: boolean;
   notesHidden: boolean;
   onToggleNotes: () => void;
+  /** Source marks fetched for a reply after the fact. */
+  onAttribution?: (messageId: string, attribution: Attribution) => void;
 }
 
 function Encounter(props: EncounterProps) {
@@ -1239,6 +1263,7 @@ function Encounter(props: EncounterProps) {
     demoMode,
     notesHidden,
     onToggleNotes,
+    onAttribution,
   } = props;
 
   return (
@@ -1357,7 +1382,18 @@ function Encounter(props: EncounterProps) {
                           ? `You, as ${message.speakerName}`
                           : "You"}
                     </header>
-                    <p>{renderWithActions(message.text)}<span className={!message.final ? "stream-caret" : ""} /></p>
+                    {message.role === "assistant" ? (
+                      <AttributedReply
+                        characterId={message.speaker || figure.id}
+                        messageId={message.id}
+                        text={message.text}
+                        final={message.final}
+                        attribution={message.attribution}
+                        onAttribution={onAttribution}
+                      />
+                    ) : (
+                      <p>{renderWithActions(message.text)}<span className={!message.final ? "stream-caret" : ""} /></p>
+                    )}
                     {figure.kind === "twin" && message.role === "assistant" && message.final && (
                       <span className="twin-feedback">
                         <TwinFeedbackButton figureId={figure.id} quote={message.text} verdict="veryme" />
@@ -1437,6 +1473,7 @@ function Encounter(props: EncounterProps) {
                     <button type="button" className="notes-inline" onClick={onToggleNotes} title="Show or hide the director's notes in the transcript">
                       {notesHidden ? "show director notes" : "hide director notes"}
                     </button>
+                    <SourcesToggle characterId={figure.id} />
                   </>
                 )}
                 {encounterMode === "scene" && mode === "text" && (

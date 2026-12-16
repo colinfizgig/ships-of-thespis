@@ -86,7 +86,7 @@ export function Wizard({ providerStatus, onClose, onCreated }: WizardProps) {
 
   const active = providerStatus?.active;
   const providerNote = active
-    ? active.kind === "openai"
+    ? active.kind === "openai" || active.kind === "anthropic"
       ? `Drafting with ${active.model} (cloud).`
       : `Drafting locally with ${active.model}. A larger or cloud model produces richer drafts; everything is editable afterwards.`
     : "No AI provider is available — start Ollama or add an OpenAI key before drafting.";

@@ -165,7 +165,9 @@ async function main() {
   log(`replay: ${groups.length} groups, ${groups.reduce((n, g) => n + g.targets.length, 0)} frozen questions (sha256 ${sha.slice(0, 12)}…) → ${outDir}`);
 
   // Spec version, voice model, embedder, and the warm-up — as witness-battery.mjs.
-  let voiceModel = null;
+  // The seats resolve with the server's own rule (scripts/lib/run-seats.mjs),
+  // not from settings.local.model (wrong for a cloud voice).
+  let seats = { voiceModel: null, voice: null, utility: null, utilityFollowsVoice: null };
   let specVersion = null;
   let embedder = "unknown";
   try {
@@ -175,19 +177,14 @@ async function main() {
   try {
     const { getSettings } = await import(new URL("../server/lib/settings.js", import.meta.url));
     const settings = await getSettings();
-    const model = settings?.local?.model;
-    voiceModel = model || null;
+    const { resolveRunSeats, describeSeatLine, warmSeats } = await import(new URL("./lib/run-seats.mjs", import.meta.url));
+    seats = await resolveRunSeats(settings);
+    log(describeSeatLine(seats));
     try {
       const { resolveEmbedder } = await import(new URL("../server/lib/retrieval.js", import.meta.url));
       embedder = settings?.retrieval?.enabled === false ? "off (settings)" : ((await resolveEmbedder(settings))?.id || "none");
     } catch { /* leave "unknown" */ }
-    const baseUrl = settings?.local?.baseUrl || "http://localhost:11434";
-    if (model) {
-      log(`warming ${model} …`);
-      const started = Date.now();
-      await fetch(`${baseUrl.replace(/\/$/, "")}/api/generate`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model, prompt: "warm", stream: false, keep_alive: "45m", options: { num_predict: 1 } }) });
-      log(`  warm in ${Math.round((Date.now() - started) / 1000)}s`);
-    }
+    await warmSeats(seats, settings, log);
   } catch (error) {
     log(`  warm-up skipped: ${String(error?.message || error).slice(0, 120)}`);
   }
@@ -198,7 +195,7 @@ async function main() {
     targetsFile: path.relative(ROOT, targetsFile).split(path.sep).join("/"),
     targetsSha256: sha,
     specVersion,
-    voiceModel,
+    ...seats,
     embedder,
     judge: noJudge ? null : `anthropic/${judgeModel}`,
     judgeRequested: judgeModel,
@@ -248,6 +245,10 @@ async function main() {
           const event = JSON.parse(line.slice(5));
           if (event.type === "speaker_done") reply = event.text;
           if (event.type === "inner" && event.states) inner = event.states;
+          // What actually spoke, as the route reports it, and any turn that
+          // failed (a refusal or a starved budget is otherwise an empty reply).
+          if (event.type === "done" && event.provider?.model) entry.voiceObserved = `${event.provider.kind}/${event.provider.model}`;
+          if (event.type === "error" && event.error) (entry.chatErrors ??= []).push({ question: messages.filter((m) => m.role === "user").length, error: String(event.error).slice(0, 300), ...(event.reason ? { reason: event.reason } : {}) });
         } catch { /* partial */ }
       }
       messages.push({ role: "assistant", text: reply, speaker: twinId });
@@ -333,7 +334,7 @@ async function main() {
   console.log("\n=== REPLAY SUMMARY ===");
   const t = summary.totals;
   console.log(`${t.groups} groups${t.failedGroups ? ` (${t.failedGroups} failed)` : ""} · ${t.replies} replies · very-him ${t.veryHim} · not-him ${t.notHim} · ${t.targetsWithVerdict}/${t.targetsJudged} judged targets drew a verdict`);
-  console.log(`spec ${specVersion} · voice ${voiceModel} · embedder ${embedder} · judge ${summary.judge || "none"}`);
+  console.log(`spec ${specVersion} · voice ${summary.voiceModel} · embedder ${embedder} · judge ${summary.judge || "none"}`);
   console.log(`summary: ${path.join(outDir, "summary.json")}`);
 }
 

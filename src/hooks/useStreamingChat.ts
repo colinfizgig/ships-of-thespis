@@ -1,3 +1,5 @@
+import type { Attribution } from "../lib/attribution";
+
 export interface ScenarioPayload {
   values: Record<string, unknown>;
   sceneNote?: string;
@@ -136,6 +138,8 @@ export interface StreamChatOptions {
   onInner?: (states: Record<string, InnerState>) => void;
   /** What retrieval-by-meaning surfaced for a speaker this round. */
   onRecalled?: (speaker: string, items: RecalledItem[]) => void;
+  /** Source marks for a settled line (sent after review and the final cut, before done). */
+  onAttribution?: (speaker: string, textHash: string, attribution: Attribution) => void;
   /** A beat passed and no one chose to act. */
   onSilence?: (why: string) => void;
   /** Non-fatal per-speaker errors. */
@@ -168,6 +172,7 @@ export async function streamChat({
   onLedger,
   onInner,
   onRecalled,
+  onAttribution,
   onSilence,
   onSpeakerError,
   onDirector,
@@ -232,6 +237,8 @@ export async function streamChat({
       interrupted?: boolean;
       cutBy?: string;
       lines?: FinalCutLine[];
+      textHash?: string;
+      attribution?: Attribution;
     };
     try {
       event = JSON.parse(payload);
@@ -276,6 +283,9 @@ export async function streamChat({
         break;
       case "recalled":
         if (event.speaker && event.items) onRecalled?.(event.speaker, event.items);
+        break;
+      case "attribution":
+        if (event.speaker && event.textHash && event.attribution) onAttribution?.(event.speaker, event.textHash, event.attribution);
         break;
       case "silence":
         onSilence?.(event.why || "");
