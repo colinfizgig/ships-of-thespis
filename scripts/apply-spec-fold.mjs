@@ -5,9 +5,11 @@
 // applying) can provably not have shaped it. Every op carries its grounding:
 // the citable pre-boundary record the change rests on (rule 11).
 //
-//   node scripts/apply-spec-fold.mjs --fold <file> [--check]
+//   node scripts/apply-spec-fold.mjs --fold <file> [--check] [--root <dir>]
 //
 // --check validates every op against the current files and writes nothing.
+// --root reads and writes the twin under <dir>/characters/<twin>/ instead of
+// the repo's own, so a fold chain can be proved on a scratch copy.
 //
 // Fold file:
 //   { twin, fromVersion, toVersion, note,
@@ -32,12 +34,14 @@ for (let i = 2; i < process.argv.length; i++) {
   const next = process.argv[i + 1];
   if (next && !next.startsWith("--")) { args[token.slice(2)] = next; i++; } else args[token.slice(2)] = true;
 }
-if (!args.fold) throw new Error("usage: apply-spec-fold.mjs --fold <file> [--check]");
+if (!args.fold) throw new Error("usage: apply-spec-fold.mjs --fold <file> [--check] [--root <dir>]");
 const check = args.check === true;
+if (args.root === true) throw new Error("--root needs a directory");
+const twinRoot = args.root ? path.resolve(args.root) : ROOT;
 
 const fold = JSON.parse(await readFile(path.resolve(ROOT, args.fold), "utf8"));
 if (!/^[a-z0-9-]+$/.test(fold.twin || "")) throw new Error("fold has no valid twin id");
-const dir = path.join(ROOT, "characters", fold.twin);
+const dir = path.join(twinRoot, "characters", fold.twin);
 
 const manifest = JSON.parse(await readFile(path.join(dir, "manifest.json"), "utf8"));
 const current = manifest.twin?.specVersion;
@@ -103,7 +107,7 @@ if (problems.length) {
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }
-console.log(`fold ${fold.fromVersion} → ${fold.toVersion}: ${fold.ops.length} op(s) valid against characters/${fold.twin}/`);
+console.log(`fold ${fold.fromVersion} → ${fold.toVersion}: ${fold.ops.length} op(s) valid against ${args.root ? dir : `characters/${fold.twin}/`}`);
 if (check) process.exit(0);
 
 for (const [name, doc] of files) {

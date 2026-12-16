@@ -44,10 +44,28 @@ log(`battery: ${CONDITIONS.length} conditions × ${runsPer} runs × ${targets} t
 // evicts the 26B weights after five minutes, the reload outlives the server's
 // request, and the socket drops. A one-token generate with a long keep_alive
 // loads the weights and keeps them for the whole battery.
+// The summary records which local model voiced the twin and which spec
+// version it measured. Two batteries on different voice models are different
+// instruments, and nothing else in the output says which one ran.
+let voiceModel = null;
+let specVersion = null;
+// Evidence recall: the embedding model that ranks dossier notes into the
+// prompt at chat time, or "none". McLuhan's first two batteries ran with no
+// embedder installed and nothing in their output said so.
+let embedder = "unknown";
+try {
+  const manifest = JSON.parse(await readFile(path.join(ROOT, "characters", twinId, "manifest.json"), "utf8"));
+  specVersion = manifest?.twin?.specVersion || null;
+} catch { /* a twin without a manifest still runs; the summary says null */ }
 try {
   const { getSettings } = await import(new URL("../server/lib/settings.js", import.meta.url));
   const settings = await getSettings();
   const model = settings?.local?.model;
+  voiceModel = model || null;
+  try {
+    const { resolveEmbedder } = await import(new URL("../server/lib/retrieval.js", import.meta.url));
+    embedder = settings?.retrieval?.enabled === false ? "off (settings)" : ((await resolveEmbedder(settings))?.id || "none");
+  } catch { /* leave "unknown" */ }
   const baseUrl = settings?.local?.baseUrl || "http://localhost:11434";
   if (model) {
     log(`warming ${model} …`);
@@ -88,7 +106,7 @@ for (const condition of CONDITIONS) {
   }
 }
 
-const summary = { at: new Date().toISOString(), twin: twinId, runsPer, targets: Number(targets), conditions: CONDITIONS.map((c) => ({ id: c.id, label: c.label })), results };
+const summary = { at: new Date().toISOString(), twin: twinId, specVersion, voiceModel, embedder, runsPer, targets: Number(targets), conditions: CONDITIONS.map((c) => ({ id: c.id, label: c.label })), results };
 await writeFile(path.join(outDir, "summary.json"), JSON.stringify(summary, null, 2) + "\n", "utf8");
 
 console.log("\n=== BATTERY SUMMARY ===");
