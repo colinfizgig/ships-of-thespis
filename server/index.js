@@ -4,6 +4,7 @@ import path from "node:path";
 import { existsSync } from "node:fs";
 import { handleAttribute, handleAttributionStatus, handleGetPassage } from "./routes/attribution.js";
 import { handleDeleteCharacter } from "./routes/characters.js";
+import { handleSpeak, handleSpeechStatus } from "./routes/speech.js";
 import { handleChat } from "./routes/chat.js";
 import { installCallTee, setFlywheelEnabled } from "./lib/flywheel.js";
 import { getSettings } from "./lib/settings.js";
@@ -107,6 +108,9 @@ app.get("/api/characters/:id/dossier", handleGetDossier);
 app.get("/api/characters/:id/attribution", handleAttributionStatus);
 app.post("/api/characters/:id/attribution", handleAttribute);
 app.get("/api/characters/:id/passage", handleGetPassage);
+// Synthetic speech: a local child process started on first use; never hosted.
+app.get("/api/characters/:id/speech", handleSpeechStatus);
+app.post("/api/characters/:id/speech", handleSpeak);
 app.post("/api/characters/:id/sources/scan", handleScanSources);
 app.post("/api/characters/:id/brief/draft", handleDraftBrief);
 app.get("/api/characters/:id/scenarios", handleListScenarios);

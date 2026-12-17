@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "re
 import { SandboxPanel } from "./components/SandboxPanel";
 import { AttributedReply, AttributionProvider, SourcesToggle } from "./components/Attribution";
 import { textHash, type Attribution } from "./lib/attribution";
+import { SpeakButton, SpeakRepliesToggle, SpeechAutoplay } from "./components/Speech";
 import { DemoBar } from "./components/DemoBar";
 import { StatusBadge } from "./components/StatusBadge";
 import { ThemeToggle } from "./components/ThemeToggle";
@@ -1268,6 +1269,7 @@ function Encounter(props: EncounterProps) {
 
   return (
     <main className="encounter-shell">
+      <SpeechAutoplay figureId={figure.id} messages={messages} mode={mode} />
       <header className="encounter-header">
         <Brand />
         <div className="header-actions">
@@ -1394,6 +1396,9 @@ function Encounter(props: EncounterProps) {
                     ) : (
                       <p>{renderWithActions(message.text)}<span className={!message.final ? "stream-caret" : ""} /></p>
                     )}
+                    {message.role === "assistant" && (
+                      <SpeakButton characterId={message.speaker || figure.id} messageId={message.id} text={message.text} final={message.final} />
+                    )}
                     {figure.kind === "twin" && message.role === "assistant" && message.final && (
                       <span className="twin-feedback">
                         <TwinFeedbackButton figureId={figure.id} quote={message.text} verdict="veryme" />
@@ -1474,6 +1479,7 @@ function Encounter(props: EncounterProps) {
                       {notesHidden ? "show director notes" : "hide director notes"}
                     </button>
                     <SourcesToggle characterId={figure.id} />
+                    <SpeakRepliesToggle figureId={figure.id} messages={messages} />
                   </>
                 )}
                 {encounterMode === "scene" && mode === "text" && (
