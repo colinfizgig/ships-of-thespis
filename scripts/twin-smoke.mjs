@@ -41,6 +41,9 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 // in `passagesRecalled`, and the route's `attribution.promptTrace` (sentences
 // marked, and how many traced to text that was in the prompt) is kept as
 // `promptTrace`. Both are present only when the stream carries them.
+// `shape` is the reply shape the director chose for the turn (silence, word,
+// line, short, full), from the route's `director` event; absent when the
+// director named none.
 export function parseChatStream(body, speakerId = null) {
   let reply = "";
   let done = false;
@@ -51,6 +54,7 @@ export function parseChatStream(body, speakerId = null) {
   let voice = null;
   let usage = null;
   let promptCache = null;
+  let shape = null;
   for (const line of String(body || "").split("\n")) {
     if (!line.startsWith("data:")) continue;
     let event;
@@ -64,6 +68,7 @@ export function parseChatStream(body, speakerId = null) {
         else recalled += 1;
       }
     }
+    if (event.type === "director" && typeof event.shape === "string" && event.shape) shape = event.shape;
     if (event.type === "attribution" && event.attribution?.promptTrace && typeof event.attribution.promptTrace === "object") promptTrace = event.attribution.promptTrace;
     if (event.type === "error") errors.push(typeof event.error === "string" && event.error ? event.error : "error event without a message");
     if (event.type === "done" && event.provider?.model) voice = `${event.provider.kind}/${event.provider.model}`;
@@ -75,6 +80,7 @@ export function parseChatStream(body, speakerId = null) {
   if (done && passages) out.passagesRecalled = passages;
   if (done && promptTrace) out.promptTrace = { marked: Number(promptTrace.marked) || 0, inPrompt: Number(promptTrace.inPrompt) || 0, passages: Number(promptTrace.passages) || 0, quotes: Number(promptTrace.quotes) || 0 };
   if (voice) out.voice = voice;
+  if (shape) out.shape = shape;
   if (usage) out.usage = usage;
   if (promptCache) out.promptCache = promptCache;
   if (!done && errors.length) out.error = errors.join(" | ");
@@ -125,6 +131,7 @@ export function result(probe, run, seconds, error, parsed) {
   const err = error || parsed?.error || null;
   const out = { probe: probe.id, run, seconds, error: err, recalled: err ? null : parsed.recalled, reply: parsed?.reply || "" };
   if (parsed?.voice) out.voice = parsed.voice;
+  if (parsed?.shape) out.shape = parsed.shape;
   if (parsed?.turnErrors?.length) out.turnErrors = parsed.turnErrors;
   if (!err && parsed?.passagesRecalled) out.passagesRecalled = parsed.passagesRecalled;
   if (!err && parsed?.promptTrace) out.promptTrace = parsed.promptTrace;

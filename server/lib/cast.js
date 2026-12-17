@@ -143,8 +143,23 @@ export const SHAPES = {
   short: "Two to four spoken sentences and one or two brief action beats. One idea only.",
   full: "As long as it needs to be — you are actually telling something that takes length. Still no more than two action beats.",
 };
-export function shapeText(shape) {
-  return SHAPES[shape] || "";
+// Testimony is speech: the visitor asks and the character answers aloud, with
+// no stage (compile.js sets action beats up for the living scene only). So in
+// testimony the shape line describes the spoken reply and nothing else. The
+// scene texts above ask for beats on every turn, and a local voice supplies
+// what the per-turn note asks for. A reply here always has words in it, so
+// "silence" is the smallest spoken shape.
+const SPOKEN_WORD = "A word or a fragment: at most one short spoken sentence.";
+export const TESTIMONY_SHAPES = {
+  silence: SPOKEN_WORD,
+  word: SPOKEN_WORD,
+  line: "One or two spoken sentences. Nothing more.",
+  short: "Two to four spoken sentences. One idea only.",
+  full: "As long as it needs to be — you are actually telling something that takes length.",
+};
+export function shapeText(shape, encounterMode = "scene") {
+  const table = encounterMode === "testimony" ? TESTIMONY_SHAPES : SHAPES;
+  return table[shape] || "";
 }
 export function normalizeShape(raw) {
   const key = String(raw || "").trim().toLowerCase();

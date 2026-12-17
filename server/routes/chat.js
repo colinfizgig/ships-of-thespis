@@ -419,7 +419,7 @@ async function handleChatImpl(req, res, traceIds) {
         shape = "line";
         turnNote = `${nameOf(turn.resuming)} cut you off mid-sentence as you were saying "${cutFragment}—". In your nature: push through and finish the thought, louder, or drop it and answer what they just threw at you. Do not repeat the words you already said.`;
       }
-      const shapeLine = shape ? `Shape of this reply: ${shapeText(shape)}` : "";
+      const shapeLine = shape ? `Shape of this reply: ${shapeText(shape, encounterMode)}` : "";
       const baseNote = [turnNote, shapeLine].filter(Boolean).join("\n\n");
       const speakerLog = { speaker: figure.id, turn: turnIndex, shape, note: turnNote || "", takes: [], compiled: null, system: "", view: null };
       if (turnNote || shape) sendEvent(res, { type: "director", speaker: figure.id, name: displayName(figure), turn: turnIndex, note: [turnNote, shape ? `(${shape})` : ""].filter(Boolean).join(" "), shape });
@@ -589,7 +589,7 @@ async function handleChatImpl(req, res, traceIds) {
           const correction = [
             notes[figure.id] || "",
             `Correction: ${verdict.correction || verdict.reason || "respond without that knowledge"}`,
-            evasion ? `Shape of this reply: ${shapeText("line")}` : shapeLine,
+            evasion ? `Shape of this reply: ${shapeText("line", encounterMode)}` : shapeLine,
           ].filter(Boolean).join("\n\n");
           sendEvent(res, { type: "speaker_retract", speaker: figure.id, name: displayName(figure), turn: turnIndex, reason: verdict.reason || "The director asked for another take." });
           sendEvent(res, { type: "director", speaker: figure.id, name: displayName(figure), turn: turnIndex, note: `Retake — ${verdict.reason ? `${verdict.reason} ` : ""}${verdict.correction || ""}`.trim(), kind: verdict.kind || "" });
