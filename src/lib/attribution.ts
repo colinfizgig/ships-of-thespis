@@ -18,6 +18,8 @@ export interface AttributionSource {
   match?: { start: number; end: number };
   /** Server ticket for this match (lets an excerpt-only server serve exactly it). */
   t?: string;
+  /** This passage was in front of the model this turn (recalled, or always-compiled quotes). */
+  inPrompt?: boolean;
 }
 
 export interface AttributionSpan {
@@ -53,6 +55,8 @@ export interface Attribution {
   summary: AttributionSummary;
   spans: AttributionSpan[];
   noSources?: boolean;
+  /** Sentences with an own or near mark, and how many of them traced to text that was in the prompt this turn. */
+  promptTrace?: { marked: number; inPrompt: number; passages: number; quotes: number };
 }
 
 export interface AttributionStatus {

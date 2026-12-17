@@ -1,4 +1,5 @@
 import { apiError, safetyIdentifier } from "./http.js";
+import { applyPromptCache, promptCacheFromEnv, promptCacheFromSettings } from "./prompt-cache.js";
 
 // Injected by the static demo build (src/demo) so cast/brief/json-repair can
 // call an in-browser model through the same chatCompletion signature.
@@ -201,6 +202,10 @@ function resolveAnthropic(settings, { requireKey = true, env = process.env } = {
     // handling and always-streamed requests. Script-built anthropic providers
     // (battery, mint, workshop) never carry it and keep their old request.
     settingsSeat: true,
+    // Prompt caching (server/lib/prompt-cache.js): settings.promptCache, with
+    // THESPIS_PROMPT_CACHE=0 as the off-switch. Applied only to calls that
+    // pass a cache plan; it never changes the text a model reads.
+    promptCache: promptCacheFromSettings(settings, env),
   };
 }
 
@@ -369,6 +374,22 @@ export function setCallTee(fn) {
   callTee = fn;
 }
 
+// Usage accounting: every Claude reply's token counts ({ tag, role, model,
+// usage }, never text) go to this listener when one is registered — the
+// server's per-request scope (server/lib/usage-scope.js) or a script's own.
+let usageListener = null;
+export function setUsageListener(fn) {
+  usageListener = fn;
+}
+function reportUsage(tag, provider, message) {
+  if (!usageListener || !message?.usage) return;
+  try {
+    usageListener({ tag: tag || "", role: provider?.role || "", model: message.model || provider?.model || null, usage: message.usage });
+  } catch (error) {
+    console.error("Usage listener failed", error);
+  }
+}
+
 // onDelta(text) fires per content chunk when stream is true.
 // Returns the full assistant text. `tag` labels the call's purpose for the
 // flywheel (speak/director/review/judge/…); it is never sent to the model.
@@ -421,6 +442,8 @@ async function chatCompletionInner({
   signal,
   effort,
   onResponse,
+  tag,
+  cache,
 }) {
   if (provider.kind === "ollama") {
     return ollamaChat({ provider, system, messages, temperature, maxTokens, stream, onDelta, responseFormat, presencePenalty, frequencyPenalty, signal });
@@ -443,12 +466,18 @@ async function chatCompletionInner({
   // `effort` sends output_config.effort; `onResponse` receives the reply's
   // metadata (model, usage, stop_reason, stop_details, max_tokens sent),
   // never its text. Absent, the request and the return value are as before.
+  //
+  // `cache` (optional) is a prompt-cache plan (server/lib/prompt-cache.js):
+  // where the stable prefix of the system / one message ends. With caching on
+  // it repackages that string as marked text blocks of the SAME text; with
+  // caching off, or no plan, the request is exactly as before.
   if (provider.kind === "anthropic") {
     const client = anthropicClientFactory
       ? anthropicClientFactory(provider)
       : new (await import("@anthropic-ai/sdk")).default({ apiKey: provider.apiKey || process.env.ANTHROPIC_API_KEY });
+    const cacheConfig = provider.promptCache || promptCacheFromEnv();
     if (provider.settingsSeat) {
-      return anthropicSettingsSeat({ client, provider, system, messages, maxTokens, stream, onDelta, signal, effort, onResponse });
+      return anthropicSettingsSeat({ client, provider, system, messages, maxTokens, stream, onDelta, signal, effort, onResponse, tag, cache, cacheConfig });
     }
     const request = {
       model: provider.model,
@@ -457,19 +486,23 @@ async function chatCompletionInner({
       messages: messages.map((m) => ({ role: m.role, content: m.content })),
     };
     if (effort) request.output_config = { effort };
-    const report = (message) => onResponse?.({
-      model: message?.model ?? null,
-      usage: message?.usage ?? null,
-      stop_reason: message?.stop_reason ?? null,
-      stop_details: message?.stop_details ?? null,
-      max_tokens: request.max_tokens,
-    });
+    const sent = applyPromptCache(request, cache, cacheConfig);
+    const report = (message) => {
+      reportUsage(tag, provider, message);
+      onResponse?.({
+        model: message?.model ?? null,
+        usage: message?.usage ?? null,
+        stop_reason: message?.stop_reason ?? null,
+        stop_details: message?.stop_details ?? null,
+        max_tokens: request.max_tokens,
+      });
+    };
     if (!stream) {
-      const response = await client.messages.create(request, { signal });
+      const response = await client.messages.create(sent, { signal });
       report(response);
       return response.content.filter((b) => b.type === "text").map((b) => b.text).join("").trim();
     }
-    const streaming = client.messages.stream(request, { signal });
+    const streaming = client.messages.stream(sent, { signal });
     streaming.on("text", (delta) => onDelta?.(delta));
     const final = await streaming.finalMessage();
     report(final);
@@ -581,9 +614,9 @@ function textOf(message) {
  *     "max_tokens" with no text → a budget error naming the setting to raise;
  *     an empty reply on a normal stop → one retry, then an error (rule 29).
  */
-async function anthropicSettingsSeat({ client, provider, system, messages, maxTokens, stream, onDelta, signal, effort, onResponse }) {
+async function anthropicSettingsSeat({ client, provider, system, messages, maxTokens, stream, onDelta, signal, effort, onResponse, tag, cache, cacheConfig }) {
   const budget = Math.min(Math.max(Number(maxTokens) || 0, Number(provider.maxTokens) || ANTHROPIC_DEFAULTS.maxTokens), ANTHROPIC_SETTINGS_CAP);
-  const request = {
+  let request = {
     model: provider.model,
     max_tokens: budget,
     system,
@@ -591,6 +624,7 @@ async function anthropicSettingsSeat({ client, provider, system, messages, maxTo
   };
   const chosenEffort = effort || provider.effort || null;
   if (chosenEffort) request.output_config = { effort: chosenEffort };
+  request = applyPromptCache(request, cache, cacheConfig);
   const setting = provider.role === "utility" ? "utility.maxTokens" : "anthropic.maxTokens";
   for (let attempt = 0; ; attempt += 1) {
     let final;
@@ -605,6 +639,7 @@ async function anthropicSettingsSeat({ client, provider, system, messages, maxTo
       const status = error?.status ? ` ${error.status}` : "";
       throw seatError(`Claude API error${status} on ${provider.model}: ${String(error?.message || error).slice(0, 300)}`, "anthropic-api-error", { cause: error });
     }
+    reportUsage(tag, provider, final);
     onResponse?.({
       model: final?.model ?? null,
       usage: final?.usage ?? null,

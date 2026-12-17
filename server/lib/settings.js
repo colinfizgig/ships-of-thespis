@@ -30,6 +30,12 @@ const DEFAULT_SETTINGS = {
   // most 40 words around a match for in-copyright corpora; THESPIS_HOSTED=1
   // forces it.
   attribution: { enabled: true, protectedPassages: "full" },
+  // Prompt caching on the Claude seats (server/lib/prompt-cache.js): marks the
+  // stable prefix of the voice prompt so later turns read it from cache. It
+  // never changes the text a model reads. ttl "5m" (written at 1.25x input,
+  // refreshed by every read) or "1h" (written at 2x; for long pauses).
+  // THESPIS_PROMPT_CACHE=0 in the server's environment also turns it off.
+  promptCache: { enabled: true, ttl: "5m" },
 };
 
 function mergeSettings(base, patch) {

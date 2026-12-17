@@ -90,7 +90,7 @@ for (const condition of CONDITIONS) {
       const data = JSON.parse(await readFile(outFile, "utf8"));
       const notHim = data.verdicts.filter((v) => v.verdict === "not-him").length;
       const veryHim = data.verdicts.filter((v) => v.verdict === "very-him").length;
-      results.push({ condition: condition.id, run, session: data.session, judge: data.judge, replies: data.replies, veryHim, notHim });
+      results.push({ condition: condition.id, run, session: data.session, judge: data.judge, replies: data.replies, veryHim, notHim, usage: data.usage || null });
       log(`  → ${data.replies} replies, ${veryHim} very-him, ${notHim} not-him (session ${data.session})`);
     } catch (error) {
       // execFileSync's message is just the command line; the interrogator's
@@ -104,7 +104,11 @@ for (const condition of CONDITIONS) {
   }
 }
 
-const summary = { at: new Date().toISOString(), twin: twinId, specVersion, ...seats, embedder, runsPer, targets: Number(targets), conditions: CONDITIONS.map((c) => ({ id: c.id, label: c.label })), results };
+// Token usage by seat over every run (counts only; scripts/usage-report.mjs
+// prices it), and the prompt-cache condition of the script seats.
+const { mergeUsage } = await import(new URL("../server/lib/usage.js", import.meta.url));
+const { promptCacheFromEnv } = await import(new URL("../server/lib/prompt-cache.js", import.meta.url));
+const summary = { at: new Date().toISOString(), twin: twinId, specVersion, ...seats, embedder, runsPer, targets: Number(targets), conditions: CONDITIONS.map((c) => ({ id: c.id, label: c.label })), results, usage: mergeUsage(...results.map((r) => r.usage)), promptCache: { scriptSeats: promptCacheFromEnv() } };
 await writeFile(path.join(outDir, "summary.json"), JSON.stringify(summary, null, 2) + "\n", "utf8");
 
 console.log("\n=== BATTERY SUMMARY ===");

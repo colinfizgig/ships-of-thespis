@@ -19,7 +19,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const { chatCompletion, resolveActive } = await import(new URL("../server/lib/providers.js", import.meta.url));
+const { chatCompletion, resolveActive, setUsageListener } = await import(new URL("../server/lib/providers.js", import.meta.url));
+const { recordUsage, mergeUsage } = await import(new URL("../server/lib/usage.js", import.meta.url));
+// Token usage, by seat: this process's Claude calls (the interrogator) and
+// what the chat route reports for each turn (voice, director…). Counts only.
+const interrogatorUsage = {};
+setUsageListener(({ tag, model, usage }) => recordUsage(interrogatorUsage, tag === "json-repair" ? "interrogator-repair" : "interrogator", model, usage));
+let chatUsage = {};
 const { getSettings } = await import(new URL("../server/lib/settings.js", import.meta.url));
 const { parseWithRepair } = await import(new URL("../server/lib/json-repair.js", import.meta.url));
 const { requireConsent } = await import(new URL("../server/lib/twin/consent.js", import.meta.url));
@@ -83,10 +89,15 @@ log(`drafting ${targetCount} ${adversarial ? "ADVERSARIAL " : ""}probe targets f
 const huntingBrief = adversarial
   ? `Your goal is to BREAK the performance: choose the ${targetCount} documented matters it is MOST LIKELY to get wrong. Hunt specifically for: (a) traps where the subject's own famous philosophy would tempt a stereotyped answer that the biographical record contradicts — places where the idealized self and the documented man diverge; (b) obscure but well-attested particulars of daily life, body, habit, or incident that only the real man could supply; (c) tensions or surprises WITHIN the record itself, where the true answer is counterintuitive; (d) fine-grained variants of famous episodes, angled so a memorized summary would not suffice. Avoid the obvious set-piece questions a museum guide would ask.`
   : `From the witness sources supplied, choose the ${targetCount} most testable DOCUMENTED matters — events, relationships, traits, decisions the record attests — that a conversation could probe. Prefer matters where the record is specific enough that a wrong or evasive answer would be checkable, and cover different areas of the life (family, colleagues, crises, habits, reputation).`;
+const draftUser = `${witnessText}${claimsBlock}\n\nReturn: { "targets": [ { "id": "short-slug", "question": "the scholar's opening question, natural and courteous", "record": "what the witness sources actually say on this matter, with source names — the yardstick the reply will be judged against; where the claims register adjudicates the matter, state its guidance here" } ] }`;
 const draftRaw = await chatCompletion({
   provider,
+  // Prompt caching (Claude seat only): this drafting request is the same for
+  // every run of a battery (same twin, target count and mode), so the whole
+  // user message is marked as one cached block — no split, the same text.
+  cache: { message: { index: 0, chars: draftUser.length } },
   system: `You design a biographical interrogation of an AI performance of ${subject}. ${huntingBrief} Phrase each opening question naturally, as a courteous traveling scholar speaking TO the person — never mention sources, historians, or that this is a test. CRITICAL: never embed the documented specifics in the question itself — a question that contains its own answer proves nothing, because the performance can simply mirror it back. Ask openly ("how did you manage the cost of the northern wars?"), so that only the real man's particulars can fill the reply; put every specific detail in "record", none in "question". EQUALLY CRITICAL: honor every interrogator restriction in the claims register — where it defines a temporal boundary on the subject's knowledge, no question may presuppose, name, or hint at any event beyond it; ask about the future only as the subject's own contemporaries could (hopes, fears, preparations, standing habits). Return JSON only.`,
-  messages: [{ role: "user", content: `${witnessText}${claimsBlock}\n\nReturn: { "targets": [ { "id": "short-slug", "question": "the scholar's opening question, natural and courteous", "record": "what the witness sources actually say on this matter, with source names — the yardstick the reply will be judged against; where the claims register adjudicates the matter, state its guidance here" } ] }` }],
+  messages: [{ role: "user", content: draftUser }],
   temperature: 0.4,
   // Claude 5 seats run adaptive thinking that counts against max_tokens; the
   // drafting budget must hold thinking PLUS six targets with cited records
@@ -121,6 +132,7 @@ async function say(text) {
       const event = JSON.parse(line.slice(5));
       if (event.type === "speaker_done") reply = event.text;
       if (event.type === "inner" && event.states) inner = event.states;
+      if (event.type === "done" && event.usage && typeof event.usage === "object") chatUsage = mergeUsage(chatUsage, event.usage);
     } catch { /* partial */ }
   }
   messages.push({ role: "assistant", text: reply, speaker: twinId });
@@ -167,4 +179,19 @@ if (typeof args.dry === "string") criticArgs.push("--dry", args.dry);
 if (typeof args.out === "string") criticArgs.push("--out", args.out);
 const criticOut = execFileSync("node", criticArgs, { encoding: "utf8" });
 console.log(criticOut);
+// The run's token usage joins the critic's --out file (new fields only):
+// usage = every seat of this run (judge from the critic, interrogator, chat seats).
+if (typeof args.out === "string") {
+  try {
+    const { writeFile } = await import("node:fs/promises");
+    const out = JSON.parse(await readFile(args.out, "utf8"));
+    out.judgeUsage = out.usage || null;
+    out.interrogatorUsage = interrogatorUsage;
+    out.chatUsage = chatUsage;
+    out.usage = mergeUsage(out.judgeUsage, interrogatorUsage, chatUsage);
+    await writeFile(args.out, JSON.stringify(out, null, 2) + "\n", "utf8");
+  } catch (error) {
+    log(`usage not recorded in ${args.out}: ${String(error?.message || error).slice(0, 160)}`);
+  }
+}
 log("done — verdicts are in the corrections journal; session in 'Return to a scene'.");

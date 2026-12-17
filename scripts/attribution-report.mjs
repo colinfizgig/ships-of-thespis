@@ -15,7 +15,8 @@
 // written, printed or logged (replies of an in-copyright twin are private).
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
-import { THRESHOLDS, attributeReply, attributionEmbedder, indexSummary, loadCorpus, semanticIndex, setAttributionEmbedder } from "../server/lib/attribution.js";
+import { THRESHOLDS, attributeReply, attributionEmbedder, indexSummary, loadCorpus, semanticIndex, setAttributionEmbedder, splitSentences } from "../server/lib/attribution.js";
+import { bestGenuineCosines, closenessAggregate, promptTraceSplit } from "./lib/closeness.mjs";
 import { getSettings } from "../server/lib/settings.js";
 
 function args(argv) {
@@ -44,14 +45,23 @@ const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 // --- the replies (text stays in memory only)
 let replies = [];
 let runMeta = {};
+// The route's promptTrace per reply, when the run saved it (runs before
+// passage recall did not): { marked, inPrompt } sentence counts.
+const traces = [];
+// Replay runs that recorded it (witness-replay.mjs traceSources): which kind of
+// in-prompt text each traced sentence came from, per reply.
+const traceSourceRows = [];
 if (opt.smoke) {
   const smoke = readJson(path.resolve(opt.smoke));
-  runMeta = { source: "smoke", file: path.basename(opt.smoke), specVersion: smoke.specVersion ?? null, voiceModel: smoke.voiceModel ?? null, embedderRecorded: smoke.embedder ?? null, at: smoke.at ?? null };
+  runMeta = { source: "smoke", file: path.basename(opt.smoke), specVersion: smoke.specVersion ?? null, voiceModel: smoke.voiceModel ?? null, embedderRecorded: smoke.embedder ?? null, passageRecall: smoke.passageRecall ?? null, at: smoke.at ?? null };
   replies = (smoke.results || []).map((r, i) => ({ id: `${r.probe ?? "?"}#${r.run ?? i}`, text: typeof r.reply === "string" ? r.reply : "" }));
+  for (const r of smoke.results || []) if (r && r.promptTrace && typeof r.promptTrace === "object") traces.push(r.promptTrace);
 } else {
   const dir = path.resolve(opt.replay);
   const summary = readJson(path.join(dir, "summary.json"));
-  runMeta = { source: "replay", dir: path.basename(dir), specVersion: summary.specVersion ?? null, voiceModel: summary.voiceModel ?? null, embedderRecorded: summary.embedder ?? null, at: summary.at ?? null };
+  runMeta = { source: "replay", dir: path.basename(dir), specVersion: summary.specVersion ?? null, voiceModel: summary.voiceModel ?? null, embedderRecorded: summary.embedder ?? null, passageRecall: summary.passageRecall ?? null, at: summary.at ?? null };
+  for (const group of summary.groups || []) for (const t of Array.isArray(group.promptTrace) ? group.promptTrace : []) if (t && typeof t === "object") traces.push(t);
+  for (const group of summary.groups || []) for (const t of Array.isArray(group.promptTraceSources) ? group.promptTraceSources : []) if (t && typeof t === "object") traceSourceRows.push(t);
   for (const group of summary.groups || []) {
     if (typeof group.session !== "string" || !/^[a-f0-9-]{8,64}$/.test(group.session)) continue;
     let session;
@@ -80,10 +90,12 @@ const corpus = loadCorpus(twin);
 const loadMs = Date.now() - t0;
 const embedder = await attributionEmbedder(corpus, settings);
 let indexMs = 0;
+let indexState = null;
 if (embedder) {
   const t1 = Date.now();
   const waitMs = (Number(opt.wait) || 900) * 1000;
   const st = await semanticIndex(corpus, embedder, { waitMs });
+  indexState = st;
   indexMs = Date.now() - t1;
   if (st.status !== "ready") console.error(`[report] passage index not ready after ${Math.round(indexMs / 1000)} s (${st.status}); semantic tiers will be missing`);
 }
@@ -96,10 +108,21 @@ try {
 
 const rows = [];
 let semanticStates = {};
+// Closeness: best cosine of every spoken sentence against the genuine passage
+// units (profile excluded); null when no embedder or no ready index.
+const closenessScores = [];
+const closenessReady = Boolean(embedder && indexState && indexState.status === "ready");
 for (const r of replies) {
   const t = Date.now();
   const a = await attributeReply(twin, r.text, { settings });
   const ms = Date.now() - t;
+  if (closenessReady) {
+    const speech = splitSentences(r.text).filter((p) => p.kind === "speech");
+    if (speech.length) {
+      const vectors = await embedder.embed(speech.map((p) => p.text.slice(0, 2000)), "query");
+      closenessScores.push(...bestGenuineCosines(indexState, speech.map((_, i) => vectors[i])));
+    }
+  }
   semanticStates[a.semantic] = (semanticStates[a.semantic] || 0) + 1;
   const s = a.summary;
   const words = (tier) => a.spans.filter((x) => x.tier === tier).length;
@@ -170,6 +193,19 @@ const report = {
     noSourcedSentence: rows.filter((r) => r.own + r.near === 0).length,
     stageRate: rows.length ? round(rows.filter((r) => r.stage > 0).length / rows.length) : 0,
     stagePerReply: mean(rows.map((r) => r.stage)),
+    // Share of marked (own or near) sentences whose source was in front of the
+    // model that turn, as the chat route recorded it; null when the run saved none.
+    promptTrace: traces.length
+      ? (() => {
+          const marked = traces.reduce((a, t) => a + (Number(t.marked) || 0), 0);
+          const inPrompt = traces.reduce((a, t) => a + (Number(t.inPrompt) || 0), 0);
+          const split = promptTraceSplit(traceSourceRows);
+          return { replies: traces.length, marked, inPrompt, share: marked ? round(inPrompt / marked) : 0, meanPassages: mean(traces.map((t) => Number(t.passages) || 0)), ...(split ? { split } : {}) };
+        })()
+      : null,
+    // Best cosine of each spoken sentence against the genuine passages (not the
+    // written profile): sees paraphrase the traced tiers miss. Null without an index.
+    closeness: closenessReady ? closenessAggregate(closenessScores) : null,
   },
   replies: rows,
 };
@@ -180,4 +216,4 @@ if (outPath) {
   writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n", "utf8");
 }
 const a = report.aggregate;
-console.log(`[report] ${twin} ${runMeta.source} (${runMeta.specVersion || specVersion || "?"}, voice ${runMeta.voiceModel || "?"}): ${a.replies} replies, ${a.sentences} sentences; mean sourced ${(a.meanSourcedShare * 100).toFixed(1)}% (median ${(a.medianSourcedShare * 100).toFixed(1)}%), own ${(a.meanOwnShare * 100).toFixed(1)}%, near ${(a.meanNearShare * 100).toFixed(1)}%, profile ${(a.meanProfileShare * 100).toFixed(1)}%; nothing marked ${a.nothingMarked}; stage rate ${(a.stageRate * 100).toFixed(0)}%; embedder ${report.header.embedder || "none"}; index ${idx ? idx.units : "-"} units${outPath ? `; wrote ${path.basename(outPath)}` : ""}`);
+console.log(`[report] ${twin} ${runMeta.source} (${runMeta.specVersion || specVersion || "?"}, voice ${runMeta.voiceModel || "?"}): ${a.replies} replies, ${a.sentences} sentences; mean sourced ${(a.meanSourcedShare * 100).toFixed(1)}% (median ${(a.medianSourcedShare * 100).toFixed(1)}%), own ${(a.meanOwnShare * 100).toFixed(1)}%, near ${(a.meanNearShare * 100).toFixed(1)}%, profile ${(a.meanProfileShare * 100).toFixed(1)}%; nothing marked ${a.nothingMarked}; stage rate ${(a.stageRate * 100).toFixed(0)}%; in prompt ${a.promptTrace ? `${a.promptTrace.inPrompt}/${a.promptTrace.marked} marked sentences (${(a.promptTrace.share * 100).toFixed(1)}%)${a.promptTrace.split ? `, of them passage ${a.promptTrace.split.passage} / quote ${a.promptTrace.split.quote} / evidence ${a.promptTrace.split.evidence} / quote-or-evidence text ${a.promptTrace.split.quoteOrEvidenceText}` : ""}` : "not recorded"}; closeness ${a.closeness && a.closeness.sentences ? `mean ${a.closeness.mean.toFixed(3)}, median ${a.closeness.median.toFixed(3)}, >=0.70 ${(a.closeness.shareAtOrAbove070 * 100).toFixed(1)}%, >=0.75 ${(a.closeness.shareAtOrAbove075 * 100).toFixed(1)}%` : "not measured"}; embedder ${report.header.embedder || "none"}; index ${idx ? idx.units : "-"} units${outPath ? `; wrote ${path.basename(outPath)}` : ""}`);

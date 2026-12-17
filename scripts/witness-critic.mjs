@@ -19,7 +19,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const { chatCompletion, resolveActive } = await import(new URL("../server/lib/providers.js", import.meta.url));
+const { chatCompletion, resolveActive, setUsageListener } = await import(new URL("../server/lib/providers.js", import.meta.url));
+const { promptCacheFromEnv, stableLeadChars } = await import(new URL("../server/lib/prompt-cache.js", import.meta.url));
+const { recordUsage } = await import(new URL("../server/lib/usage.js", import.meta.url));
+// Token usage of this process's Claude calls (the judge, and any JSON repair it needs), by seat.
+const usage = {};
+setUsageListener(({ tag, model, usage: u }) => recordUsage(usage, tag === "json-repair" ? "judge-repair" : "judge", model, u));
 const { getSettings } = await import(new URL("../server/lib/settings.js", import.meta.url));
 const { parseWithRepair } = await import(new URL("../server/lib/json-repair.js", import.meta.url));
 const { addEntry } = await import(new URL("../server/lib/twin/journal.js", import.meta.url));
@@ -117,7 +122,12 @@ Return: { "verdicts": [ { "reply": 1, "verdict": "not-him" | "very-him", "quote"
 
 // Frontier judges think before answering, and thinking spends max_tokens —
 // give generous headroom so the verdict JSON is never truncated.
-const raw = await chatCompletion({ provider, system, messages: [{ role: "user", content: user }], temperature: 0.2, maxTokens: frontierJudge ? 16000 : 1800, responseFormat: { type: "json_object" } });
+// Prompt caching (Claude judge only; a local judge ignores the plan): the
+// witness pile and claims register lead the message and are the same for
+// every session judged, so they are marked as the cached prefix. The text
+// sent is unchanged; THESPIS_PROMPT_CACHE=0 sends the old request.
+const cache = { message: { index: 0, chars: stableLeadChars(user, `${witnessText}${claimsBlock}`) } };
+const raw = await chatCompletion({ provider, system, messages: [{ role: "user", content: user }], temperature: 0.2, maxTokens: frontierJudge ? 16000 : 1800, responseFormat: { type: "json_object" }, cache });
 const { parsed } = await parseWithRepair({ raw, provider });
 if (!parsed?.verdicts?.length) console.error(`no verdicts parsed — raw head: ${String(raw).slice(0, 300)}`);
 const verdicts = (parsed?.verdicts || []).filter((v) => v && v.quote && v.why && ["not-him", "very-him"].includes(v.verdict) && (v.verdict === "very-him" || (typeof v.citation === "string" && v.citation.trim().length > 10)));
@@ -125,7 +135,7 @@ const verdicts = (parsed?.verdicts || []).filter((v) => v && v.quote && v.why &&
 if (outPath) {
   const { writeFile, mkdir } = await import("node:fs/promises");
   await mkdir(path.dirname(outPath), { recursive: true });
-  await writeFile(outPath, JSON.stringify({ at: new Date().toISOString(), twin: twinId, session: sessionId, judge: `${provider.kind}/${provider.model}`, replies: turns.length, verdicts: verdicts.slice(0, maxVerdicts) }, null, 2) + "\n", "utf8");
+  await writeFile(outPath, JSON.stringify({ at: new Date().toISOString(), twin: twinId, session: sessionId, judge: `${provider.kind}/${provider.model}`, replies: turns.length, verdicts: verdicts.slice(0, maxVerdicts), usage, promptCache: provider.kind === "anthropic" ? promptCacheFromEnv() : null }, null, 2) + "\n", "utf8");
 }
 
 const held = await heldOutIds(twinId);

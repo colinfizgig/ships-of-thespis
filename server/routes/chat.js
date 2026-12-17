@@ -10,10 +10,14 @@ import { logRound, runWithTrace } from "../lib/flywheel.js";
 import { randomUUID } from "node:crypto";
 import { readMemoryFile, updateSceneLedger } from "../lib/memory.js";
 import { embedQuery, resolveEmbedder, retrieveForFigure } from "../lib/retrieval.js";
+import { assemblePrompt, compiledQuotes, markInPrompt, passageEventItems, passageSettings, recallPassages, recalledEvidenceQuotes } from "../lib/passage-recall.js";
 import { chatCompletion, isLocalProvider, resolveProviders, voiceMaxTokens } from "../lib/providers.js";
 import { assertSeatAllowed, corpusSeatRequiresLocal, readConsent, tracePrivate, twinRequiresLocal } from "../lib/twin/consent.js";
 import { getSettings } from "../lib/settings.js";
 import { estimateTokens } from "../lib/tokens.js";
+import { stableVoicePrefixChars } from "../lib/prompt-cache.js";
+import { normalizeUsage } from "../lib/usage.js";
+import { currentUsage, runWithUsage } from "../lib/usage-scope.js";
 
 const MAX_MESSAGES = 200;
 const MAX_MESSAGE_CHARS = 4_000;
@@ -53,7 +57,7 @@ export function fitsContext(promptTokens, maxTokens, contextTokens) {
 
 // Drop oldest messages until the prompt fits the provider's context window,
 // always keeping the most recent message.
-function windowMessages(messages, systemTokens, maxTokens, contextTokens) {
+export function windowMessages(messages, systemTokens, maxTokens, contextTokens) {
   const budget = contextTokens - maxTokens - systemTokens - SAFETY_MARGIN_TOKENS;
   const kept = [];
   let used = 0;
@@ -95,7 +99,8 @@ export async function handleChat(req, res) {
   // Historical twins (dead subjects, public-domain corpora) are ordinary,
   // trainable data; living twins and in-copyright corpora make the round private.
   const isPrivate = twinConsents.some(tracePrivate);
-  return runWithTrace({ sessionId, roundId, private: isPrivate }, () => handleChatImpl(req, res, { sessionId, roundId, twinConsents }));
+  // Token usage of every Claude call in this round, by seat (counts only).
+  return runWithTrace({ sessionId, roundId, private: isPrivate }, () => runWithUsage(() => handleChatImpl(req, res, { sessionId, roundId, twinConsents })));
 }
 
 async function handleChatImpl(req, res, traceIds) {
@@ -368,6 +373,7 @@ async function handleChatImpl(req, res, traceIds) {
       }
     }
     let cutFragment = "";
+    const promptContexts = new Map();
 
     for (const [turnIndex, turn] of turns.entries()) {
       const figure = byId.get(turn.id);
@@ -377,17 +383,26 @@ async function handleChatImpl(req, res, traceIds) {
       const innerText = innerFor(figure) ? innerSection(innerFor(figure), dialed(figure), presentNamesFor(figure)) : "";
       const briefLayer = brief ? briefSection(brief, figure, { nameOf, visitorName }) : "";
       let recalled = [];
+      let queryVector = null;
+      const queryText = [lastBeat, innerFor(figure)?.intention || ""].filter(Boolean).join("\n");
       if (embedder) {
         try {
-          const intention = innerFor(figure)?.intention || "";
-          const queryVector = await embedQuery(embedder, [lastBeat, intention].filter(Boolean).join("\n"));
+          queryVector = await embedQuery(embedder, queryText);
           recalled = await retrieveForFigure({ figure, memories, embedder, queryVector, k: settings.retrieval?.k || 6, budgetTokens: settings.retrieval?.budgetTokens || 1200 });
-          if (recalled.length) sendEvent(res, { type: "recalled", speaker: figure.id, items: recalled.map((item) => ({ kind: item.kind, id: item.id, score: Math.round(item.score * 100) / 100, text: item.text.slice(0, 160) })) });
         } catch (retrievalError) {
           console.error("Retrieval failed", retrievalError);
           recalled = [];
         }
       }
+      // Passage recall (settings.retrieval.passages, off by default): genuine
+      // passages from the whole journal, by the same query. Off, nothing here runs.
+      const passageRecall = passageSettings(settings).enabled ? await recallPassages({ figure, settings, embedder, queryVector, queryText, recalled }) : null;
+      const passageItems = passageRecall?.passages?.length ? passageEventItems(passageRecall.passages) : [];
+      if (recalled.length || passageItems.length) sendEvent(res, { type: "recalled", speaker: figure.id, items: [...recalled.map((item) => ({ kind: item.kind, id: item.id, score: Math.round(item.score * 100) / 100, text: item.text.slice(0, 160) })), ...passageItems] });
+      // What was in front of the model this turn, for the attribution's inPrompt marks.
+      const promptContext = promptContexts.get(figure.id) || { passages: [], quotes: compiledQuotes(figure).map((q) => q.text), evidence: [] };
+      promptContext.evidence.push(...recalledEvidenceQuotes(figure, recalled).map((q) => q.text));
+      promptContexts.set(figure.id, promptContext);
       const othersText = multi || visitorIdentity ? othersSection({ self: figure, cast, playAs, playedFigure, visitor: visitorIdentity }) : "";
       let shape = shapes[figure.id] || null;
       let turnNote = notes[figure.id] || "";
@@ -431,19 +446,43 @@ async function handleChatImpl(req, res, traceIds) {
         if (process.env.DEBUG_PROMPT === "1") {
           console.log(`[prompt] ${figure.id}: ~${meta.tokens} tokens; included: ${meta.included.join(", ") || "none"}; dropped: ${meta.dropped.join(", ") || "none"}`);
         }
-        speakerLog.compiled = { tokens: meta.tokens, included: meta.included, dropped: meta.dropped };
-        speakerLog.system = system;
-        if (!fitsContext(meta.tokens, maxTokens, provider.contextTokens)) {
+        const view = roundMessages.length
+          ? messagesFor({ selfId: figure.id, messages: roundMessages, nameOf, visitorName })
+          : [{ role: "user", content: "Begin the encounter now. (Speak as yourself, in the first person — never as \"he\" or \"she\".)" }];
+        // Recalled passages take only the room left once the compiled prompt,
+        // the whole conversation and the output budget fit: on a small window
+        // they are trimmed (lowest score first) before any history is.
+        let promptText = system;
+        let promptTokens = meta.tokens;
+        if (passageRecall) {
+          const fit = assemblePrompt({ system, systemTokens: meta.tokens, passages: passageRecall.passages, view, maxTokens, contextTokens: provider.contextTokens, safety: SAFETY_MARGIN_TOKENS });
+          promptText = fit.promptText;
+          promptTokens = fit.promptTokens;
+          promptContext.passages = fit.inPrompt.map((p) => ({ key: p.key, start: p.start, end: p.end, text: p.text }));
+          speakerLog.passageRecall = {
+            status: passageRecall.status,
+            ...(passageRecall.reason ? { reason: passageRecall.reason } : {}),
+            selected: passageRecall.passages.length,
+            inPrompt: fit.inPrompt.length,
+            trimmedForContext: fit.trimmed,
+            tokens: promptTokens - meta.tokens,
+            drops: passageRecall.drops || null,
+            candidates: passageRecall.candidates ?? null,
+            ms: passageRecall.ms,
+            items: fit.inPrompt.map((p) => ({ key: p.key, score: Math.round(p.score * 1000) / 1000, start: p.start, end: p.end })),
+          };
+          sendEvent(res, { type: "passages", speaker: figure.id, turn: turnIndex, status: passageRecall.status, selected: passageRecall.passages.length, inPrompt: fit.inPrompt.length, trimmedForContext: fit.trimmed });
+        }
+        speakerLog.compiled = { tokens: promptTokens, included: meta.included, dropped: meta.dropped };
+        speakerLog.system = promptText;
+        if (!fitsContext(promptTokens, maxTokens, provider.contextTokens)) {
           sendEvent(res, {
             type: "error",
             error: `${displayName(figure)} needs a larger context window than the current model offers. Raise the context window in the provider settings (top right) or switch providers.`,
           });
           return null;
         }
-        const view = roundMessages.length
-          ? messagesFor({ selfId: figure.id, messages: roundMessages, nameOf, visitorName })
-          : [{ role: "user", content: "Begin the encounter now. (Speak as yourself, in the first person — never as \"he\" or \"she\".)" }];
-        const chatMessages = windowMessages(view, meta.tokens, maxTokens, provider.contextTokens);
+        const chatMessages = windowMessages(view, promptTokens, maxTokens, provider.contextTokens);
         speakerLog.view = chatMessages;
         // A character's view must end with something to react to.
         if (chatMessages[chatMessages.length - 1]?.role === "assistant") {
@@ -461,7 +500,7 @@ async function handleChatImpl(req, res, traceIds) {
           out = await chatCompletion({
             tag: "speak",
             provider,
-            system,
+            system: promptText,
             messages: chatMessages,
             temperature: settings.generation?.temperature ?? 0.8,
             maxTokens,
@@ -483,6 +522,11 @@ async function handleChatImpl(req, res, traceIds) {
               sendEvent(res, { type: "delta", speaker: figure.id, turn: turnIndex, text: delta });
             },
             signal: local.signal,
+            // Prompt caching (Claude seats only; ignored elsewhere): the
+            // compiled prompt up to its first turn-varying section is the
+            // same every turn. The text sent is unchanged.
+            cache: { system: stableVoicePrefixChars(promptText) },
+            onResponse: (meta) => (speakerLog.usage ??= []).push({ model: meta?.model ?? null, ...normalizeUsage(meta?.usage) }),
           });
         } catch (speakerError) {
           if (speakerError?.name === "AbortError" && cutAt >= 0 && !abortController.signal.aborted) {
@@ -607,6 +651,9 @@ async function handleChatImpl(req, res, traceIds) {
     const attributed = produced.length && !abortController.signal.aborted ? await attributeRound(produced, { settings, capMs: 3000 }) : [];
     const attributionAt = new Map();
     for (const { index, speaker, attribution } of attributed) {
+      // Which matched sources were in front of the model this turn (recalled
+      // passages, the always-compiled quotes, recalled evidence quotes).
+      if (promptContexts.has(speaker)) markInPrompt(attribution, speaker, promptContexts.get(speaker));
       attributionAt.set(index, attribution);
       sendEvent(res, { type: "attribution", speaker, textHash: attribution.textHash, attribution });
     }
@@ -618,6 +665,10 @@ async function handleChatImpl(req, res, traceIds) {
       message: produced.length ? { role: "assistant", text: [...produced].reverse().find((e) => e.role !== "system")?.text || "" } : null,
       provider: { kind: provider.kind, model: provider.model },
       utility: utility === provider ? null : { kind: utility.kind, model: utility.model },
+      // Claude token usage so far this round, by seat (counts only), and the
+      // voice seat's prompt-cache condition.
+      usage: structuredClone(currentUsage() || {}),
+      promptCache: provider.promptCache || null,
     });
 
     // Living scene: update the continuity ledger after the round.
@@ -655,6 +706,8 @@ async function handleChatImpl(req, res, traceIds) {
         directed: Boolean(direction.trim()),
         secretsPresent: Boolean(secrets && Object.keys(secrets).length),
         values,
+        usage: structuredClone(currentUsage() || {}),
+        promptCache: provider.promptCache || null,
       });
     }
     res.end();

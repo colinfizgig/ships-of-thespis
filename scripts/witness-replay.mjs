@@ -28,6 +28,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { verifyTargetsFile, groupsOf } from "./witness-freeze-targets.mjs";
+import { mergeUsage } from "../server/lib/usage.js";
+import { promptCacheFromEnv } from "../server/lib/prompt-cache.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SERVER = "http://localhost:3000";
@@ -108,6 +110,43 @@ export function targetEntries(targets, { status, perTarget }) {
   return out;
 }
 
+/**
+ * Which kind of in-prompt text each traced sentence came from, read off the
+ * route's attribution event (spans whose sources the route marked inPrompt —
+ * server/lib/passage-recall.js markInPrompt) and the keys of the passages
+ * recalled that turn (the `recalled` event's passage items). Per marked
+ * sentence, one class, in this order of precedence:
+ *   passage             — an in-prompt source whose key is a passage recalled this turn;
+ *   quote               — a dossier quotation (key quote:N), i.e. an always-compiled quote;
+ *   evidence            — a dossier evidence quotation (key evidence:N), recalled as evidence;
+ *   quoteOrEvidenceText — a journal source not recalled this turn, matched by text to a
+ *                         compiled quote or an evidence quote that duplicates journal text.
+ * Approximate where the event carries no ranges: a journal source recalled this
+ * turn counts as a passage even if its match lies outside the recalled window.
+ * Returns counts only, or null when the event carries no spans.
+ */
+export function traceSources(attribution, passageKeys) {
+  if (!attribution || !Array.isArray(attribution.spans)) return null;
+  const keys = passageKeys instanceof Set ? passageKeys : new Set(passageKeys || []);
+  const RANK = ["passage", "quote", "evidence", "quoteOrEvidenceText"];
+  const bySentence = new Map();
+  for (const span of attribution.spans) {
+    if (!span || (span.tier !== "own" && span.tier !== "near")) continue;
+    const sk = span.sentence ? `${span.sentence.start}:${span.sentence.end}` : `${span.start}:${span.end}`;
+    let best = bySentence.has(sk) ? bySentence.get(sk) : null;
+    for (const src of span.sources || []) {
+      if (!src || src.kind === "spec" || !src.inPrompt) continue;
+      const key = String(src.key || "");
+      const cls = keys.has(key) ? "passage" : key.startsWith("quote:") ? "quote" : key.startsWith("evidence:") ? "evidence" : "quoteOrEvidenceText";
+      if (best === null || RANK.indexOf(cls) < RANK.indexOf(best)) best = cls;
+    }
+    bySentence.set(sk, best);
+  }
+  const out = { marked: bySentence.size, passage: 0, quote: 0, evidence: 0, quoteOrEvidenceText: 0 };
+  for (const cls of bySentence.values()) if (cls) out[cls] += 1;
+  return out;
+}
+
 export function tail(text, lines = 6, chars = 600) {
   return String(text || "").trim().split("\n").filter(Boolean).slice(-lines).join(" | ").slice(-chars);
 }
@@ -170,6 +209,7 @@ async function main() {
   let seats = { voiceModel: null, voice: null, utility: null, utilityFollowsVoice: null };
   let specVersion = null;
   let embedder = "unknown";
+  let passageRecall = null;
   try {
     const manifest = JSON.parse(await readFile(path.join(ROOT, "characters", twinId, "manifest.json"), "utf8"));
     specVersion = manifest?.twin?.specVersion || null;
@@ -184,6 +224,11 @@ async function main() {
       const { resolveEmbedder } = await import(new URL("../server/lib/retrieval.js", import.meta.url));
       embedder = settings?.retrieval?.enabled === false ? "off (settings)" : ((await resolveEmbedder(settings))?.id || "none");
     } catch { /* leave "unknown" */ }
+    try {
+      const { passageCondition } = await import(new URL("../server/lib/passage-recall.js", import.meta.url));
+      passageRecall = passageCondition(settings);
+      log(`passage recall: ${passageRecall.enabled ? `on (k ${passageRecall.k}, ${passageRecall.budgetTokens} tokens, floor ${passageRecall.minScore})` : "off"}`);
+    } catch { /* the summary says null */ }
     await warmSeats(seats, settings, log);
   } catch (error) {
     log(`  warm-up skipped: ${String(error?.message || error).slice(0, 120)}`);
@@ -197,9 +242,13 @@ async function main() {
     specVersion,
     ...seats,
     embedder,
+    passageRecall,
     judge: noJudge ? null : `anthropic/${judgeModel}`,
     judgeRequested: judgeModel,
     groupsReplayed: groups.map((g) => g.group),
+    // scriptSeats: this process's condition (the judge it spawns inherits the
+    // env); voice: what the chat route reports in its done event.
+    promptCache: { scriptSeats: promptCacheFromEnv(), voice: null },
     mappingRule: "critic reply N = frozen question N of the group, used only when the critic's reply count equals the questions asked",
     groups: [],
     targets: {},
@@ -215,6 +264,7 @@ async function main() {
       notHim: summary.groups.reduce((n, g) => n + (g.notHim || 0), 0),
       targetsJudged: judged.length,
       targetsWithVerdict: judged.filter((t) => t.verdict).length,
+      usage: mergeUsage(...summary.groups.map((g) => g.usage)),
     };
     await writeFile(path.join(outDir, "summary.json"), JSON.stringify(summary, null, 2) + "\n", "utf8");
   };
@@ -239,19 +289,44 @@ async function main() {
       const body = await response.text();
       if (!response.ok) throw new Error(`chat: ${response.status} ${body.slice(0, 200)}`);
       let reply = "";
+      let turnPassages = 0;
+      let turnTrace = null;
+      let turnAttribution = null;
+      const turnPassageKeys = new Set();
+      let turnError = null;
       for (const line of body.split("\n")) {
         if (!line.startsWith("data:")) continue;
         try {
           const event = JSON.parse(line.slice(5));
           if (event.type === "speaker_done") reply = event.text;
           if (event.type === "inner" && event.states) inner = event.states;
+          // Per reply, counts only: passages recalled, and the route's
+          // promptTrace (marked sentences / those traced to text in the prompt).
+          if (event.type === "recalled" && event.speaker === twinId && Array.isArray(event.items)) turnPassages += event.items.filter((i) => i?.kind === "passage").length;
+          if (event.type === "attribution" && event.speaker === twinId && event.attribution?.promptTrace) turnTrace = event.attribution.promptTrace;
+          // For the passage / compiled-quote split of traced sentences (keys and counts only).
+          if (event.type === "recalled" && event.speaker === twinId && Array.isArray(event.items)) for (const i of event.items) if (i?.kind === "passage" && typeof i.id === "string") turnPassageKeys.add(i.id);
+          if (event.type === "attribution" && event.speaker === twinId && event.attribution?.promptTrace) turnAttribution = event.attribution;
           // What actually spoke, as the route reports it, and any turn that
           // failed (a refusal or a starved budget is otherwise an empty reply).
           if (event.type === "done" && event.provider?.model) entry.voiceObserved = `${event.provider.kind}/${event.provider.model}`;
+          // Token usage by seat as the route reports it (counts only), and its prompt-cache condition.
+          if (event.type === "done" && event.usage && typeof event.usage === "object") entry.usage = mergeUsage(entry.usage, event.usage);
+          if (event.type === "done" && event.promptCache) summary.promptCache.voice = event.promptCache;
+          if (event.type === "error" && event.error) turnError = String(event.error).slice(0, 300);
           if (event.type === "error" && event.error) (entry.chatErrors ??= []).push({ question: messages.filter((m) => m.role === "user").length, error: String(event.error).slice(0, 300), ...(event.reason ? { reason: event.reason } : {}) });
         } catch { /* partial */ }
       }
+      // A turn that failed (no credit, a refusal, a starved budget) leaves no
+      // reply. Stop the group on the route's own reason: sending the empty
+      // reply back would only draw "Invalid conversation message" next turn.
+      if (!String(reply || "").trim() && turnError) throw new Error(`chat turn failed: ${turnError}`);
       messages.push({ role: "assistant", text: reply, speaker: twinId });
+      // One element per reply, in order (null where the route sent no trace).
+      if (passageRecall?.enabled) (entry.passagesRecalled ??= []).push(turnPassages);
+      (entry.promptTrace ??= []).push(turnTrace ? { marked: Number(turnTrace.marked) || 0, inPrompt: Number(turnTrace.inPrompt) || 0, passages: Number(turnTrace.passages) || 0, quotes: Number(turnTrace.quotes) || 0 } : null);
+      // Parallel to promptTrace: which kind of in-prompt text each traced sentence came from.
+      (entry.promptTraceSources ??= []).push(turnAttribution ? traceSources(turnAttribution, turnPassageKeys) : null);
       return reply;
     };
     try {
@@ -311,6 +386,7 @@ async function main() {
       execFileSync("node", criticArgs, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], cwd: ROOT });
       const criticOut = JSON.parse(await readFile(groupFile, "utf8"));
       const mapping = mapVerdicts(targets, replies, criticOut);
+      if (criticOut.usage && typeof criticOut.usage === "object") entry.usage = mergeUsage(entry.usage, criticOut.usage);
       entry.judge = criticOut.judge;
       entry.criticReplies = criticOut.replies;
       entry.veryHim = mapping.counts.veryHim;

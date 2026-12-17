@@ -454,6 +454,7 @@ function EvidenceDrawer({ state, onClose }: { state: DrawerState; onClose: () =>
       <p className="evidence-tierline">
         {tierLine(span)} — {TIER_NOTE[span.tier]}
       </p>
+      {source?.inPrompt && <p className="evidence-note evidence-inprompt">This passage was in front of the speaker this turn.</p>}
 
       {span.sources.length > 1 && (
         <ol className="evidence-sources">

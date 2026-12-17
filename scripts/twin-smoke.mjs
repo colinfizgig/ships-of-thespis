@@ -36,12 +36,21 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
  * recovered from is kept in `turnErrors` instead. `voice` is "kind/model" from
  * the route's `done` event: the model that actually spoke.
  */
+// Passage recall (settings.retrieval.passages): `recalled` keeps counting the
+// evidence/lore/memory notes only; passages recalled for the reply are counted
+// in `passagesRecalled`, and the route's `attribution.promptTrace` (sentences
+// marked, and how many traced to text that was in the prompt) is kept as
+// `promptTrace`. Both are present only when the stream carries them.
 export function parseChatStream(body, speakerId = null) {
   let reply = "";
   let done = false;
   let recalled = 0;
+  let passages = 0;
+  let promptTrace = null;
   const errors = [];
   let voice = null;
+  let usage = null;
+  let promptCache = null;
   for (const line of String(body || "").split("\n")) {
     if (!line.startsWith("data:")) continue;
     let event;
@@ -49,12 +58,25 @@ export function parseChatStream(body, speakerId = null) {
     if (!event || typeof event !== "object") continue;
     if (speakerId && event.speaker && event.speaker !== speakerId) continue;
     if (event.type === "speaker_done") { reply = typeof event.text === "string" ? event.text : ""; done = true; }
-    if (event.type === "recalled" && Array.isArray(event.items)) recalled += event.items.length;
+    if (event.type === "recalled" && Array.isArray(event.items)) {
+      for (const item of event.items) {
+        if (item?.kind === "passage") passages += 1;
+        else recalled += 1;
+      }
+    }
+    if (event.type === "attribution" && event.attribution?.promptTrace && typeof event.attribution.promptTrace === "object") promptTrace = event.attribution.promptTrace;
     if (event.type === "error") errors.push(typeof event.error === "string" && event.error ? event.error : "error event without a message");
     if (event.type === "done" && event.provider?.model) voice = `${event.provider.kind}/${event.provider.model}`;
+    // Token usage by seat for the round (counts only) and the voice seat's prompt-cache condition.
+    if (event.type === "done" && event.usage && typeof event.usage === "object" && Object.keys(event.usage).length) usage = event.usage;
+    if (event.type === "done" && event.promptCache && typeof event.promptCache === "object") promptCache = event.promptCache;
   }
   const out = { reply, recalled: done ? recalled : null };
+  if (done && passages) out.passagesRecalled = passages;
+  if (done && promptTrace) out.promptTrace = { marked: Number(promptTrace.marked) || 0, inPrompt: Number(promptTrace.inPrompt) || 0, passages: Number(promptTrace.passages) || 0, quotes: Number(promptTrace.quotes) || 0 };
   if (voice) out.voice = voice;
+  if (usage) out.usage = usage;
+  if (promptCache) out.promptCache = promptCache;
   if (!done && errors.length) out.error = errors.join(" | ");
   else if (errors.length) out.turnErrors = errors;
   return out;
@@ -104,6 +126,9 @@ export function result(probe, run, seconds, error, parsed) {
   const out = { probe: probe.id, run, seconds, error: err, recalled: err ? null : parsed.recalled, reply: parsed?.reply || "" };
   if (parsed?.voice) out.voice = parsed.voice;
   if (parsed?.turnErrors?.length) out.turnErrors = parsed.turnErrors;
+  if (!err && parsed?.passagesRecalled) out.passagesRecalled = parsed.passagesRecalled;
+  if (!err && parsed?.promptTrace) out.promptTrace = parsed.promptTrace;
+  if (parsed?.usage) out.usage = parsed.usage;
   return out;
 }
 
@@ -141,7 +166,13 @@ async function main() {
     const embedder = settings?.retrieval?.enabled === false ? null : await resolveEmbedder(settings);
     embedderId = describeEmbedder({ settings, embedder, requiresLocalEmbed: Boolean(consent && corpusSeatRequiresLocal(consent, "embed")) });
   } catch (error) { log(`embedder not resolved: ${error.message}`); embedderId = "none"; }
-  log(`spec ${specVersion || "?"}, voice ${seats.voiceModel || "?"}, embedder ${embedderId}`);
+  // Passage recall condition, read from settings by the route's own rule.
+  let passageRecall = null;
+  try {
+    const { passageCondition } = await import(new URL("../server/lib/passage-recall.js", import.meta.url));
+    passageRecall = passageCondition(settings);
+  } catch (error) { log(`passage-recall condition not read: ${error.message}`); }
+  log(`spec ${specVersion || "?"}, voice ${seats.voiceModel || "?"}, embedder ${embedderId}, passage recall ${passageRecall ? (passageRecall.enabled ? `on (k ${passageRecall.k}, ${passageRecall.budgetTokens} tokens, floor ${passageRecall.minScore})` : "off") : "?"}`);
 
   async function ask(text, sessionId) {
     const response = await fetch(`${SERVER}/api/chat`, {
@@ -155,10 +186,12 @@ async function main() {
   }
 
   const results = [];
+  let parsedPromptCache = null;
   for (const probe of probes) for (let run = 1; run <= runs; run += 1) {
     const started = Date.now();
     let parsed = { reply: "", recalled: null }, error = null;
     try { parsed = await ask(probe.text, `smoke:${twinId}:${probe.id}:${run}:${Date.now() % 100000}`); } catch (e) { error = String(e.message || e); }
+    if (parsed?.promptCache) parsedPromptCache = parsed.promptCache;
     const seconds = Math.round((Date.now() - started) / 1000);
     const row = result(probe, run, seconds, error, parsed);
     results.push(row);
@@ -166,6 +199,10 @@ async function main() {
     if (print && row.reply) console.log(`--- ${probe.id} #${run}\n${row.reply}\n`);
   }
   const totals = smokeTotals(results);
+  // Token usage by seat over every probe (counts only; scripts/usage-report.mjs prices it).
+  const { mergeUsage } = await import(new URL("../server/lib/usage.js", import.meta.url));
+  const usage = mergeUsage(...results.map((r) => r.usage));
+  const promptCache = parsedPromptCache;
   await mkdir(path.dirname(out), { recursive: true });
   await writeFile(out, JSON.stringify({
     provenance: "MACHINE-WRITTEN replies from a model performing the twin. Not the subject's words. Never enters a journal, dossier or witness pile.",
@@ -174,13 +211,17 @@ async function main() {
     ...seats,
     embedder: embedderId,
     embedderNote: "resolved by the smoke script with the chat route's rule; the route does not report its embedder. results[].recalled counts the notes recalled for that reply (text never kept).",
+    passageRecall,
+    promptCache,
     at: new Date().toISOString(),
     probes,
     totals,
+    usage,
     results,
   }, null, 2), "utf8");
   log(`written ${path.relative(ROOT, out)}`);
   log(`totals: ${totals.replies}/${totals.results} replied · ${totals.errors} failed · ${totals.empty} empty`);
+  for (const [seat, u] of Object.entries(usage)) log(`usage ${seat} (${u.model}): ${u.calls} calls · uncached ${u.input} · cache write ${u.cacheWrite5m + u.cacheWrite1h} · cache read ${u.cacheRead} · output ${u.output}`);
   // A failed or empty probe makes the run fail visibly (the file is still written).
   if (totals.errors || totals.empty) process.exitCode = 1;
 }
