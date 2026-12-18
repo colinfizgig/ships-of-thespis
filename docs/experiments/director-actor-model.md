@@ -924,3 +924,64 @@ fictional characters marked in-copyright.
   replayed replies (8 before; 24 at v1.16). The gain is inside the Gemma
   test-retest (up to 11 of 36 verdicts change between identical runs), so it is
   a direction; the finding is that no closed class reopened. Judge cost $1.52.
+- **2026-12-17 — first look at Option A: Muse Glimmer on the local check
+  (owner: "Run Muse Glimmer").** McLuhan v1.17, both seats on
+  `muse-glimmer:30b` (utility follows voice), 20 probes × 2, run twice; no
+  judge. Action spans 0 of 79 replies (Gemma under the new shape lines: 1 of 40,
+  1 of 40). Rubric 98 of 106 and 106 of 112 (Gemma 98, 101 of 112). Replies
+  ending on a question 35 of 39 and 29 of 40 (Gemma 21, 21). Judge-free
+  steadiness, scored checks changing between two identical runs: 4 of 106
+  (Gemma 5 of 112) — no difference on this instrument. Faults: 19 s a reply
+  against 4.4 s; one empty reply; the director returned no shape on any of the
+  79 turns, so the voice had no shape line and the comparison with Gemma is not
+  like for like. Cause, partly checked: with thinking switched off the model
+  still spends hidden tokens (137 generated for a 65-character answer on the
+  native API with `think: false`), which the seat budgets do not allow for.
+  Not run: the judged replay on this model.
+- **2026-12-17 — correction to §3/§4: Qwen4-35B-A3B can fit a 24 GB card
+  (main session; owner asked for the quantized builds).** The 37 GB Ollama
+  size includes the "20B n-gram embedding", a lookup table (unsloth's "engram",
+  tensor `per_layer_token_embd`) that llama.cpp keeps off the GPU and can read
+  from SSD on demand; what must sit on the card is the rest. Read on the
+  pages by the composer's fetches: unsloth `UD-IQ4_XS` is 20.52 GB + an 11.52 GB
+  table shard (unsloth's own pick for 24 GB); `UD-Q4_K_M` 23.66 + 11.52 GB;
+  40 layers of which only 10 keep a growing KV cache (2 KV heads × 256), so
+  about 20 KiB a token — a third-party test measured 5,120 MiB at 262k. Native
+  context 1,048,576 against Gemma 4's 256K. A third-party test on a rented
+  Linux 4090 ran Ollama's `qwen4:35b-a3b` at 32k fully on the GPU at 21 GB and
+  138–146 tok/s once `draft_num_predict` was 0 (default 4 spills to CPU, ~21
+  tok/s). unsloth reports IQ4_XS at 95.2% on its task set against 95.3% for
+  BF16, and 1.000 on a needle test to 128k. No source compares quantized Qwen 4
+  with quantized Gemma 4, and no role-play score exists for either. Measured
+  here [M], filler prompt at about half the window: `gemma4:26b` holds 32k and
+  64k fully on the card (prompt ~7,500–8,200 tok/s, reply ~110–115 tok/s) and
+  spills at 128k (prompt ~300 tok/s); the installed Qwen 3.5 35B-A3B Q4_K_M
+  sits 19.9 of 21.5 GB on the card at 32k (prompt ~4,600, reply ~69 tok/s).
+  This card also drives the display (~1.3 GB in use before any load), so the
+  Ollama Q4_K_M figure is marginal here until tested. Nothing downloaded.
+- **2026-12-17 — Qwen4-35B-A3B measured on this machine (owner: pull the
+  smallest 4-bit and the 3-bit).** unsloth `UD-IQ4_XS` and `UD-Q3_K_XL`,
+  downloaded with `hf download` to `E:\LLM_Models\unsloth-Qwen4-35B-A3B-GGUF`
+  (E: is the NVMe drive; D: is a USB disk). Ollama refuses sharded GGUFs from
+  Hugging Face, so they ran on the `llama-server.exe` that ships inside Ollama
+  (`GGML_BACKEND_PATH` pointed at `cuda_v13/ggml-cuda.dll`; `--load-mode mmap
+  --lazy-mode on -ot per_layer_token_embd=CPU`), with the app on its `custom`
+  provider. Thinking goes fully off with the `reasoning_effort: "none"` the app
+  already sends (2 tokens for a one-word answer). All figures [M].
+  Card in use, display included (23,028 MiB card), prompt/reply speed, and a
+  12-question look-up on a filler list filling half the window:
+  IQ4_XS 32k 21.2 GB, ~6,100/100 tok/s, 12/12; 64k 22.3 GB, ~5,800/100, 12/12;
+  128k with f16 KV spills (a 66k-token prompt did not finish in 5 minutes);
+  128k with q8_0 KV 22.3 GB, ~6,600/101, 11/12. Q3_K_XL 32k 20.8 GB,
+  ~5,900/92, 11/12; 64k 21.6 GB, ~4,600/101, 11/12; 128k f16 spills (275 tok/s
+  prompt); 128k q8_0 21.3 GB, ~6,400/97, 10/12. `gemma4:26b` on the same
+  look-up: 32k 12/12, 64k 10/12 (128k spills, measured earlier).
+  McLuhan v1.17 local check, both seats on the model, 20 probes × 2, twice,
+  Qwen's non-thinking sampler as server defaults with the app's temperature:
+  IQ4_XS rubric 91 and 88 of 112, action spans 7 and 9 of 40, mean spoken
+  words 132 and 127, ends on a question 27 and 28, scored checks changing
+  between the two runs 19 of 112, ~7 s a reply. Q3_K_XL rubric 86 and 93,
+  spans 10 and 7, words 121 and 114, ends on a question 30 and 29, 15 of 112
+  changing, ~7.5 s. Gemma under the same harness: 98 and 101, spans 1 and 1,
+  words 61 and 61, 21 and 21, 5 of 112, 4.4 s. Director shapes were returned on
+  every turn by both Qwen builds. No judged replay run on Qwen 4.
